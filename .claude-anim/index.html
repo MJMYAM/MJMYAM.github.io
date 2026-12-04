@@ -127,7 +127,7 @@ body{background:radial-gradient(120% 90% at 80% 0%,#efe9ff 0,#f7f2ff 40%,#fdf0f6
 .end .big{font:700 64px/1.1 "Readex Pro";margin:8px 0 4px;display:flex;align-items:center;gap:14px;letter-spacing:-1px;white-space:nowrap}
 .end .big s{opacity:.62;text-decoration-thickness:5px;font-size:48px}
 .end .big i{font-style:normal;font-size:34px;opacity:.9}
-.end p{margin:0 0 14px;font:600 15px "IBM Plex Sans Arabic";opacity:.95}
+.end p{margin:6px 0 14px;font:600 15px "IBM Plex Sans Arabic";opacity:.95}
 .end .cmd{background:#16132a;border-radius:13px;padding:13px 18px;font:700 17px "IBM Plex Sans Arabic";margin-bottom:16px}
 .end .btns{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .end a{display:block;text-align:center;border-radius:40px;padding:14px 0;font:700 19px "Readex Pro";text-decoration:none}
@@ -235,7 +235,7 @@ body.scroll .hint{position:static;padding:0 12px 16px}
     <div class="card met"><small>مصدر للتفكيك</small><b id="m4">0</b></div>
    </div>
    <div class="row2">
-    <section class="card ba"><div class="h">الطلب · قبل وبعد <span class="free">جديد</span></div>
+    <section class="card ba"><div class="h">الطلب · قبل وبعد <span class="free" style="border-color:#9aa0ff;color:#4b52d6">جاري</span></div>
      <div class="q"><b id="baT"></b><span id="baV"></span></div><table id="baTab"></table><div class="ft" id="baF"></div></section>
     <section class="card tail"><div class="h">$ tail -f ops.log <span id="tailN">0 lines</span></div><ul id="tail"></ul></section>
    </div>
@@ -260,7 +260,7 @@ body.scroll .hint{position:static;padding:0 12px 16px}
 <script>
 {
 /* ======= البيانات: تتحدث مع كل طلب ======= */
-const ASK='الأطلس سوه PDF';
+const ASK='اعمل reverse engineering للعبة الجون الكويتية';
 const TEAM=[
  {id:'m',n:'باحث الخرائط',sh:'خرائط',role:'إحداثيات المواقع وأسماؤها',kind:'drop',c:'#18a9c9',file:'spots_coordinates.md',out:'154 اسم بحري · 127 بإحداثيات',sub:'27 بلا موقع منشور (الركسة، الدفان)',k:'MAP',log:'127 موقع على الخريطة بأسمائها',
   do:'جمع 154 اسم بحري، 127 منها بإحداثيات. لقى البنية وعريفجان والعكاز وحد الحمارة ودوحة الزور وأم ديرة. والركسة والدفان ما لهم موقع منشور، فما خمّنّا مكانهم.'},
@@ -270,17 +270,17 @@ const TEAM=[
   do:'دخل Fishing Clash نزل من 562 مليون زلوتي (2020) إلى 197.5 مليون (2025). اللاعبين يتقبلون الخرائط المدفوعة والاشتراك، ويكرهون الطعم اللي ينباع بالذهب بس.'},
  {id:'r4',n:'باحث التقنية',sh:'تقنية',role:'المحرك والتحكم',kind:'hex',c:'#22b573',file:'tech_controls_ux.md',out:'Dredge: 4 مطورين · سنتين · Unity',sub:'أول نسخة: طراد + 4–6 أسماك',k:'TECH',log:'مسايسة باليد + شاشة سونار',
   do:'Dredge انسوت بـ 4 مطورين في سنتين على Unity. مقترح أول نسخة: طراد واحد، قطعة وحدة، 4 إلى 6 أسماك، مسايسة باليد، وشاشة سونار.'},
- {id:'r1',n:'باحث الترتيب',sh:'ترتيب',role:'ملف كل لعبة',kind:'flower',c:'#ef4fae',file:'games.json',out:'10 ألعاب · 19 فيديو موثّق',sub:'صايع بحر بلا فيديو منشور',k:'GAMES',log:'كل رابط فيديو متأكدين منه',
-  do:'10 ألعاب: لكل لعبة طريقة اللعب والتفاصيل والمميزات والعيوب وشنو ناخذ للحداقة، و19 فيديو تأكد منها كلها. صايع بحر ما لقى لها فيديو.'},
+ {id:'r1',n:'باحث الترتيب',sh:'ترتيب',role:'ملف كل لعبة · والحين لعبة الجون',kind:'flower',c:'#ef4fae',file:'aljoun_teardown.md',out:'يفكك لعبة «الجون» الكويتية…',sub:'من المتجر والفيديوهات والمراجعات بس',k:'GAMES',log:'يفكك لعبة الجون من مصادر عامة',live:1,
+  do:'يحلل الحين لعبة «الجون» الكويتية لصيد السمك: حلقة اللعب، والتحكم، والمواقع والأسماك والطعوم بأسمائها، والاقتصاد، وآراء اللاعبين، وشنو ناخذ منها للحداقة. التحليل من صفحة المتجر والفيديوهات والمراجعات، بدون فتح ملفات اللعبة. وقبلها سوّى ملف 10 ألعاب و19 فيديو موثّق.'},
  {id:'d',n:'المصممة',sh:'تصميم',role:'تصميم التقارير',kind:'squircle',c:'#16b9c4',file:'games-teardown/index.html',out:'16 نظام · نفس ستايل الأطلس',sub:'حلقة لعب، اقتصاد، شد الخيط',k:'DESIGN',log:'التفكيك: 25 صفحة A4',
   do:'صممت «تفكيك تصميم أفضل ألعاب الصيد» بنفس ستايل الأطلس: مصفوفة الـ16 نظام، حلقة الطلعة، مخطط الاقتصاد، رسم شد الخيط، أشكال التحكم.'},
  {id:'w',n:'الكاتب',sh:'كتابة',role:'يكتب ويطلّع PDF',kind:'crown',c:'#f6b21b',file:'reports/*.pdf',out:'«عدّة الحداق» بالأطلس · PDF 38 ص',sub:'4 جداول جديدة و24 مصدر زيادة',k:'ATLAS',log:'قسم العدّة انضاف والأطلس PDF 38 صفحة',
   do:'أضاف قسم «عدّة الحداق» للأطلس: 4 جداول (العدّة، أنواع الترديع، ربطة كل سمكة، الأدوات حول الخيط)، وأفعال الطلعة، والتصحيحات، واللي ما ثبت. وصارت مصادر الأطلس 107، والـPDF 38 صفحة. وقبلها طلّع تقرير الألعاب PDF (68 صفحة).'},
  /* live:1 = يشتغل الحين على الطلب الحالي */
- {id:'g1',n:'باحث العدّة',sh:'العدّة',role:'الخيط والميدار والبلد',kind:'squircle',c:'#5b63f0',file:'gear_rig_terms.md',out:'30 مسمى · 8 أنواع ترديع',sub:'الخراري: بلد ينزلق · المدور: الوصلة الدوّارة',k:'GEAR',log:'30 مسمى عدّة + 11 ربطة جاهزة لكل سمكة',
-  do:'لقى 30 مسمى (28 موثّق باقتباس ورابط): الميدار ومقاساته (صفر واحد = 1/0)، والبلد الخراري (ينزلق) والثابت وبلد العلاق، والمدور (وصلة دوّارة)، والدرية للهامور (خيط 120 إلى 200). و8 أنواع ترديع: العلاق، الركة، الركة الميتة، ركة علاق، الخراري، الطفاحي، البلونه، الدرية، و11 ربطة لكل سمكة.'},
- {id:'g2',n:'باحث الأدوات',sh:'الأدوات',role:'حول الخيط: الطراد والطعم',kind:'hex',c:'#e0533d',file:'gear_accessories_terms.md',out:'43 مسمى · 20 مؤكد من مصدرين',sub:'مرساة الطراد «السن» · السونار «البلاد»',k:'TOOLS',log:'السن، اليزة، الثلاجة، المحاياة، البلاد',
-  do:'لقى 43 مسمى، منها 20 مؤكد من مصدرين: مرساة الطراد «السن» (ارفع السن = سماري)، وحبلها «الخراب»، واليزة، والثلاجة، والمحاياة (طعم حي)، والسالية والمشخال لصيد الطعم، والسونار «البلاد»، والبوصلة «الديرة». وتصحيح: «البروة» مو مرساة، هي ورقة براءة ذمة البحّار.'}];
+ {id:'g1',n:'باحث الطعوم',sh:'الطعوم',role:'شنو كل ييمة ومن وين تنجاب',kind:'squircle',c:'#5b63f0',file:'bait_catalog.md',out:'يبحث: ربيان، خثاق، يوافة، زورية…',sub:'',k:'BAIT',log:'يدوّر الييم بأسمائها الشعبية',live:1,
+  do:'يبحث الحين في كتالوج الطعوم الكويتية: شنو كل ييمة فعلياً (ربيان، صلاخة ميد، خثاق، يوافة، شريب، سلس، زورية، جم، يميام…)، حية ولا ميتة، ومن وين تنجاب، وموسمها، وشلون تنحفظ. وقبلها بحث العدّة: 30 مسمى و8 أنواع ترديع.'},
+ {id:'g2',n:'باحث المطابقة',sh:'طعم×سمك',role:'أي طعم لأي سمكة ومتى',kind:'hex',c:'#e0533d',file:'bait_by_fish.md',out:'يبحث: الطعم حسب السمكة والماية…',sub:'',k:'PAIR',log:'يربط كل سمكة بطعمها وماية صيدها',live:1,
+  do:'يبحث الحين أي طعم لأي سمكة: بأي موسم وأي ماية وأي مكان (رق، ريق، طبعانة، سيف)، وشلون ينشك بالميدار، والطعوم الصناعية بأسمائها، والأمثال عن الييمة. وقبلها بحث الأدوات: 43 مسمى.'}];
 // [العنوان, التفصيل, الوسم, القيمة]
 const REQ=[
  ['بحث مواقع ومواسم الحداقة','خريطة، تقويم السنة، بطاقات الأسماك، الأنظمة','بحث','343 سطر'],
@@ -297,9 +297,11 @@ const REQ=[
  ['تقرير الألعاب PDF مع الفيديوهات','المميزات و36 رابط ينضغط','PDF','68 ص'],
  ['غرفة العمليات بستايل الفيديو','داشبورد حي: كاركترات، خطوط، عدادات','أنميشن','هذي ✓'],
  ['أدوات الحداقة بمسمياتها الشعبية','30 مسمى عدّة + 43 أداة · قسم جديد بالأطلس','بحث','73 مسمى'],
- ['الأطلس PDF مع قسم العدّة','38 صفحة · الخريطة صفحة كاملة','PDF','38 ص']];
+ ['الأطلس PDF مع قسم العدّة','38 صفحة · الخريطة صفحة كاملة','PDF','38 ص'],
+ ['الطعوم الكويتية بمسمياتها الشعبية','باحثين اثنين يبحثون الحين، وبعدين تنضاف للأطلس','بحث','جاري…',1],
+ ['تفكيك لعبة الجون الكويتية','تحليل من المتجر والفيديوهات والمراجعات','تفكيك','جاري…',1]];
 const KPI={spot:127,vid:19,pg:106,sys:16,games:10,names:154,src:60};
-const BA={t:'أدوات الحداقة',v:'خلص ✓',rows:[['العدّة','8 مسميات','30 مسمى + 8 ترديعات'],['الأدوات','اليزة','43 مسمى (20 مؤكد)'],['الوجهة','ملاحظات','قسم جديد بالأطلس']],ft:'كل مسمى له مصدر · والأطلس صار 38 صفحة'};
+const BA={t:'الطعوم الكويتية',v:'جاري',rows:[['المعروف','16 اسم ييمة','+ شنو كل وحدة'],['السمك','4 ربطات طعم','+ جدول طعم لكل سمكة'],['الوجهة','ملاحظات','قسم جديد بالأطلس']],ft:'كل مسمى لازم له مصدر · ولا شي تخمين'};
 const FILES1=['kuwait_spots.json','kuwait_coast.geojson','games.json','أطلس الحداقة.pdf','تقرير ألعاب الصيد.pdf','fish_seasons_regulations.md'];
 const FILES2=['species_profiles.md','methods_gear_environment.md','landscape_ranking.md','core_mechanics_teardown.md','tech_controls_ux.md','spots_coordinates.md'];
 /* ======= ======= */
@@ -357,7 +359,7 @@ $('repoN').textContent=`${FILES1.length+FILES2.length} ملف`;
 const N=REQ.length,ND=REQ.filter(r=>!r[4]).length,LIVE=TEAM.filter(a=>a.live).length,LIVEN=TEAM.filter(a=>a.live).map(a=>a.n).join(' و');$('billN').textContent=N;$('bBefore').textContent=`${N} معلّق`;
 const PEND=REQ.filter(r=>r[4]);
 $('eFrom').textContent=`${N} طلب`;$('eTo').textContent=PEND.length?`${PEND.length} جاري`:'0 معلّق';
-$('eSub').textContent=PEND.length?`${ND} خلصت · ${LIVEN} ${LIVE>1?'يشتغلون':'يشتغل'} الحين · كل رقم له مصدر`:`${TEAM.length} باحثين · Claude يديرهم · كل رقم له مصدر`;
+$('eSub').textContent=PEND.length?`${ND} خلصت · ${LIVE>1?LIVE+' باحثين يشتغلون':LIVEN+' يشتغل'} الحين · كل رقم له مصدر`:`${TEAM.length} باحثين · Claude يديرهم · كل رقم له مصدر`;
 $('eCmd').textContent=PEND.length?`الحين: ${PEND.map(r=>r[0]).join('، ')}`:'الجاي: دز طلبك، ويطلع هني على طول.';
 $('endOrbs').innerHTML=TEAM.map(a=>`<svg viewBox="0 0 100 100">${orb(a.kind,a.c)}</svg>`).join('');
 const TAGC={'بحث':'#3d7bff','أنميشن':'#ef4fae','تفكيك':'#ff8a1f','تصميم':'#16b9c4','خريطة':'#18a9c9','ألعاب':'#6b55e8','PDF':'#22b573'};
@@ -381,7 +383,7 @@ function render(t){
    if(st!='live'){$('pp'+i).setAttribute('opacity',0);$('pg'+i).setAttribute('opacity',0)}}
   if(st=='live'){const pt=paths[i].getPointAtLength(plen[i]*ease(p));for(const k of['pp','pg']){const c=$(k+i);c.setAttribute('cx',pt.x);c.setAttribute('cy',pt.y);c.setAttribute('opacity',k=='pp'?1:.7)}$('pd'+i).setAttribute('stroke-dashoffset',(-t*40).toFixed(1))}});
  const fin=done==TEAM.length-LIVE&&t>=S0+(TEAM.length-1)*STEP+DUR;
- setTxt('pill',live>=0&&!(fin&&LIVE)?`${TEAM[live].sh} · ${TEAM[live].out}`:t<S0?'يصحى… يقرا طلبك':fin?(LIVE?`${ND} خلصت · ${LIVEN} ${LIVE>1?'يشتغلون':'يشتغل'} الحين`:'كل الطلبات خلصت ✓'):'يوزّع الشغل…');
+ setTxt('pill',live>=0&&!(fin&&LIVE)?`${TEAM[live].sh} · ${TEAM[live].out}`:t<S0?'يصحى… يقرا طلبك':fin?(LIVE?`${ND} خلصت · ${LIVE>1?LIVE+' باحثين يشتغلون':LIVEN+' يشتغل'} الحين`:'كل الطلبات خلصت ✓'):'يوزّع الشغل…');
  if(last.fin!==fin){last.fin=fin;$('pill').classList.toggle('done',fin&&!LIVE)}
  setTxt('runTxt',fin&&!LIVE?'خلص':'شغّال');
  const all=cl((t-S0)/(TEAM.length*STEP)),reqK=Math.round(ND*ease(all));
