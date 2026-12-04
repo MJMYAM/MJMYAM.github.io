@@ -168,7 +168,7 @@ h2{font:400 26px/1.1 Lalezar,sans-serif;margin:0 0 12px}
 <script>
 {
 /* ======= البيانات: تتحدث مع كل طلب ======= */
-const MEETING={title:'كل الطلبات خلصت ✓',sub:'11 طلب · الفريق ينتظر طلبك الجاي'};
+const MEETING={title:'كل الطلبات خلصت ✓',sub:'12 طلب · الفريق ينتظر طلبك الجاي'};
 const TEAM=[
  {id:'claude',n:'Claude',role:'المنسّق',c:'#d97757',st:'w',do:'طلّعت الأطلس PDF، 34 صفحة A4، وكبّرت الخريطة لين صارت صفحة كاملة وانرسل.'},
  {id:'r1',n:'باحث الترتيب',role:'ملف كل لعبة',c:'#1b8a9a',st:'d',gh:1,do:'خلص وانرسل: 10 ألعاب، لكل لعبة طريقة اللعب والتفاصيل والأمور المرتبة والعيوب وشنو ناخذ للحداقة، و19 فيديو تأكد منها كلها. صايع بحر ما لقى لها فيديو.',q:['YouTube oembed check']},
@@ -189,12 +189,13 @@ const REQ=[
  ['الأهم: خريطة المواقع بأسمائها','انرسلت: 127 موقع على الخريطة، و27 بلا موقع منشور',0],
  ['ملف كل لعبة مع فيديو','انرسل: 10 ألعاب و19 فيديو متأكدين منها',0],
  ['تصميم تقرير الألعاب','انرسل: 16 نظام، حلقة لعب، اقتصاد، تحكم، 25 صفحة A4',0],
- ['أطلس الحداقة PDF','انرسل: 34 صفحة A4، والخريطة صفحة كاملة',0]];
+ ['أطلس الحداقة PDF','انرسل: 34 صفحة A4، والخريطة صفحة كاملة',0],
+ ['تقرير الألعاب PDF مع الفيديوهات','انرسل: 68 صفحة، المميزات و36 رابط فيديو تنضغط',0]];
 /* ======= ======= */
 const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 $('now').innerHTML=`${esc(MEETING.title)}<small>${esc(MEETING.sub)}</small>`;
-$('board').innerHTML=REQ.map((r,i)=>{const y=106+i*Math.min(30,168/(REQ.length-1));return `<text x="990" y="${y}" class="wb" style="font-size:${REQ.length>9?14:15}px">${i+1}. ${esc(r[0])}</text><text x="664" y="${y}" class="wb" style="fill:${r[2]?'#e8734f':'#1b8a9a'};font-weight:700">${r[2]?'جاري…':'✓'}</text>`}).join('');
+$('board').innerHTML=REQ.map((r,i)=>{const y=104+i*Math.min(30,150/(REQ.length-1));return `<text x="990" y="${y}" class="wb" style="font-size:${REQ.length>9?14:15}px">${i+1}. ${esc(r[0])}</text><text x="664" y="${y}" class="wb" style="fill:${r[2]?'#e8734f':'#1b8a9a'};font-weight:700">${r[2]?'جاري…':'✓'}</text>`}).join('');
 const seats=TEAM.filter(a=>a.id!='claude');const X=seats.map((a,i)=>200+i*(680/(seats.length-1)));
 let tg='',dk='',cups='';
 seats.forEach((a,i)=>{const x=X[i];a.x=x;
@@ -230,7 +231,7 @@ const say=(a,t)=>{const tx=$('btext');tx.textContent=t;let w=tx.getComputedTextL
 const select=id=>{document.querySelectorAll('.agent').forEach(g=>g.classList.toggle('sel',g.dataset.id==id));document.querySelectorAll('.ac').forEach(c=>c.classList.toggle('sel',c.id=='c-'+id));
  const a=TEAM.find(t=>t.id==id);if(a)say(a,a.do.split(/[،.:]/)[0]+'…')};
 $('sv').addEventListener('click',e=>{const g=e.target.closest('.agent');if(g){select(g.dataset.id);$('c-'+g.dataset.id).scrollIntoView({behavior:'smooth',block:'nearest'})}});
-const claudeLines=['الأطلس صار PDF، جاهز للطباعة','أبي أرقام من مصادر، مو تخمين','نحلل التصميم بس، ما نفك ملفات اللعبة','الكاتب استعد، قربنا','الحداقة باليد ما سوتها أي لعبة، هذي فرصتنا'];
+const claudeLines=['تقرير الألعاب صار PDF، والفيديوهات تنضغط','الأطلس صار PDF، جاهز للطباعة','أبي أرقام من مصادر، مو تخمين','نحلل التصميم بس، ما نفك ملفات اللعبة','الكاتب استعد، قربنا','الحداقة باليد ما سوتها أي لعبة، هذي فرصتنا'];
 const doneLines={r1:'19 فيديو، كلها شغالة',r3:'الناس تكره «ادفع عشان تفوز»',r4:'نبدأ بطراد واحد وقطعة وحدة',r2:'ما في لعبة فيها ماية تسجي وتثبر',w:'الهاوي ما يبيع سمك، فالاقتصاد يصير بالسمعة والرحلات',m:'127 موقع بإحداثيات، والركسة للحين سر',d:'جرّب منزلق شد الخيط بتقرير الألعاب'};
 let turn=0;
 const speak=()=>{const ws=seats.filter(a=>a.st=='w'),ds=seats.filter(a=>a.st=='d');let a,t;const m=turn%4;
