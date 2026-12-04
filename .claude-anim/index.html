@@ -168,13 +168,14 @@ h2{font:400 26px/1.1 Lalezar,sans-serif;margin:0 0 12px}
 <script>
 {
 /* ======= البيانات: تتحدث مع كل طلب ======= */
-const MEETING={title:'تحليل أفضل ألعاب الصيد',sub:'الاجتماع الحالي · طلبك رقم 5'};
+const MEETING={title:'تقرير احترافي',sub:'الاجتماع الحالي · طلبك رقم 7'};
 const TEAM=[
- {id:'claude',n:'Claude',role:'المنسّق',c:'#d97757',st:'w',do:'الأربعة سلّموا ملاحظاتهم، وسلّمت الملف للكاتب. أراجع وراه وأحدّث القاعة.'},
+ {id:'claude',n:'Claude',role:'المنسّق',c:'#d97757',st:'w',do:'طلبت من المصممة تحوّل تقرير الحداقة إلى أطلس احترافي، والكاتب يكمل تقرير الألعاب. وبعدها تتصمم الألعاب بنفس الطريقة.'},
  {id:'r1',n:'باحث الترتيب',role:'أي لعبة الأفضل؟',c:'#1b8a9a',st:'d',gh:1,do:'خلص: أقوى 3 للتفكيك Russian Fishing 4 (ذروة 28 ألف لاعب)، و Fishing: Barents Sea، و Fishing Planet (87% تقييم إيجابي). وما في لعبة تحاكي الحداقة بدون قصبة، وهذي فرصتك.',q:['SteamDB: Russian Fishing 4 peak players','Fishing Planet Steam reviews','لعبة صيد سمك خليجية']},
  {id:'r2',n:'باحث الميكانيكا',role:'العض والشد وسلوك السمك',c:'#4f7cac',st:'d',gh:2,do:'خلص: أقرب نموذج للحداقة بحر النرويج في Russian Fishing 4 (سرعة الانجراف أهم عامل، ولكل سمكة عمق). ومقياس الشد يُحسب على أضعف قطعة، وما في لعبة تحاكي المد والجزر.',q:['RF4 bite table bottom fishing','line tension drag fishing game','Fishing Planet fish behaviour weather','echo sounder sonar fishing sim','RF4 Norwegian Sea boat bottom rig']},
  {id:'r3',n:'باحث الاقتصاد',role:'التقدّم والفلوس',c:'#8a5a9e',st:'d',gh:0,do:'خلص: Fishing Clash دخلها وصل 562 مليون زلوتي في 2020 ونزل إلى 197.5 مليون في 2025. واللاعبين يتقبلون الخرائط المدفوعة والاشتراكات، ويكرهون الطعم اللي ينباع بالذهب بس.',q:['Ten Square Games Fishing Clash revenue','Fishing Planet licences','RF4 premium account']},
  {id:'r4',n:'باحث التقنية',role:'المحرك والتحكم',c:'#3f8f5b',st:'d',gh:1,do:'خلص: Dredge انسوت بـ 4 مطورين في سنتين على Unity. ومقترح أول نسخة: طراد واحد، وقطعة وحدة، و4 إلى 6 أسماك، ومسايسة باليد، وشاشة سونار.',q:['Dredge Unity postmortem','Obi Rope fishing line','mobile fishing touch controls']},
+ {id:'d',n:'المصممة',role:'تصميم التقرير',c:'#e8734f',st:'w',gh:3,do:'تحوّل تقرير الحداقة إلى «أطلس الحداقة في الكويت»: غلاف، وملخص تنفيذي، وخريطة للمواقع، وخريطة حرارية للمواسم، وبطاقات أسماك، وقائمة مصادر.',q:['خريطة الكويت: الجزر والهيرات والمناطق المحظورة','خريطة حرارية: 12 شهر × الأسماك','رسم: الطول القانوني مقابل طول النضج','نسخة للطباعة A4']},
  {id:'w',n:'الكاتب',role:'يكتب التقرير',c:'#c8553d',st:'w',gh:2,do:'يكتب تقرير «الهندسة العكسية»: ترتيب الألعاب، تفكيك كل نظام، وشنو ناخذ وشنو نتجنب للحداقة الكويتية.',q:['جدول: النظام ← شنو ناخذ ← شنو نتجنب','حلقة اللعب والاقتصاد للعبة الحداقة','تحكم الحداقة باليد: كمبيوتر وجوال','أول نسخة: طراد وقطعة و6 أسماك']}];
 const REQ=[
  ['بحث مواقع ومواسم الحداقة','خريطة المواقع، تقويم السنة، بطاقات الأسماك، والأنظمة. التقرير أُرسل',0],
@@ -182,21 +183,22 @@ const REQ=[
  ['تطوير الأنميشن','دورة يوم، ماية تسجي وتثبر، صيد حي، ودليل سمك',0],
  ['وين وصل التقرير؟','انرسل: 343 سطر و5 جداول و15 قاعدة لعب',0],
  ['تحليل أفضل لعبة صيد','الباحثين الأربعة خلصوا، والكاتب يكتب التقرير',1],
- ['الأنميشن قاعة اجتماعات','هذي القاعة، وتتحدث مع كل طلب جديد',0]];
+ ['الأنميشن قاعة اجتماعات','هذي القاعة، وتتحدث مع كل طلب جديد',0],
+ ['تقرير احترافي','أطلس مصمم: خرائط ورسوم وبطاقات ونسخة للطباعة',1]];
 /* ======= ======= */
 const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 $('now').innerHTML=`${esc(MEETING.title)}<small>${esc(MEETING.sub)}</small>`;
-$('board').innerHTML=REQ.map((r,i)=>{const y=118+i*30;return `<text x="990" y="${y}" class="wb">${i+1}. ${esc(r[0])}</text><text x="664" y="${y}" class="wb" style="fill:${r[2]?'#e8734f':'#1b8a9a'};font-weight:700">${r[2]?'جاري…':'✓'}</text>`}).join('');
-const seats=TEAM.filter(a=>a.id!='claude');const X=[220,380,540,700,860];
+$('board').innerHTML=REQ.map((r,i)=>{const y=114+i*(REQ.length>6?26:30);return `<text x="990" y="${y}" class="wb">${i+1}. ${esc(r[0])}</text><text x="664" y="${y}" class="wb" style="fill:${r[2]?'#e8734f':'#1b8a9a'};font-weight:700">${r[2]?'جاري…':'✓'}</text>`}).join('');
+const seats=TEAM.filter(a=>a.id!='claude');const X=seats.map((a,i)=>200+i*(680/(seats.length-1)));
 let tg='',dk='',cups='';
 seats.forEach((a,i)=>{const x=X[i];a.x=x;
- const back=a.gh?`<path d="M${x-30} 340q30-52 60 0l8 46q-38-8-76 0z" fill="#fff"/>${a.gh==2?`<g stroke="#c8553d" stroke-width="2" opacity=".7"><path d="M${x-34} 366h12M${x+22} 366h12M${x-36} 378h12M${x+24} 378h12"/></g>`:''}`:'';
- const head=a.gh==0?`<path d="M${x-22} 336q22-30 44 0" fill="#2b2420"/>`:`<path d="M${x-26} 342q26-40 52 0z" fill="#fff"/>${a.gh==2?`<g stroke="#c8553d" stroke-width="2" opacity=".75"><path d="M${x-18} 332h36M${x-23} 339h46"/></g>`:''}<rect x="${x-24}" y="324" width="48" height="6" rx="3" fill="#222"/>`;
+ const back=a.gh==3?`<path d="M${x-30} 350q30-62 60 0l6 40q-36-8-72 0z" fill="#24343a"/>`:a.gh?`<path d="M${x-30} 340q30-52 60 0l8 46q-38-8-76 0z" fill="#fff"/>${a.gh==2?`<g stroke="#c8553d" stroke-width="2" opacity=".7"><path d="M${x-34} 366h12M${x+22} 366h12M${x-36} 378h12M${x+24} 378h12"/></g>`:''}`:'';
+ const head=a.gh==3?`<path d="M${x-26} 348q26-44 52 0q-26-16-52 0z" fill="#24343a"/>`:a.gh==0?`<path d="M${x-22} 336q22-30 44 0" fill="#2b2420"/>`:`<path d="M${x-26} 342q26-40 52 0z" fill="#fff"/>${a.gh==2?`<g stroke="#c8553d" stroke-width="2" opacity=".75"><path d="M${x-18} 332h36M${x-23} 339h46"/></g>`:''}<rect x="${x-24}" y="324" width="48" height="6" rx="3" fill="#222"/>`;
  const work=a.st=='w';
  tg+=`<g class="agent" data-id="${a.id}"><rect x="${x-44}" y="330" width="88" height="110" rx="16" fill="#3b3f4a"/>
  <rect class="hl" x="${x-56}" y="290" width="112" height="160" rx="18" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="6 6"/>
- <g class="${work?'bob':a.st=='d'?'relax':''}"><rect x="${x-32}" y="370" width="64" height="70" rx="18" fill="${a.gh?'#f7f5ef':a.c}"/>${a.gh?`<path d="M${x} 372v40" stroke="#ddd" stroke-width="2"/>`:''}
+ <g class="${work?'bob':a.st=='d'?'relax':''}"><rect x="${x-32}" y="370" width="64" height="70" rx="18" fill="${a.gh&&a.gh<3?'#f7f5ef':a.c}"/>${a.gh&&a.gh<3?`<path d="M${x} 372v40" stroke="#ddd" stroke-width="2"/>`:''}
  ${back}<circle cx="${x}" cy="352" r="22" fill="#e2b48e"/>${head}<circle cx="${x-8}" cy="354" r="2.6" fill="#222"/><circle cx="${x+8}" cy="354" r="2.6" fill="#222"/>
  ${a.st=='i'?`<path d="M${x-7} 366h14" stroke="#222" stroke-width="2"/>`:`<path d="M${x-8} 363q8 ${a.st=='d'?8:5} 16 0" stroke="#222" stroke-width="2" fill="none"/>`}</g>
  ${work?`<circle class="type" cx="${x-20}" cy="424" r="7" fill="#e2b48e"/><circle class="type" style="animation-delay:-.16s" cx="${x+20}" cy="424" r="7" fill="#e2b48e"/>`:`<circle cx="${x-24}" cy="426" r="7" fill="#e2b48e"/><circle cx="${x+24}" cy="426" r="7" fill="#e2b48e"/>`}</g>`;
@@ -223,13 +225,13 @@ const say=(a,t)=>{const tx=$('btext');tx.textContent=t;let w=tx.getComputedTextL
 const select=id=>{document.querySelectorAll('.agent').forEach(g=>g.classList.toggle('sel',g.dataset.id==id));document.querySelectorAll('.ac').forEach(c=>c.classList.toggle('sel',c.id=='c-'+id));
  const a=TEAM.find(t=>t.id==id);if(a)say(a,a.do.split(/[،.:]/)[0]+'…')};
 $('sv').addEventListener('click',e=>{const g=e.target.closest('.agent');if(g){select(g.dataset.id);$('c-'+g.dataset.id).scrollIntoView({behavior:'smooth',block:'nearest'})}});
-const claudeLines=['الكل سلّم، دورك يا الكاتب','أبي أرقام من مصادر، مو تخمين','نحلل التصميم بس، ما نفك ملفات اللعبة','الكاتب استعد، قربنا','الحداقة باليد ما سوتها أي لعبة، هذي فرصتنا'];
+const claudeLines=['المصممة على الأطلس، والكاتب على تقرير الألعاب','أبي أرقام من مصادر، مو تخمين','نحلل التصميم بس، ما نفك ملفات اللعبة','الكاتب استعد، قربنا','الحداقة باليد ما سوتها أي لعبة، هذي فرصتنا'];
 const doneLines={r1:'Russian Fishing 4 أول، Barents Sea ثاني',r3:'الناس تكره «ادفع عشان تفوز»',r4:'نبدأ بطراد واحد وقطعة وحدة',r2:'ما في لعبة فيها ماية تسجي وتثبر'};
 let turn=0;
 const speak=()=>{const ws=seats.filter(a=>a.st=='w'),ds=seats.filter(a=>a.st=='d');let a,t;const m=turn%4;
  if(m==1||!ws.length){a=TEAM[0];t=claudeLines[(turn/4|0)%claudeLines.length]}
  else if(m==3&&ds.length){a=ds[(turn/4|0)%ds.length];t=doneLines[a.id]||'خلصت ✓'}
- else{a=ws[turn%ws.length];t=(a.id=='w'?'أكتب: ':'أبحث: ')+a.q[(turn/2|0)%a.q.length]}
+ else{a=ws[turn%ws.length];t=(a.id=='w'?'أكتب: ':a.id=='d'?'أرسم: ':'أبحث: ')+a.q[(turn/2|0)%a.q.length]}
  turn++;say(a,t)};
 /* أوراق تطير من اللي يشتغل */
 const fly=()=>{const ws=seats.filter(a=>a.st=='d');if(!ws.length)return;const a=ws[Math.floor(Math.random()*ws.length)];
