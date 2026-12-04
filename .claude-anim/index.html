@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Claude يحدّق</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: لعوب ودافي، مثل طلعة حداقة الفجر
+   IDEA: البحث كأنه رحلة حداقة — كل خيط بالماي = مسار بحث
+   PICTURE: مشهد بحر الكويت: أبراج الكويت، طراد، 4 خيوط نازلة للقاع والسمك يدور
+   COLOUR and TYPE: فيروزي الخليج + رمل الفجر + مرجاني؛ Lalezar للعناوين و Tajawal للنص
+   LAYOUT: عنوان صغير، المشهد عريض، تحته سجل البحث الحي وحالة الخيوط */
+:root{color-scheme:light dark;
+--bg:light-dark(#fff7ea,#061a22);--ink:light-dark(#0d2b33,#e8f4f2);--mute:light-dark(#5b6f73,#93acb0);
+--sky1:light-dark(#ffd49a,#0b1d3a);--sky2:light-dark(#ffefd6,#1b3a5c);--sun:light-dark(#ff9b54,#f3efd8);
+--sea1:light-dark(#1b8a9a,#0e4b5c);--sea2:light-dark(#0b4a5a,#04212b);--sand:light-dark(#c9a46a,#5a4a32);
+--land:light-dark(#7a6a55,#1a2a33);--coral:#ff6b4a;--line:light-dark(#ffffffcc,#ffffffaa);--card:light-dark(#ffffff,#0b2a33);--rule:light-dark(#e9dcc6,#163c47)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Tajawal,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(5vw,16px)}
+h1{font:400 clamp(32px,5vw,50px)/1.05 Lalezar,Tajawal,sans-serif;margin:0 0 6px;text-wrap:balance}
+.sub{color:var(--mute);margin:0;font-size:17px}
+.top{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;max-width:1240px;margin:auto}
+.count{font:400 clamp(28px,4vw,40px)/1 Lalezar,sans-serif;color:var(--coral);white-space:nowrap}
+.count small{font:500 14px Tajawal;color:var(--mute);display:block;text-align:start}
+.scene{position:relative;width:100%;height:clamp(340px,55vw,620px);overflow:hidden}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.wave{animation:wv 7s linear infinite}.wave.b{animation-duration:11s;opacity:.55}
+@keyframes wv{to{transform:translateX(-200px)}}
+.boat{animation:bob 3.2s ease-in-out infinite;transform-origin:600px 230px}
+@keyframes bob{50%{transform:translateY(6px) rotate(-1.5deg)}}
+.f{animation:swim linear infinite}
+@keyframes swim{from{transform:translateX(1400px)}to{transform:translateX(-300px)}}
+.f.r{animation-name:swimr}@keyframes swimr{from{transform:translateX(-300px)}to{transform:translateX(1400px)}}
+.bub{animation:up 4s ease-in infinite;opacity:0}
+@keyframes up{0%{opacity:0;transform:translateY(0)}15%{opacity:.8}100%{opacity:0;transform:translateY(-200px)}}
+.tug{animation:tug 2.6s ease-in-out infinite}@keyframes tug{0%,70%,100%{transform:translateY(0)}78%{transform:translateY(14px)}86%{transform:translateY(-4px)}}
+.circ{animation:circ 5s linear infinite;transform-origin:940px 500px;transform-box:view-box}
+@keyframes circ{to{transform:rotate(360deg)}}
+.cloud{animation:drift 60s linear infinite}@keyframes drift{from{transform:translateX(-200px)}to{transform:translateX(1300px)}}
+.blink{animation:bl 1.2s steps(2) infinite}@keyframes bl{50%{opacity:0}}
+.lab{font:700 15px Tajawal,sans-serif;fill:#fff;paint-order:stroke;stroke:#0b3a45;stroke-width:4px}
+.wrap{max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px)}
+h2{font:400 26px/1.1 Lalezar,sans-serif;margin:0 0 12px}
+.log{background:var(--sea2);color:#d8f3ee;border-radius:14px;padding:16px 18px;min-height:260px;font-size:15px;line-height:1.8;overflow:hidden}
+.log div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.log .k{color:#ffcf7a}.log .old{opacity:.55}
+.rows{display:grid;gap:4px}
+.row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.dot{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;background:#1b8a9a;grid-row:span 2}
+.row.wait .dot{background:var(--coral);animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.12)}}
+.row b{font-size:17px}.row p{margin:0;color:var(--mute);font-size:15px}
+.state{font-size:13px;font-weight:700;color:#1b8a9a;margin-inline-start:8px}.wait .state{color:var(--coral)}
+.note{color:var(--mute);font-size:13px;max-width:1240px;margin:16px auto 0}
+@media(max-width:760px){.wrap{grid-template-columns:minmax(0,1fr)}.lab{font-size:20px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<header class="band top">
+  <div>
+    <h1>Claude طالع حداقة… بس يصيد معلومات</h1>
+    <p class="sub">أربع خيوط طلعت بصيد: المواقع، المواسم، الطرق، والأسماك. الحين أنظّف الصيد وأكتب التقرير</p>
+  </div>
+  <div class="count"><span id="n">4</span> من 4 <small>كل الخيوط طلعت بصيد</small></div>
+</header>
+
+<div class="scene" aria-label="مشهد متحرك لقارب صيد في بحر الكويت ترمي منه أربع خيوط">
+<svg viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" role="img">
+<defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sky1)"/><stop offset="1" stop-color="var(--sky2)"/></linearGradient>
+  <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sea1)"/><stop offset="1" stop-color="var(--sea2)"/></linearGradient>
+  <radialGradient id="glow"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  <g id="fish"><path d="M0 0c14-12 38-12 52 0-14 12-38 12-52 0z"/><path d="M50 0l16-11v22z"/><circle cx="12" cy="-2" r="2.4" fill="#fff"/></g>
+  <path id="wv" d="M0 0q25-10 50 0t50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0v30H0z"/>
+  <g id="hook"><path d="M0 0v10a6 6 0 0 1-12 0" fill="none" stroke="#ccd" stroke-width="2.5"/></g>
+</defs>
+<rect width="1200" height="240" fill="url(#sky)"/>
+<circle cx="980" cy="120" r="46" fill="var(--sun)"/><circle cx="980" cy="120" r="140" fill="url(#glow)"/>
+<g class="cloud" fill="#fff" opacity=".6"><ellipse cx="100" cy="70" rx="60" ry="14"/><ellipse cx="140" cy="62" rx="40" ry="12"/></g>
+<g class="cloud" style="animation-delay:-30s" fill="#fff" opacity=".45"><ellipse cx="0" cy="110" rx="70" ry="12"/></g>
+<!-- أبراج الكويت -->
+<g fill="var(--land)">
+  <rect x="150" y="96" width="6" height="140"/><circle cx="153" cy="150" r="20"/><circle cx="153" cy="118" r="11"/><path d="M151 96l2-30 2 30z"/>
+  <rect x="190" y="150" width="5" height="86"/><circle cx="192.5" cy="168" r="14"/>
+  <rect x="215" y="180" width="4" height="56"/>
+  <path d="M0 236h320c-30-8-60-12-100-10l-40-4H60z"/>
+  <path d="M1040 236c30-14 80-18 160-12v12z"/>
+</g>
+<text x="185" y="60" class="lab" text-anchor="middle">أبراج الكويت</text>
+<text x="1120" y="212" class="lab" text-anchor="middle">فيلكا</text>
+<rect y="236" width="1200" height="364" fill="url(#sea)"/>
+<g fill="#ffffff" opacity=".18"><use href="#wv" class="wave" y="232"/></g>
+<!-- القاع والهيرات -->
+<path d="M0 560c120-20 200 10 320-6s200-20 300 0 220 10 330-8 200 6 250 0v54H0z" fill="var(--sand)"/>
+<g fill="#e07a5f" opacity=".85"><path d="M820 556c4-30 10-40 18-42-4 14 0 22 6 40z"/><path d="M850 556c2-20 14-34 24-30-10 6-12 18-10 30z"/><circle cx="905" cy="545" r="14" fill="#8a6a8a"/><circle cx="925" cy="550" r="10" fill="#6a8a6a"/></g>
+<g fill="#5b7f66"><path d="M90 560q-6-40 6-70q-2 34 8 70z"/><path d="M110 560q4-30-4-56q12 26 10 56z"/></g>
+<text x="880" y="590" class="lab" text-anchor="middle">هير</text>
+<!-- السمك -->
+<g fill="#f2c14e" class="f" style="animation-duration:19s"><g transform="translate(0 330)"><use href="#fish"/></g><text x="20" y="314" class="lab">زبيدي</text></g>
+<g fill="#c8553d" class="f r" style="animation-duration:24s;animation-delay:-8s"><g transform="translate(0 420) scale(-1.5 1.5)"><use href="#fish"/></g><text x="-70" y="390" class="lab">هامور</text></g>
+<g fill="#9fb8c2" class="f" style="animation-duration:15s;animation-delay:-5s"><g transform="translate(0 480) scale(1.1)"><use href="#fish"/></g><text x="10" y="462" class="lab">شعم</text></g>
+<g fill="#ffd0a8" class="f r" style="animation-duration:28s;animation-delay:-18s"><g transform="translate(0 370) scale(-.9 .9)"><use href="#fish"/></g><text x="-60" y="352" class="lab">سبيطي</text></g>
+<g fill="#7fd1c7" opacity=".7">
+  <circle class="bub" cx="300" cy="540" r="4"/><circle class="bub" style="animation-delay:1.3s" cx="700" cy="550" r="3"/><circle class="bub" style="animation-delay:2.4s" cx="940" cy="520" r="5"/><circle class="bub" style="animation-delay:.6s" cx="480" cy="530" r="3"/>
+</g>
+<!-- الخيوط -->
+<g stroke="var(--line)" stroke-width="1.6" fill="none">
+  <path d="M552 150Q430 260 300 380"><animate attributeName="d" dur="4s" repeatCount="indefinite" values="M552 150Q430 260 300 380;M552 150Q440 250 306 378;M552 150Q430 260 300 380"/></path>
+  <path d="M578 140Q520 290 480 450"><animate attributeName="d" dur="5s" repeatCount="indefinite" values="M578 140Q520 290 480 450;M578 140Q530 280 486 448;M578 140Q520 290 480 450"/></path>
+  <path d="M628 140Q700 300 760 520"><animate attributeName="d" dur="4.6s" repeatCount="indefinite" values="M628 140Q700 300 760 520;M628 140Q690 310 754 518;M628 140Q700 300 760 520"/></path>
+</g>
+<g class="tug"><path d="M652 150Q820 280 940 486" stroke="var(--coral)" stroke-width="2" fill="none"/><use href="#hook" x="940" y="486"/><circle cx="934" cy="498" r="5" fill="#ffb4a2"/></g>
+<!-- الصيد -->
+<g fill="#f2c14e"><use href="#hook" x="300" y="380"/><g transform="translate(286 400) rotate(90)"><use href="#fish"/></g></g>
+<g fill="#9fb8c2"><use href="#hook" x="480" y="450"/><g transform="translate(466 470) rotate(90)"><use href="#fish"/></g></g>
+<g fill="#c8553d"><use href="#hook" x="760" y="520"/><g transform="translate(746 540) rotate(80)"><use href="#fish"/></g></g>
+<text x="300" y="470" class="lab" text-anchor="middle">المواسم ✓</text>
+<text x="480" y="560" class="lab" text-anchor="middle">الطرق ✓</text>
+<text x="690" y="500" class="lab" text-anchor="middle">المواقع ✓</text>
+<g class="circ" fill="#c8553d" opacity=".9"><g transform="translate(990 500) rotate(90)"><use href="#fish"/></g></g>
+<text x="1010" y="440" class="lab" text-anchor="middle">التقرير…<tspan class="blink">▌</tspan></text>
+<!-- الطراد و Claude -->
+<g class="boat">
+  <path d="M470 222h270l-26 34H500z" fill="#f6f1e7"/><path d="M482 238h248l-12 18H500z" fill="#1b8a9a"/>
+  <rect x="640" y="186" width="64" height="38" rx="5" fill="#e8e2d4"/><rect x="650" y="194" width="20" height="14" fill="#9fd3dc"/><rect x="676" y="194" width="20" height="14" fill="#9fd3dc"/>
+  <!-- Claude -->
+  <g transform="translate(600 176)">
+    <rect x="-16" y="8" width="32" height="40" rx="10" fill="#d97757"/>
+    <circle cy="-4" r="16" fill="#f0c9a8"/><path d="M-20-8q20-22 40 0z" fill="#fff"/><rect x="-22" y="-10" width="44" height="5" rx="2" fill="#e9e3d6"/>
+    <circle cx="-6" cy="-2" r="2" fill="#222"/><circle cx="6" cy="-2" r="2" fill="#222"/><path d="M-5 6q5 4 10 0" stroke="#222" stroke-width="1.6" fill="none"/>
+  </g>
+  <g stroke="#3a2a1a" stroke-width="3" stroke-linecap="round"><path d="M590 200L552 150"/><path d="M596 196L578 140"/><path d="M606 196L628 140"/><path d="M612 200L652 150"/></g>
+</g>
+<g fill="#ffffff" opacity=".35"><use href="#wv" class="wave b" y="246"/></g>
+</svg>
+</div>
+
+<section class="band">
+<div class="wrap">
+  <div>
+    <h2>شنو قاعد أسوي الحين</h2>
+    <div class="log" id="log" aria-live="polite"></div>
+  </div>
+  <div>
+    <h2>حالة الخيوط</h2>
+    <div class="rows" id="rows"></div>
+  </div>
+</div>
+<p class="note">السجل أعلاه يعيد عرض عيّنة من عمليات البحث الحقيقية بشكل متحرك؛ الحالة والأرقام من نتائج البحث الفعلية.</p>
+</section>
+
+<script>
+{
+const rows=[
+ ["1","خريطة المواقع والهيرات","25 موقع: 10 جزر بإحداثيات مؤكدة، شعاب رأس الزور وعريفجان، شعاب صناعية في بنيدر، ومسميات الحداقة مثل الدفان والرشدان والحيشان",0],
+ ["2","المواسم ومنع الصيد","تقويم شهري للسمك، منع الزبيدي 1 يونيو – 15 يوليو، قرار 222/2020 والأطوال الدنيا (هامور 45 سم)",0],
+ ["3","طرق الصيد والبيئة","الحداقة ومصطلحاتها (الميدار، البلد، الييمة)، السجي والثبر، الحمل والفساد، رياح الشمال والكوس",0],
+ ["4","بطاقة كل سمكة","30 بطاقة: العمق، القاع، الطعم، الطريقة، وأفضل ماية. أسعار المزاد 2019: زبيدي 6.9 د.ك/كغ، هامور 3.1",0],
+ ["5","كتابة التقرير","أجمع الأربع خيوط في تقرير واحد بالعربي، فيه جداول جاهزة للعبة",1]];
+document.getElementById('rows').innerHTML=rows.map(r=>`<div class="row${r[3]?' wait':''}"><span class="dot">${r[0]}</span><b>${r[1]}<span class="state">${r[3]?'قاعد أكتب…':'تم الصيد'}</span></b><p>${r[2]}</p></div>`).join('');
+const q=[
+ ["أبحث","هامور بحر الكويت عمق وقاع"],["أقرأ","FishBase: Epinephelus coioides"],["أبحث","طعم الشعم الحداقة ربيان"],
+ ["أقرأ","صفحة «بحري» في جريدة الأنباء"],["أبحث","نويبي الكويت حجم قياسي"],["أقارن","زبيدي: الهجرة شمالاً مارس – أكتوبر"],
+ ["أبحث","سبيطي الدوحة الحيشان يوليو"],["أقرأ","دليل أسماك الكويت التجارية"],["أبحث","كنعد سحب ترولنق جنوب الكويت"],
+ ["أتحقق","هل المعلومة من مصدر واحد أو أكثر؟"],["أجمع","جدول المواسم من يناير إلى ديسمبر"],["أكتب","جدول المواقع: الاسم، العمق، القاع، السمك"],["أبحث","بالول نقرور طعم وقت السجي"],["أكتب","بطاقة: صبور — العمق، الطعم، الموسم"]];
+const log=document.getElementById('log');let i=0;const lines=[];
+const tick=()=>{const [k,t]=q[i++%q.length];lines.push(`<span class="k">${k}:</span> ${t}`);if(lines.length>8)lines.shift();
+ log.innerHTML=lines.map((l,j)=>`<div class="${j<lines.length-1?'old':''}">${l}${j==lines.length-1?' <span class="blink">▌</span>':''}</div>`).join('')};
+tick();setInterval(tick,2200);
+}
+</script>
+</body>
+</html>
