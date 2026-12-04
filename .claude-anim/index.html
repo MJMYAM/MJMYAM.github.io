@@ -115,7 +115,7 @@ h2{font:400 26px/1.1 Lalezar,sans-serif;margin:0 0 12px}
 <!-- السبورة -->
 <rect x="640" y="46" width="370" height="262" rx="6" fill="#c9cfd2"/><rect x="648" y="54" width="354" height="246" fill="#fcfdfd"/>
 <rect x="700" y="300" width="250" height="8" rx="3" fill="#a8b0b4"/><rect x="720" y="296" width="22" height="6" rx="2" fill="#e8734f"/><rect x="750" y="296" width="22" height="6" rx="2" fill="#1b8a9a"/>
-<text x="990" y="86" class="wbh">طلباتك</text>
+<text x="990" y="80" class="wbh">طلباتك</text>
 <g id="board"></g>
 <!-- نبتة -->
 <g transform="translate(40 440)"><path d="M10 80h44l-6 72H16z" fill="#c8553d"/><g fill="#4f8a5b"><path d="M32 80c-20-30-24-60-10-80 0 30 6 50 10 80z"/><path d="M32 80c14-30 30-44 44-48-14 16-24 30-44 48z"/><path d="M32 80c-16-16-34-22-44-20 14 6 28 12 44 20z"/></g></g>
@@ -168,10 +168,10 @@ h2{font:400 26px/1.1 Lalezar,sans-serif;margin:0 0 12px}
 <script>
 {
 /* ======= البيانات: تتحدث مع كل طلب ======= */
-const MEETING={title:'خريطة مواقع الحداقة بأسمائها',sub:'الأولوية الأولى · طلبك رقم 8'};
+const MEETING={title:'ملف كل لعبة مع فيديو',sub:'الاجتماع الحالي · طلبك رقم 9 (والخريطة شغالة بالتوازي)'};
 const TEAM=[
- {id:'claude',n:'Claude',role:'المنسّق',c:'#d97757',st:'w',do:'غيّرت الأولويات: الخريطة صارت أول شي. باحث الخرائط يدوّر إحداثيات كل قطعة وهير، والمصممة تخلي الخريطة قلب الأطلس.'},
- {id:'r1',n:'باحث الترتيب',role:'أي لعبة الأفضل؟',c:'#1b8a9a',st:'d',gh:1,do:'خلص: أقوى 3 للتفكيك Russian Fishing 4 (ذروة 28 ألف لاعب)، و Fishing: Barents Sea، و Fishing Planet (87% تقييم إيجابي). وما في لعبة تحاكي الحداقة بدون قصبة، وهذي فرصتك.',q:['SteamDB: Russian Fishing 4 peak players','Fishing Planet Steam reviews','لعبة صيد سمك خليجية']},
+ {id:'claude',n:'Claude',role:'المنسّق',c:'#d97757',st:'w',do:'رجّعت باحث الترتيب للشغل: ملف لكل لعبة مع فيديو. والخريطة ماشية بالتوازي مع باحث الخرائط والمصممة.'},
+ {id:'r1',n:'باحث الترتيب',role:'أي لعبة الأفضل؟',c:'#1b8a9a',st:'w',gh:1,do:'يجهّز ملف لكل لعبة (RF4، Fishing Planet، The Angler، Barents Sea، UFS2، Fishing Sim World، DREDGE، Fishing Clash، Ace Fishing): طريقة اللعب، والتفاصيل، والأمور المرتبة، والعيوب، وفيديو رسمي وفيديو لعب، وكل رابط يتأكد منه قبل لا يحطه.',q:['YouTube: Russian Fishing 4 official trailer','Fishing Planet saltwater gameplay','The Angler gameplay boat','Fishing Barents Sea longline gameplay','DREDGE official trailer','Fishing Clash gameplay','oembed: هل الرابط صحيح؟']},
  {id:'r2',n:'باحث الميكانيكا',role:'العض والشد وسلوك السمك',c:'#4f7cac',st:'d',gh:2,do:'خلص: أقرب نموذج للحداقة بحر النرويج في Russian Fishing 4 (سرعة الانجراف أهم عامل، ولكل سمكة عمق). ومقياس الشد يُحسب على أضعف قطعة، وما في لعبة تحاكي المد والجزر.',q:['RF4 bite table bottom fishing','line tension drag fishing game','Fishing Planet fish behaviour weather','echo sounder sonar fishing sim','RF4 Norwegian Sea boat bottom rig']},
  {id:'r3',n:'باحث الاقتصاد',role:'التقدّم والفلوس',c:'#8a5a9e',st:'d',gh:0,do:'خلص: Fishing Clash دخلها وصل 562 مليون زلوتي في 2020 ونزل إلى 197.5 مليون في 2025. واللاعبين يتقبلون الخرائط المدفوعة والاشتراكات، ويكرهون الطعم اللي ينباع بالذهب بس.',q:['Ten Square Games Fishing Clash revenue','Fishing Planet licences','RF4 premium account']},
  {id:'r4',n:'باحث التقنية',role:'المحرك والتحكم',c:'#3f8f5b',st:'d',gh:1,do:'خلص: Dredge انسوت بـ 4 مطورين في سنتين على Unity. ومقترح أول نسخة: طراد واحد، وقطعة وحدة، و4 إلى 6 أسماك، ومسايسة باليد، وشاشة سونار.',q:['Dredge Unity postmortem','Obi Rope fishing line','mobile fishing touch controls']},
@@ -186,12 +186,13 @@ const REQ=[
  ['تحليل أفضل لعبة صيد','انرسل: RF4 الأقوى، Fishing Planet الأحب، وما في لعبة حداقة باليد ولا مد وجزر',0],
  ['الأنميشن قاعة اجتماعات','هذي القاعة، وتتحدث مع كل طلب جديد',0],
  ['تقرير احترافي','أطلس مصمم: خرائط ورسوم وبطاقات ونسخة للطباعة',1],
- ['الأهم: خريطة المواقع بأسمائها','باحث خرائط يدوّر الإحداثيات، والخريطة صارت أولوية',1]];
+ ['الأهم: خريطة المواقع بأسمائها','باحث خرائط يدوّر الإحداثيات، والخريطة صارت أولوية',1],
+ ['ملف كل لعبة مع فيديو','طريقة اللعب، والتفاصيل، والأمور المرتبة، وفيديو لكل لعبة',1]];
 /* ======= ======= */
 const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 $('now').innerHTML=`${esc(MEETING.title)}<small>${esc(MEETING.sub)}</small>`;
-$('board').innerHTML=REQ.map((r,i)=>{const y=112+i*(REQ.length>7?23:REQ.length>6?26:30);return `<text x="990" y="${y}" class="wb">${i+1}. ${esc(r[0])}</text><text x="664" y="${y}" class="wb" style="fill:${r[2]?'#e8734f':'#1b8a9a'};font-weight:700">${r[2]?'جاري…':'✓'}</text>`}).join('');
+$('board').innerHTML=REQ.map((r,i)=>{const y=108+i*(REQ.length>8?21:REQ.length>7?23:REQ.length>6?26:30);return `<text x="990" y="${y}" class="wb">${i+1}. ${esc(r[0])}</text><text x="664" y="${y}" class="wb" style="fill:${r[2]?'#e8734f':'#1b8a9a'};font-weight:700">${r[2]?'جاري…':'✓'}</text>`}).join('');
 const seats=TEAM.filter(a=>a.id!='claude');const X=seats.map((a,i)=>200+i*(680/(seats.length-1)));
 let tg='',dk='',cups='';
 seats.forEach((a,i)=>{const x=X[i];a.x=x;
@@ -228,7 +229,7 @@ const select=id=>{document.querySelectorAll('.agent').forEach(g=>g.classList.tog
  const a=TEAM.find(t=>t.id==id);if(a)say(a,a.do.split(/[،.:]/)[0]+'…')};
 $('sv').addEventListener('click',e=>{const g=e.target.closest('.agent');if(g){select(g.dataset.id);$('c-'+g.dataset.id).scrollIntoView({behavior:'smooth',block:'nearest'})}});
 const claudeLines=['الخريطة أول شي، هذا طلب صاحب اللعبة','أبي أرقام من مصادر، مو تخمين','نحلل التصميم بس، ما نفك ملفات اللعبة','الكاتب استعد، قربنا','الحداقة باليد ما سوتها أي لعبة، هذي فرصتنا'];
-const doneLines={r1:'Russian Fishing 4 أول، Barents Sea ثاني',r3:'الناس تكره «ادفع عشان تفوز»',r4:'نبدأ بطراد واحد وقطعة وحدة',r2:'ما في لعبة فيها ماية تسجي وتثبر',w:'الهاوي ما يبيع سمك، فالاقتصاد يصير بالسمعة والرحلات'};
+const doneLines={r1:'لقيت العرض الرسمي، أتأكد من الرابط',r3:'الناس تكره «ادفع عشان تفوز»',r4:'نبدأ بطراد واحد وقطعة وحدة',r2:'ما في لعبة فيها ماية تسجي وتثبر',w:'الهاوي ما يبيع سمك، فالاقتصاد يصير بالسمعة والرحلات'};
 let turn=0;
 const speak=()=>{const ws=seats.filter(a=>a.st=='w'),ds=seats.filter(a=>a.st=='d');let a,t;const m=turn%4;
  if(m==1||!ws.length){a=TEAM[0];t=claudeLines[(turn/4|0)%claudeLines.length]}
