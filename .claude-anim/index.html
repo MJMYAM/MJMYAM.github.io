@@ -5,270 +5,362 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>غرفة عمليات Claude</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* VOICE: دافي ومرح، كأنك تطل من باب قاعة اجتماعات فريق شغال على طلبك
-   IDEA: كل طلب منك = اجتماع؛ Claude يدير، والباحثين حول الطاولة، والسبورة فيها طلباتك
-   PICTURE: قاعة اجتماعات كويتية: شباك يطل على أبراج الكويت بالوقت الحقيقي، طاولة، لابتوبات، أوراق تطير لملف الملاحظات
-   COLOUR and TYPE: جدار رملي دافي + فيروزي + مرجاني Claude؛ Lalezar للعناوين و Tajawal للنص
-   LAYOUT: عنوان، المشهد كامل العرض، تحته الفريق (بطاقات)، ثم سجل البحث وسجل طلباتك */
-:root{color-scheme:light dark;
---bg:light-dark(#fbf5ea,#0c1a1f);--ink:light-dark(#10282e,#e8f1ef);--mute:light-dark(#5e6f72,#93a9ac);
---card:light-dark(#ffffff,#122a31);--rule:light-dark(#eadfcb,#1d3c44);--teal:#1b8a9a;--coral:#e8734f}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Tajawal,system-ui,sans-serif;overflow-x:clip}
-.band{padding:clamp(20px,3vw,40px) max(5vw,16px)}
-h1{font:400 clamp(32px,5vw,50px)/1.05 Lalezar,Tajawal,sans-serif;margin:0 0 6px;text-wrap:balance}
-h2{font:400 26px/1.1 Lalezar,sans-serif;margin:0 0 12px}
-.sub{color:var(--mute);margin:0;font-size:17px}
-.top{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;max-width:1240px;margin:auto}
-.now{font:400 clamp(24px,3.4vw,34px)/1.1 Lalezar,sans-serif;color:var(--coral)}
-.now small{font:500 14px Tajawal;color:var(--mute);display:block}
-.scene{position:relative;width:100%;aspect-ratio:1200/640;max-height:78vh;background:#e9dcc4;overflow:hidden}
-.scene svg{position:absolute;inset:0;width:100%;height:100%}
-.lab{font:700 15px Tajawal,sans-serif;fill:#fff}
-.say{font:700 16px Tajawal,sans-serif;fill:#10282e}
-.wb{font:500 15px Tajawal,sans-serif;fill:#22333a}.wbh{font:400 24px Lalezar,sans-serif;fill:#1b8a9a}
-.agent{cursor:pointer}.agent:hover .hl,.agent.sel .hl{opacity:1}
-.hl{opacity:0;transition:opacity .2s}
-.type{animation:typ .32s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
-@keyframes typ{to{transform:translateY(-3px)}}
-.bob{animation:bob 3s ease-in-out infinite;transform-box:fill-box}
-@keyframes bob{50%{transform:translateY(2px)}}
-.relax{animation:rl 4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
-@keyframes rl{50%{transform:rotate(-3deg)}}
-.steam{animation:stm 2.4s ease-out infinite;opacity:0}
-@keyframes stm{0%{opacity:0;transform:translateY(0)}30%{opacity:.6}100%{opacity:0;transform:translateY(-22px)}}
-.cloud{animation:drift 70s linear infinite}@keyframes drift{from{transform:translateX(-160px)}to{transform:translateX(560px)}}
-.glow{animation:gl 1.6s ease-in-out infinite alternate}@keyframes gl{to{opacity:.35}}
-.point{animation:pt 2.8s ease-in-out infinite;transform-box:view-box;transform-origin:1068px 408px}
-@keyframes pt{0%,100%{transform:rotate(0)}50%{transform:rotate(-14deg)}}
-.blink{animation:bl 1.2s steps(2) infinite}@keyframes bl{50%{opacity:0}}
-.team{max-width:1240px;margin:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
-.ac{background:var(--card);border-radius:14px;padding:14px 16px;box-shadow:0 1px 0 var(--rule),0 8px 24px #10282e12;border:2px solid transparent;transition:border-color .2s}
-.ac.sel{border-color:var(--coral)}
-.ac h3{margin:0;font-size:18px;display:flex;align-items:center;gap:10px}
-.ac .av{width:30px;height:30px;border-radius:50%;flex:none}
-.ac .st{margin-inline-start:auto;font-size:13px;font-weight:700;white-space:nowrap}
-.ac p{margin:6px 0 0;color:var(--mute);font-size:15px}
-.st.w{color:var(--coral)}.st.d{color:var(--teal)}.st.i{color:var(--mute)}
-.wrap{max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,3vw,40px)}
-.log{background:#10343c;color:#d8f3ee;border-radius:14px;padding:16px 18px;min-height:280px;font-size:15px;line-height:1.85;overflow:hidden}
-.log div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.log .k{color:#ffcf7a}.log .old{opacity:.55}
-.rows{display:grid}
-.row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 14px;padding:12px 0;border-bottom:1px solid var(--rule)}
-.dot{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;background:var(--teal);grid-row:span 2}
-.row.wait .dot{background:var(--coral);animation:pulse 1.4s ease-in-out infinite}@keyframes pulse{50%{transform:scale(1.12)}}
-.row b{font-size:17px}.row p{margin:0;color:var(--mute);font-size:15px}
-.state{font-size:13px;font-weight:700;color:var(--teal);margin-inline-start:8px}.wait .state{color:var(--coral)}
-.note{color:var(--mute);font-size:13px;max-width:1240px;margin:16px auto 0}
-@media(max-width:760px){.wrap{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+/* IDEA: كل طلب = تشغيلة حيّة. Claude بالنص، الفريق كاركترات، والخطوط تنقل الشغل للنتيجة.
+   الأسلوب: داشبورد عمليات فاتح، كرات ملوّنة بعيون، عدادات تكبر، سجل يتعبى، وبطاقة ختام.
+   البيانات تحت بالسكربت (TEAM / REQ / ASK) وتتحدث مع كل طلب. */
+:root{color-scheme:light;--ink:#15132b;--mute:#6f6a8a;--line:#e7e2f6;--card:#ffffffd9;
+--pur:#7b5cff;--blu:#3d7bff;--pink:#ff3d8b;--teal:#14b3a5;--org:#ff7a1a;--grn:#1fa86a}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:radial-gradient(120% 90% at 80% 0%,#efe9ff 0,#f7f2ff 40%,#fdf0f6 100%);font:13px/1.45 "IBM Plex Sans Arabic",system-ui,sans-serif;color:var(--ink);display:grid;place-items:center;overflow:hidden}
+#fit{position:relative}
+.win{position:absolute;top:0;right:0;width:720px;height:900px;transform-origin:top right;border-radius:24px;padding:12px 14px;
+ background:linear-gradient(160deg,#fbf9ff 0%,#f4efff 45%,#fbf1f8 100%);box-shadow:0 30px 80px -30px #5b3fd055,0 0 0 1px #ffffff inset,0 0 0 1px #e4ddf7;overflow:hidden}
+/* chrome */
+.chrome{display:flex;align-items:center;height:22px;direction:ltr}
+.chrome i{width:11px;height:11px;border-radius:50%;margin-right:7px;display:inline-block}
+.chrome b{flex:1;text-align:center;font:500 11px "IBM Plex Mono",monospace;color:#8f89ab;letter-spacing:.2px;margin-right:52px}
+.chrome b span{font-family:"IBM Plex Sans Arabic"}
+/* header */
+.hd{display:grid;grid-template-columns:128px 1fr 250px;gap:12px;align-items:center;height:142px}
+.ava{position:relative;width:124px;height:124px}
+.ava .ring{position:absolute;inset:0;border-radius:50%;border:2px dotted #8ab4ff;animation:spin 18s linear infinite}
+.ava .ring2{position:absolute;inset:7px;border-radius:50%;background:#fff;box-shadow:0 8px 24px -8px #7b5cff66}
+.ava svg{position:absolute;inset:14px;width:96px;height:96px}
+.ttl{font:700 26px/1.1 "Readex Pro",sans-serif;margin:0;letter-spacing:-.3px}
+.ttl em{font-style:normal;color:var(--org)}
+.run{display:flex;align-items:center;gap:8px;margin:7px 0 6px;font:500 15px "IBM Plex Mono",monospace}
+.run .dot{width:10px;height:10px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px #22c55e30;animation:pulse 1.6s infinite}
+.run bdi{direction:ltr}
+.pill{display:inline-block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border:1.5px solid #ffb27a;background:#fff4ea;color:#c2560c;border-radius:9px;padding:2px 10px;font:600 11.5px "IBM Plex Sans Arabic";transition:all .3s}
+.pill.done{border-color:#7fd8b0;background:#eafaf2;color:#127a4b}
+.tag{color:var(--mute);font-size:11.5px;margin-top:5px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);row-gap:4px;column-gap:6px}
+.kpi b{display:block;font:700 28px/1 "Readex Pro";letter-spacing:-1px;direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
+.kpi small{display:block;color:var(--mute);font-size:11px;margin-top:3px}
+.kpi.big b{background:linear-gradient(90deg,var(--blu),var(--pur));-webkit-background-clip:text;background-clip:text;color:transparent}
+.kpi.pk b{color:var(--pink)}.kpi.tl b{color:#12a3b8}.kpi.gn b{color:var(--grn)}
+/* body */
+.bd{display:grid;grid-template-columns:200px minmax(0,1fr);gap:12px;height:702px}
+.lab{display:flex;justify-content:space-between;font:600 10.5px "IBM Plex Mono","IBM Plex Sans Arabic",monospace;letter-spacing:.6px;color:#4a4566;margin:0 2px 6px}
+.lab span{font-weight:400;color:var(--mute);letter-spacing:0}
+/* agents */
+.agents{position:relative}
+.agents::before{content:"";position:absolute;left:-7px;top:26px;bottom:18px;border-left:2px dotted #cfc6ee}
+.ag{position:relative;height:75px;padding:5px 8px 5px 6px;border-radius:14px;border:1.5px solid transparent;transition:background .3s,border-color .3s;cursor:pointer}
+.ag::after{content:"";position:absolute;left:-11px;top:34px;width:8px;height:8px;border-radius:50%;background:#d6cff0;transition:background .3s}
+.ag.live{background:#e9fbf9;border:1.5px dashed #2bbfb1}
+.ag.live::after{background:#2bbfb1;box-shadow:0 0 0 4px #2bbfb133}
+.ag.done::after{background:#2bbfb1}
+.ag .top{display:flex;align-items:center;gap:6px;margin-bottom:2px}.ag .nm{flex:1;min-width:0}
+.ag svg{width:30px;height:30px;flex:none;filter:drop-shadow(0 4px 6px #0002)}
+.ag h3{margin:0;font:700 14px/1.15 "Readex Pro";white-space:nowrap}
+.ag .st{align-self:flex-start;margin-top:2px;font:600 9px "IBM Plex Sans Arabic";border-radius:5px;padding:1px 5px;background:#f1eefb;color:#8a84a8}
+.ag.live .st{background:#cff5f0;color:#0d8c80}.ag.done .st{background:#fff0e3;color:#d96a12}.ag.live.keep{background:#eef0ff;border-color:#7b83ff}.ag.live.keep .st{background:#e0e3ff;color:#4b52d6}.ag.live.keep::after{background:#7b83ff;box-shadow:0 0 0 4px #7b83ff33}
+.ag .role{color:#5c5776;font-size:10px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ag .chip{display:inline-flex;align-items:center;gap:4px;max-width:100%;background:#fff;border:1px solid #e6e1f5;border-radius:6px;padding:0 6px;font:500 9.5px "IBM Plex Mono";direction:ltr;white-space:nowrap;overflow:hidden}
+.ag .chip::before{content:"";width:6px;height:6px;border-radius:50%;background:#15132b;flex:none}
+.ag .out{font:700 10.5px/1.3 "IBM Plex Sans Arabic";margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ag .sub{display:none;font:500 10px "IBM Plex Sans Arabic";color:#3c3758;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* main cards */
+.main{display:flex;flex-direction:column;gap:8px;min-width:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 6px 20px -14px #5b3fd040}
+.flow{height:186px;position:relative}
+.flow>svg{position:absolute;inset:0;width:100%;height:100%}
+.ask{position:absolute;top:24px;right:8px;max-width:104px;background:#fff;border:1px solid #e3ddf3;border-radius:10px;padding:5px 8px;font:500 10.5px/1.35 "IBM Plex Sans Arabic";box-shadow:0 6px 14px -8px #0003;min-height:30px;z-index:2}
+.ask .car{display:inline-block;width:1px;height:11px;background:#15132b;vertical-align:-1px;animation:blink 1s steps(1) infinite}
+.mets{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.met{padding:5px 12px 4px;height:58px}
+.met small{display:block;color:#5d6bd8;font-size:10.5px}
+.met b{display:block;font:700 25px/1.15 "Readex Pro";direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px;height:138px}
+.ba{padding:9px 12px}
+.ba .h{display:flex;justify-content:space-between;align-items:center;font:600 10px "IBM Plex Sans Arabic";letter-spacing:.3px;color:#4a4566}
+.ba .free{border:1.5px solid #6fd3a7;color:#14915a;border-radius:6px;padding:0 6px;font-size:9.5px}
+.ba .q{display:flex;justify-content:space-between;align-items:baseline;margin:5px 0 4px}
+.ba .q b{font:700 15px "Readex Pro"}.ba .q span{font:700 18px "Readex Pro";color:var(--grn);direction:ltr}
+.ba table{width:100%;border-collapse:collapse;font-size:10.5px}
+.ba td{padding:1.5px 0;color:#7c7799}.ba td s{color:#b3aec8}.ba td:last-child{color:var(--ink);font-weight:600;text-align:left}
+.ba .ft{color:#c26a1c;font-size:9.5px;margin-top:3px}
+.tail{padding:9px 12px;overflow:hidden}
+.tail .h{display:flex;justify-content:space-between;font:500 10.5px "IBM Plex Mono";color:#4f44c9;direction:ltr}
+.tail .h span{color:var(--mute)}
+.tail ul{list-style:none;margin:6px 0 0;padding:0;font:400 10px/1.25 "IBM Plex Sans Arabic"}
+.tail li{display:flex;gap:6px;margin-bottom:3px;animation:in .4s ease both}
+.tail li .t{color:#8f89ab;direction:ltr;flex:none;font-family:"IBM Plex Mono"}
+.tail li .k{font-weight:600;flex:none;font-family:"IBM Plex Mono"}
+.tail li .m{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tail li.old{opacity:.5}
+.bill{padding:8px 12px;height:86px}
+.bill .h{display:flex;justify-content:space-between;font:600 10.5px "IBM Plex Sans Arabic";color:#4a4566;letter-spacing:.2px}
+.bill .h span{font-weight:400;color:var(--mute);letter-spacing:0}
+.br{display:grid;grid-template-columns:44px 1fr 112px;align-items:center;gap:8px;margin-top:5px;font:600 10px "IBM Plex Sans Arabic";color:#4a4566}
+.br .bar{height:7px;border-radius:9px;background:#efeaf8;position:relative}
+.br .bar i{position:absolute;top:0;bottom:0;right:0;border-radius:9px}
+.br .bar u{position:absolute;top:50%;width:15px;height:15px;margin:-7.5px -7.5px 0 0;border-radius:50%;background:#fff;border:3px solid var(--grn);box-shadow:0 2px 6px #0003}
+.br .v{font:700 19px "Readex Pro";text-align:left}
+.bill .note{color:var(--grn);font-size:10px;margin:-2px 52px 0 0}
+.repos{padding:7px 0 6px;height:78px;overflow:hidden;flex:none}
+.repos .lab{margin:0 12px 5px}
+.mq{display:flex;gap:7px;width:max-content;margin-bottom:5px;direction:ltr;will-change:transform}
+.mq span{display:inline-flex;align-items:center;gap:5px;border:1.5px solid;border-radius:8px;padding:0 9px;font:500 10px/18px "IBM Plex Mono","IBM Plex Sans Arabic";background:#fff;white-space:nowrap}
+.mq span::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.slog{padding:7px 12px;flex:1;overflow:hidden;min-height:0}
+.slog ol{list-style:none;margin:0;padding:0}
+.slog li{display:grid;grid-template-columns:34px 54px 1fr auto;gap:8px;align-items:center;padding:4px 6px;border-radius:8px;animation:in .45s ease both}
+.slog li:first-child{background:#fff6dc;box-shadow:inset -3px 0 0 #f5b301}
+.slog .n{font:500 11px "IBM Plex Mono";color:#4a4566;direction:ltr;text-align:right}
+.slog .tg{font:600 9.5px "IBM Plex Sans Arabic";border:1.3px solid;border-radius:6px;text-align:center;padding:0 4px}
+.slog .ti b{display:block;font:700 11.5px/1.25 "IBM Plex Sans Arabic";white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slog .ti small{display:block;color:#8f89ab;font-size:9.5px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slog .vv{font:700 11px "Readex Pro"}
+/* end card */
+.end{position:absolute;left:30px;right:30px;top:312px;border-radius:24px;padding:22px 26px 24px;color:#fff;
+ background:linear-gradient(120deg,#a54bff 0%,#e93fa7 52%,#ff7b6b 100%);box-shadow:0 30px 70px -20px #c2307f99;
+ transform:translateY(40px) scale(.96);opacity:0;pointer-events:none;transition:transform .7s cubic-bezier(.2,.9,.25,1.1),opacity .5s}
+.end.on{transform:none;opacity:1;pointer-events:auto}
+.end .k{display:flex;justify-content:space-between;align-items:center;font:600 11.5px "IBM Plex Sans Arabic";letter-spacing:.3px;opacity:.9}
+.end .k .orbs{display:flex;gap:3px;direction:ltr}.end .k svg{width:32px;height:32px;filter:drop-shadow(0 3px 4px #0003)}
+.end .big{font:700 64px/1.1 "Readex Pro";margin:8px 0 4px;display:flex;align-items:center;gap:14px;letter-spacing:-1px;white-space:nowrap}
+.end .big s{opacity:.62;text-decoration-thickness:5px;font-size:48px}
+.end .big i{font-style:normal;font-size:34px;opacity:.9}
+.end p{margin:0 0 14px;font:600 15px "IBM Plex Sans Arabic";opacity:.95}
+.end .cmd{background:#16132a;border-radius:13px;padding:13px 18px;font:700 17px "IBM Plex Sans Arabic";margin-bottom:16px}
+.end .btns{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.end a{display:block;text-align:center;border-radius:40px;padding:14px 0;font:700 19px "Readex Pro";text-decoration:none}
+.end a.dk{background:#16132a;color:#fff}.end a.lt{background:#fff;color:#16132a}
+.toast{position:absolute;left:24px;right:24px;bottom:16px;background:#16132aee;color:#fff;border-radius:14px;padding:10px 14px;font-size:12.5px;line-height:1.55;opacity:0;transform:translateY(10px);transition:.3s;pointer-events:none;z-index:5}
+.toast.on{opacity:1;transform:none}
+.toast b{color:#ffb27a}
+.hint{position:fixed;bottom:6px;left:0;right:0;text-align:center;color:#8f89ab;font-size:11px}
+/* orbs */
+.eyes{transform-box:fill-box;transform-origin:center;animation:blinkE 4.6s infinite}
+.bob{animation:bob 2.6s ease-in-out infinite}
+.nd.live .bob{animation:bob .9s ease-in-out infinite}
+.ck{transform-box:fill-box;transform-origin:center;transform:scale(0);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.nd.done .ck{transform:scale(1)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{50%{box-shadow:0 0 0 7px #22c55e10}}
+@keyframes blink{50%{opacity:0}}
+@keyframes blinkE{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes bob{50%{transform:translateY(-2.5px)}}
+@keyframes in{from{opacity:0;transform:translateY(-8px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<header class="band top">
+<div id="fit"><div class="win" id="win">
+ <div class="chrome"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><b>Claude Ops · <span>طلب واحد · فريق كامل · كل رقم من مصدر</span></b></div>
+ <header class="hd">
+  <div class="ava"><div class="ring"></div><div class="ring2"></div><svg id="claudeOrb" viewBox="0 0 100 100"></svg></div>
   <div>
-    <h1>غرفة عمليات Claude</h1>
-    <p class="sub">كل طلب منك يصير اجتماع: أنا أوزّع الشغل، والفريق يبحث، والسبورة فيها طلباتك. اضغط على أي واحد من الفريق تعرف شنو يسوي.</p>
+   <h1 class="ttl">غرفة عمليات <em>Claude</em></h1>
+   <div class="run"><span class="dot"></span><span id="runTxt">شغّال</span> · <bdi id="clock">00:00:00</bdi></div>
+   <span class="pill" id="pill">يصحى…</span>
+   <div class="tag">مشروع الحداقة بالكويت · كل خطوة مسجّلة</div>
   </div>
-  <div class="now" id="now"></div>
-</header>
-
-<div class="scene" aria-label="قاعة اجتماعات متحركة: Claude عند السبورة وفريق الباحثين حول الطاولة">
-<svg viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid meet" id="sv">
-<defs>
-  <linearGradient id="skyD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd0e8"/><stop offset="1" stop-color="#ffe7c2"/></linearGradient>
-  <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#efe3cc"/><stop offset="1" stop-color="#e2d2b4"/></linearGradient>
-  <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a77c54"/><stop offset="1" stop-color="#7e5a3b"/></linearGradient>
-  <radialGradient id="lampg"><stop offset="0" stop-color="#fff3d6" stop-opacity=".55"/><stop offset="1" stop-color="#fff3d6" stop-opacity="0"/></radialGradient>
-  <radialGradient id="sung"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
-  <clipPath id="win"><rect x="60" y="50" width="500" height="250" rx="4"/></clipPath>
-</defs>
-<rect width="1200" height="530" fill="url(#wall)"/>
-<rect y="520" width="1200" height="120" fill="url(#floor)"/>
-<g stroke="#6d4d33" stroke-width="1" opacity=".35"><path d="M0 560H1200M0 600H1200"/><path d="M150 520l-40 120M420 520l-20 120M700 520l10 120M980 520l40 120"/></g>
-<rect y="512" width="1200" height="10" fill="#cdb894"/>
-<!-- الشباك: الكويت بالوقت الحقيقي -->
-<g clip-path="url(#win)">
-  <rect x="60" y="50" width="500" height="250" fill="url(#skyD)"/>
-  <rect x="60" y="50" width="500" height="250" fill="#0a1a3a" id="wnight" opacity="0"/>
-  <g id="wstars" fill="#fff" opacity="0"></g>
-  <g id="sun"><circle r="70" fill="url(#sung)"/><circle r="22" fill="#ffb15e"/></g>
-  <g id="moon" opacity="0"><circle r="16" fill="#f3efd8"/><circle cx="7" cy="-4" r="14" fill="#0a1a3a"/></g>
-  <g fill="#fff" opacity=".7" class="cloud"><ellipse cx="120" cy="100" rx="40" ry="10"/><ellipse cx="150" cy="94" rx="26" ry="9"/></g>
-  <g fill="#6d6a6a" id="city">
-    <rect x="150" y="150" width="5" height="120"/><circle cx="152.5" cy="196" r="17"/><circle cx="152.5" cy="168" r="9"/><path d="M150.5 150l2-26 2 26z"/>
-    <rect x="183" y="196" width="4" height="74"/><circle cx="185" cy="210" r="11"/><rect x="204" y="222" width="3" height="48"/>
-    <rect x="300" y="210" width="26" height="60"/><rect x="332" y="180" width="20" height="90"/><rect x="358" y="226" width="34" height="44"/><rect x="420" y="160" width="18" height="110"/><path d="M420 160l9-22 9 22z"/><rect x="446" y="200" width="30" height="70"/><rect x="490" y="230" width="40" height="40"/>
-  </g>
-  <g fill="#ffd27a" id="clights" opacity="0"><circle cx="152.5" cy="196" r="2.5"/><circle cx="185" cy="210" r="2"/><rect x="306" y="220" width="3" height="3"/><rect x="314" y="236" width="3" height="3"/><rect x="338" y="196" width="3" height="3"/><rect x="340" y="214" width="3" height="3"/><rect x="426" y="180" width="3" height="3"/><rect x="430" y="204" width="3" height="3"/><rect x="452" y="214" width="3" height="3"/><rect x="498" y="240" width="3" height="3"/></g>
-  <rect x="60" y="268" width="500" height="32" fill="#2a8aa0"/><path d="M60 274q20-4 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0" stroke="#fff" stroke-opacity=".4" fill="none"/>
-  <rect x="60" y="268" width="500" height="32" fill="#02101a" id="seanight" opacity="0"/>
-</g>
-<g fill="none" stroke="#f7f2e8" stroke-width="10"><rect x="60" y="50" width="500" height="250" rx="4"/><path d="M310 50v250M60 175h500" stroke-width="6"/></g>
-<rect x="50" y="298" width="520" height="12" rx="3" fill="#d8c7a6"/>
-<!-- الساعة -->
-<g transform="translate(598 96)"><circle r="30" fill="#fff" stroke="#3a3a3a" stroke-width="4"/><g stroke="#3a3a3a" stroke-width="2"><path d="M0-24v5M0 24v-5M-24 0h5M24 0h-5"/></g>
-<path id="hh" d="M0 0v-14" stroke="#222" stroke-width="3.5" stroke-linecap="round"/><path id="mh" d="M0 0v-21" stroke="#222" stroke-width="2.2" stroke-linecap="round"/><path id="sh" d="M0 3v-23" stroke="#e8734f" stroke-width="1.2"/><circle r="2.5" fill="#222"/></g>
-<!-- السبورة -->
-<rect x="640" y="46" width="370" height="262" rx="6" fill="#c9cfd2"/><rect x="648" y="54" width="354" height="246" fill="#fcfdfd"/>
-<rect x="700" y="300" width="250" height="8" rx="3" fill="#a8b0b4"/><rect x="720" y="296" width="22" height="6" rx="2" fill="#e8734f"/><rect x="750" y="296" width="22" height="6" rx="2" fill="#1b8a9a"/>
-<text x="990" y="80" class="wbh">طلباتك</text>
-<g id="board"></g>
-<!-- نبتة -->
-<g transform="translate(40 440)"><path d="M10 80h44l-6 72H16z" fill="#c8553d"/><g fill="#4f8a5b"><path d="M32 80c-20-30-24-60-10-80 0 30 6 50 10 80z"/><path d="M32 80c14-30 30-44 44-48-14 16-24 30-44 48z"/><path d="M32 80c-16-16-34-22-44-20 14 6 28 12 44 20z"/></g></g>
-<ellipse cx="540" cy="420" rx="420" ry="120" fill="url(#lampg)"/>
-<g id="team"></g>
-<!-- الطاولة -->
-<rect x="140" y="428" width="800" height="22" rx="8" fill="#6b4b33"/>
-<rect x="150" y="450" width="780" height="70" fill="#5a3e2a"/>
-<rect x="170" y="520" width="16" height="30" fill="#3f2b1d"/><rect x="894" y="520" width="16" height="30" fill="#3f2b1d"/>
-<g id="desk"></g>
-<g transform="translate(286 404)"><rect x="-34" y="0" width="68" height="26" rx="3" fill="#e9c46a"/><rect x="-34" y="-6" width="30" height="8" rx="2" fill="#e9c46a"/><g id="stack" fill="#fff" stroke="#ddd"></g></g>
-<g id="cups"></g>
-<g id="fx"></g>
-<!-- Claude واقف عند السبورة -->
-<g class="agent" data-id="claude">
-  <ellipse cx="1080" cy="606" rx="46" ry="8" fill="#00000022"/>
-  <rect x="1062" y="520" width="14" height="84" rx="6" fill="#3a3a48"/><rect x="1084" y="520" width="14" height="84" rx="6" fill="#3a3a48"/>
-  <rect x="1050" y="400" width="60" height="130" rx="22" fill="#d97757"/>
-  <rect class="hl" x="1040" y="330" width="80" height="285" rx="20" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="6 6"/>
-  <g class="point"><path d="M1060 416L1012 360" stroke="#d97757" stroke-width="14" stroke-linecap="round"/><circle cx="1010" cy="357" r="8" fill="#f0c9a8"/><rect x="1000" y="340" width="6" height="18" rx="2" fill="#1b8a9a" transform="rotate(-30 1003 349)"/></g>
-  <circle cx="1080" cy="372" r="30" fill="#f0c9a8"/>
-  <path d="M1048 366q32-40 64 0z" fill="#fff"/><rect x="1046" y="360" width="68" height="7" rx="3" fill="#f1ece2"/>
-  <circle cx="1070" cy="376" r="3" fill="#222"/><circle cx="1090" cy="376" r="3" fill="#222"/><path d="M1070 388q10 7 20 0" stroke="#222" stroke-width="2.2" fill="none"/>
-  <text x="1080" y="628" text-anchor="middle" class="lab" style="fill:#fff3e0">Claude · المنسّق</text>
-</g>
-<g id="bubble" opacity="0" pointer-events="none"><rect id="brect" height="40" rx="14" fill="#fff" stroke="#10282e22"/><path id="btail" fill="#fff"/><text id="btext" class="say" text-anchor="middle"></text></g>
-<rect x="0" y="0" width="1200" height="640" fill="#1a2340" id="roomnight" opacity="0" pointer-events="none"/>
-</svg>
-</div>
-
-<section class="band">
-  <h2 style="max-width:1240px;margin:0 auto 12px">الفريق الحين</h2>
-  <div class="team" id="cards"></div>
-</section>
-
-<section class="band">
-<div class="wrap">
-  <div>
-    <h2>شنو ينكتب باللابتوبات</h2>
-    <div class="log" id="log" aria-live="off"></div>
+  <div class="kpis">
+   <div class="kpi big"><b id="k_req">0/0</b><small>طلباتك</small></div>
+   <div class="kpi"><b id="k_spot">0</b><small>موقع على الخريطة</small></div>
+   <div class="kpi tl"><b id="k_vid">0</b><small>فيديو موثّق</small></div>
+   <div class="kpi pk"><b id="k_pg">0</b><small>صفحة PDF</small></div>
+   <div class="kpi"><b id="k_sys">0</b><small>نظام مفكّك</small></div>
+   <div class="kpi gn"><b id="k_team">0/7</b><small>الفريق</small></div>
   </div>
-  <div>
-    <h2>سجل طلباتك</h2>
-    <div class="rows" id="rows"></div>
-  </div>
-</div>
-<p class="note">الشباك والساعة يمشون على وقت جهازك. الأوراق والفقاعات تمثيل متحرك، أما المهام والحالات والنتائج فمن الشغل الفعلي.</p>
-</section>
-
+ </header>
+ <div class="bd">
+  <aside class="agents"><div class="lab">الفريق <span id="online">0 خلص</span></div><div id="ags"></div></aside>
+  <main class="main">
+   <section class="card flow"><div class="lab" style="margin:8px 12px 0">التشغيلة الحيّة · طلب واحد، الفريق كله <span id="checked">0 خطوة</span></div>
+    <div class="ask" id="ask"></div><svg id="flow" viewBox="0 0 488 186"></svg></section>
+   <div class="mets">
+    <div class="card met"><small>طلبات خلصت</small><b id="m1">0</b></div>
+    <div class="card met"><small>ألعاب محللة</small><b id="m2">0</b></div>
+    <div class="card met"><small>اسم بحري</small><b id="m3">0</b></div>
+    <div class="card met"><small>مصدر للتفكيك</small><b id="m4">0</b></div>
+   </div>
+   <div class="row2">
+    <section class="card ba"><div class="h">الطلب · قبل وبعد <span class="free" style="border-color:#9aa0ff;color:#4b52d6">جاري</span></div>
+     <div class="q"><b id="baT"></b><span id="baV"></span></div><table id="baTab"></table><div class="ft" id="baF"></div></section>
+    <section class="card tail"><div class="h">$ tail -f ops.log <span id="tailN">0 lines</span></div><ul id="tail"></ul></section>
+   </div>
+   <section class="card bill"><div class="h"><span style="color:#4a4566;font-weight:600">تقدّم المشروع · <bdi id="billN"></bdi> طلب</span><span>طلب واحد · فريق كامل</span></div>
+    <div class="br"><span>قبل</span><div class="bar"><i style="background:#ffc7dc;left:0"></i></div><span class="v" style="color:var(--pink)"><s id="bBefore"></s></span></div>
+    <div class="br"><span>الحين</span><div class="bar"><i id="bNow" style="background:linear-gradient(270deg,#29c27f,#1fa86a);width:0"></i><u id="bKnob" style="right:0"></u></div><span class="v" style="color:var(--grn)" id="bNowV">0 خلص</span></div>
+    <div class="note">كل رقم من مصدر · ولا شي تخمين</div></section>
+   <section class="card repos"><div class="lab">ملفات المشروع · شغّالة <span style="color:#5d4be0" id="repoN"></span></div><div class="mq" id="mq1"></div><div class="mq" id="mq2"></div></section>
+   <section class="card slog"><div class="lab">سجل الطلبات <span>كل خطوة لها سبب</span></div><ol id="slog"></ol></section>
+  </main>
+ </div>
+ <div class="end" id="end">
+  <div class="k"><span>مشروع الحداقة · كل طلباتك</span><span class="orbs" id="endOrbs"></span></div>
+  <div class="big"><s id="eFrom"></s><i>←</i><span id="eTo"></span></div>
+  <p id="eSub"></p>
+  <div class="cmd" id="eCmd"></div>
+  <div class="btns"><a class="dk" href="https://claude.ai/artifact/WiMKMvrnv9335cY8pM4VRa" target="_blank" rel="noopener">افتح الأطلس</a><a class="lt" href="https://claude.ai/artifact/EnkGjgqx8uexB5Eh7pM2p8" target="_blank" rel="noopener">تقرير الألعاب</a></div>
+ </div>
+ <div class="toast" id="toast"></div>
+</div></div>
+<div class="hint">اضغط على أي واحد من الفريق تعرف شنو سوّى · الأرقام من الشغل الفعلي، والحركة تمثيل</div>
 <script>
 {
 /* ======= البيانات: تتحدث مع كل طلب ======= */
-const MEETING={title:'كل الطلبات خلصت ✓',sub:'12 طلب · الفريق ينتظر طلبك الجاي'};
+const ASK='ابحث في أدوات الصيد الكويتية بمسمياتها الشعبية';
 const TEAM=[
- {id:'claude',n:'Claude',role:'المنسّق',c:'#d97757',st:'w',do:'طلّعت الأطلس PDF، 34 صفحة A4، وكبّرت الخريطة لين صارت صفحة كاملة وانرسل.'},
- {id:'r1',n:'باحث الترتيب',role:'ملف كل لعبة',c:'#1b8a9a',st:'d',gh:1,do:'خلص وانرسل: 10 ألعاب، لكل لعبة طريقة اللعب والتفاصيل والأمور المرتبة والعيوب وشنو ناخذ للحداقة، و19 فيديو تأكد منها كلها. صايع بحر ما لقى لها فيديو.',q:['YouTube oembed check']},
- {id:'r2',n:'باحث الميكانيكا',role:'العض والشد وسلوك السمك',c:'#4f7cac',st:'d',gh:2,do:'خلص: أقرب نموذج للحداقة بحر النرويج في Russian Fishing 4 (سرعة الانجراف أهم عامل، ولكل سمكة عمق). ومقياس الشد يُحسب على أضعف قطعة، وما في لعبة تحاكي المد والجزر.',q:['RF4 bite table bottom fishing','line tension drag fishing game','Fishing Planet fish behaviour weather','echo sounder sonar fishing sim','RF4 Norwegian Sea boat bottom rig']},
- {id:'r3',n:'باحث الاقتصاد',role:'التقدّم والفلوس',c:'#8a5a9e',st:'d',gh:0,do:'خلص: Fishing Clash دخلها وصل 562 مليون زلوتي في 2020 ونزل إلى 197.5 مليون في 2025. واللاعبين يتقبلون الخرائط المدفوعة والاشتراكات، ويكرهون الطعم اللي ينباع بالذهب بس.',q:['Ten Square Games Fishing Clash revenue','Fishing Planet licences','RF4 premium account']},
- {id:'r4',n:'باحث التقنية',role:'المحرك والتحكم',c:'#3f8f5b',st:'d',gh:1,do:'خلص: Dredge انسوت بـ 4 مطورين في سنتين على Unity. ومقترح أول نسخة: طراد واحد، وقطعة وحدة، و4 إلى 6 أسماك، ومسايسة باليد، وشاشة سونار.',q:['Dredge Unity postmortem','Obi Rope fishing line','mobile fishing touch controls']},
- {id:'m',n:'باحث الخرائط',role:'إحداثيات المواقع',c:'#2f6f8f',st:'d',gh:1,do:'خلص: 154 اسم بحري، 127 منها بإحداثيات (83 من مصادر فيها إحداثيات). لقى البنية وعريفجان والعكاز وحد الحمارة ودوحة الزور وأم ديرة. وباقي الركسة والدفان بدون موقع منشور.',q:['GeoNames KW: reefs, shoals, banks']},
- {id:'d',n:'المصممة',role:'تصميم التقارير',c:'#e8734f',st:'d',gh:3,do:'خلصت تقرير «تفكيك تصميم أفضل ألعاب الصيد» بنفس ستايل الأطلس: مصفوفة الـ16 نظام بفلاتر، وحلقة الطلعة، ومخطط الاقتصاد، ورسم شد الخيط بمنزلقات، وأشكال التحكم، ولوحة أول نسخة، و17 رابط فيديو، و60 مصدر، و25 صفحة A4.',q:['A4']},
- {id:'w',n:'الكاتب',role:'يكتب التقرير',c:'#c8553d',st:'d',gh:2,do:'خلص تقرير «الهندسة العكسية» وانرسل: 17 نظام مفكك، واقتصاد بدون بيع سمك (القرار 222 يمنع الهاوي من البيع)، وتحكم بالحداقة باليد، وأول نسخة عند قاروه.',q:['جدول: النظام ← شنو ناخذ ← شنو نتجنب','حلقة اللعب والاقتصاد للعبة الحداقة','تحكم الحداقة باليد: كمبيوتر وجوال','أول نسخة: طراد وقطعة و6 أسماك']}];
+ {id:'m',n:'باحث الخرائط',sh:'خرائط',role:'إحداثيات المواقع وأسماؤها',kind:'drop',c:'#18a9c9',file:'spots_coordinates.md',out:'154 اسم بحري · 127 بإحداثيات',sub:'27 بلا موقع منشور (الركسة، الدفان)',k:'MAP',log:'127 موقع على الخريطة بأسمائها',
+  do:'جمع 154 اسم بحري، 127 منها بإحداثيات. لقى البنية وعريفجان والعكاز وحد الحمارة ودوحة الزور وأم ديرة. والركسة والدفان ما لهم موقع منشور، فما خمّنّا مكانهم.'},
+ {id:'r2',n:'باحث الميكانيكا',sh:'ميكانيكا',role:'العضّة والشد والسمك',kind:'jelly',c:'#ff8a1f',file:'core_mechanics_teardown.md',out:'الشد يُحسب على أضعف قطعة',sub:'ولا لعبة فيها مد وجزر',k:'MECH',log:'أقرب نموذج: بحر النرويج في RF4',
+  do:'أقرب نموذج للحداقة بحر النرويج في Russian Fishing 4: سرعة الانجراف أهم عامل، ولكل سمكة عمق. مقياس الشد يُحسب على أضعف قطعة، وما في لعبة تحاكي المد والجزر.'},
+ {id:'r3',n:'باحث الاقتصاد',sh:'اقتصاد',role:'التقدّم والفلوس',kind:'round',c:'#2c2a3f',file:'progression_economy.md',out:'الدخل نزل 65% في Fishing Clash',sub:'القرار 222: الهاوي ما يبيع صيده',k:'ECON',log:'اقتصاد بدون بيع سمك (القرار 222)',
+  do:'دخل Fishing Clash نزل من 562 مليون زلوتي (2020) إلى 197.5 مليون (2025). اللاعبين يتقبلون الخرائط المدفوعة والاشتراك، ويكرهون الطعم اللي ينباع بالذهب بس.'},
+ {id:'r4',n:'باحث التقنية',sh:'تقنية',role:'المحرك والتحكم',kind:'hex',c:'#22b573',file:'tech_controls_ux.md',out:'Dredge: 4 مطورين · سنتين · Unity',sub:'أول نسخة: طراد + 4–6 أسماك',k:'TECH',log:'مسايسة باليد + شاشة سونار',
+  do:'Dredge انسوت بـ 4 مطورين في سنتين على Unity. مقترح أول نسخة: طراد واحد، قطعة وحدة، 4 إلى 6 أسماك، مسايسة باليد، وشاشة سونار.'},
+ {id:'r1',n:'باحث الترتيب',sh:'ترتيب',role:'ملف كل لعبة',kind:'flower',c:'#ef4fae',file:'games.json',out:'10 ألعاب · 19 فيديو موثّق',sub:'صايع بحر بلا فيديو منشور',k:'GAMES',log:'كل رابط فيديو متأكدين منه',
+  do:'10 ألعاب: لكل لعبة طريقة اللعب والتفاصيل والمميزات والعيوب وشنو ناخذ للحداقة، و19 فيديو تأكد منها كلها. صايع بحر ما لقى لها فيديو.'},
+ {id:'d',n:'المصممة',sh:'تصميم',role:'تصميم التقارير',kind:'squircle',c:'#16b9c4',file:'games-teardown/index.html',out:'16 نظام · نفس ستايل الأطلس',sub:'حلقة لعب، اقتصاد، شد الخيط',k:'DESIGN',log:'التفكيك: 25 صفحة A4',
+  do:'صممت «تفكيك تصميم أفضل ألعاب الصيد» بنفس ستايل الأطلس: مصفوفة الـ16 نظام، حلقة الطلعة، مخطط الاقتصاد، رسم شد الخيط، أشكال التحكم.'},
+ {id:'w',n:'الكاتب',sh:'كتابة',role:'يكتب ويطلّع PDF',kind:'crown',c:'#f6b21b',file:'reports/*.pdf',out:'أطلس 34 ص + ألعاب 68 ص',sub:'10 إشارات مرجعية للألعاب',k:'PDF',log:'دمج التفكيك + ملف الألعاب',
+  do:'طلّع الأطلس PDF (34 صفحة، الخريطة صفحة كاملة) وتقرير الألعاب PDF (68 صفحة، 36 رابط فيديو ينضغط، وفهرس جانبي لكل لعبة).'},
+ /* live:1 = يشتغل الحين على الطلب الحالي */
+ {id:'g1',n:'باحث العدّة',sh:'العدّة',role:'الخيط والميدار والبلد',kind:'squircle',c:'#5b63f0',file:'gear_rig_terms.md',out:'يبحث: المدور، الركة، الدرية…',sub:'',k:'GEAR',log:'يدوّر المسميات الشعبية للعدّة',live:1,
+  do:'يبحث الحين في مسميات العدّة الشعبية: الميدار ومقاساته، البلد وأشكاله، الخيط وأرقامه، المدور، الركة، الدرية، وأي ربطة تناسب أي سمكة. كل مسمى لازم يكون له مصدر.'},
+ {id:'g2',n:'باحث الأدوات',sh:'الأدوات',role:'حول الخيط: الطراد والطعم',kind:'hex',c:'#e0533d',file:'gear_accessories_terms.md',out:'يبحث: اليزة، المرساة، السونار…',sub:'',k:'TOOLS',log:'يدوّر أسماء أدوات الطراد والطعم',live:1,
+  do:'يبحث الحين في الأدوات اللي حول الخيط: اليزة، أدوات الطعم، المرساة وحبلها، الفيش فايندر، والتخزين، وأسماءها عند الحداقة بالكويت.'}];
+// [العنوان, التفصيل, الوسم, القيمة]
 const REQ=[
- ['بحث مواقع ومواسم الحداقة','خريطة المواقع، تقويم السنة، بطاقات الأسماك، والأنظمة. التقرير أُرسل',0],
- ['أنميشن وأنا أشتغل','رحلة حداقة على طراد، كل خيط مسار بحث',0],
- ['تطوير الأنميشن','دورة يوم، ماية تسجي وتثبر، صيد حي، ودليل سمك',0],
- ['وين وصل التقرير؟','انرسل: 343 سطر و5 جداول و15 قاعدة لعب',0],
- ['تحليل أفضل لعبة صيد','انرسل: RF4 الأقوى، Fishing Planet الأحب، وما في لعبة حداقة باليد ولا مد وجزر',0],
- ['الأنميشن قاعة اجتماعات','هذي القاعة، وتتحدث مع كل طلب جديد',0],
- ['تقرير احترافي','انرسل: أطلس الحداقة، 34 صفحة A4',0],
- ['الأهم: خريطة المواقع بأسمائها','انرسلت: 127 موقع على الخريطة، و27 بلا موقع منشور',0],
- ['ملف كل لعبة مع فيديو','انرسل: 10 ألعاب و19 فيديو متأكدين منها',0],
- ['تصميم تقرير الألعاب','انرسل: 16 نظام، حلقة لعب، اقتصاد، تحكم، 25 صفحة A4',0],
- ['أطلس الحداقة PDF','انرسل: 34 صفحة A4، والخريطة صفحة كاملة',0],
- ['تقرير الألعاب PDF مع الفيديوهات','انرسل: 68 صفحة، المميزات و36 رابط فيديو تنضغط',0]];
+ ['بحث مواقع ومواسم الحداقة','خريطة، تقويم السنة، بطاقات الأسماك، الأنظمة','بحث','343 سطر'],
+ ['أنميشن وأنا أشتغل','رحلة حداقة على طراد','أنميشن','✓'],
+ ['تطوير الأنميشن','دورة يوم، مد وجزر، صيد حي','أنميشن','✓'],
+ ['وين وصل التقرير؟','انرسل مع 5 جداول و15 قاعدة لعب','بحث','15 قاعدة'],
+ ['تحليل أفضل لعبة صيد','RF4 الأقوى، وما في لعبة حداقة باليد','تفكيك','16 نظام'],
+ ['الأنميشن قاعة اجتماعات','تتحدث مع كل طلب','أنميشن','✓'],
+ ['تقرير احترافي','أطلس الحداقة','تصميم','34 ص'],
+ ['الأهم: خريطة المواقع بأسمائها','127 على الخريطة و27 بلا موقع منشور','خريطة','127 موقع'],
+ ['ملف كل لعبة مع فيديو','10 ألعاب، كل فيديو متأكدين منه','ألعاب','19 فيديو'],
+ ['تصميم تقرير الألعاب','نفس ستايل الأطلس','تصميم','25 ص'],
+ ['أطلس الحداقة PDF','الخريطة صفحة كاملة','PDF','34 ص'],
+ ['تقرير الألعاب PDF مع الفيديوهات','المميزات و36 رابط ينضغط','PDF','68 ص'],
+ ['غرفة العمليات بستايل الفيديو','داشبورد حي: كاركترات، خطوط، عدادات','أنميشن','هذي ✓'],
+ ['أدوات الحداقة بمسمياتها الشعبية','باحثين اثنين يبحثون الحين، وبعدين تنضاف للأطلس','بحث','جاري…',1]];
+const KPI={spot:127,vid:19,pg:102,sys:16,games:10,names:154,src:60};
+const BA={t:'أدوات الحداقة',v:'جاري',rows:[['العدّة','ميدار، بلد، خيط','+ المدور، الركة، الدرية'],['الأدوات','اليزة','+ أدوات الطراد والطعم'],['الوجهة','ملاحظات','قسم جديد بالأطلس']],ft:'كل مسمى لازم له مصدر · ولا شي تخمين'};
+const FILES1=['kuwait_spots.json','kuwait_coast.geojson','games.json','أطلس الحداقة.pdf','تقرير ألعاب الصيد.pdf','fish_seasons_regulations.md'];
+const FILES2=['species_profiles.md','methods_gear_environment.md','landscape_ranking.md','core_mechanics_teardown.md','tech_controls_ux.md','spots_coordinates.md'];
 /* ======= ======= */
-const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-$('now').innerHTML=`${esc(MEETING.title)}<small>${esc(MEETING.sub)}</small>`;
-$('board').innerHTML=REQ.map((r,i)=>{const y=104+i*Math.min(30,150/(REQ.length-1));return `<text x="990" y="${y}" class="wb" style="font-size:${REQ.length>9?14:15}px">${i+1}. ${esc(r[0])}</text><text x="664" y="${y}" class="wb" style="fill:${r[2]?'#e8734f':'#1b8a9a'};font-weight:700">${r[2]?'جاري…':'✓'}</text>`}).join('');
-const seats=TEAM.filter(a=>a.id!='claude');const X=seats.map((a,i)=>200+i*(680/(seats.length-1)));
-let tg='',dk='',cups='';
-seats.forEach((a,i)=>{const x=X[i];a.x=x;
- const back=a.gh==3?`<path d="M${x-30} 350q30-62 60 0l6 40q-36-8-72 0z" fill="#24343a"/>`:a.gh?`<path d="M${x-30} 340q30-52 60 0l8 46q-38-8-76 0z" fill="#fff"/>${a.gh==2?`<g stroke="#c8553d" stroke-width="2" opacity=".7"><path d="M${x-34} 366h12M${x+22} 366h12M${x-36} 378h12M${x+24} 378h12"/></g>`:''}`:'';
- const head=a.gh==3?`<path d="M${x-26} 348q26-44 52 0q-26-16-52 0z" fill="#24343a"/>`:a.gh==0?`<path d="M${x-22} 336q22-30 44 0" fill="#2b2420"/>`:`<path d="M${x-26} 342q26-40 52 0z" fill="#fff"/>${a.gh==2?`<g stroke="#c8553d" stroke-width="2" opacity=".75"><path d="M${x-18} 332h36M${x-23} 339h46"/></g>`:''}<rect x="${x-24}" y="324" width="48" height="6" rx="3" fill="#222"/>`;
- const work=a.st=='w';
- tg+=`<g class="agent" data-id="${a.id}"><rect x="${x-44}" y="330" width="88" height="110" rx="16" fill="#3b3f4a"/>
- <rect class="hl" x="${x-56}" y="290" width="112" height="160" rx="18" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="6 6"/>
- <g class="${work?'bob':a.st=='d'?'relax':''}"><rect x="${x-32}" y="370" width="64" height="70" rx="18" fill="${a.gh&&a.gh<3?'#f7f5ef':a.c}"/>${a.gh&&a.gh<3?`<path d="M${x} 372v40" stroke="#ddd" stroke-width="2"/>`:''}
- ${back}<circle cx="${x}" cy="352" r="22" fill="#e2b48e"/>${head}<circle cx="${x-8}" cy="354" r="2.6" fill="#222"/><circle cx="${x+8}" cy="354" r="2.6" fill="#222"/>
- ${a.st=='i'?`<path d="M${x-7} 366h14" stroke="#222" stroke-width="2"/>`:`<path d="M${x-8} 363q8 ${a.st=='d'?8:5} 16 0" stroke="#222" stroke-width="2" fill="none"/>`}</g>
- ${work?`<circle class="type" cx="${x-20}" cy="424" r="7" fill="#e2b48e"/><circle class="type" style="animation-delay:-.16s" cx="${x+20}" cy="424" r="7" fill="#e2b48e"/>`:`<circle cx="${x-24}" cy="426" r="7" fill="#e2b48e"/><circle cx="${x+24}" cy="426" r="7" fill="#e2b48e"/>`}</g>`;
- dk+=a.id=='w'?`<g><rect x="${x-26}" y="412" width="52" height="16" rx="2" fill="#fff"/><path d="M${x-20} 418h40M${x-20} 423h28" stroke="#bbb"/></g>`:
- `<g class="agent" data-id="${a.id}"><path d="M${x-38} 428l6-46h64l6 46z" fill="#c9ced3"/><circle cx="${x}" cy="404" r="6" fill="${a.st=='d'?'#1b8a9a':'#ffd27a'}" class="${work?'glow':''}"/>${a.st=='d'?`<path d="M${x-4} 404l3 3 6-7" stroke="#fff" stroke-width="2" fill="none"/>`:''}</g>`;
- dk+=`<text x="${x}" y="490" text-anchor="middle" class="lab" style="font-size:14px">${esc(a.n)}</text><text x="${x}" y="510" text-anchor="middle" class="lab" style="font-size:12px;fill:${work?'#ffb39a':a.st=='d'?'#9fe0d6':'#ccc'}">${work?'يشتغل…':a.st=='d'?'خلص ✓':'ينتظر'}</text>`;
- if(i==2||i==4)cups+=`<g transform="translate(${x+66} 408)"><rect x="-8" y="0" width="16" height="20" rx="3" fill="#fff"/><path d="M8 5q8 0 8 6t-8 6" stroke="#fff" stroke-width="3" fill="none"/><path class="steam" d="M-2-4q-4-6 0-12" stroke="#fff" stroke-width="2" fill="none"/><path class="steam" style="animation-delay:-1.2s" d="M3-4q4-6 0-12" stroke="#fff" stroke-width="2" fill="none"/></g>`});
-$('team').innerHTML=tg;$('desk').innerHTML=dk;$('cups').innerHTML=cups;
-/* ملف الملاحظات: ورقة لكل باحث خلص */
-const done=seats.filter(a=>a.st=='d').length;
-const addSheet=()=>{const s=$('stack'),k=s.childNodes.length;if(k>=8)return;const r=document.createElementNS(NS,'rect');r.setAttribute('x',-26+k*2);r.setAttribute('y',-8-k*3);r.setAttribute('width',40);r.setAttribute('height',12);r.setAttribute('rx',1);s.appendChild(r)};
-for(let i=0;i<done*2;i++)addSheet();
-/* البطاقات */
-const STL={w:'يشتغل…',d:'خلص ✓',i:'ينتظر'};
-$('cards').innerHTML=TEAM.map(a=>`<article class="ac" id="c-${a.id}"><h3><span class="av" style="background:${a.c}"></span>${esc(a.n)}<span class="st ${a.st}">${STL[a.st]}</span></h3><p><b style="color:var(--ink);font-weight:500">${esc(a.role)}:</b> ${esc(a.do)}</p></article>`).join('');
-/* الفقاعة */
-let bubT=0;
-const say=(a,t)=>{const tx=$('btext');tx.textContent=t;let w=tx.getComputedTextLength()+36;
- if(w>520){t=t.slice(0,Math.floor(t.length*480/w))+'…';tx.textContent=t;w=tx.getComputedTextLength()+36}
- const ax=a.id=='claude'?1080:a.x,top=a.id=='claude'?316:300;const x=Math.max(10,Math.min(1190-w,ax-w/2)),y=top-50;
- $('brect').setAttribute('x',x);$('brect').setAttribute('y',y);$('brect').setAttribute('width',w);
- tx.setAttribute('x',x+w/2);tx.setAttribute('y',y+26);$('btail').setAttribute('d',`M${ax-10} ${y+39}L${ax} ${y+56}L${ax+10} ${y+39}z`);
- $('bubble').setAttribute('opacity',1);bubT=performance.now()+3600};
-const select=id=>{document.querySelectorAll('.agent').forEach(g=>g.classList.toggle('sel',g.dataset.id==id));document.querySelectorAll('.ac').forEach(c=>c.classList.toggle('sel',c.id=='c-'+id));
- const a=TEAM.find(t=>t.id==id);if(a)say(a,a.do.split(/[،.:]/)[0]+'…')};
-$('sv').addEventListener('click',e=>{const g=e.target.closest('.agent');if(g){select(g.dataset.id);$('c-'+g.dataset.id).scrollIntoView({behavior:'smooth',block:'nearest'})}});
-const claudeLines=['تقرير الألعاب صار PDF، والفيديوهات تنضغط','الأطلس صار PDF، جاهز للطباعة','أبي أرقام من مصادر، مو تخمين','نحلل التصميم بس، ما نفك ملفات اللعبة','الكاتب استعد، قربنا','الحداقة باليد ما سوتها أي لعبة، هذي فرصتنا'];
-const doneLines={r1:'19 فيديو، كلها شغالة',r3:'الناس تكره «ادفع عشان تفوز»',r4:'نبدأ بطراد واحد وقطعة وحدة',r2:'ما في لعبة فيها ماية تسجي وتثبر',w:'الهاوي ما يبيع سمك، فالاقتصاد يصير بالسمعة والرحلات',m:'127 موقع بإحداثيات، والركسة للحين سر',d:'جرّب منزلق شد الخيط بتقرير الألعاب'};
-let turn=0;
-const speak=()=>{const ws=seats.filter(a=>a.st=='w'),ds=seats.filter(a=>a.st=='d');let a,t;const m=turn%4;
- if(m==1||!ws.length){a=TEAM[0];t=claudeLines[(turn/4|0)%claudeLines.length]}
- else if(m==3&&ds.length){a=ds[(turn/4|0)%ds.length];t=doneLines[a.id]||'خلصت ✓'}
- else{a=ws[turn%ws.length];t=(a.id=='w'?'أكتب: ':a.id=='d'?'أرسم: ':a.id=='m'?'أحدد: ':'أبحث: ')+a.q[(turn/2|0)%a.q.length]}
- turn++;say(a,t)};
-/* أوراق تطير من اللي يشتغل */
-const fly=()=>{const ws=seats.filter(a=>a.st=='d');if(!ws.length)return;const a=ws[Math.floor(Math.random()*ws.length)];
- const p=document.createElementNS(NS,'rect');p.setAttribute('width',16);p.setAttribute('height',20);p.setAttribute('rx',2);p.setAttribute('fill','#fff');p.setAttribute('stroke','#ccc');$('fx').appendChild(p);
- const x0=a.x,y0=380,x1=286,y1=398,t0=performance.now(),D=1400;
- const st=n=>{const u=Math.min(1,(n-t0)/D),x=x0+(x1-x0)*u,y=y0+(y1-y0)*u-Math.sin(u*Math.PI)*120;
-  p.setAttribute('transform',`translate(${x-8} ${y-10}) rotate(${u*360} 8 10)`);
-  if(u<1)requestAnimationFrame(st);else{p.remove();addSheet()}};
- requestAnimationFrame(st)};
-/* الوقت الحقيقي */
-let sts='';for(let i=0;i<40;i++)sts+=`<circle cx="${60+(i*137)%500}" cy="${55+(i*53)%160}" r="${i%4?1:1.6}"/>`;$('wstars').innerHTML=sts;
-const ap=(id,a,v)=>$(id).setAttribute(a,v);
-const clock=()=>{const d=new Date(),h=d.getHours()+d.getMinutes()/60;
- ap('hh','transform',`rotate(${(h%12)*30})`);ap('mh','transform',`rotate(${d.getMinutes()*6+d.getSeconds()/10})`);ap('sh','transform',`rotate(${d.getSeconds()*6})`);
- const a=(h-6)/12*Math.PI,s=Math.sin(a);
- ap('sun','transform',`translate(${310+230*Math.cos(a)} ${280-210*s})`);ap('moon','transform',`translate(${310-230*Math.cos(a)} ${280+210*s})`);
- const nt=Math.min(1,Math.max(0,(-s+.12)*2.4));
- ap('wnight','opacity',nt*.92);ap('wstars','opacity',nt);ap('moon','opacity',nt);ap('clights','opacity',nt);ap('seanight','opacity',nt*.7);ap('roomnight','opacity',nt*.12);
- ap('city','fill',nt>.5?'#1c2433':'#6d6a6a')};
-clock();setInterval(clock,1000);
-/* السجلات */
-$('rows').innerHTML=REQ.map((r,i)=>`<div class="row${r[2]?' wait':''}"><span class="dot">${i+1}</span><b>${esc(r[0])}<span class="state">${r[2]?'جاري…':'تم'}</span></b><p>${esc(r[1])}</p></div>`).join('');
-const allQ=seats.filter(a=>a.q).flatMap(a=>a.q.map(q=>[a.n,q]));
-const log=$('log');let qi=0;const lines=[];
-const tick=()=>{const [k,t]=allQ[(qi*7)%allQ.length];qi++;lines.push(`<span class="k">${esc(k)}:</span> ${esc(t)}`);if(lines.length>9)lines.shift();
- log.innerHTML=lines.map((l,j)=>`<div class="${j<lines.length-1?'old':''}">${l}${j==lines.length-1?' <span class="blink">▌</span>':''}</div>`).join('')};
-tick();
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
- setInterval(tick,2000);setInterval(fly,2600);
- const loop=n=>{if(n>bubT+1400)speak();else if(n>bubT)$('bubble').setAttribute('opacity',0);requestAnimationFrame(loop)};requestAnimationFrame(loop);
-}else speak();
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const mix=(h,w,a)=>{const c=hex(h),t=w=='w'?255:0;return'#'+c.map(v=>Math.round(v+(t-v)*a).toString(16).padStart(2,'0')).join('')};
+const ink=c=>c=='#2c2a3f'?'#6b55e8':mix(c,'k',.12);
+let gid=0;
+function orb(kind,c){const g='g'+(gid++),dark=hex(c).reduce((a,b)=>a+b)<200;
+ const F=`fill="url(#${g})"`;
+ const body={round:`<circle cx="50" cy="52" r="41" ${F}/>`,
+  drop:`<path d="M50 9C62 29 88 43 88 63C88 81 72 91 50 91S12 81 12 63C12 43 38 29 50 9Z" ${F}/>`,
+  jelly:`<path d="M13 62C13 36 29 20 50 20S87 36 87 62C87 81 71 89 50 89S13 81 13 62Z" ${F}/><path d="M42 22Q47 9 58 13Q52 15 54 22Z" ${F}/>`,
+  squircle:`<rect x="12" y="14" width="76" height="74" rx="26" ${F}/>`,
+  hex:`<path d="M50 10L86 31V71L50 92L14 71V31Z" ${F} stroke="url(#${g})" stroke-width="9" stroke-linejoin="round"/>`,
+  flower:[0,1,2,3,4,5,6,7].map(i=>{const a=i*Math.PI/4;return`<circle cx="${(50+27*Math.cos(a)).toFixed(1)}" cy="${(52+27*Math.sin(a)).toFixed(1)}" r="17" ${F}/>`}).join('')+`<circle cx="50" cy="52" r="31" ${F}/>`,
+  crown:`<circle cx="33" cy="33" r="13" ${F}/><circle cx="50" cy="26" r="14" ${F}/><circle cx="67" cy="33" r="13" ${F}/><path d="M12 62C12 40 29 28 50 28S88 40 88 62C88 81 72 90 50 90S12 81 12 62Z" ${F}/>`}[kind];
+ const ey=dark?'#ffffff':'#1d1a33';
+ return `<defs><radialGradient id="${g}" gradientUnits="userSpaceOnUse" cx="38" cy="30" r="70"><stop offset="0" stop-color="${mix(c,'w',dark?.35:.55)}"/><stop offset=".5" stop-color="${c}"/><stop offset="1" stop-color="${mix(c,'k',.38)}"/></radialGradient></defs>
+ <g class="bob">${body}<ellipse cx="35" cy="34" rx="13" ry="7" fill="#fff" opacity="${dark?.22:.45}" transform="rotate(-25 35 34)"/>
+ <g class="eyes" style="animation-delay:-${((gid*0.7)%4.6).toFixed(2)}s"><rect x="37" y="45" width="9" height="16" rx="4.5" fill="${ey}"/><rect x="54" y="45" width="9" height="16" rx="4.5" fill="${ey}"/>${dark?'':'<circle cx="40.5" cy="49" r="1.8" fill="#fff"/><circle cx="57.5" cy="49" r="1.8" fill="#fff"/>'}</g></g>`}
+$('claudeOrb').innerHTML=orb('round','#d97757');
+/* agents column */
+$('ags').innerHTML=TEAM.map((a,i)=>`<div class="ag" id="ag${i}" data-i="${i}"><div class="top"><svg viewBox="0 0 100 100">${orb(a.kind,a.c)}</svg><div class="nm"><h3 style="color:${ink(a.c)}">${esc(a.n)}</h3><div class="role">${esc(a.role)}</div></div><span class="st">ينتظر</span></div>
+<span class="chip">${esc(a.file)}</span><div class="out" style="color:${ink(a.c)}">${esc(a.out)}</div><div class="sub">ينتظر…</div></div>`).join('');
+/* flow graph */
+const CX=432,CY=102,AX=46,AY=102;
+const P=[[330,54],[275,54],[220,54],[165,54],[110,54],[305,140],[250,140],[195,140],[140,140]];
+let fs=`<defs><filter id="gl" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="2.4"/></filter></defs>`;
+const dP=([x,y])=>`M${CX} ${CY}C${CX-34} ${y} ${x+44} ${y} ${x} ${y}C${x-50} ${y} ${AX+44} ${AY} ${AX} ${AY}`;
+TEAM.forEach((a,i)=>{fs+=`<path id="pa${i}" d="${dP(P[i])}" fill="none" stroke="${a.c}" stroke-width="2" opacity=".18"/><path id="pd${i}" d="${dP(P[i])}" fill="none" stroke="${a.c}" stroke-width="2.6" stroke-dasharray="5 9" opacity="0" stroke-linecap="round"/>`});
+fs+=TEAM.map((a,i)=>`<circle id="pg${i}" r="9" fill="${a.c}" opacity="0" filter="url(#gl)"/><circle id="pp${i}" r="4.5" fill="${a.c}" opacity="0"/>`).join('');
+TEAM.forEach((a,i)=>{const[x,y]=P[i];
+ fs+=`<g class="nd" id="nd${i}" transform="translate(${x} ${y})"><circle r="24" fill="#fff" stroke="${a.c}" stroke-width="2"/><svg x="-19" y="-19" width="38" height="38" viewBox="0 0 100 100">${orb(a.kind,a.c)}</svg>
+ <g class="ck" transform="translate(17 -18)"><circle r="7.5" fill="#22b573" stroke="#fff" stroke-width="2"/><path d="M-3.4 0l2.4 2.4 4.2-4.6" stroke="#fff" stroke-width="2" fill="none"/></g>
+ <rect x="-24" y="27" width="48" height="13" rx="6.5" fill="#fff" stroke="${a.c}" stroke-opacity=".5"/><text y="36.5" text-anchor="middle" font-size="8.5" font-weight="700" fill="${ink(a.c)}" font-family="IBM Plex Sans Arabic">${esc(a.sh)}</text></g>`});
+fs+=`<g transform="translate(${CX} ${CY})"><circle r="38" fill="#fff8" stroke="#a9c3ff" stroke-width="1.5" stroke-dasharray="2 4"/><svg x="-31" y="-31" width="62" height="62" viewBox="0 0 100 100">${orb('round','#d97757')}</svg>
+ <rect x="-28" y="40" width="56" height="14" rx="7" fill="#15132b"/><text y="50" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fff" font-family="IBM Plex Mono">CLAUDE</text></g>
+ <g transform="translate(${AX} ${AY})"><circle id="ansC" r="34" fill="#fff" stroke="#3d7bff" stroke-width="2.4"/><text y="-12" text-anchor="middle" font-size="8.5" font-weight="700" fill="#3d7bff" font-family="IBM Plex Sans Arabic">النتيجة</text>
+ <text id="ans1" y="4" text-anchor="middle" font-size="13" font-weight="700" fill="#15132b" font-family="Readex Pro" direction="ltr">…</text><text id="ans2" y="19" text-anchor="middle" font-size="10" font-weight="700" fill="#15132b" font-family="IBM Plex Sans Arabic"></text></g>`;
+$('flow').innerHTML=fs;
+const paths=TEAM.map((_,i)=>$('pa'+i)),plen=paths.map(p=>p.getTotalLength());
+/* static cards */
+$('baT').textContent=BA.t;$('baV').textContent=BA.v;$('baF').textContent=BA.ft;
+$('baTab').innerHTML=BA.rows.map(r=>`<tr><td>${esc(r[0])}</td><td><s>${esc(r[1])}</s></td><td>← ${esc(r[2])}</td></tr>`).join('');
+const COLS=['#ff8a1f','#6b55e8','#18a9c9','#ef4fae','#22b573','#f6b21b'];
+const chips=(arr,o)=>{const s=arr.map((f,i)=>`<span style="color:${COLS[(i+o)%COLS.length]}"><b style="color:#15132b;font-weight:500">${esc(f)}</b></span>`).join('');return s+s};
+$('mq1').innerHTML=chips(FILES1,0);$('mq2').innerHTML=chips(FILES2,3);
+$('repoN').textContent=`${FILES1.length+FILES2.length} ملف`;
+const N=REQ.length,ND=REQ.filter(r=>!r[4]).length,LIVE=TEAM.filter(a=>a.live).length;$('billN').textContent=N;$('bBefore').textContent=`${N} معلّق`;
+const PEND=REQ.filter(r=>r[4]);
+$('eFrom').textContent=`${N} طلب`;$('eTo').textContent=PEND.length?`${PEND.length} جاري`:'0 معلّق';
+$('eSub').textContent=PEND.length?`${ND} خلصت · ${LIVE} باحثين يشتغلون الحين · كل رقم له مصدر`:`${TEAM.length} باحثين · Claude يديرهم · كل رقم له مصدر`;
+$('eCmd').textContent=PEND.length?`الحين: ${PEND.map(r=>r[0]).join('، ')}`:'الجاي: دز طلبك، ويطلع هني على طول.';
+$('endOrbs').innerHTML=TEAM.map(a=>`<svg viewBox="0 0 100 100">${orb(a.kind,a.c)}</svg>`).join('');
+const TAGC={'بحث':'#3d7bff','أنميشن':'#ef4fae','تفكيك':'#ff8a1f','تصميم':'#16b9c4','خريطة':'#18a9c9','ألعاب':'#6b55e8','PDF':'#22b573'};
+/* ======= timeline ======= */
+const LOOP=25,S0=1.7,STEP=1.5,DUR=1.35,TA=S0+TEAM.length*STEP+.2,TE=TA+1.6;
+const cl=v=>Math.max(0,Math.min(1,v)),ease=v=>1-Math.pow(1-v,3);
+const win=i=>t=>cl((t-(S0+i*STEP))/DUR);
+let last={};
+const setTxt=(id,v)=>{if(last[id]!==v){last[id]=v;$(id).textContent=v}};
+const hms=s=>`00:${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
+const mq=[$('mq1'),$('mq2')];
+function render(t){
+ const nT=Math.round(cl(t/1.4)*ASK.length);
+ if(last.ask!==nT){last.ask=nT;$('ask').innerHTML=`«${esc(ASK.slice(0,nT))}${nT<ASK.length?'':'»'}<span class="car"></span>`}
+ let done=0,live=-1;
+ TEAM.forEach((a,i)=>{const raw=(t-(S0+i*STEP))/DUR,p=a.live&&raw>0?raw%1:cl(raw);const st=a.live&&raw>0?'live':p>=1?'done':p>0?'live':'';if(st=='done')done++;if(st=='live')live=i;
+  if(last['s'+i]!==st){last['s'+i]=st;const g=$('ag'+i);g.className='ag '+st+(a.live&&st?' keep':'');g.querySelector('.st').textContent=st=='done'?'خلص':st=='live'?(a.live?'يبحث الحين':'شغّال'):'ينتظر';
+   g.querySelector('.sub').textContent=st=='done'?a.sub:st=='live'?'يشتغل الحين…':'ينتظر…';
+   $('nd'+i).setAttribute('class','nd '+st);$('pa'+i).setAttribute('opacity',st=='done'?.6:st=='live'?.3:.18);$('pa'+i).setAttribute('stroke-width',st=='done'?2.4:2);
+   $('pd'+i).setAttribute('opacity',st=='live'?1:0);
+   if(st!='live'){$('pp'+i).setAttribute('opacity',0);$('pg'+i).setAttribute('opacity',0)}}
+  if(st=='live'){const pt=paths[i].getPointAtLength(plen[i]*ease(p));for(const k of['pp','pg']){const c=$(k+i);c.setAttribute('cx',pt.x);c.setAttribute('cy',pt.y);c.setAttribute('opacity',k=='pp'?1:.7)}$('pd'+i).setAttribute('stroke-dashoffset',(-t*40).toFixed(1))}});
+ const fin=done==TEAM.length-LIVE&&t>=S0+(TEAM.length-1)*STEP;
+ setTxt('pill',live>=0&&!(fin&&LIVE)?`${TEAM[live].sh} · ${TEAM[live].out}`:t<S0?'يصحى… يقرا طلبك':fin?(LIVE?`${ND} خلصت · ${LIVE} باحثين يبحثون الحين`:'كل الطلبات خلصت ✓'):'يوزّع الشغل…');
+ if(last.fin!==fin){last.fin=fin;$('pill').classList.toggle('done',fin&&!LIVE)}
+ setTxt('runTxt',fin&&!LIVE?'خلص':'شغّال');
+ const all=cl((t-S0)/(TEAM.length*STEP)),reqK=Math.round(ND*ease(all));
+ setTxt('k_req',`${reqK}/${N}`);
+ setTxt('k_spot',String(Math.round(KPI.spot*ease(win(0)(t)))));
+ setTxt('k_vid',String(Math.round(KPI.vid*ease(win(4)(t)))));
+ setTxt('k_pg',String(Math.round(KPI.pg*ease(cl((t-(S0+5*STEP))/(STEP+DUR))))));
+ setTxt('k_sys',String(Math.round(KPI.sys*ease(cl((t-(S0+STEP))/(3*STEP))))));
+ setTxt('k_team',`${done}/${TEAM.length}`);setTxt('online',`${done} خلص${LIVE&&t>S0+(TEAM.length-LIVE)*STEP?` · ${LIVE} يبحثون`:''}`);
+ setTxt('m1',String(reqK));setTxt('m2',String(Math.round(KPI.games*ease(win(4)(t)))));
+ setTxt('m3',String(Math.round(KPI.names*ease(win(0)(t)))));setTxt('m4',String(Math.round(KPI.src*ease(cl((t-(S0+STEP))/(4*STEP))))));
+ setTxt('checked',`${done+(live>=0?1:0)} خطوة`);
+ const pr=reqK/N;$('bNow').style.width=(pr*100)+'%';$('bKnob').style.right=(pr*100)+'%';setTxt('bNowV',`${reqK} خلص`);
+ const started=TEAM.filter((a,i)=>t>S0+i*STEP+(a.live?0:DUR)).length;
+ if(last.tail!==started){last.tail=started;
+  const L=TEAM.slice(0,started).map((a,i)=>`<li class="${i<started-1?'old':''}"><span class="t">${hms(Math.round((S0+i*STEP+DUR)*7))}</span><span class="k" style="color:${ink(a.c)}">${a.k}</span><span class="m">${esc(a.log)}</span></li>`).reverse().slice(0,6);
+  $('tail').innerHTML=L.join('')||`<li class="old"><span class="t">00:00:00</span><span class="m">ينتظر أول خطوة…</span></li>`;setTxt('tailN',`${started} lines`)}
+ const sk=reqK+(fin?100:0);if(last.slog!==sk){last.slog=sk;
+  $('slog').innerHTML=REQ.slice(0,Math.max(reqK+(fin?PEND.length:0),1)).map((r,i)=>[r,i]).reverse().slice(0,3).map(([r,i])=>{const c=TAGC[r[2]]||'#6b55e8';
+   return `<li><span class="n">#${String(i+1).padStart(2,'0')}</span><span class="tg" style="color:${c};border-color:${c}">${esc(r[2])}</span><span class="ti"><b>${esc(r[0])}</b><small>${esc(r[1])}</small></span><span class="vv" style="color:${c}">${esc(r[3])}</span></li>`}).join('')}
+ const ans=t>=TA;
+ if(last.ans!==ans){last.ans=ans;setTxt('ans1',ans?`${ND}/${N}`:'…');setTxt('ans2',ans?(PEND.length?`${PEND.length} جاري…`:'خلصت ✓'):'');$('ansC').setAttribute('stroke',ans?(PEND.length?'#7b83ff':'#22b573'):'#3d7bff')}
+ const on=t>=TE&&t<LOOP-.6;if(last.end!==on){last.end=on;$('end').classList.toggle('on',on)}
+}
+const t0=performance.now(),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const T0=new URLSearchParams(location.search).get('t');
+function frame(now){
+ const el=(now-t0)/1000;setTxt('clock',hms(Math.floor(el)+183));
+ mq.forEach((m,k)=>{const w=m.scrollWidth/2;const d=(el*22)%w;m.style.transform=`translateX(${k?w-d:d}px)`});
+ render(T0!=null?+T0:reduce?TA+.5:el%LOOP);
+ if(!reduce&&T0==null)requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+function fit(){const s=Math.min((innerWidth-16)/720,(innerHeight-44)/900);const f=$('fit');f.style.width=720*s+'px';f.style.height=900*s+'px';$('win').style.transform=`scale(${s})`}
+addEventListener('resize',fit);fit();
+let tt;
+$('ags').addEventListener('click',e=>{const g=e.target.closest('.ag');if(!g)return;const a=TEAM[+g.dataset.i];
+ $('toast').innerHTML=`<b>${esc(a.n)}:</b> ${esc(a.do)}`;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),5200)});
 }
 </script>
 </body>
