@@ -168,10 +168,10 @@ h2{font:400 26px/1.1 Lalezar,sans-serif;margin:0 0 12px}
 <script>
 {
 /* ======= البيانات: تتحدث مع كل طلب ======= */
-const MEETING={title:'ملف كل لعبة مع فيديو',sub:'الاجتماع الحالي · طلبك رقم 9 (والخريطة شغالة بالتوازي)'};
+const MEETING={title:'خريطة مواقع الحداقة',sub:'باقي شغلة وحدة: المصممة ترسم الأطلس'};
 const TEAM=[
- {id:'claude',n:'Claude',role:'المنسّق',c:'#d97757',st:'w',do:'رجّعت باحث الترتيب للشغل: ملف لكل لعبة مع فيديو. والخريطة ماشية بالتوازي مع باحث الخرائط والمصممة.'},
- {id:'r1',n:'باحث الترتيب',role:'أي لعبة الأفضل؟',c:'#1b8a9a',st:'w',gh:1,do:'يجهّز ملف لكل لعبة (RF4، Fishing Planet، The Angler، Barents Sea، UFS2، Fishing Sim World، DREDGE، Fishing Clash، Ace Fishing): طريقة اللعب، والتفاصيل، والأمور المرتبة، والعيوب، وفيديو رسمي وفيديو لعب، وكل رابط يتأكد منه قبل لا يحطه.',q:['YouTube: Russian Fishing 4 official trailer','Fishing Planet saltwater gameplay','The Angler gameplay boat','Fishing Barents Sea longline gameplay','DREDGE official trailer','Fishing Clash gameplay','oembed: هل الرابط صحيح؟']},
+ {id:'claude',n:'Claude',role:'المنسّق',c:'#d97757',st:'w',do:'سلّمت ملف الألعاب مع الفيديوهات. الحين كل الفريق خلص إلا المصممة، وهي على الخريطة والأطلس.'},
+ {id:'r1',n:'باحث الترتيب',role:'ملف كل لعبة',c:'#1b8a9a',st:'d',gh:1,do:'خلص وانرسل: 10 ألعاب، لكل لعبة طريقة اللعب والتفاصيل والأمور المرتبة والعيوب وشنو ناخذ للحداقة، و19 فيديو تأكد منها كلها. صايع بحر ما لقى لها فيديو.',q:['YouTube oembed check']},
  {id:'r2',n:'باحث الميكانيكا',role:'العض والشد وسلوك السمك',c:'#4f7cac',st:'d',gh:2,do:'خلص: أقرب نموذج للحداقة بحر النرويج في Russian Fishing 4 (سرعة الانجراف أهم عامل، ولكل سمكة عمق). ومقياس الشد يُحسب على أضعف قطعة، وما في لعبة تحاكي المد والجزر.',q:['RF4 bite table bottom fishing','line tension drag fishing game','Fishing Planet fish behaviour weather','echo sounder sonar fishing sim','RF4 Norwegian Sea boat bottom rig']},
  {id:'r3',n:'باحث الاقتصاد',role:'التقدّم والفلوس',c:'#8a5a9e',st:'d',gh:0,do:'خلص: Fishing Clash دخلها وصل 562 مليون زلوتي في 2020 ونزل إلى 197.5 مليون في 2025. واللاعبين يتقبلون الخرائط المدفوعة والاشتراكات، ويكرهون الطعم اللي ينباع بالذهب بس.',q:['Ten Square Games Fishing Clash revenue','Fishing Planet licences','RF4 premium account']},
  {id:'r4',n:'باحث التقنية',role:'المحرك والتحكم',c:'#3f8f5b',st:'d',gh:1,do:'خلص: Dredge انسوت بـ 4 مطورين في سنتين على Unity. ومقترح أول نسخة: طراد واحد، وقطعة وحدة، و4 إلى 6 أسماك، ومسايسة باليد، وشاشة سونار.',q:['Dredge Unity postmortem','Obi Rope fishing line','mobile fishing touch controls']},
@@ -187,7 +187,7 @@ const REQ=[
  ['الأنميشن قاعة اجتماعات','هذي القاعة، وتتحدث مع كل طلب جديد',0],
  ['تقرير احترافي','أطلس مصمم: خرائط ورسوم وبطاقات ونسخة للطباعة',1],
  ['الأهم: خريطة المواقع بأسمائها','الإحداثيات جاهزة (127 موقع)، والمصممة ترسم',1],
- ['ملف كل لعبة مع فيديو','طريقة اللعب، والتفاصيل، والأمور المرتبة، وفيديو لكل لعبة',1]];
+ ['ملف كل لعبة مع فيديو','انرسل: 10 ألعاب و19 فيديو متأكدين منها',0]];
 /* ======= ======= */
 const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -228,8 +228,8 @@ const say=(a,t)=>{const tx=$('btext');tx.textContent=t;let w=tx.getComputedTextL
 const select=id=>{document.querySelectorAll('.agent').forEach(g=>g.classList.toggle('sel',g.dataset.id==id));document.querySelectorAll('.ac').forEach(c=>c.classList.toggle('sel',c.id=='c-'+id));
  const a=TEAM.find(t=>t.id==id);if(a)say(a,a.do.split(/[،.:]/)[0]+'…')};
 $('sv').addEventListener('click',e=>{const g=e.target.closest('.agent');if(g){select(g.dataset.id);$('c-'+g.dataset.id).scrollIntoView({behavior:'smooth',block:'nearest'})}});
-const claudeLines=['الخريطة أول شي، هذا طلب صاحب اللعبة','أبي أرقام من مصادر، مو تخمين','نحلل التصميم بس، ما نفك ملفات اللعبة','الكاتب استعد، قربنا','الحداقة باليد ما سوتها أي لعبة، هذي فرصتنا'];
-const doneLines={r1:'لقيت العرض الرسمي، أتأكد من الرابط',r3:'الناس تكره «ادفع عشان تفوز»',r4:'نبدأ بطراد واحد وقطعة وحدة',r2:'ما في لعبة فيها ماية تسجي وتثبر',w:'الهاوي ما يبيع سمك، فالاقتصاد يصير بالسمعة والرحلات',m:'127 موقع بإحداثيات، والركسة للحين سر'};
+const claudeLines=['كلنا ننتظر الخريطة يا المصممة','أبي أرقام من مصادر، مو تخمين','نحلل التصميم بس، ما نفك ملفات اللعبة','الكاتب استعد، قربنا','الحداقة باليد ما سوتها أي لعبة، هذي فرصتنا'];
+const doneLines={r1:'19 فيديو، كلها شغالة',r3:'الناس تكره «ادفع عشان تفوز»',r4:'نبدأ بطراد واحد وقطعة وحدة',r2:'ما في لعبة فيها ماية تسجي وتثبر',w:'الهاوي ما يبيع سمك، فالاقتصاد يصير بالسمعة والرحلات',m:'127 موقع بإحداثيات، والركسة للحين سر'};
 let turn=0;
 const speak=()=>{const ws=seats.filter(a=>a.st=='w'),ds=seats.filter(a=>a.st=='d');let a,t;const m=turn%4;
  if(m==1||!ws.length){a=TEAM[0];t=claudeLines[(turn/4|0)%claudeLines.length]}
