@@ -147,7 +147,6 @@ body{background:radial-gradient(120% 90% at 80% 0%,#efe9ff 0,#f7f2ff 40%,#fdf0f6
 @keyframes blinkE{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
 @keyframes bob{50%{transform:translateY(-2.5px)}}
 @keyframes in{from{opacity:0;transform:translateY(-8px)}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -348,13 +347,13 @@ function render(t){
  if(last.ans!==ans){last.ans=ans;setTxt('ans1',ans?`${ND}/${N}`:'…');setTxt('ans2',ans?(PEND.length?`${PEND.length} جاري…`:'خلصت ✓'):'');$('ansC').setAttribute('stroke',ans?(PEND.length?'#7b83ff':'#22b573'):'#3d7bff')}
  const on=t>=TE&&t<LOOP-.6;if(last.end!==on){last.end=on;$('end').classList.toggle('on',on)}
 }
-const t0=performance.now(),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const t0=performance.now();
 const T0=new URLSearchParams(location.search).get('t');
 function frame(now){
  const el=(now-t0)/1000;setTxt('clock',hms(Math.floor(el)+183));
  mq.forEach((m,k)=>{const w=m.scrollWidth/2;const d=(el*22)%w;m.style.transform=`translateX(${k?w-d:d}px)`});
- render(T0!=null?+T0:reduce?TA+.5:el%LOOP);
- if(!reduce&&T0==null)requestAnimationFrame(frame)}
+ render(T0!=null?+T0:el%LOOP);
+ if(T0==null)requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
 function fit(){const s=Math.min((innerWidth-16)/720,(innerHeight-44)/900);const f=$('fit');f.style.width=720*s+'px';f.style.height=900*s+'px';$('win').style.transform=`scale(${s})`}
 addEventListener('resize',fit);fit();
