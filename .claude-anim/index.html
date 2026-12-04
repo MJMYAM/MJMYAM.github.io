@@ -168,9 +168,9 @@ h2{font:400 26px/1.1 Lalezar,sans-serif;margin:0 0 12px}
 <script>
 {
 /* ======= البيانات: تتحدث مع كل طلب ======= */
-const MEETING={title:'كل الطلبات خلصت ✓',sub:'10 طلبات · الفريق ينتظر طلبك الجاي'};
+const MEETING={title:'كل الطلبات خلصت ✓',sub:'11 طلب · الفريق ينتظر طلبك الجاي'};
 const TEAM=[
- {id:'claude',n:'Claude',role:'المنسّق',c:'#d97757',st:'w',do:'سلّمت تقرير الألعاب المصمم. الحين عندك ثلاث صفحات مربوطة ببعض: الأطلس، والتفكيك، وملف الفيديوهات.'},
+ {id:'claude',n:'Claude',role:'المنسّق',c:'#d97757',st:'w',do:'طلّعت الأطلس PDF، 34 صفحة A4، وكبّرت الخريطة لين صارت صفحة كاملة وانرسل.'},
  {id:'r1',n:'باحث الترتيب',role:'ملف كل لعبة',c:'#1b8a9a',st:'d',gh:1,do:'خلص وانرسل: 10 ألعاب، لكل لعبة طريقة اللعب والتفاصيل والأمور المرتبة والعيوب وشنو ناخذ للحداقة، و19 فيديو تأكد منها كلها. صايع بحر ما لقى لها فيديو.',q:['YouTube oembed check']},
  {id:'r2',n:'باحث الميكانيكا',role:'العض والشد وسلوك السمك',c:'#4f7cac',st:'d',gh:2,do:'خلص: أقرب نموذج للحداقة بحر النرويج في Russian Fishing 4 (سرعة الانجراف أهم عامل، ولكل سمكة عمق). ومقياس الشد يُحسب على أضعف قطعة، وما في لعبة تحاكي المد والجزر.',q:['RF4 bite table bottom fishing','line tension drag fishing game','Fishing Planet fish behaviour weather','echo sounder sonar fishing sim','RF4 Norwegian Sea boat bottom rig']},
  {id:'r3',n:'باحث الاقتصاد',role:'التقدّم والفلوس',c:'#8a5a9e',st:'d',gh:0,do:'خلص: Fishing Clash دخلها وصل 562 مليون زلوتي في 2020 ونزل إلى 197.5 مليون في 2025. واللاعبين يتقبلون الخرائط المدفوعة والاشتراكات، ويكرهون الطعم اللي ينباع بالذهب بس.',q:['Ten Square Games Fishing Clash revenue','Fishing Planet licences','RF4 premium account']},
@@ -188,7 +188,8 @@ const REQ=[
  ['تقرير احترافي','انرسل: أطلس الحداقة، 34 صفحة A4',0],
  ['الأهم: خريطة المواقع بأسمائها','انرسلت: 127 موقع على الخريطة، و27 بلا موقع منشور',0],
  ['ملف كل لعبة مع فيديو','انرسل: 10 ألعاب و19 فيديو متأكدين منها',0],
- ['تصميم تقرير الألعاب','انرسل: 16 نظام، حلقة لعب، اقتصاد، تحكم، 25 صفحة A4',0]];
+ ['تصميم تقرير الألعاب','انرسل: 16 نظام، حلقة لعب، اقتصاد، تحكم، 25 صفحة A4',0],
+ ['أطلس الحداقة PDF','انرسل: 34 صفحة A4، والخريطة صفحة كاملة',0]];
 /* ======= ======= */
 const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -229,7 +230,7 @@ const say=(a,t)=>{const tx=$('btext');tx.textContent=t;let w=tx.getComputedTextL
 const select=id=>{document.querySelectorAll('.agent').forEach(g=>g.classList.toggle('sel',g.dataset.id==id));document.querySelectorAll('.ac').forEach(c=>c.classList.toggle('sel',c.id=='c-'+id));
  const a=TEAM.find(t=>t.id==id);if(a)say(a,a.do.split(/[،.:]/)[0]+'…')};
 $('sv').addEventListener('click',e=>{const g=e.target.closest('.agent');if(g){select(g.dataset.id);$('c-'+g.dataset.id).scrollIntoView({behavior:'smooth',block:'nearest'})}});
-const claudeLines=['ثلاث صفحات، وكلها بنفس الستايل','أبي أرقام من مصادر، مو تخمين','نحلل التصميم بس، ما نفك ملفات اللعبة','الكاتب استعد، قربنا','الحداقة باليد ما سوتها أي لعبة، هذي فرصتنا'];
+const claudeLines=['الأطلس صار PDF، جاهز للطباعة','أبي أرقام من مصادر، مو تخمين','نحلل التصميم بس، ما نفك ملفات اللعبة','الكاتب استعد، قربنا','الحداقة باليد ما سوتها أي لعبة، هذي فرصتنا'];
 const doneLines={r1:'19 فيديو، كلها شغالة',r3:'الناس تكره «ادفع عشان تفوز»',r4:'نبدأ بطراد واحد وقطعة وحدة',r2:'ما في لعبة فيها ماية تسجي وتثبر',w:'الهاوي ما يبيع سمك، فالاقتصاد يصير بالسمعة والرحلات',m:'127 موقع بإحداثيات، والركسة للحين سر',d:'جرّب منزلق شد الخيط بتقرير الألعاب'};
 let turn=0;
 const speak=()=>{const ws=seats.filter(a=>a.st=='w'),ds=seats.filter(a=>a.st=='d');let a,t;const m=turn%4;
