@@ -8,7 +8,7 @@ It was written from scratch as an independent alternative to the pipe page at pi
 
 ## What it does
 
-- **English and Arabic.** The language button in the header switches every label, note, message, export and the drawings to Arabic. The layout flips to right to left. Digits and units (mm, kg/m, bar, psi) stay in Latin script, as on drawings. The choice is remembered, and `?lang=ar` or `?lang=en` in the address forces it.
+- **Blueprint look.** Drawings sit on a drafting-blue field with white linework; the interface uses blue for selections and amber for heat and the weld. IBM Plex type. Light and dark themes follow the system setting.
 - Pick a nominal size (NPS / DN) and a schedule. Every value updates at once.
 - **To-scale cross-section.** The selected wall is hatched and the bore is outlined in orange. Dashed rings show the bore at every other schedule of the same size, so you can see how the bore shrinks as the wall gets heavier.
 - **Schedule bars.** Each schedule is a row whose bar length is its wall thickness. Click a row to select it.
@@ -35,10 +35,9 @@ It was written from scratch as an independent alternative to the pipe page at pi
 - **Works offline and installs as an app** (manifest, icons and the `sw.js` service worker, scoped to `/pipe/`). This needs https, so it works on GitHub Pages.
 - **Copy these values** puts a plain-text summary of the selected pipe on the clipboard.
 - **Shareable links:** the address keeps the selection, for example `/pipe/#6in-sch40` or `/pipe/#1-1_2in-schxs`.
-- Remembers your last size, schedule, units, material, pressure inputs, weld settings, shop numbers, joint list and language on this device (localStorage keys `bw_s`, `bw_jl` and `bw_lang`).
-- Keyboard: ← / → step through sizes (mirrored in Arabic), Tab reaches every control, table rows open with Enter.
+- Remembers your last size, schedule, units, material, pressure inputs, weld settings, shop numbers, and joint list on this device (localStorage keys `bw_s` and `bw_jl`).
+- Keyboard: ← / → step through sizes, Tab reaches every control, table rows open with Enter.
 - A sticky section bar (Size, Values, Pressure, Welding, Table) jumps to each part and highlights the one in view.
-- Light and dark themes follow the system setting.
 
 ## Data and formulas
 
@@ -78,7 +77,7 @@ These are planning numbers. Calibrate them against your own shop's records befor
 ## Files
 
 - `manifest.webmanifest`, `sw.js`, `icon-192.png`, `icon-512.png`: install and offline support. Bump `V` in `sw.js` on each release.
-- `index.html`: the whole tool (HTML, CSS, JS and data in one file, about 950 lines, both languages included). Its only outside request is Google Fonts (Barlow and IBM Plex Sans Arabic).
+- `index.html`: the whole tool (HTML, CSS, JS and data in one file, about 850 lines). Its only outside request is Google Fonts (IBM Plex Sans and IBM Plex Sans Condensed).
 
 ## Privacy
 

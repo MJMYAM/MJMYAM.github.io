@@ -1,110 +1,102 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bore &amp; Wall pipe schedules</title>
-<meta name="description" content="Steel pipe sizes NPS 1/8 to 48 to ASME B36.10M and B36.19M: OD, wall, bore, weight, B31.3 pressure and an animated weld planner. English and Arabic.">
-<meta name="theme-color" content="#262b31">
+<meta name="description" content="Steel pipe sizes NPS 1/8 to 48 to ASME B36.10M and B36.19M: OD, wall, bore, weight, B31.3 pressure and an animated weld planner.">
+<meta name="theme-color" content="#0b2440">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script>try{var q=new URLSearchParams(location.search).get('lang'),l=q||JSON.parse(localStorage.getItem('bw_lang')||'null')||((navigator.language||'').toLowerCase().indexOf('ar')===0?'ar':'en');if(l==='ar'){document.documentElement.lang='ar';document.documentElement.dir='rtl'}}catch(e){}</script>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE work tool for piping people: exact, quiet, fast. Bilingual: English and Arabic (RTL).
-   IDEA a mill stencil on a steel pipe end: heavy condensed lettering, safety-orange end-cap mark
-   PICTURE the pipe end drawn to scale on a dark steel field; the weld groove filled bead by bead
-   COLOUR white ground, near-black ink, steel #262b31 field, safety orange #f26a1b accent, cool grey support
-   TYPE Barlow Semi Condensed 700 for figures + Barlow for text; IBM Plex Sans Arabic for Arabic */
+/* VOICE work tool for piping people: exact, quiet, fast
+   IDEA a drafting-room blueprint: blue field, white linework, amber for heat and the weld
+   COLOUR paper white / navy ink, blueprint #0b2440 field, interface blue #1f5bd6, amber #ffb020 for heat
+   TYPE IBM Plex Sans Condensed for figures and titles + IBM Plex Sans for text
+   LAYOUT laptop: drawing left, picker and big figures right; then values, pressure, welding, table. phone: one column */
 :root{color-scheme:light dark;
-  --bg:light-dark(#ffffff,#0f1113);--bg2:light-dark(#f5f6f8,#14171a);--card:light-dark(#ffffff,#181b1f);
-  --ink:light-dark(#15181c,#eceef0);--mute:light-dark(#5a6470,#9aa4ae);--line:light-dark(#dde1e5,#2a2f35);
-  --soft:light-dark(#f1f3f5,#1e2227);--steel:#262b31;--steel2:#3a414a;--acc:#f26a1b;--accInk:light-dark(#b8480a,#ff9a5c);
-  --sel:light-dark(#fff1e8,#3a2214);--sh:0 1px 2px rgb(0 0 0/.04),0 10px 28px -16px rgb(0 0 0/.22);
-  --f:Barlow,"IBM Plex Sans Arabic",system-ui,sans-serif;--fh:"Barlow Semi Condensed",Barlow,"IBM Plex Sans Arabic",sans-serif;--fn:"Barlow Semi Condensed","IBM Plex Sans Arabic",sans-serif}
-:root[lang=ar]{--f:"IBM Plex Sans Arabic",Barlow,system-ui,sans-serif;--fh:"IBM Plex Sans Arabic","Barlow Semi Condensed",sans-serif}
+  --bg:light-dark(#f8fafd,#08111e);--bg2:light-dark(#eef3fa,#0c1728);--card:light-dark(#ffffff,#0f1c30);
+  --ink:light-dark(#0d1b2e,#e5edf8);--mute:light-dark(#4c5d73,#93a5bd);--line:light-dark(#d3ddea,#1d2c44);
+  --soft:light-dark(#e9f0f9,#14243b);--bar:light-dark(#9fb3cc,#3d5677);--grid:light-dark(rgb(31 91 214/.07),rgb(91 155 255/.06));
+  --acc:light-dark(#1f5bd6,#5b9bff);--accInk:light-dark(#1a4fbd,#8db8ff);--onAcc:light-dark(#ffffff,#06101e);--sel:light-dark(#e6eefe,#132a52);
+  --heat:#ffb020;--sh:0 1px 2px rgb(13 27 46/.05),0 10px 26px -16px rgb(13 27 46/.28);
+  --f:"IBM Plex Sans",system-ui,sans-serif;--fh:"IBM Plex Sans Condensed","IBM Plex Sans",sans-serif}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:64px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f);overflow-x:clip}
-:root[lang=ar] body{line-height:1.7}
-h1,h2,h3{font-family:var(--fh);letter-spacing:-.01em}
-:root[lang=ar] :is(h1,h2,h3){letter-spacing:0;font-weight:700}
-h1{font-size:clamp(32px,4.4vw,50px);line-height:1.06;margin:0;text-wrap:balance}
-:root[lang=ar] h1{line-height:1.3;font-size:clamp(28px,3.8vw,44px)}
-h2{font-size:clamp(23px,2.4vw,30px);line-height:1.2;margin:0 0 6px}
+h1,h2,h3{font-family:var(--fh);letter-spacing:-.005em}
+h1{font-size:clamp(32px,4.4vw,50px);line-height:1.06;margin:0;text-wrap:balance;font-weight:700}
+h2{font-size:clamp(23px,2.4vw,30px);line-height:1.2;margin:0 0 6px;font-weight:700}
 p{margin:0}
 a{color:var(--accInk)}
-svg{direction:ltr}
 .wrap{max-width:1240px;margin:0 auto;padding:0 max(16px,4vw)}
 .sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 button:focus-visible,select:focus-visible,input:focus-visible,tr:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 
 /* header and section nav */
+header.top{background:var(--card)}
 .bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding-block:12px}
-.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;margin-inline-end:auto}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;margin-right:auto}
 .brand svg{flex:none}
-.brand b{display:block;font:700 22px/1 "Barlow Semi Condensed",sans-serif;letter-spacing:-.01em}
-.brand small{display:block;font-size:12.5px;line-height:1.2;color:var(--mute);margin-top:3px}
-.matl{font-size:14px;color:var(--mute);margin-inline-end:-6px}
+.brand b{display:block;font:700 22px/1 var(--fh)}
+.brand small{display:block;font-size:12.5px;line-height:1.2;color:var(--mute);margin-top:3px;letter-spacing:.02em}
+.matl{font-size:14px;color:var(--mute);margin-right:-6px}
 @media(max-width:760px){.matl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;padding:3px;background:var(--soft)}
-.seg button{font:600 15px var(--f);border:0;background:none;color:var(--mute);padding:7px 13px;min-height:38px;border-radius:7px;cursor:pointer}
-.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.sel{font:500 16px var(--f);color:var(--ink);background-color:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 34px 9px 12px;min-height:44px;appearance:none;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 18px) 52%,calc(100% - 13px) 52%;background-size:5px 5px;background-repeat:no-repeat}
-:root[dir=rtl] .sel{padding:9px 12px 9px 34px;background-position:13px 52%,18px 52%}
-.lang{display:inline-flex;align-items:center;gap:7px;font:600 15px var(--f);border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:8px 12px;min-height:44px;cursor:pointer}
-.lang:hover,.btn:hover,.step:hover,.sch:hover{border-color:var(--ink)}
-.lang span:lang(ar){font-family:"IBM Plex Sans Arabic",sans-serif}
-.lang span:lang(en){font-family:Barlow,sans-serif}
-.secnav{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 86%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(10px);backdrop-filter:saturate(1.4) blur(10px);border-block:1px solid var(--line)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;padding:3px;background:var(--soft)}
+.seg button{font:600 15px var(--f);border:0;background:none;color:var(--mute);padding:7px 13px;min-height:38px;border-radius:6px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--acc);color:var(--onAcc)}
+.sel{font:500 16px var(--f);color:var(--ink);background-color:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 34px 9px 12px;min-height:44px;appearance:none;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 18px) 52%,calc(100% - 13px) 52%;background-size:5px 5px;background-repeat:no-repeat}
+.btn:hover,.step:hover,.sch:hover,.sel:hover,.inp:hover{border-color:var(--acc)}
+.secnav{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--card) 88%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(10px);backdrop-filter:saturate(1.4) blur(10px);border-block:1px solid var(--line)}
 .secnav .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
 .secnav .wrap::-webkit-scrollbar{display:none}
-.secnav a{flex:none;display:flex;align-items:center;gap:7px;color:var(--mute);text-decoration:none;font-weight:600;font-size:15px;padding:12px 12px 10px;border-bottom:2px solid transparent;min-height:46px}
-.secnav a:first-child{padding-inline-start:0}
-.secnav a i{width:7px;height:7px;border-radius:50%;background:var(--line);transition:background .2s}
+.secnav a{flex:none;display:flex;align-items:center;gap:8px;color:var(--mute);text-decoration:none;font:600 14px var(--fh);letter-spacing:.06em;text-transform:uppercase;padding:13px 12px 11px;border-bottom:2px solid transparent;min-height:46px}
+.secnav a:first-child{padding-left:0}
+.secnav a i{font:600 11px var(--fh);font-style:normal;color:var(--mute);border:1px solid var(--line);border-radius:4px;padding:0 4px;line-height:16px}
 .secnav a:hover{color:var(--ink)}
 .secnav a.on{color:var(--ink);border-bottom-color:var(--acc)}
-.secnav a.on i{background:var(--acc)}
+.secnav a.on i{color:var(--onAcc);background:var(--acc);border-color:var(--acc)}
 
-/* lead: picture + picker */
-.lead{padding-block:clamp(20px,3vw,34px) clamp(30px,4vw,52px);background:linear-gradient(180deg,var(--bg2),var(--bg) 70%)}
+/* lead: drawing + picker, on drafting-grid paper */
+.lead{padding-block:clamp(20px,3vw,34px) clamp(30px,4vw,52px);background-color:var(--bg2);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;border-bottom:1px solid var(--line)}
 .intro{display:grid;gap:10px;margin-bottom:22px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
-.chips span{font:600 12.5px Barlow,sans-serif;letter-spacing:.03em;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:3px 10px;background:var(--card)}
+.chips span{font:600 12px var(--fh);letter-spacing:.08em;color:var(--accInk);border:1px solid color-mix(in srgb,var(--acc) 35%,var(--line));border-radius:4px;padding:2px 8px;background:var(--card)}
 .intro p{color:var(--mute);max-width:70ch}
 .main{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px;align-items:stretch}
-.pic{background:radial-gradient(120% 100% at 28% 12%,#363d46 0%,#272c32 52%,#1d2126 100%);border-radius:18px;position:relative;min-height:460px;overflow:hidden;color:#e9edf1;display:flex;flex-direction:column;box-shadow:0 20px 44px -26px rgb(0 0 0/.6)}
+.pic{background:radial-gradient(120% 100% at 30% 10%,#16416f 0%,#0d2b4f 52%,#081c35 100%);border:1px solid #1d4270;border-radius:12px;position:relative;min-height:460px;overflow:hidden;color:#e4eefa;display:flex;flex-direction:column;box-shadow:0 22px 44px -28px rgb(8 28 53/.7)}
+.pic::after{content:"";position:absolute;inset:8px;border:1px solid rgb(234 242 252/.14);border-radius:6px;pointer-events:none}
 .pic .fig{position:relative;flex:1;min-height:360px}
 .pic .fig svg{position:absolute;inset:0;width:100%;height:100%}
-.pic .cap{display:flex;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;font-size:14px;color:#b9c2cb;padding:10px 18px 14px;border-top:1px solid rgb(255 255 255/.08)}
-.stencil{position:absolute;left:18px;top:14px;direction:ltr;font:700 15px/1.2 "Barlow Semi Condensed",sans-serif;letter-spacing:.05em;color:#f3f5f7;opacity:.9}
+.pic .cap{display:flex;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;font-size:14px;color:#a9c0dc;padding:10px 20px 16px;border-top:1px solid rgb(234 242 252/.12)}
+.stencil{position:absolute;left:20px;top:16px;font:600 13px/1.2 var(--fh);letter-spacing:.12em;color:#eaf2fc;border:1px solid rgb(234 242 252/.35);border-radius:3px;padding:3px 7px;background:rgb(8 28 53/.5)}
 .side{display:grid;gap:18px;align-content:start}
 .pick{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
 .pick label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
-.step{width:44px;height:44px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;font-size:20px;cursor:pointer}
+.step{width:44px;height:44px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;font-size:20px;cursor:pointer}
 .step:disabled{opacity:.4;cursor:default}
-:root[dir=rtl] .step{transform:scaleX(-1)}
-.fig-n{font-family:var(--fn);font-size:clamp(28px,3.4vw,42px);font-weight:700;line-height:1.05;white-space:nowrap;letter-spacing:-.01em}
+.fig-n{font-family:var(--fh);font-size:clamp(28px,3.4vw,42px);font-weight:700;line-height:1.05;white-space:nowrap}
 .fig-n span{font:500 15px var(--f);color:var(--mute)}
 .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.tile{background:var(--soft);border-radius:14px;padding:11px 14px 12px}
-.tile small{display:block;font-size:13.5px;line-height:1.3;color:var(--mute);margin-bottom:4px}
-.tile.hero{background:var(--sel);box-shadow:inset 0 0 0 1.5px var(--acc)}
+.tile{background:var(--soft);border-radius:10px;padding:11px 14px 12px;border:1px solid transparent}
+.tile small{display:block;font:600 12px var(--fh);letter-spacing:.07em;text-transform:uppercase;line-height:1.3;color:var(--mute);margin-bottom:6px}
+.tile.hero{background:var(--sel);border-color:var(--acc)}
 .tile.hero .fig-n{color:var(--accInk)}
 .tiles.sm .fig-n{font-size:clamp(24px,2.6vw,34px)}
-.big .tile{background:var(--card);border:1px solid var(--line);box-shadow:var(--sh)}
-.big .tile.hero{background:var(--sel);border-color:var(--acc);box-shadow:var(--sh)}
+.big .tile{background:var(--card);border-color:var(--line);box-shadow:var(--sh)}
+.big .tile.hero{background:var(--sel);border-color:var(--acc)}
 .schs{display:grid;gap:3px}
-.schs h3{font:600 14px var(--f);color:var(--mute);margin:0 0 4px}
-.sch{display:grid;grid-template-columns:3.4em minmax(0,1fr) 5.6em;align-items:center;gap:10px;width:100%;border:1px solid transparent;background:none;color:var(--ink);font:500 15px var(--f);padding:5px 8px;border-radius:9px;cursor:pointer;text-align:start;min-height:36px}
-.sch b{font-weight:700;font-family:Barlow,sans-serif}
-.sch i{display:block;height:10px;border-radius:3px;background:var(--steel2);font-style:normal;transition:width .25s}
-:root[data-theme=dark] .sch i{background:#6b7682}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .sch i{background:#6b7682}}
-.sch em{font-style:normal;text-align:end;white-space:nowrap;font-variant-numeric:tabular-nums}
+.schs h3{font:600 12px var(--fh);letter-spacing:.07em;text-transform:uppercase;color:var(--mute);margin:0 0 4px}
+.sch{display:grid;grid-template-columns:3.4em minmax(0,1fr) 5.6em;align-items:center;gap:10px;width:100%;border:1px solid transparent;background:none;color:var(--ink);font:500 15px var(--f);padding:5px 8px;border-radius:7px;cursor:pointer;text-align:left;min-height:36px}
+.sch b{font:700 15px var(--fh)}
+.sch i{display:block;height:8px;border-radius:1px;background:var(--bar);font-style:normal;transition:width .25s}
+.sch em{font-style:normal;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .sch[aria-pressed=true]{background:var(--sel);border-color:var(--acc)}
 .sch[aria-pressed=true] i{background:var(--acc)}
 .sch small{color:var(--mute);font-size:13px}
@@ -112,16 +104,17 @@ button:focus-visible,select:focus-visible,input:focus-visible,tr:focus-visible,a
 /* bands */
 .band{padding-block:clamp(30px,4vw,52px)}
 .band.alt{background:var(--bg2);border-block:1px solid var(--line)}
+.kick{display:block;font:600 12px var(--fh);letter-spacing:.12em;text-transform:uppercase;color:var(--accInk);margin-bottom:4px}
 .row{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
-.btn{font:600 15px var(--f);border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:9px 14px;min-height:44px;cursor:pointer}
-.btn.pri{background:var(--acc);border-color:var(--acc);color:#1a0d05}
-.btn.pri:hover{background:#ff7a2e;border-color:#ff7a2e}
-.inp{font:16px var(--f);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 12px;min-height:44px;width:14em}
+.btn{font:600 15px var(--f);border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:9px 14px;min-height:44px;cursor:pointer}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:var(--onAcc)}
+.btn.pri:hover{filter:brightness(1.1)}
+.inp{font:16px var(--f);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 12px;min-height:44px;width:14em}
 .note{font-size:14px;color:var(--mute);margin-top:10px;max-width:82ch}
 .sub{font:700 21px/1.25 var(--fh);margin:0}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(14px,2vw,20px);box-shadow:var(--sh)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:clamp(14px,2vw,20px);box-shadow:var(--sh)}
 .vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:0 28px;margin:16px 0 0}
-.vals div{display:flex;justify-content:space-between;gap:12px;padding:10px 2px;border-bottom:1px solid var(--line)}
+.vals div{display:flex;justify-content:space-between;gap:12px;padding:10px 2px;border-bottom:1px dashed var(--line)}
 .vals dt{color:var(--mute)}
 .vals dd{margin:0;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
 .vals dd span{font-weight:400;color:var(--mute);font-size:14px}
@@ -135,23 +128,22 @@ button:focus-visible,select:focus-visible,input:focus-visible,tr:focus-visible,a
 .wgrid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:24px;margin-top:18px;align-items:start}
 .pic.wpic{min-height:0}
 .pic.wpic .fig{flex:none;min-height:0;height:clamp(250px,27vw,320px)}
-.anim{display:flex;align-items:center;gap:14px;padding:12px 16px;border-top:1px solid rgb(255 255 255/.08);background:rgb(0 0 0/.18)}
-.play{flex:none;width:48px;height:48px;border-radius:50%;border:0;background:var(--acc);color:#1a0d05;display:grid;place-items:center;cursor:pointer}
-.play:hover{background:#ff7a2e}
+.anim{display:flex;align-items:center;gap:14px;padding:12px 18px;border-top:1px solid rgb(234 242 252/.12);background:rgb(4 14 28/.35)}
+.play{flex:none;width:48px;height:48px;border-radius:50%;border:0;background:var(--heat);color:#1d1200;display:grid;place-items:center;cursor:pointer}
+.play:hover{background:#ffc247}
 .play.on{animation:pulse 1.6s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgb(242 106 27/.55)}70%{box-shadow:0 0 0 12px rgb(242 106 27/0)}100%{box-shadow:0 0 0 0 rgb(242 106 27/0)}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgb(255 176 32/.55)}70%{box-shadow:0 0 0 12px rgb(255 176 32/0)}100%{box-shadow:0 0 0 0 rgb(255 176 32/0)}}
 .ring{width:58px;height:58px;flex:none}
 .ainfo{flex:1;display:grid;gap:2px}
-.ainfo b{font-weight:600;font-size:15px;color:#f3f5f7}
-.ainfo span{font-size:13px;color:#b9c2cb;font-variant-numeric:tabular-nums}
-.abar{height:4px;border-radius:2px;background:rgb(255 255 255/.12);overflow:hidden;margin-top:4px}
-.abar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#ff8a3d,#ffd08a);border-radius:2px}
-:root[dir=rtl] .abar i{background:linear-gradient(270deg,#ff8a3d,#ffd08a)}
+.ainfo b{font-weight:600;font-size:15px;color:#eaf2fc}
+.ainfo span{font-size:13px;color:#a9c0dc;font-variant-numeric:tabular-nums}
+.abar{height:4px;border-radius:2px;background:rgb(234 242 252/.14);overflow:hidden;margin-top:4px}
+.abar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#ff8a2a,#ffd27a);border-radius:2px}
 .lg{display:inline-flex;flex-wrap:wrap;gap:2px 12px;align-items:center}
-.lg i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--c);margin-inline-end:5px;vertical-align:-1px}
-.bd{fill:var(--c);stroke:#5e2405;stroke-width:.8;stroke-linejoin:round;transition:fill .9s ease-out,stroke .9s ease-out}
-.bd.off{fill:rgb(255 255 255/.035);stroke:rgb(243 245 247/.22);stroke-dasharray:2 3}
-.bd.hot{fill:#ffdba3;stroke:#fff1cf;transition:none}
+.lg i{display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--c);margin-right:5px;vertical-align:-1px}
+.bd{fill:var(--c);stroke:#5a2207;stroke-width:.8;stroke-linejoin:round;transition:fill .9s ease-out,stroke .9s ease-out}
+.bd.off{fill:rgb(234 242 252/.04);stroke:rgb(234 242 252/.3);stroke-dasharray:2 3}
+.bd.hot{fill:#fff0c2;stroke:#fff8e0;transition:none}
 .form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}
 .form .full{grid-column:1/-1}
 .chk{display:flex!important;align-items:center;gap:10px;min-height:44px;color:var(--ink)!important;font-size:15px!important;align-self:end}
@@ -161,49 +153,49 @@ button:focus-visible,select:focus-visible,input:focus-visible,tr:focus-visible,a
 .wlow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:22px;align-items:start}
 .brk{display:grid;gap:7px}
 .brk div{display:grid;grid-template-columns:12em minmax(0,1fr) 5.4em;gap:10px;align-items:center;font-size:14px}
-.brk i{display:block;height:12px;border-radius:3px;background:var(--steel2)}
-.brk div.arc i{background:var(--acc)}
-.brk em{font-style:normal;text-align:end;white-space:nowrap;font-variant-numeric:tabular-nums}
+.brk i{display:block;height:10px;border-radius:1px;background:var(--bar)}
+.brk div.arc i{background:var(--heat)}
+.brk em{font-style:normal;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .wmsg{margin:0;padding:0;list-style:none;display:grid;gap:6px}
-.wmsg li{font-size:14px;padding:8px 12px;border-inline-start:3px solid var(--acc);background:var(--soft);border-start-end-radius:8px;border-end-end-radius:8px}
-.h4{font:600 14px var(--f);color:var(--mute);margin:0 0 8px}
+.wmsg li{font-size:14px;padding:8px 12px;border-left:3px solid var(--heat);background:var(--soft);border-radius:0 6px 6px 0}
+.h4{font:600 12px var(--fh);letter-spacing:.07em;text-transform:uppercase;color:var(--mute);margin:0 0 10px}
 .addrow{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-top:22px}
 .jl{margin-top:16px}
 .jl table td,.jl table th{white-space:nowrap}
-.jl td:nth-child(2),.jl td:nth-child(3){text-align:start}
+.jl td:nth-child(2),.jl td:nth-child(3){text-align:left}
 .jl tfoot td{font-weight:700;border-top:2px solid var(--ink);border-bottom:0}
-.jl .x{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;width:36px;height:36px;cursor:pointer;font-size:18px;line-height:1}
-.jl .x:hover{border-color:var(--ink)}
-.jl .nIn{width:5em;min-height:36px;padding:4px 8px;text-align:end}
-.empty{font-size:14px;color:var(--mute);border:1px dashed var(--line);border-radius:12px;padding:14px 16px}
+.jl .x{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;width:36px;height:36px;cursor:pointer;font-size:18px;line-height:1}
+.jl .x:hover{border-color:var(--acc)}
+.jl .nIn{width:5em;min-height:36px;padding:4px 8px;text-align:right}
+.empty{font-size:14px;color:var(--mute);border:1px dashed var(--bar);border-radius:10px;padding:14px 16px}
 details.asm{margin-top:22px}
 details.asm summary{cursor:pointer;font-weight:600;min-height:32px;padding:4px 0}
-details.asm ul{font-size:14px;color:var(--mute);padding-inline-start:20px;max-width:92ch;margin-bottom:0}
+details.asm ul{font-size:14px;color:var(--mute);padding-left:20px;max-width:92ch;margin-bottom:0}
 details.asm li+li{margin-top:4px}
 .shop{display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));gap:12px 16px;margin:12px 0}
 
 /* table */
 .tools{margin:16px 0 10px}
 .tools .l{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)}
 table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px}
-caption{text-align:start;padding:10px 12px;color:var(--mute);font-size:14px}
-th,td{padding:7px 10px;text-align:end;white-space:nowrap;border-bottom:1px solid var(--line)}
-thead th{position:sticky;top:0;background:var(--soft);font-weight:600}
+caption{text-align:left;padding:10px 12px;color:var(--mute);font-size:14px}
+th,td{padding:7px 10px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}
+thead th{position:sticky;top:0;background:var(--soft);font:600 13px var(--fh);letter-spacing:.04em}
 tbody th{font-weight:600}
-thead th small{display:block;font-weight:400;color:var(--mute);font-size:12px}
-th:first-child,td:first-child{text-align:start}
+thead th small{display:block;font:400 11px var(--f);color:var(--mute)}
+th:first-child,td:first-child{text-align:left}
 #tbl tbody tr{cursor:pointer}
 tbody tr:hover{background:var(--soft)}
 tbody tr.on{background:var(--sel)}
 td.na{color:var(--mute)}
 td.hit{outline:2px solid var(--acc);outline-offset:-2px;font-weight:700}
 
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(8px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:600;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;z-index:50}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(8px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-weight:600;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;z-index:50}
 .toast.show{opacity:1;transform:translateX(-50%)}
-footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;background:var(--bg2)}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;background:var(--card)}
 footer .wrap{padding-block:26px;display:grid;gap:8px}
-footer .fb{display:flex;align-items:center;gap:8px;color:var(--ink);font:700 18px "Barlow Semi Condensed",sans-serif}
+footer .fb{display:flex;align-items:center;gap:8px;color:var(--ink);font:700 18px var(--fh)}
 
 @media(max-width:900px){.main,.wgrid,.pgrid,.wlow{grid-template-columns:minmax(0,1fr)}.pic{min-height:400px}.pic .fig{min-height:340px}}
 @media(max-width:600px){
@@ -215,25 +207,24 @@ footer .fb{display:flex;align-items:center;gap:8px;color:var(--ink);font:700 18p
   .inp{width:100%}.tools .l{width:100%}
   .anim{gap:10px;padding:10px 12px}.ring{width:48px;height:48px}
 }
-@media print{header,.secnav,.tools,.btn,.step,.seg,.toast,.anim,.lang{display:none!important}.band{padding-block:12px}.pic{break-inside:avoid}body{font-size:12px}}
+@media print{header,.secnav,.tools,.btn,.step,.seg,.toast,.anim{display:none!important}.band{padding-block:12px}.pic{break-inside:avoid}body{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.toast,.bd,.sch i{transition:none}.play.on{animation:none}}
 </style>
 </head>
 <body>
 <noscript><p style="padding:16px;font-weight:600">Bore &amp; Wall needs JavaScript to draw sections and work out values.</p></noscript>
 <header class="top"><div class="wrap bar">
-  <a class="brand" href="./"><svg width="34" height="34" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="#262b31"/><circle cx="15" cy="15" r="8.5" fill="#f26a1b"/><circle cx="15" cy="15" r="6" fill="#fff"/></svg><span><b>Bore &amp; Wall</b><small data-t="brandSub">Pipe schedules · weld planner</small></span></a>
+  <a class="brand" href="./"><svg width="34" height="34" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="#0b2440"/><circle cx="15" cy="15" r="8.5" fill="#ffb020"/><circle cx="15" cy="15" r="6" fill="#fff"/></svg><span><b>Bore &amp; Wall</b><small data-t="brandSub">Pipe schedules · weld planner</small></span></a>
   <div class="seg" role="group" aria-label="Units" data-ta="units"><button type="button" id="uMm" aria-pressed="true">mm</button><button type="button" id="uIn" aria-pressed="false" data-t="inch">inch</button></div>
   <label class="matl" for="mat" data-t="material">Material</label>
   <select class="sel" id="mat"></select>
-  <button type="button" class="lang" id="lang"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span id="langT" lang="ar">عربي</span></button>
 </div></header>
 <nav class="secnav" aria-label="Sections" data-ta="navAria"><div class="wrap">
-  <a href="#secSize" data-go="secSize" class="on"><i></i><span data-t="navSize">Size</span></a>
-  <a href="#secVals" data-go="secVals"><i></i><span data-t="navVals">Values</span></a>
-  <a href="#secPrs" data-go="secPrs"><i></i><span data-t="navPrs">Pressure</span></a>
-  <a href="#weld" data-go="weld"><i></i><span data-t="navWeld">Welding</span></a>
-  <a href="#secTbl" data-go="secTbl"><i></i><span data-t="navTbl">Table</span></a>
+  <a href="#secSize" data-go="secSize" class="on"><i aria-hidden="true">01</i><span data-t="navSize">Size</span></a>
+  <a href="#secVals" data-go="secVals"><i aria-hidden="true">02</i><span data-t="navVals">Values</span></a>
+  <a href="#secPrs" data-go="secPrs"><i aria-hidden="true">03</i><span data-t="navPrs">Pressure</span></a>
+  <a href="#weld" data-go="weld"><i aria-hidden="true">04</i><span data-t="navWeld">Welding</span></a>
+  <a href="#secTbl" data-go="secTbl"><i aria-hidden="true">05</i><span data-t="navTbl">Table</span></a>
 </div></nav>
 
 <main>
@@ -300,15 +291,15 @@ footer .fb{display:flex;align-items:center;gap:8px;color:var(--ink);font:700 18p
         <button type="button" class="play" id="aPlay" aria-label="Play"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path id="aIco" fill="currentColor" d="M8 5v14l11-7z"/></svg></button>
         <svg class="ring" viewBox="0 0 64 64" aria-hidden="true">
           <defs><radialGradient id="rgG"><stop offset="0" stop-color="#fff6d8"/><stop offset=".45" stop-color="#ffb347" stop-opacity=".85"/><stop offset="1" stop-color="#ff7a1a" stop-opacity="0"/></radialGradient></defs>
-          <circle cx="32" cy="32" r="26" fill="none" stroke="#4a535d" stroke-width="9"/>
-          <circle cx="32" cy="32" r="21.5" fill="#15181b"/>
-          <circle cx="32" cy="32" r="26" fill="none" stroke="#6b7682" stroke-width="1" stroke-dasharray="2 3"/>
-          <circle id="rTr" cx="32" cy="32" r="26" fill="none" stroke="#f26a1b" stroke-width="3.2" stroke-linecap="round" pathLength="100" stroke-dasharray="100 0" transform="rotate(-90 32 32)"/>
+          <circle cx="32" cy="32" r="26" fill="none" stroke="#2e5582" stroke-width="9"/>
+          <circle cx="32" cy="32" r="21.5" fill="#081a30"/>
+          <circle cx="32" cy="32" r="26" fill="none" stroke="#7fa3c9" stroke-width="1" stroke-dasharray="2 3"/>
+          <circle id="rTr" cx="32" cy="32" r="26" fill="none" stroke="#ffb020" stroke-width="3.2" stroke-linecap="round" pathLength="100" stroke-dasharray="100 0" transform="rotate(-90 32 32)"/>
           <g id="rSp" style="display:none"><circle r="8" fill="url(#rgG)"/><circle r="2.3" fill="#fff"/></g>
         </svg>
         <div class="ainfo" aria-live="polite"><b id="aPass"></b><span id="aTime"></span><div class="abar"><i id="aBar"></i></div></div>
       </div>
-      <div class="cap"><span id="wcap"></span><span class="lg"><span><i style="--c:#a8400a"></i><span data-t="lgRoot">Root</span></span><span><i style="--c:#c24e0d"></i><span data-t="lgHot">Hot pass</span></span><span><i style="--c:#f26a1b"></i><span data-t="lgFill">Fill</span></span><span><i style="--c:#ff8a3d"></i><span data-t="lgCap">Cap</span></span></span></div>
+      <div class="cap"><span id="wcap"></span><span class="lg"><span><i style="--c:#b4410f"></i><span data-t="lgRoot">Root</span></span><span><i style="--c:#d0561a"></i><span data-t="lgHot">Hot pass</span></span><span><i style="--c:#f08a24"></i><span data-t="lgFill">Fill</span></span><span><i style="--c:#ffb347"></i><span data-t="lgCap">Cap</span></span></span></div>
     </div>
     <div class="panel">
       <div class="form">
@@ -360,7 +351,7 @@ footer .fb{display:flex;align-items:center;gap:8px;color:var(--ink);font:700 18p
 </main>
 
 <footer><div class="wrap">
-  <div class="fb"><svg width="22" height="22" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="#262b31"/><circle cx="15" cy="15" r="8.5" fill="#f26a1b"/><circle cx="15" cy="15" r="6" fill="#fff"/></svg>Bore &amp; Wall</div>
+  <div class="fb"><svg width="22" height="22" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="#0b2440"/><circle cx="15" cy="15" r="8.5" fill="#ffb020"/><circle cx="15" cy="15" r="6" fill="#fff"/></svg>Bore &amp; Wall</div>
   <p data-t="foot1">Bore &amp; Wall is an independent reference.</p>
   <p data-t="foot2">Runs entirely in your browser.</p>
 </div></footer>
@@ -410,8 +401,7 @@ const P=[
 /* density kg/m³, B31.3 Table A-1 allowable stress at up to 38 °C (MPa) for a typical pipe spec; names are in the dictionary (mat0..mat4) */
 const MAT=[[7850,138,'A106 Gr B'],[7930,115,'A312 TP304L'],[7980,115,'A312 TP316L'],[7800,207,'A790 S31803'],[7860,138,'A335 P11 / P22']];
 
-/* ---------- words: English and Arabic ---------- */
-const LRI='⁦',PDI='⁩';
+/* ---------- words ---------- */
 const I={
 en:{
 title:'Bore & Wall pipe schedules',brandSub:'Pipe schedules · weld planner',units:'Units',inch:'inch',material:'Material',
@@ -485,94 +475,16 @@ segAria:'Table shows',sgT:'Wall',sgID:'Bore',sgW:'Weight',sgP:'Pressure',fltL:'F
 tblNote:'A dash means the schedule is not listed for that size. Weights are plain-end, empty, for the material picked above. Pressure uses the B31.3 settings under Pressure.',
 capP:'Allowable internal pressure in {u}, ASME B31.3 eq. (3a): S {s} MPa, E {e}, corrosion allowance {c} mm',capT:'{w} in {u}',capW:'Weight, empty, in {u}, {m}',noMatch:'No size matches “{f}”.',
 foot1:'Bore & Wall is an independent reference. Check every value against the current edition of ASME B36.10M / B36.19M and your project piping class before issuing drawings or material take-offs.',
-foot2:'Runs entirely in your browser: no tracking, no cookies, no accounts. Your last size, schedule, units, language and weld settings are remembered on this device only.',
+foot2:'Runs entirely in your browser: no tracking, no cookies, no accounts. Your last size, schedule, units and weld settings are remembered on this device only.',
 uMin:'min',uH:'h',
 tValues:'Values copied',tTable:'Table copied, paste into Excel',tWeld:'Weld estimate copied',tJL:'Joint list copied, paste into Excel',tSaved:'CSV saved',tDl:'CSV downloaded',tSaveNo:'Save declined: copied instead',tDlNo:'Download blocked: copied instead',tBlocked:'Copy was blocked by the browser',tShop:'Default numbers restored',tJLadd:'Joints added to the existing line',tJLnew:'Added to the joint list',tJLclr:'List cleared'
-},
-ar:{
-title:'Bore & Wall · مقاسات الأنابيب وجداول السماكة',brandSub:'جداول الأنابيب · مخطط اللحام',units:'الوحدات',inch:'إنش',material:'المادة',
-navAria:'الأقسام',navSize:'المقاس',navVals:'القيم',navPrs:'الضغط',navWeld:'اللحام',navTbl:'الجدول',
-h1:'مقاسات الأنابيب وجداول السماكة',
-intro:'اختر المقاس الاسمي والجدول. المقطع مرسوم بمقياس حقيقي وتتحدّث كل القيم فورًا. البيانات: ASME B36.10M (الفولاذ الكربوني والسبائكي) وB36.19M (الفولاذ المقاوم للصدأ، جداول S).',
-secCap:'مرسوم بمقياس حقيقي. الحلقات المتقطعة: القطر الداخلي لبقية الجداول.',ratio:'الجدار {x}% من القطر الخارجي',
-prev:'مقاس أصغر',next:'مقاس أكبر',nps:'المقاس الاسمي',bOD:'القطر الخارجي',bT:'سماكة الجدار',bID:'القطر الداخلي',
-schH:'الجدول (طول الشريط = سماكة الجدار)',svOD:'الخارجي',svID:'الداخلي',svWall:'الجدار',
-secT:'NPS {n} جدول {s}: القطر الخارجي {d}، الجدار {w}، القطر الداخلي {b}',
-valH:'كل القيم · NPS {n} Sch {s}',valSub:'{m}، الكثافة '+LRI+'{d} kg/m³'+PDI+'.',sameWall:' للجدول Sch {s} نفس سماكة {l}.',copyOne:'نسخ هذه القيم',
-v0:'القطر الخارجي',v1:'سماكة الجدار',v2:'القطر الداخلي',v3:'الوزن فارغًا',v4:'الوزن مملوءًا بالماء',v5:'مساحة مقطع الجريان',v6:'الحجم الداخلي',v7:'المساحة السطحية الخارجية',v8:'المساحة السطحية الداخلية',v9:'مساحة مقطع المعدن',v10:'الجدار ناقص سماحية التصنيع 12.5%',v11:'النسبة D/t',v12:'عزم القصور الذاتي',v13:'معامل المقطع',v14:'نصف قطر الدوران',v15m:'وزن ماسورة طولها 6 م',v15i:'وزن ماسورة طولها 20 قدمًا',
-n40:'جدارا 40S و80S للفولاذ المقاوم للصدأ يساويان STD وXS حتى NPS 12. ',
-n12:'عند NPS 12 يكون Sch 40 (0.406″) وSch 80 (0.688″) أثقل من 40S/STD (0.375″) و80S/XS (0.500″): لا تخلط بينها في خطوط الفولاذ المقاوم للصدأ. ',
-nW:'الوزن محسوب بمعادلة B36.10M للأطراف الملساء مضروبًا بنسبة كثافة المادة.',src:'المصدر: ASME B36.10M / B36.19M',
-mat0:'فولاذ كربوني',mat1:'فولاذ مقاوم للصدأ 304 / 304L',mat2:'فولاذ مقاوم للصدأ 316 / 316L',mat3:'دوبلكس 2205',mat4:'كروم-موليبدنوم P11 / P22',
-pH:'الضغط المسموح، ASME B31.3 · NPS {n} Sch {s}',
-pIntro:'تصميم الضغط الداخلي، المعادلة (3a): '+LRI+'P = 2SEW·t / (D − 2Yt)'+PDI+'، حيث t هي السماكة الاسمية ناقص سماحية التصنيع 12.5% وناقص سماحية التآكل. '+LRI+'W = 1، Y = 0.4'+PDI+'. أدخل S عند درجة حرارة التصميم.',
-pSmm:'الإجهاد المسموح S، MPa',pSin:'الإجهاد المسموح S، ksi',pE:'معامل كفاءة الوصلة E',e1:'1.00 بدون لحام',e85:'0.85 لحام بالمقاومة ERW',e8:'0.80 لحام انصهار EFW من جهة واحدة',pCmm:'سماحية التآكل، mm',pCin:'سماحية التآكل، in',
-pP:'الضغط المسموح',pHt:'الاختبار الهيدروستاتيكي، 1.5 × P',pT:'الجدار المعتمد t',
-pNo:'لا يتبقّى جدار بعد سماحية التصنيع وسماحية التآكل: اختر جدولًا أثقل أو سماحية أصغر.',
-pSdef:'القيمة '+LRI+'S = {s} MPa ({k} ksi)'+PDI+' هي قيمة الجدول A-1 في B31.3 للمادة {m} حتى 38 °C. تنخفض في درجات الحرارة الأعلى، فأدخل القيمة عند درجة حرارة التصميم.',
-pScust:'تُستخدم قيمة S مخصّصة.',pD6:'t ≥ D/6: المعادلة (3a) خارج نطاقها؛ وتتطلب الفقرة 304.1.2(b) من B31.3 تصميمًا خاصًا.',
-pHyd:'قيمة الاختبار الهيدروستاتيكي لا تراعي نسبة الحرارة في الفقرة 345.4.2؛ وتحقّق أيضًا من تصنيف الفلنجات والصمامات.',pReset:'استخدم قيمة المادة',
-wH:'لحام NPS {n} من Sch {a} إلى Sch {b}',
-wIntro:'لحام تناكبي لأنبوبين بهذا المقاس وبسماكتين مختلفتين. تحضير الوصلة حسب ASME B16.25 / B31.3، ويُقدَّر زمن كل وصلة من حجم المجرى وعدد الطبقات والتحضير. اضغط تشغيل لترى الوصلة تمتلئ طبقةً طبقة. هذا تقدير: عدّل الافتراضات لتناسب ورشتك.',
-copyW:'نسخ تقدير اللحام',wcap:'عمق اللحام {d} · عدد الطبقات {n} · القطر الخارجي مستوٍ',
-wT:'مقطع الوصلة: Sch {a} {wa} إلى Sch {b} {wb}',wTt:'، مع تدرّج داخلي 1:4 للطرف الأسمك',
-wA:'جدول الأنبوب A',wB:'جدول الأنبوب B',wP:'طريقة اللحام',wTap:'فرق السماكة',tAuto:'تدرّج إذا زاد الفرق عن 1.6 مم',tAlw:'تدرّج دائمًا',tNev:'بدون تدرّج',
-wPre:'تسخين مسبق للوصلة',wN:'عدد الوصلات',wWH:'اللحّامون · ساعات الوردية',wW:'عدد اللحّامين',wHs:'ساعات الوردية',
-wTot:'الزمن لكل وصلة',wDia:'لكل إنش-قطر',wAllL:'ساعات اللحام · عدد الوصلات {n}',
-wCmp:'أي نحو {s} وردية من {h} س لعدد {w} من اللحّامين. للمقارنة: Sch {a} مع Sch {a} يستغرق {ta}، وSch {b} مع Sch {b} يستغرق {tb}. معدن اللحام {km} لكل وصلة، ومواد اللحام المطلوب شراؤها نحو {f}.',
-proc0:'جذر GTAW + حشو وتغطية SMAW',proc1:'GTAW (تيغ) لكل الطبقات',proc2:'SMAW (قطب كهربائي) لكل الطبقات',proc3:'جذر GTAW + حشو وتغطية FCAW',
-stBevel:'شطف طرفي الأنبوبين',stTaper:'تدرّج داخلي للأنبوب الأسمك',stFit:'المحاذاة واللحام النقطي',stPre:'التسخين المسبق',stRootHot:'الجذر + الطبقة الساخنة ({p})',stRoot:'الجذر ({p})',
-stFill:'الحشو والتغطية ({p})، عدد الطبقات {n}',stFinal:'التنظيف والفحص البصري',
-brkH:'زمن الوصلة خطوة بخطوة',msgH:'ما يجب الانتباه له',
-lgRoot:'الجذر',lgHot:'الطبقة الساخنة',lgFill:'الحشو',lgCap:'التغطية',
-pRoot:'طبقة الجذر',pHot:'الطبقة الساخنة',pFill:'طبقة الحشو {i} من {n}',pCap:'طبقة التغطية {i} من {n}',
-aTime:'الطبقة {i} من {n} · زمن القوس {a} من {b} د',aDone:'اكتمل اللحام · عدد الطبقات {n}',aDoneT:'زمن القوس {b} د ÷ معامل تشغيل {of}% = {w} لحام',
-aPlay:'تشغيل رسم اللحام المتحرك',aPause:'إيقاف رسم اللحام مؤقتًا',aReplay:'إعادة تشغيل رسم اللحام',
-svTaper:'تدرّج 1:4 · {l}',svMis:'عدم تطابق داخلي {d}',
-mSame:'نفس السماكة ({w}): لحام تناكبي عادي بدون قطعة انتقالية.',
-mThin:'قوة الوصلة لا تتجاوز قوة الجدار الأرق ({w}): اللحام والخط يأخذان تصنيف ضغط الأنبوب الأرق.',
-mTaper:'فرق السماكة {d}. اخرط طرف Sch {s} بتدرّج داخلي 1:4 بطول {l} حتى {m} عند اللحام (تسمح ASME B16.25 وB31.3 الشكل 328.4.3 حتى 30°). ثم يُملأ اللحام حتى {t}.',
-mSmall:'فرق السماكة {d} ضمن حدّ عدم التطابق الداخلي 1.6 مم (1/16″) المقبول في معظم مواصفات المشاريع، فلا حاجة للتدرّج. يُملأ اللحام حتى سماكة الجدار الأسمك.',
-mOver:'عدم التطابق الداخلي {d} يتجاوز الحدّ المعتاد 1.6 مم (1/16″). بدون تدرّج سترفض معظم المواصفات هذه المحاذاة؛ وتتوقع B16.25 وB31.3 تشذيب الطرف الأسمك.',
-mBig:'هذا التدرّج يزيل معدنًا كثيرًا ({d} على طول {l}). قطعة انتقالية مشغولة تُلحم بكل أنبوب على سماكته غالبًا أرخص وأسرع من خراطة الأنبوب.',
-mRate:'ضغط تصنيف هذه الوصلة: {pu}، يحدّده جدار Sch {s} (المعادلة 3a في B31.3 بقيم S وE وسماحية التآكل في قسم الضغط).',
-m22:'عمق اللحام أكثر من 22 مم: يُستخدم الشطف المركّب حسب B16.25 (37.5° حتى 19 مم ثم 10°) مما يقلّل معدن اللحام.',
-m19:'سماكة اللحام أكثر من 19 مم: للفولاذ الكربوني (P-No. 1) تتطلب ASME B31.3 عادةً معالجة حرارية بعد اللحام (PWHT) غير مشمولة في هذا التقدير. راجع مواصفة إجراء اللحام WPS.',
-m25:'عند هذه السماكة تشترط معظم مواصفات WPS التسخين المسبق. فعّل «تسخين مسبق للوصلة» لإضافة زمنه.',
-wAdd:'+ أضف إلى قائمة الوصلات',wAddN:'اجمع كل وصلات المشروع ثم انسخ القائمة إلى Excel.',
-jlH:'قائمة الوصلات',jlCopy:'نسخ إلى Excel',jlCsv:'تنزيل CSV',jlClear:'مسح القائمة',jlArm:'اضغط مرة أخرى للمسح',
-jlCap:'لكل سطر طريقة لحامه؛ والتحضير والسرعات من أرقام الورشة الحالية.',
-thSize:'المقاس',thSch:'الجداول',thProc:'الطريقة',thN:'الوصلات',thPer:'لكل وصلة',thDia:'إنش-قطر',thHrs:'ساعات اللحام',thDel:'حذف',
-jlTaper:' · تدرّج',jlTot:'المجموع',jlEmpty:'قائمة الوصلات فارغة. جهّز وصلة أعلاه ثم اضغط «أضف إلى قائمة الوصلات».',
-jlNote:'{h} ساعة لحام، أي نحو {s} وردية من {hs} س مع {w} من اللحّامين. المتوسط {a} س لكل إنش-قطر.',
-jlNIn:'عدد الوصلات',jlDel:'حذف هذا السطر',jlCsvH:'NPS|DN|Sch A|Sch B|طريقة اللحام|التدرّج|الوصلات|دقائق لكل وصلة|إنش-قطر|ساعات اللحام',
-cwHead:'تقدير اللحام: NPS {n} (DN {dn}) من Sch {a} إلى Sch {b}، {p}',cwTot:'الإجمالي لكل وصلة: {t} ({d} س لكل إنش-قطر)',cwAll:'عدد الوصلات {n}: {h} ساعة لحام',cwEnd:'تقدير فقط: لا يشمل الفحص غير الإتلافي ولا المعالجة الحرارية ولا وقت الانتظار.',
-asm:'الافتراضات وطريقة الحساب',asmP:'هذه الأرقام هي أساس التقدير. عدّلها لتطابق سجلات ورشتك؛ وتُحفظ على هذا الجهاز.',
-wOF:'معامل التشغيل، %',shopReset:'استعادة الأرقام الافتراضية',
-shvGr:'سرعة جذر GTAW، مم/د',shvG:'سرعة GTAW، مم/د',shvS:'سرعة SMAW، مم/د',shvF:'سرعة FCAW، مم/د',shbv0:'الشطف، دقيقة لكل طرف',shbv1:'الشطف، + دقيقة لكل إنش',shtp0:'التدرّج الداخلي، دقيقة',shtp1:'التدرّج، + دقيقة لكل إنش',shfu0:'المحاذاة واللحام النقطي، دقيقة',shfu1:'المحاذاة، + دقيقة لكل إنش',shph0:'التسخين المسبق، دقيقة',shph1:'التسخين، + دقيقة لكل إنش',shfn0:'التنظيف النهائي، دقيقة',shfn1:'التنظيف، + دقيقة لكل إنش',
-a1:'المجرى: شطف V مفرد حسب ASME B16.25، بزاوية 37.5° ووجه جذر 1.6 مم وفتحة جذر 2.4 مم. فوق سماكة 22 مم يصبح شطفًا مركّبًا: 37.5° حتى 19 مم ثم 10°. ويرتفع التاج 1.5 مم فوق السطح.',
-a2:'السماكات المختلفة: القطر الخارجي واحد (نفس NPS) فيكون الفرق من الداخل. إذا زاد الفرق عن 1.6 مم (حدّ شائع في المشاريع) يُخرط الأنبوب الأسمك بتدرّج داخلي 1:4 (14°)، ضمن الحد الأقصى 30° في B16.25 / B31.3 الشكل 328.4.3، ويُحسب اللحام حينها على الجدار الأرق. وبدون تدرّج يُحسب على الجدار الأسمك.',
-a3:'الطبقات: طبقة جذر وطبقة ساخنة، ثم طبقات حشو تُرصّ صفوفًا عبر المجرى حسب مساحة الخرزة، ثم طبقات تغطية حسب عرض التاج. مساحة الخرزة لكل طبقة: GTAW ‏10 مم²، SMAW ‏22 مم²، FCAW ‏35 مم². سرعات التنقّل محدّدة أعلاه؛ وجذر SMAW بسرعة 70% من سرعة حشو SMAW.',
-a4:'زمن اللحام = زمن القوس ÷ معامل التشغيل (التنظيف بين الطبقات والتجليخ وتغيير الأقطاب أو الأسلاك). معامل اللحام اليدوي للأنابيب عادةً 25–45%.',
-a5:'أزمنة التحضير لكل وصلة بالدقائق: جزء ثابت وجزء لكل إنش من NPS (كلاهما أعلاه). ويُضرب زمن التدرّج الداخلي في (فرق السماكة ÷ 4 مم) إذا زاد الفرق عن 4 مم.',
-a6:'غير مشمول: القطع بالطول، والفحص غير الإتلافي، والمعالجة الحرارية بعد اللحام، والاختبار الهيدروستاتيكي، والسقالات، ووقت الانتظار، والتنقّل بين الوصلات.',
-tblH:'الجدول الكامل للمقاسات والجداول',tblIntro:'كل المقاسات والجداول في شبكة واحدة. اختر صفًا لتحميل ذلك المقاس؛ والجدول المختار محاط بإطار.',
-segAria:'يعرض الجدول',sgT:'الجدار',sgID:'القطر الداخلي',sgW:'الوزن',sgP:'الضغط',fltL:'تصفية المقاسات',fltP:'تصفية، مثل 6 أو DN 150',copyAll:'نسخ الجدول',
-tblNote:'الشرطة تعني أن الجدول غير مدرج لهذا المقاس. الأوزان لأطراف ملساء وفارغة وللمادة المختارة أعلاه. الضغط يستخدم إعدادات B31.3 في قسم الضغط.',
-capP:'الضغط الداخلي المسموح بوحدة {u}، المعادلة (3a) في ASME B31.3: '+LRI+'S {s} MPa'+PDI+'، '+LRI+'E {e}'+PDI+'، سماحية التآكل '+LRI+'{c} mm'+PDI,capT:'{w} بوحدة {u}',capW:'الوزن فارغًا بوحدة {u}، {m}',noMatch:'لا يوجد مقاس يطابق «{f}».',
-foot1:'Bore & Wall مرجع مستقل. تحقّق من كل قيمة مقابل أحدث إصدار من ASME B36.10M / B36.19M ومواصفة الأنابيب في مشروعك قبل إصدار المخططات أو حصر المواد.',
-foot2:'يعمل بالكامل في متصفحك: بلا تتبّع ولا ملفات تعريف ارتباط ولا حسابات. يُحفظ آخر مقاس وجدول ووحدات ولغة وإعدادات لحام على هذا الجهاز فقط.',
-uMin:'د',uH:'س',
-tValues:'تم نسخ القيم',tTable:'تم نسخ الجدول، الصقه في Excel',tWeld:'تم نسخ تقدير اللحام',tJL:'تم نسخ قائمة الوصلات، الصقها في Excel',tSaved:'تم حفظ ملف CSV',tDl:'تم تنزيل ملف CSV',tSaveNo:'رُفض الحفظ: نُسخ بدلًا من ذلك',tDlNo:'التنزيل محظور: نُسخ بدلًا من ذلك',tBlocked:'منع المتصفح النسخ',tShop:'تمت استعادة الأرقام الافتراضية',tJLadd:'أُضيفت الوصلات إلى السطر الموجود',tJLnew:'أُضيفت إلى قائمة الوصلات',tJLclr:'تم مسح القائمة'
+
 }};
 
 /* ---------- state ---------- */
 const $=id=>document.getElementById(id);
 const store={get(k,d){try{const v=localStorage.getItem('bw_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('bw_'+k,JSON.stringify(v))}catch(e){}}};
-let LG=new URLSearchParams(location.search).get('lang')||store.get('lang',null)||((navigator.language||'').toLowerCase().startsWith('ar')?'ar':'en');
-if(!I[LG])LG='en';
-let RTL=LG==='ar';
-const t=(k,v={})=>{let x=I[LG][k];if(x==null)x=I.en[k];if(x==null)return k;return typeof x==='function'?x(v):x.replace(/\{(\w+)\}/g,(m,n)=>v[n]!=null?v[n]:m)};
+const t=(k,v={})=>{const x=I.en[k];if(x==null)return k;return typeof x==='function'?x(v):x.replace(/\{(\w+)\}/g,(m,n)=>v[n]!=null?v[n]:m)};
 const S={i:8,s:'STD',u:'mm',m:0,v:'t',f:'',wb:'XS',wp:0,wtap:'auto',pre:false,wn:1,ww:1,whs:8,of:35,ps:null,pe:1,pc:0,shop:null};
 Object.assign(S,store.get('s',{}));S.v='t';S.f='';
 const fromHash=()=>{const m=location.hash.match(/^#([\d_-]+)in-sch([0-9a-z]+)$/i);if(!m)return;const n=m[1].replace('_','/');const i=P.findIndex(p=>p[0]===n);if(i<0)return;S.i=i;const s=m[2].toUpperCase();if(P[i][4][s])S.s=s};
@@ -591,10 +503,7 @@ const fmtL=v=>S.u==='mm'?fx(v,v>=100?1:2):fx(v,3);
 const fmtOD=v=>S.u==='mm'?fx(v,1):fx(v,3);
 const fmtT=v=>S.u==='mm'?fx(v,2):fx(v,3);
 const sig=v=>v>=1000?fx(v,0):v>=100?fx(v,1):v>=1?fx(v,2):fx(v,3);
-/* number + unit; Latin units are kept left-to-right inside Arabic text */
-const LAT=u=>!/[\u0600-\u06FF]/.test(u);
-const nu=(n,u)=>{const x=`${n}<span> ${u}</span>`;return RTL&&LAT(u)?`<bdi dir="ltr">${x}</bdi>`:x};
-const iso=s=>RTL?LRI+s+PDI:s;
+const nu=(n,u)=>`${n}<span> ${u}</span>`;
 /* derived values; mm: kg/m etc.  inch: lb/ft etc. */
 function derive(p,s){const g=geo(p,s);if(!g)return null;const{D,T,d}=g,rho=MAT[S.m][0],PI=Math.PI;
   if(S.u==='mm'){const w=PI*rho*1e-6*(D-T)*T,a=PI/4*d*d,I=PI/64*(D**4-d**4);
@@ -605,18 +514,16 @@ const U=()=>S.u==='mm'?{L:'mm',w:'kg/m',a:'cm²',vol:'L/m',surf:'m²/m',I:'cm⁴
 const nm=p=>p[0].replace('/','⁄')+'″';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const RM=matchMedia('(prefers-reduced-motion: reduce)');
-/* svg label; in Arabic the text runs right to left, so start/end anchors swap */
-const svgText=(x,y,s,a,c,extra='')=>{if(RTL&&a!=='middle')a=a==='end'?'start':'end';return `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${a}"${RTL?' direction="rtl"':''} font-size="14" font-weight="600" fill="${c}" ${extra}>${esc(s)}</text>`};
+const svgText=(x,y,s,a,c,extra='')=>`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${a}" font-size="14" font-weight="600" fill="${c}" ${extra}>${esc(s)}</text>`;
 
-/* ---------- language ---------- */
-function applyLang(){
-  RTL=LG==='ar';const h=document.documentElement;h.lang=LG;h.dir=RTL?'rtl':'ltr';document.title=t('title');
+/* ---------- fill static text from the dictionary ---------- */
+function fillText(){
+  document.title=t('title');
   document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=t(e.dataset.t)});
   document.querySelectorAll('[data-tp]').forEach(e=>{e.placeholder=t(e.dataset.tp)});
   document.querySelectorAll('[data-ta]').forEach(e=>{e.setAttribute('aria-label',t(e.dataset.ta))});
   $('mat').innerHTML=MAT.map((m,i)=>`<option value="${i}">${esc(t('mat'+i))}</option>`).join('');
   $('wP').innerHTML=PROC.map((x,i)=>`<option value="${i}">${esc(t('proc'+i))}</option>`).join('');
-  const lt=$('langT');lt.textContent=RTL?'English':'عربي';lt.lang=RTL?'en':'ar';$('lang').setAttribute('aria-label',RTL?'Switch to English':'التبديل إلى العربية');
 }
 
 /* ---------- controls ---------- */
@@ -624,26 +531,26 @@ $('nps').innerHTML=P.map((p,i)=>`<option value="${i}">${nm(p)} · DN ${p[1]}</op
 
 function drawSection(){
   const svg=$('sec'),W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
-  const p=P[S.i],g=geo(p,S.s),cx=W/2,R=Math.min(W*.4,(H-110)/2),cy=Math.max(R+40,H/2-22),k=2*R/g.D,r=g.d/2*k;
+  const p=P[S.i],g=geo(p,S.s),tm=W<520?74:40,cx=W/2,R=Math.min(W*.4,(H-tm-70)/2),cy=Math.max(R+tm,H/2-22),k=2*R/g.D,r=g.d/2*k;
   const ghosts=SCH.filter(s=>p[4][s]&&s!==S.s).map(s=>geo(p,s).d/2*k).filter((v,i,a)=>a.indexOf(v)===i&&Math.abs(v-r)>.6);
-  const L=U().L,lab=(x,y,s,a='middle',ex='')=>svgText(x,y,s,a,'#f3f5f7',ex);
+  const L=U().L,lab=(x,y,s,a='middle',ex='')=>svgText(x,y,s,a,'#eaf2fc',ex);
   const ang=-Math.PI/4,lx=cx+Math.cos(ang)*(R+r)/2,ly=cy+Math.sin(ang)*(R+r)/2,tx=Math.min(W-16,cx+R+14);
-  svg.innerHTML=`<title id="secT">${esc(t('secT',{n:p[0],s:S.s,d:iso(fmtOD(g.D)+' '+L),w:iso(fmtT(g.T)+' '+L),b:iso(fmtL(g.d)+' '+L)}))}</title>
-  <defs><pattern id="hat" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#c9d0d7"/><line x1="0" y1="0" x2="0" y2="7" stroke="#9aa5b0" stroke-width="2"/></pattern>
-  <radialGradient id="bore" cx=".42" cy=".38" r=".7"><stop offset="0" stop-color="#1b1f24"/><stop offset="1" stop-color="#0c0e10"/></radialGradient></defs>
-  <g stroke="#ffffff" stroke-opacity=".05" stroke-width="1">${Array.from({length:Math.ceil(W/24)},(_,i)=>`<line x1="${i*24}" y1="0" x2="${i*24}" y2="${H}"/>`).join('')}${Array.from({length:Math.ceil(H/24)},(_,i)=>`<line x1="0" y1="${i*24}" x2="${W}" y2="${i*24}"/>`).join('')}</g>
+  svg.innerHTML=`<title id="secT">${esc(t('secT',{n:p[0],s:S.s,d:(fmtOD(g.D)+' '+L),w:(fmtT(g.T)+' '+L),b:(fmtL(g.d)+' '+L)}))}</title>
+  <defs><pattern id="hat" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#d6e3f2"/><line x1="0" y1="0" x2="0" y2="7" stroke="#9db4cf" stroke-width="2"/></pattern>
+  <radialGradient id="bore" cx=".42" cy=".38" r=".7"><stop offset="0" stop-color="#0e2747"/><stop offset="1" stop-color="#061325"/></radialGradient></defs>
+  <g stroke="#eaf2fc" stroke-opacity=".07" stroke-width="1">${Array.from({length:Math.ceil(W/24)},(_,i)=>`<line x1="${i*24}" y1="0" x2="${i*24}" y2="${H}"/>`).join('')}${Array.from({length:Math.ceil(H/24)},(_,i)=>`<line x1="0" y1="${i*24}" x2="${W}" y2="${i*24}"/>`).join('')}</g>
   <ellipse cx="${cx}" cy="${cy+R+16}" rx="${R*.9}" ry="7" fill="#000" opacity=".25"/>
   <circle cx="${cx}" cy="${cy}" r="${R}" fill="url(#hat)"/>
-  <circle cx="${cx}" cy="${cy}" r="${R-.5}" fill="none" stroke="#f3f5f7" stroke-width="1.5"/>
-  <circle cx="${cx}" cy="${cy}" r="${Math.max(r,1)}" fill="url(#bore)" stroke="#f26a1b" stroke-width="2"/>
-  ${ghosts.map(gr=>`<circle cx="${cx}" cy="${cy}" r="${gr}" fill="none" stroke="#8b97a3" stroke-width="1" stroke-dasharray="3 4"/>`).join('')}
-  <g stroke="#6f7a85" stroke-dasharray="10 4 2 4"><line x1="${cx-R-14}" y1="${cy}" x2="${cx+R+14}" y2="${cy}"/><line x1="${cx}" y1="${cy-R-14}" x2="${cx}" y2="${cy+R+14}"/></g>
-  <g stroke="#f3f5f7" stroke-width="1.2" fill="#f3f5f7"><line x1="${cx-R}" y1="${cy+R+34}" x2="${cx+R}" y2="${cy+R+34}"/><line x1="${cx-R}" y1="${cy+R+4}" x2="${cx-R}" y2="${cy+R+40}"/><line x1="${cx+R}" y1="${cy+R+4}" x2="${cx+R}" y2="${cy+R+40}"/>
+  <circle cx="${cx}" cy="${cy}" r="${R-.5}" fill="none" stroke="#eaf2fc" stroke-width="1.5"/>
+  <circle cx="${cx}" cy="${cy}" r="${Math.max(r,1)}" fill="url(#bore)" stroke="#ffb020" stroke-width="2"/>
+  ${ghosts.map(gr=>`<circle cx="${cx}" cy="${cy}" r="${gr}" fill="none" stroke="#7fa3c9" stroke-width="1" stroke-dasharray="3 4"/>`).join('')}
+  <g stroke="#5f84ad" stroke-dasharray="10 4 2 4"><line x1="${cx-R-14}" y1="${cy}" x2="${cx+R+14}" y2="${cy}"/><line x1="${cx}" y1="${cy-R-14}" x2="${cx}" y2="${cy+R+14}"/></g>
+  <g stroke="#eaf2fc" stroke-width="1.2" fill="#eaf2fc"><line x1="${cx-R}" y1="${cy+R+34}" x2="${cx+R}" y2="${cy+R+34}"/><line x1="${cx-R}" y1="${cy+R+4}" x2="${cx-R}" y2="${cy+R+40}"/><line x1="${cx+R}" y1="${cy+R+4}" x2="${cx+R}" y2="${cy+R+40}"/>
   <path d="M${cx-R} ${cy+R+34}l9 -4v8z M${cx+R} ${cy+R+34}l-9 -4v8z" stroke="none"/></g>
-  <rect id="odR" x="${cx-58}" y="${cy+R+24}" width="116" height="20" rx="4" fill="#262b31"/>${lab(cx,cy+R+39,t('svOD')+' '+iso(fmtOD(g.D)+' '+L),'middle','id="odT"')}
-  ${r>34?`<g stroke="#f26a1b" stroke-width="1.4" fill="#f26a1b"><line x1="${cx-r+2}" y1="${cy-18}" x2="${cx+r-2}" y2="${cy-18}"/><path d="M${cx-r+2} ${cy-18}l8 -3.5v7z M${cx+r-2} ${cy-18}l-8 -3.5v7z" stroke="none"/></g>${lab(cx,cy-26,t('svID')+' '+iso(fmtL(g.d)))}`:''}
-  <line x1="${lx}" y1="${ly}" x2="${tx-4}" y2="${cy-R-12}" stroke="#f26a1b" stroke-width="1.4"/><circle cx="${lx}" cy="${ly}" r="3" fill="#f26a1b"/>
-  ${lab(tx,cy-R-18,t('svWall')+' '+iso(fmtT(g.T)+' '+L),'end')}`;
+  <rect id="odR" x="${cx-58}" y="${cy+R+24}" width="116" height="20" rx="4" fill="#0b2440"/>${lab(cx,cy+R+39,t('svOD')+' '+(fmtOD(g.D)+' '+L),'middle','id="odT"')}
+  ${r>34?`<g stroke="#ffb020" stroke-width="1.4" fill="#ffb020"><line x1="${cx-r+2}" y1="${cy-18}" x2="${cx+r-2}" y2="${cy-18}"/><path d="M${cx-r+2} ${cy-18}l8 -3.5v7z M${cx+r-2} ${cy-18}l-8 -3.5v7z" stroke="none"/></g>${lab(cx,cy-26,t('svID')+' '+(fmtL(g.d)))}`:''}
+  <line x1="${lx}" y1="${ly}" x2="${tx-4}" y2="${cy-R-12}" stroke="#ffb020" stroke-width="1.4"/><circle cx="${lx}" cy="${ly}" r="3" fill="#ffb020"/>
+  ${lab(tx,cy-R-18,t('svWall')+' '+(fmtT(g.T)+' '+L),'end')}`;
   try{const b=$('odT').getBBox();if(b.width){const rr=$('odR');rr.setAttribute('x',(b.x-9).toFixed(1));rr.setAttribute('width',(b.width+18).toFixed(1))}}catch(e){}
   $('ratio').textContent=t('ratio',{x:fx(g.T/g.D*100,1)});
 }
@@ -662,7 +569,7 @@ function render(){
   $('bOD').innerHTML=nu(fmtOD(g.D),L);$('bT').innerHTML=nu(fmtT(g.T),L);$('bID').innerHTML=nu(fmtL(g.d),L);
   const list=SCH.filter(s=>p[4][s]),maxT=Math.max(...list.map(s=>p[4][s]));
   const same=s=>list.filter(o=>o!==s&&p[4][o]===p[4][s]);
-  $('schs').innerHTML=list.map(s=>`<button type="button" class="sch" data-s="${s}" aria-pressed="${s===S.s}"><b>${s}</b><i style="width:${(p[4][s]/maxT*100).toFixed(1)}%"></i><em><bdi dir="ltr">${fmtT(geo(p,s).T)} <small>${L}</small></bdi></em></button>`).join('');
+  $('schs').innerHTML=list.map(s=>`<button type="button" class="sch" data-s="${s}" aria-pressed="${s===S.s}"><b>${s}</b><i style="width:${(p[4][s]/maxT*100).toFixed(1)}%"></i><em>${fmtT(geo(p,s).T)} <small>${L}</small></em></button>`).join('');
   const eq=same(S.s);
   $('valH').textContent=t('valH',{n:p[0],s:S.s});
   $('valSub').textContent=t('valSub',{m:t('mat'+S.m),d:MAT[S.m][0]})+(eq.length?t('sameWall',{s:S.s,l:eq.join(', ')}):'');
@@ -754,9 +661,9 @@ let WR=null;
 const fmtMin=m=>{m=Math.max(1,Math.round(m));return m<60?nu(m,t('uMin')):`${nu(Math.floor(m/60),t('uH'))} ${nu(String(m%60).padStart(2,'0'),t('uMin'))}`};
 const txtMin=m=>fmtMin(m).replace(/<\/?span>/g,'');
 const stepL=x=>t(x[0],x[3]||{});
-const lenU=v=>iso(S.u==='mm'?fx(v,v>=100?0:v>=10?1:2)+' mm':fx(v/25.4,3)+' in');
-const wallU=v=>iso(fmtT(S.u==='mm'?v:v/25.4)+(S.u==='mm'?' mm':' in'));
-const massU=v=>iso(S.u==='mm'?sig(v)+' kg':sig(v*2.2046)+' lb');
+const lenU=v=>(S.u==='mm'?fx(v,v>=100?0:v>=10?1:2)+' mm':fx(v/25.4,3)+' in');
+const wallU=v=>(fmtT(S.u==='mm'?v:v/25.4)+(S.u==='mm'?' mm':' in'));
+const massU=v=>(S.u==='mm'?sig(v)+' kg':sig(v*2.2046)+' lb');
 function renderWeld(){
   const p=P[S.i],list=SCH.filter(s=>p[4][s]),L=U().L;
   if(!p[4][S.wb]){const cur=p[4][S.s];S.wb=list.find(s=>p[4][s]>cur)||list.find(s=>s!==S.s)||S.s}
@@ -779,7 +686,7 @@ function renderWeld(){
     else if(r.dt<=1.6)m.push(t('mSmall',{d:wallU(r.dt)}));
     else m.push(t('mOver',{d:wallU(r.dt)}));
     if(r.taper&&r.dt>Math.max(6,.5*r.tmax))m.push(t('mBig',{d:wallU(r.dt),l:lenU(r.tl)}));}
-  {const thin=r.tA<=r.tB?S.s:S.wb,pr=pAllow(p,thin);if(pr.P>0){const a=presU(pr.P);m.splice(r.dt>0?1:m.length,0,t('mRate',{pu:iso(a.n+' '+a.u),s:thin}))}}
+  {const thin=r.tA<=r.tB?S.s:S.wb,pr=pAllow(p,thin);if(pr.P>0){const a=presU(pr.P);m.splice(r.dt>0?1:m.length,0,t('mRate',{pu:(a.n+' '+a.u),s:thin}))}}
   if(r.t>22)m.push(t('m22'));
   if(r.t>19)m.push(t('m19'));
   if(r.t>=25&&!S.pre)m.push(t('m25'));
@@ -789,7 +696,7 @@ function renderWeld(){
   animSync();
   drawWeld();
 }
-const BC={root:'#a8400a',hot:'#c24e0d',cap:'#ff8a3d'};
+const BC={root:'#b4410f',hot:'#d0561a',cap:'#ffb347'};
 function drawWeld(){
   const svg=$('wsvg'),Wd=svg.clientWidth,H=svg.clientHeight,r=WR;if(!Wd||!H||!r)return;
   const cx=Wd/2,padT=46,padB=r.taper||r.dt>0?52:30,need=2*(r.top+GAP/2+Math.max(Math.min(r.tl,r.tmax*1.4),r.tmax*.6))+r.tmax*.8;
@@ -802,9 +709,8 @@ function drawWeld(){
     /* a long 1:4 taper may run past the edge of the drawing: cut it there */
     if(ts>te){const xe=xl+sg*4*(ts-te)*k;if(sg*(xe-far)>=0){pts.push(f(far)+','+f(ey(lo)+Math.abs(far-xl)/4));return pts.join(' ')}pts.push(f(xe)+','+f(top+ts*k))}
     pts.push(f(far)+','+f(top+ts*k));return pts.join(' ')};
-  /* pipe A sits on the reading-start side: left in English, right in Arabic */
-  const sA=RTL?1:-1,thickA=r.tA>=r.tB,tsT=Math.max(r.tA,r.tB),sgT=thickA?sA:-sA,taperMid=ex(r.t-r.tmin,sgT)+sgT*2*(tsT-r.tmin)*k;
-  const lab=(x,y,s,c='#f3f5f7')=>svgText(x,y,s,'middle',c,'style="paint-order:stroke;stroke:#262b31;stroke-width:4px"');
+  const sA=-1,thickA=r.tA>=r.tB,tsT=Math.max(r.tA,r.tB),sgT=thickA?sA:-sA,taperMid=ex(r.t-r.tmin,sgT)+sgT*2*(tsT-r.tmin)*k;
+  const lab=(x,y,s,c='#eaf2fc')=>svgText(x,y,s,'middle',c,'style="paint-order:stroke;stroke:#0b2440;stroke-width:4px"');
   /* beads: each pass is a slice of the groove between heights h0..h1 and width fractions j0..j1 */
   const pt=(h,j)=>{const a=ex(h,-1),b=ex(h,1);return [a+(b-a)*j,ey(h)]};
   const hs=(h0,h1)=>[h0,...[r.land,19].filter(x=>x>h0+1e-6&&x<h1-1e-6),h1];
@@ -814,23 +720,23 @@ function drawWeld(){
     if(q.k==='cap'){const xa=X0+(X1-X0)*q.j0,xb=X0+(X1-X0)*q.j1;pts=[[xa,top]];
       for(let i=0;i<=10;i++){const x=xa+(xb-xa)*i/10,u=(x-cx)/half;pts.push([x,top-1.5*k*(1-u*u)-.35*k*Math.sin(Math.PI*i/10)])}
       pts.push([xb,top]);c=BC.cap}
-    else{const H2=hs(q.h0,q.h1);pts=[...H2.map(h=>pt(h,q.j0)),...H2.slice().reverse().map(h=>pt(h,q.j1))];c=q.k==='fill'?(q.L%2?'#e15a10':'#f26a1b'):BC[q.k]}
+    else{const H2=hs(q.h0,q.h1);pts=[...H2.map(h=>pt(h,q.j0)),...H2.slice().reverse().map(h=>pt(h,q.j1))];c=q.k==='fill'?(q.L%2?'#e5751a':'#f08a24'):BC[q.k]}
     d='M'+pts.map(p=>f(p[0])+','+f(p[1])).join(' L');
     if(q.k==='root')d+=` Q${f(cx)},${f(yR+2*k)} ${f(pts[0][0])},${f(pts[0][1])}`;
     const n=pts.length,mx=pts.reduce((a,p)=>a+p[0],0)/n,my=pts.reduce((a,p)=>a+p[1],0)/n+(q.k==='root'?.4*k:0);
     return `<path class="bd" d="${d} Z" style="--c:${c}" data-x="${f(mx)}" data-y="${f(my)}"/>`}).join('');
   const aLab=`Sch ${S.s} · ${wallU(r.tA)}`,bLab=`Sch ${S.wb} · ${wallU(r.tB)}`;
   svg.innerHTML=`<title id="wT">${esc(t('wT',{a:S.s,wa:wallU(r.tA),b:S.wb,wb:wallU(r.tB)})+(r.taper?t('wTt'):''))}</title>
-  <defs><pattern id="wh" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#c9d0d7"/><line x1="0" y1="0" x2="0" y2="7" stroke="#9aa5b0" stroke-width="2"/></pattern>
+  <defs><pattern id="wh" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#d6e3f2"/><line x1="0" y1="0" x2="0" y2="7" stroke="#9db4cf" stroke-width="2"/></pattern>
   <radialGradient id="spG"><stop offset="0" stop-color="#fffbe8"/><stop offset=".3" stop-color="#ffd27a" stop-opacity=".95"/><stop offset=".65" stop-color="#ff8a2a" stop-opacity=".45"/><stop offset="1" stop-color="#ff6a00" stop-opacity="0"/></radialGradient></defs>
-  <rect x="0" y="${f(top)}" width="${Wd}" height="${f(H-top)}" fill="#14171a"/>
-  <polygon points="${side(sA,r.tA)}" fill="url(#wh)" stroke="#f3f5f7" stroke-width="1.2"/>
-  <polygon points="${side(-sA,r.tB)}" fill="url(#wh)" stroke="#f3f5f7" stroke-width="1.2"/>
+  <rect x="0" y="${f(top)}" width="${Wd}" height="${f(H-top)}" fill="#081a30"/>
+  <polygon points="${side(sA,r.tA)}" fill="url(#wh)" stroke="#eaf2fc" stroke-width="1.2"/>
+  <polygon points="${side(-sA,r.tB)}" fill="url(#wh)" stroke="#eaf2fc" stroke-width="1.2"/>
   <g id="beads">${beads}</g>
-  <line x1="0" y1="${f(top)}" x2="${f(X0)}" y2="${f(top)}" stroke="#f3f5f7" stroke-width="1.5"/><line x1="${f(X1)}" y1="${f(top)}" x2="${Wd}" y2="${f(top)}" stroke="#f3f5f7" stroke-width="1.5"/>
+  <line x1="0" y1="${f(top)}" x2="${f(X0)}" y2="${f(top)}" stroke="#eaf2fc" stroke-width="1.5"/><line x1="${f(X1)}" y1="${f(top)}" x2="${Wd}" y2="${f(top)}" stroke="#eaf2fc" stroke-width="1.5"/>
   <g id="spk" style="display:none"><circle r="${Math.max(12,Math.min(26,2.2*k))}" fill="url(#spG)"/><circle r="2.6" fill="#fff"/></g>
   ${lab(Wd*.25,padT-18,sA<0?aLab:bLab)}${lab(Wd*.75,padT-18,sA<0?bLab:aLab)}
-  ${r.taper?lab(Math.max(80,Math.min(Wd-80,taperMid)),Math.min(H-12,top+tsT*k+24),t('svTaper',{l:lenU(r.tl)}),'#ffb27f'):r.dt>0?lab(cx,Math.min(H-12,top+r.tmax*k+24),t('svMis',{d:wallU(r.dt)}),'#ffb27f'):''}`;
+  ${r.taper?lab(Math.max(80,Math.min(Wd-80,taperMid)),Math.min(H-12,top+tsT*k+24),t('svTaper',{l:lenU(r.tl)}),'#ffd28a'):r.dt>0?lab(cx,Math.min(H-12,top+r.tmax*k+24),t('svMis',{d:wallU(r.dt)}),'#ffd28a'):''}`;
   animApply();
 }
 const roW=new ResizeObserver(drawWeld);roW.observe($('wsvg'));
@@ -934,14 +840,13 @@ $('wP').onchange=e=>{S.wp=+e.target.value;renderWeld();save()};
 $('wTap').onchange=e=>{S.wtap=e.target.value;renderWeld();save()};
 $('wPre').onchange=e=>{S.pre=e.target.checked;renderWeld();save()};
 for(const[id,k,lo,hi]of[['wN','wn',1,9999],['wW','ww',1,99],['wHs','whs',1,24],['wOF','of',10,90]])$(id).oninput=e=>{const v=parseFloat(e.target.value);if(!isFinite(v))return;S[k]=Math.min(hi,Math.max(lo,k==='whs'?v:Math.round(v)));renderWeld();if(k!=='of')renderJL();save()};
-$('lang').onclick=()=>{LG=LG==='ar'?'en':'ar';store.set('lang',LG);try{const u=new URL(location.href);if(u.searchParams.has('lang')){u.searchParams.set('lang',LG);history.replaceState(null,'',u)}}catch(e){}applyLang();render()};
 window.addEventListener('hashchange',()=>{fromHash();render()});
-document.addEventListener('keydown',e=>{if(e.target.matches('input,select,textarea')||e.target.closest('table'))return;const fw=RTL?'ArrowLeft':'ArrowRight',bk=RTL?'ArrowRight':'ArrowLeft';if(e.key===fw)$('next').click();else if(e.key===bk)$('prev').click()});
+document.addEventListener('keydown',e=>{if(e.target.matches('input,select,textarea')||e.target.closest('table'))return;if(e.key==='ArrowRight')$('next').click();else if(e.key==='ArrowLeft')$('prev').click()});
 /* section nav: smooth scroll, highlight the section in view */
 document.querySelectorAll('.secnav a').forEach(a=>a.onclick=e=>{e.preventDefault();$(a.dataset.go).scrollIntoView({behavior:smooth(),block:'start'})});
 if('IntersectionObserver' in window){const navIO=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)document.querySelectorAll('.secnav a').forEach(a=>a.classList.toggle('on',a.dataset.go===e.target.id))},{rootMargin:'-45% 0px -50% 0px'});['secSize','secVals','secPrs','weld','secTbl'].forEach(id=>navIO.observe($(id)))}
 
-applyLang();render();
+fillText();render();
 try{if('serviceWorker' in navigator&&location.protocol==='https:'&&window.top===window.self)navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(()=>{})}catch(e){}
 }
 </script>
