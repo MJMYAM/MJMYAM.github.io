@@ -65,7 +65,7 @@ These are planning numbers. Calibrate them against your own shop's records befor
 
 ## Files
 
-- `index.html`: the whole tool (HTML, CSS, JS and data in one file, about 330 lines). Its only outside request is Google Fonts.
+- `index.html`: the whole tool (HTML, CSS, JS and data in one file, about 492 lines). Its only outside request is Google Fonts.
 
 ## Privacy
 
