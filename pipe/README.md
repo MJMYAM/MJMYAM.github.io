@@ -15,6 +15,13 @@ It was written from scratch as an independent alternative to the pipe page at pi
 - **Units:** mm (kg/m, cm², L/m) or inch (lb/ft, in², US gal/ft).
 - **Material:** carbon steel, 304/304L, 316/316L, duplex 2205 or chrome-moly. The weight is scaled by typical density.
 - **Full table** of every size and schedule, showing wall, bore or weight. You can filter it by NPS or DN, and copy it as tab-separated text that pastes straight into Excel.
+- **Weld to another schedule.** Plan a butt weld between two pipes of the same NPS with different walls, for example Sch 40 to Sch XS:
+  - A to-scale drawing of the joint profile shows the V groove, the root and the cap. When the walls differ by more than 1.6 mm, it also shows the 1:4 internal taper bored into the thicker pipe (ASME B16.25 / B31.3 Fig. 328.4.3).
+  - Time per joint is broken into bevel, taper, fit-up, preheat, root and hot pass, fill and cap, and final clean.
+  - It also gives hours per inch-dia, total welder-hours and shifts for N joints and W welders, and compares the time with an equal-wall joint of each schedule.
+  - It works out weld metal and filler to buy, and passes for four processes: GTAW+SMAW, GTAW, SMAW, GTAW+FCAW.
+  - Notes cover the thinner wall setting the joint rating, mismatch limits, the B16.25 compound bevel over 22 mm, PWHT over 19 mm, preheat, and when a transition piece beats boring.
+  - The operating factor can be edited. Prep allowances are listed under "Assumptions and method".
 - **Copy these values** puts a plain-text summary of the selected pipe on the clipboard.
 - **Shareable links:** the address keeps the selection, for example `/pipe/#6in-sch40` or `/pipe/#1-1_2in-schxs`.
 - Remembers your last size, schedule, units and material on this device (localStorage, `bw_s` key).
@@ -39,6 +46,22 @@ It was written from scratch as an independent alternative to the pipe page at pi
 Stainless 40S and 80S walls equal STD and XS up to NPS 12. The page warns that at NPS 12, Sch 40 and Sch 80 are heavier than 40S and 80S.
 
 Always check values against the current edition of the standard and your project piping class before issuing drawings or MTOs.
+
+## Weld time method (estimate)
+
+- Groove: B16.25 single V. 37.5° bevel, 1.6 mm land, 2.4 mm gap, cap 1.5 mm proud. A compound 37.5°/10° bevel is used above 22 mm.
+- Weld depth = the thinner wall when the thicker end is tapered, otherwise the thicker wall.
+- Passes: root and hot pass with the root process, fill passes = fill area ÷ bead area, cap passes = crown width ÷ bead width.
+- Arc time = passes × circumference ÷ travel speed. Welding time = arc time ÷ operating factor (35% by default).
+- Prep, in minutes, with N = NPS in inches:
+  - bevel 2 × (4 + 0.8N)
+  - taper (8 + 1.2N) × max(1, difference ÷ 4 mm)
+  - fit-up 10 + N
+  - preheat 10 + N
+  - final 5 + 0.3N
+- Not included: cutting, NDT, PWHT, hydrotest, scaffolding and waiting.
+
+These are planning numbers. Calibrate them against your own shop's records before using them for bids.
 
 ## Files
 

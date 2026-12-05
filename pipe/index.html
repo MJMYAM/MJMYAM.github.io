@@ -98,12 +98,40 @@ td.hit{outline:2px solid var(--acc);outline-offset:-2px;font-weight:700}
 .toast.show{opacity:1}
 footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
 footer .wrap{padding-block:22px;display:grid;gap:6px}
+.wgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px;margin-top:18px;align-items:start}
+.pic.wpic{min-height:0}
+.pic.wpic .fig{flex:none;min-height:0;height:clamp(240px,26vw,300px)}
+.wform{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}
+.wform label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+.wform .full{grid-column:1/-1}
+.wform .sel,.wform .inp{width:100%}
+.chk{display:flex!important;align-items:center;gap:10px;min-height:44px;color:var(--ink)!important;font-size:15px!important}
+.chk input{width:20px;height:20px;accent-color:var(--acc)}
+.wres{border-top:3px solid var(--ink);margin-top:18px;padding-top:10px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 16px}
+.wres small{display:block;font-size:14px;color:var(--mute)}
+.wres .fig-n{font-size:clamp(26px,3vw,36px)}
+.wres .hero .fig-n{color:var(--accInk)}
+.brk{display:grid;gap:6px;margin-top:16px}
+.brk div{display:grid;grid-template-columns:11.5em minmax(0,1fr) 5.2em;gap:10px;align-items:center;font-size:14px}
+.brk i{display:block;height:12px;border-radius:2px;background:var(--steel2)}
+.brk div.arc i{background:var(--acc)}
+.brk em{font-style:normal;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.wmsg{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+.wmsg li{font-size:14px;padding:8px 12px;border-left:3px solid var(--acc);background:var(--soft);border-radius:0 8px 8px 0}
+details.asm{margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
+details.asm summary{cursor:pointer;font-weight:600;min-height:32px}
+details.asm ul{font-size:14px;color:var(--mute);padding-left:20px;max-width:90ch}
+.cmp{font-size:14px;color:var(--mute);margin-top:10px}
+@media(max-width:900px){.wgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.wres{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.wres .hero{grid-column:1/-1}.brk div{grid-template-columns:minmax(0,1fr) 5.2em}.brk i{grid-column:1/-1;order:3}}
+@media print{header.top,.tools,.btn,.step,.seg,.toast,details.asm summary::marker{display:none!important}.band{padding-block:12px}.pic{break-inside:avoid}body{font-size:12px}}
 @media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}.pic{min-height:400px}.pic .fig{min-height:340px}}
 @media(max-width:600px){.pic .fig{min-height:300px}.pic{min-height:0}.big div+div{padding-left:10px}.inp{width:100%}.tools .l{width:100%}}
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}
 </style>
 </head>
 <body>
+<noscript><p style="padding:16px;font-weight:600">Bore &amp; Wall needs JavaScript to draw sections and work out values.</p></noscript>
 <header class="top"><div class="wrap bar">
   <a class="brand" href="./"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="#262b31"/><circle cx="15" cy="15" r="8.5" fill="#f26a1b"/><circle cx="15" cy="15" r="6" fill="#fff"/></svg>Bore &amp; Wall</a>
   <div class="seg" role="group" aria-label="Units"><button type="button" id="uMm" aria-pressed="true">mm</button><button type="button" id="uIn" aria-pressed="false">inch</button></div>
@@ -147,6 +175,47 @@ footer .wrap{padding-block:22px;display:grid;gap:6px}
   <p class="note" id="sNote"></p>
 </div></section>
 
+<section class="band" id="weld" style="border-top:1px solid var(--line)"><div class="wrap">
+  <div class="row"><div><h2 id="wH">Weld to another schedule</h2><p class="note" style="margin:0">Butt-weld two pipes of this size with different walls. The joint prep follows ASME B16.25 / B31.3, and the time per joint is estimated from groove size, passes and prep. It's an estimate: tune the assumptions to your shop.</p></div>
+    <button type="button" class="btn" id="copyW">Copy weld estimate</button></div>
+  <div class="wgrid">
+    <div class="pic wpic">
+      <div class="fig"><svg id="wsvg" role="img" aria-labelledby="wT"><title id="wT">Weld joint profile</title></svg></div>
+      <div class="cap"><span id="wcap"></span><span>Longitudinal section through the wall, to scale</span></div>
+    </div>
+    <div>
+      <div class="wform">
+        <label>Pipe A schedule<select class="sel" id="wA"></select></label>
+        <label>Pipe B schedule<select class="sel" id="wB"></select></label>
+        <label class="full">Welding process<select class="sel" id="wP"></select></label>
+        <label>Wall mismatch<select class="sel" id="wTap"><option value="auto">Taper if over 1.6 mm</option><option value="always">Always taper</option><option value="never">Never taper</option></select></label>
+        <label class="chk" for="wPre"><input type="checkbox" id="wPre"> Preheat the joint</label>
+        <label>Number of joints<input class="inp" id="wN" type="number" min="1" max="9999" step="1" inputmode="numeric"></label>
+        <label>Welders · hours per shift<span style="display:flex;gap:8px"><input class="inp" id="wW" type="number" min="1" max="99" step="1" inputmode="numeric" aria-label="Welders"><input class="inp" id="wHs" type="number" min="1" max="24" step="0.5" inputmode="decimal" aria-label="Hours per shift"></span></label>
+      </div>
+      <div class="wres" aria-live="polite">
+        <div class="hero"><small>Time per joint</small><div class="fig-n" id="wTot"></div></div>
+        <div><small>Per inch-dia</small><div class="fig-n" id="wDia"></div></div>
+        <div><small id="wAllL">All joints</small><div class="fig-n" id="wAll"></div></div>
+      </div>
+      <p class="cmp" id="wCmp"></p>
+    </div>
+  </div>
+  <div class="brk" id="wBrk"></div>
+  <ul class="wmsg" id="wMsg"></ul>
+  <details class="asm"><summary>Assumptions and method</summary>
+    <label style="display:flex;gap:10px;align-items:center;font-size:14px;margin:10px 0">Operating factor (arc time ÷ welding time), %<input class="inp" id="wOF" type="number" min="10" max="90" step="5" style="width:6em"></label>
+    <ul>
+      <li>Groove: single V to ASME B16.25. 37.5° bevel, 1.6 mm land, 2.4 mm root gap. Above 22 mm wall it becomes a compound bevel, 37.5° up to 19 mm and 10° above. The cap stands 1.5 mm proud.</li>
+      <li>Unequal walls: the OD is flush (same NPS), so the mismatch is on the inside. If the difference is over 1.6 mm (a common project limit), the thicker pipe is bored with a 1:4 (14°) internal taper, inside the 30° maximum of B16.25 / B31.3 Fig. 328.4.3. The weld is then sized on the thinner wall. Without a taper it is sized on the thicker wall.</li>
+      <li>Passes: one root pass and one hot pass, then fill passes by groove area and cap passes by crown width. Travel speed and bead size per pass: GTAW 60–70 mm/min, 10 mm²; SMAW 140 mm/min, 22 mm²; FCAW 220 mm/min, 35 mm².</li>
+      <li>Welding time = arc time ÷ operating factor (interpass cleaning, grinding, electrode or rod changes). Manual pipe welding is typically 25–45%.</li>
+      <li>Prep allowances per joint, in minutes, where N is the NPS in inches: bevel each end 4 + 0.8N; internal taper 8 + 1.2N, multiplied by (wall difference ÷ 4 mm) when the difference is over 4 mm; fit-up and tack 10 + 1.0N; preheat 10 + 1.0N; final clean and visual 5 + 0.3N.</li>
+      <li>Not included: cutting to length, NDT, PWHT, hydrotest, scaffolding, waiting time, or travel between joints.</li>
+    </ul>
+  </details>
+</div></section>
+
 <section class="band" style="background:var(--soft)"><div class="wrap">
   <h2>Full schedule table</h2>
   <p class="note" style="margin:0">Every size and schedule in one grid. Select a row to load that size; the selected schedule is outlined.</p>
@@ -164,7 +233,7 @@ footer .wrap{padding-block:22px;display:grid;gap:6px}
 
 <footer><div class="wrap">
   <p>Bore &amp; Wall is an independent reference. Check every value against the current edition of ASME B36.10M / B36.19M and your project piping class before issuing drawings or material take-offs.</p>
-  <p>Runs entirely in your browser: no tracking, no cookies, no accounts. Your last size, schedule and units are remembered on this device only.</p>
+  <p>Runs entirely in your browser: no tracking, no cookies, no accounts. Your last size, schedule, units and weld settings are remembered on this device only.</p>
 </div></footer>
 <div class="toast" id="toast" role="status"></div>
 
@@ -214,7 +283,7 @@ const MAT=[['Carbon steel',7850],['Stainless 304 / 304L',7930],['Stainless 316 /
 /* ---------- state ---------- */
 const $=id=>document.getElementById(id);
 const store={get(k,d){try{const v=localStorage.getItem('bw_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('bw_'+k,JSON.stringify(v))}catch(e){}}};
-const S={i:8,s:'STD',u:'mm',m:0,v:'t',f:''};
+const S={i:8,s:'STD',u:'mm',m:0,v:'t',f:'',wb:'XS',wp:0,wtap:'auto',pre:false,wn:1,ww:1,whs:8,of:35};
 Object.assign(S,store.get('s',{}));S.v='t';S.f='';
 const fromHash=()=>{const m=location.hash.match(/^#([\d_-]+)in-sch([0-9a-z]+)$/i);if(!m)return;const n=m[1].replace('_','/');const i=P.findIndex(p=>p[0]===n);if(i<0)return;S.i=i;const s=m[2].toUpperCase();if(P[i][4][s])S.s=s};
 fromHash();
@@ -271,6 +340,7 @@ function drawSection(){
 }
 const roSec=new ResizeObserver(drawSection);roSec.observe($('sec'));
 
+const save=()=>store.set('s',{i:S.i,s:S.s,u:S.u,m:S.m,wb:S.wb,wp:S.wp,wtap:S.wtap,pre:S.pre,wn:S.wn,ww:S.ww,whs:S.whs,of:S.of});
 function render(){
   const p=P[S.i],L=U().L;if(!p[4][S.s])S.s=pickSch(p,S.s);
   const d=derive(p,S.s),g=d.g,u=U();
@@ -287,8 +357,8 @@ function render(){
   const rows=[['Outside diameter',fmtOD(g.D),L],['Wall thickness',fmtT(g.T),L],['Bore (inside diameter)',fmtL(g.d),L],['Weight, empty',sig(d.w),u.w],['Weight, full of water',sig(d.ww),u.w],['Flow area',sig(d.a),u.a],['Internal volume',sig(d.vol),u.vol],['Outside surface',fx(d.surf,3),u.surf],['Inside surface',fx(d.isurf,3),u.surf],['Metal (wall) area',sig(d.ma),u.a],['Wall less 12.5% mill tolerance',fmtT(d.tm),L],['D/t ratio',fx(d.dt,1),''],['Moment of inertia',sig(d.I),u.I],['Section modulus',sig(d.Z),u.Z],['Radius of gyration',sig(d.r),u.r],[S.u==='mm'?'Weight of a 6 m length':'Weight of a 20 ft length',sig(d.w*(S.u==='mm'?6:20)),S.u==='mm'?'kg':'lb']];
   $('vals').innerHTML=rows.map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}<span>${r[2]}</span></dd></div>`).join('');
   $('sNote').textContent=(S.i<=17?'Stainless 40S and 80S walls equal STD and XS up to NPS 12. ':'')+(p[0]==='12'?'At NPS 12, Sch 40 (0.406″) and Sch 80 (0.688″) are heavier than 40S/STD (0.375″) and 80S/XS (0.500″): do not mix them up on stainless lines. ':'')+'Weight uses the B36.10M plain-end formula scaled by material density.';
-  drawSection();drawTable();
-  store.set('s',{i:S.i,s:S.s,u:S.u,m:S.m});
+  drawSection();drawTable();renderWeld();
+  save();
   const h='#'+p[0].replace('/','_')+'in-sch'+S.s.toLowerCase();if(location.hash!==h)history.replaceState(null,'',h);
 }
 
@@ -302,6 +372,91 @@ function drawTable(){
   t.tBodies[0].innerHTML=P.map((p,i)=>{if(f&&!(p[0].startsWith(f)||String(p[1]).startsWith(f)))return '';
     return `<tr data-i="${i}" tabindex="0" class="${i===S.i?'on':''}"><th scope="row" style="text-align:left">${nm(p)}</th><td>${p[1]}</td><td>${S.u==='mm'?fmtOD(p[3]):fmtOD(p[2])}</td>${SCH.map(s=>{const v=cell(p,s);return v==null?'<td class="na">–</td>':`<td class="${i===S.i&&s===S.s?'hit':''}">${v}</td>`}).join('')}</tr>`}).join('')||`<tr><td colspan="${SCH.length+3}" style="text-align:left">No size matches “${esc(S.f)}”.</td></tr>`;
 }
+
+/* ---------- weld: same NPS, two schedules ---------- */
+const PROC=[['GTAW root + SMAW fill and cap','G','S'],['GTAW (TIG) all passes','G','G'],['SMAW (stick) all passes','S','S'],['GTAW root + FCAW fill and cap','G','F']];
+const PR={G:{v:70,vr:60,a:10,cw:8,n:'GTAW',e:.98},S:{v:140,vr:100,a:22,cw:11,n:'SMAW',e:.6},F:{v:220,vr:220,a:35,cw:13,n:'FCAW',e:.85}};
+const GAP=2.4,LAND=1.6,TB=Math.tan(37.5*Math.PI/180),T10=Math.tan(10*Math.PI/180);
+const npsIn=p=>{const s=p[0];if(s.includes('-')){const[w,f]=s.split('-');const[a,b]=f.split('/');return +w+a/b}if(s.includes('/')){const[a,b]=s.split('/');return a/b}return +s};
+/* half-width of the bevel beyond half the gap, at height h above the root, for weld depth t (B16.25: compound bevel above 22 mm) */
+function hw(h,t,land){if(h<=land)return 0;if(t<=22||h<=19)return (h-land)*TB;return (19-land)*TB+(h-19)*T10}
+function gArea(h,t,land){const n=48;let a=0;for(let i=0;i<n;i++){a+=(GAP+2*hw((i+.5)/n*h,t,land))*h/n}return a}
+function weld(p,sA,sB){
+  const D=p[3],tA=mmT(p[4][sA]),tB=mmT(p[4][sB]),tmin=Math.min(tA,tB),tmax=Math.max(tA,tB),dt=Math.round((tmax-tmin)*100)/100,N=npsIn(p);
+  const taper=dt>0&&(S.wtap==='always'||(S.wtap==='auto'&&dt>1.6));
+  const t=taper?tmin:tmax,land=Math.min(LAND,t*.4),pr=PROC[S.wp]||PROC[0],R=PR[pr[1]],F=PR[pr[2]];
+  const C=Math.PI*(D-t),top=hw(t,t,land),capW=GAP+2*top+3,capA=capW*1.5*2/3;
+  const hRoot=Math.min(t,land+2),hHot=Math.min(t,land+4.5),gT=gArea(t,t,land);
+  const fillA=Math.max(0,gT-gArea(hHot,t,land));
+  const nHot=t>hRoot+.3?1:0,nFill=fillA>2?Math.ceil(fillA/F.a):0,nCap=Math.max(1,Math.ceil(capW/F.cw));
+  const of=Math.min(.9,Math.max(.1,S.of/100));
+  const arcRoot=C/R.vr+nHot*C/R.v,arcFill=(nFill+nCap)*C/F.v;
+  const area=gT+capA,kg=area*C*MAT[S.m][1]*1e-9,share=gArea(hHot,t,land)/area;
+  const filler=kg*share/R.e+kg*(1-share)/F.e;
+  const steps=[['Bevel both ends',2*(4+.8*N),0],['Internal taper, thicker pipe',taper?(8+1.2*N)*Math.max(1,dt/4):0,0],['Fit-up and tack',10+N,0],['Preheat',S.pre?10+N:0,0],
+    [`Root${nHot?' + hot pass':''} (${R.n})`,arcRoot/of,1],[`Fill + cap, ${nFill+nCap} pass${nFill+nCap>1?'es':''} (${F.n})`,arcFill/of,1],['Final clean and visual',5+.3*N,0]];
+  return{tA,tB,tmin,tmax,dt,taper,t,land,N,steps,tot:steps.reduce((a,x)=>a+x[1],0),kg,filler,passes:1+nHot+nFill+nCap,tl:taper?dt*4:0,top,hHot}}
+let WR=null;
+const fmtMin=m=>{m=Math.max(1,Math.round(m));return m<60?`${m}<span>min</span>`:`${Math.floor(m/60)}<span>h</span> ${String(m%60).padStart(2,'0')}<span>min</span>`};
+const txtMin=m=>fmtMin(m).replace(/<span>/g,' ').replace(/<\/span>/g,'');
+const lenU=v=>S.u==='mm'?fx(v,v>=100?0:v>=10?1:2)+' mm':fx(v/25.4,3)+' in';
+const wallU=v=>fmtT(S.u==='mm'?v:v/25.4)+(S.u==='mm'?' mm':' in');
+const massU=v=>S.u==='mm'?sig(v)+' kg':sig(v*2.2046)+' lb';
+function renderWeld(){
+  const p=P[S.i],list=SCH.filter(s=>p[4][s]),L=U().L;
+  if(!p[4][S.wb]){const cur=p[4][S.s];S.wb=list.find(s=>p[4][s]>cur)||list.find(s=>s!==S.s)||S.s}
+  const opts=list.map(s=>`<option value="${s}">${s} · ${fmtT(geo(p,s).T)} ${L}</option>`).join('');
+  $('wA').innerHTML=opts;$('wB').innerHTML=opts;$('wA').value=S.s;$('wB').value=S.wb;
+  $('wP').value=S.wp;$('wTap').value=S.wtap;$('wPre').checked=S.pre;
+  for(const[id,k]of[['wN','wn'],['wW','ww'],['wHs','whs'],['wOF','of']])if(document.activeElement!==$(id))$(id).value=S[k];
+  const r=WR=weld(p,S.s,S.wb),a=weld(p,S.s,S.s),b=weld(p,S.wb,S.wb),thick=r.tA>=r.tB?S.s:S.wb;
+  $('wH').textContent=S.s===S.wb?`Weld NPS ${p[0]} Sch ${S.s} to Sch ${S.s}`:`Weld NPS ${p[0]} Sch ${S.s} to Sch ${S.wb}`;
+  $('wTot').innerHTML=fmtMin(r.tot);$('wDia').innerHTML=`${fx(r.tot/60/r.N,2)}<span>h</span>`;
+  const hrs=r.tot*S.wn/60,shifts=hrs/(S.ww*S.whs);
+  $('wAllL').textContent=`${S.wn} joint${S.wn>1?'s':''}, welder-hours`;$('wAll').innerHTML=`${fx(hrs,hrs<10?1:0)}<span>h</span>`;
+  $('wCmp').textContent=`That is about ${fx(shifts,shifts<10?1:0)} shift${shifts>=1.05||shifts<.95?'s':''} of ${S.whs} h for ${S.ww} welder${S.ww>1?'s':''}. For comparison: Sch ${S.s} to Sch ${S.s} takes ${txtMin(a.tot)}, Sch ${S.wb} to Sch ${S.wb} takes ${txtMin(b.tot)}. Weld metal ${massU(r.kg)} per joint; filler to buy about ${massU(r.filler)}.`;
+  const mx=Math.max(...r.steps.map(x=>x[1]));
+  $('wBrk').innerHTML=r.steps.filter(x=>x[1]>0).map(x=>`<div class="${x[2]?'arc':''}"><span>${x[0]}</span><i style="width:${(x[1]/mx*100).toFixed(1)}%"></i><em>${txtMin(x[1])}</em></div>`).join('');
+  const m=[];
+  if(r.dt===0)m.push(`Same wall (${wallU(r.tA)}): a standard butt weld, no transition needed.`);
+  else{m.push(`The joint is only as strong as the thinner wall (${wallU(r.tmin)}): the weld and the line take the thinner pipe's pressure rating.`);
+    if(r.taper)m.push(`Walls differ by ${wallU(r.dt)}. Bore the Sch ${thick} end with a 1:4 internal taper, ${lenU(r.tl)} long, down to ${wallU(r.tmin)} at the weld (ASME B16.25 and B31.3 Fig. 328.4.3 allow up to 30°). The weld is then filled to ${wallU(r.t)}.`);
+    else if(r.dt<=1.6)m.push(`Walls differ by ${wallU(r.dt)}, within the 1.6 mm (1/16″) internal mismatch most project specs accept, so there's no taper. The weld is filled to the thicker wall.`);
+    else m.push(`Inside mismatch of ${wallU(r.dt)} is above the usual 1.6 mm (1/16″) limit. Without a taper, most specs will reject this fit-up; B16.25 and B31.3 expect the thicker end to be trimmed.`);
+    if(r.taper&&r.dt>Math.max(6,.5*r.tmax))m.push(`That taper removes a lot of metal (${wallU(r.dt)} over ${lenU(r.tl)}). A machined transition piece or a reducing pup, welded to each pipe on its own wall, is often cheaper and quicker than boring the pipe.`);}
+  if(r.t>22)m.push('Weld depth over 22 mm: B16.25 compound bevel (37.5° up to 19 mm, then 10°) is used, which cuts weld metal.');
+  if(r.t>19)m.push('Weld thickness over 19 mm: for carbon steel (P-No. 1), ASME B31.3 normally calls for PWHT, which this estimate does not include. Check your WPS.');
+  if(r.t>=25&&!S.pre)m.push('At this thickness most WPSs specify preheat. Tick “Preheat the joint” to include its time.');
+  $('wMsg').innerHTML=m.map(x=>`<li>${esc(x)}</li>`).join('');
+  $('wcap').textContent=`Weld depth ${wallU(r.t)} · ${r.passes} passes · OD flush`;
+  drawWeld();
+}
+function drawWeld(){
+  const svg=$('wsvg'),Wd=svg.clientWidth,H=svg.clientHeight,r=WR;if(!Wd||!H||!r)return;
+  const cx=Wd/2,padT=46,padB=r.taper||r.dt>0?52:30,need=2*(r.top+GAP/2+Math.max(r.tl,r.tmax*.6))+r.tmax*.8;
+  const k=Math.min((H-padT-padB)/r.tmax,(Wd-24)/need);
+  const top=padT+Math.max(0,(H-padT-padB-r.tmax*k)/2),yR=top+r.t*k;
+  const ex=(h,sg)=>cx+sg*(GAP/2+hw(h,r.t,r.land))*k,ey=h=>top+(r.t-h)*k,f=v=>v.toFixed(1);
+  const edge=(sg,h0,h1)=>{const pts=[],n=24;for(let i=0;i<=n;i++){const h=h0+(h1-h0)*i/n;pts.push(f(ex(h,sg))+','+f(ey(h)))}return pts};
+  const side=(sg,ts)=>{const te=r.taper&&ts>r.tmin?r.tmin:ts,far=sg>0?Wd:0,lo=r.t-te,xl=ex(lo,sg);
+    const pts=[f(far)+','+f(top),...edge(sg,r.t,lo)];if(ts>te)pts.push(f(xl+sg*4*(ts-te)*k)+','+f(top+ts*k));pts.push(f(far)+','+f(top+ts*k));return pts.join(' ')};
+  const zone=h=>[...edge(-1,0,h),...edge(1,h,0)];
+  const cap=`M${f(ex(r.t,-1))},${f(top)} L${f(ex(r.t,-1)-1.5*k)},${f(top)} Q${f(cx)},${f(top-3*k)} ${f(ex(r.t,1)+1.5*k)},${f(top)} L${f(ex(r.t,1))},${f(top)}`;
+  const lab=(x,y,t,a='middle',c='#f3f5f7')=>`<text x="${f(x)}" y="${f(y)}" text-anchor="${a}" font-size="14" font-weight="600" fill="${c}" style="paint-order:stroke;stroke:#262b31;stroke-width:4px">${esc(t)}</text>`;
+  const thickL=r.tA>=r.tB,tsT=Math.max(r.tA,r.tB),sgT=thickL?-1:1,taperMid=ex(r.t-r.tmin,sgT)+sgT*2*(tsT-r.tmin)*k;
+  svg.innerHTML=`<title id="wT">Joint profile: Sch ${esc(S.s)} ${wallU(r.tA)} to Sch ${esc(S.wb)} ${wallU(r.tB)}${r.taper?', thicker end tapered 1:4':''}</title>
+  <defs><pattern id="wh" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#c9d0d7"/><line x1="0" y1="0" x2="0" y2="7" stroke="#9aa5b0" stroke-width="2"/></pattern></defs>
+  <rect x="0" y="${f(top)}" width="${Wd}" height="${f(H-top)}" fill="#14171a"/>
+  <polygon points="${side(-1,r.tA)}" fill="url(#wh)" stroke="#f3f5f7" stroke-width="1.2"/>
+  <polygon points="${side(1,r.tB)}" fill="url(#wh)" stroke="#f3f5f7" stroke-width="1.2"/>
+  <path d="M${zone(r.t).join(' L')} Z ${cap}" fill="#f26a1b"/>
+  <path d="M${zone(r.hHot).join(' L')} Q${f(cx)},${f(yR+2*k)} ${f(ex(0,-1))},${f(yR)} Z" fill="#b8480a"/>
+  <line x1="0" y1="${f(top)}" x2="${Wd}" y2="${f(top)}" stroke="#f3f5f7" stroke-width="1.5"/>
+  ${lab(Wd*.25,padT-18,`Sch ${S.s} · ${wallU(r.tA)}`)}${lab(Wd*.75,padT-18,`Sch ${S.wb} · ${wallU(r.tB)}`)}
+  ${r.taper?lab(Math.max(70,Math.min(Wd-70,taperMid)),Math.min(H-12,top+tsT*k+24),`1:4 taper · ${lenU(r.tl)}`,'middle','#ffb27f'):r.dt>0?lab(cx,Math.min(H-12,top+r.tmax*k+24),`Inside mismatch ${wallU(r.dt)}`,'middle','#ffb27f'):''}`;
+}
+const roW=new ResizeObserver(drawWeld);roW.observe($('wsvg'));
+$('wP').innerHTML=PROC.map((x,i)=>`<option value="${i}">${x[0]}</option>`).join('');
 
 /* ---------- copy ---------- */
 function toast(m){const e=$('toast');e.textContent=m;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),1600)}
@@ -321,6 +476,13 @@ $('flt').oninput=e=>{S.f=e.target.value;drawTable()};
 const pickRow=tr=>{if(!tr||!tr.dataset.i)return;S.i=+tr.dataset.i;render();$('pic').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'})};
 $('tbl').onclick=e=>pickRow(e.target.closest('tr'));
 $('tbl').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pickRow(e.target.closest('tr'))}};
+$('wA').onchange=e=>{S.s=e.target.value;render()};
+$('wB').onchange=e=>{S.wb=e.target.value;renderWeld();save()};
+$('wP').onchange=e=>{S.wp=+e.target.value;renderWeld();save()};
+$('wTap').onchange=e=>{S.wtap=e.target.value;renderWeld();save()};
+$('wPre').onchange=e=>{S.pre=e.target.checked;renderWeld();save()};
+for(const[id,k,lo,hi]of[['wN','wn',1,9999],['wW','ww',1,99],['wHs','whs',1,24],['wOF','of',10,90]])$(id).oninput=e=>{const v=parseFloat(e.target.value);if(!isFinite(v))return;S[k]=Math.min(hi,Math.max(lo,k==='whs'?v:Math.round(v)));renderWeld();save()};
+$('copyW').onclick=()=>{const p=P[S.i],r=WR;copy(`Weld estimate: NPS ${p[0]} (DN ${p[1]}) Sch ${S.s} to Sch ${S.wb}, ${PROC[S.wp][0]}\n`+r.steps.filter(x=>x[1]>0).map(x=>`${x[0]}: ${txtMin(x[1])}`).join('\n')+`\nTotal per joint: ${txtMin(r.tot)} (${fx(r.tot/60/r.N,2)} h per inch-dia)\n${S.wn} joint(s): ${fx(r.tot*S.wn/60,1)} welder-hours\n`+[...document.querySelectorAll('#wMsg li')].map(l=>'- '+l.textContent).join('\n')+'\nEstimate only: excludes NDT, PWHT and waiting time.','Weld estimate copied')};
 window.addEventListener('hashchange',()=>{fromHash();render()});
 document.addEventListener('keydown',e=>{if(e.target.matches('input,select,textarea'))return;if(e.key==='ArrowRight'&&!e.target.closest('table')){$('next').click()}else if(e.key==='ArrowLeft'&&!e.target.closest('table')){$('prev').click()}});
 render();
