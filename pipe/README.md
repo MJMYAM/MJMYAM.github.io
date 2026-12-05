@@ -22,9 +22,17 @@ It was written from scratch as an independent alternative to the pipe page at pi
   - It works out weld metal and filler to buy, and passes for four processes: GTAW+SMAW, GTAW, SMAW, GTAW+FCAW.
   - Notes cover the thinner wall setting the joint rating, mismatch limits, the B16.25 compound bevel over 22 mm, PWHT over 19 mm, preheat, and when a transition piece beats boring.
   - The operating factor can be edited. Prep allowances are listed under "Assumptions and method".
+- **Allowable pressure (ASME B31.3 eq. 3a).** P = 2SEW·t / (D − 2Yt), where t is the nominal wall less 12.5% mill tolerance and less corrosion allowance.
+  - S defaults to the Table A-1 value at up to 38 °C for each material: A106 B 138 MPa, TP304L/316L 115 MPa, S31803 207 MPa, P11/P22 138 MPa. You can edit it, together with the joint factor E and the corrosion allowance.
+  - It also shows a 1.5 × P hydrotest figure.
+  - The full table can show pressure for every size and schedule.
+  - The weld planner shows the joint's rating, which the thinner wall sets.
+- **Joint list.** Add each weld of a job (size, schedules, process, count) and see per-joint time, inch-dia and welder-hours, with totals. You can edit counts, remove lines, copy the list for Excel or download a CSV.
+- **Your shop's numbers.** Travel speeds and prep minutes (a fixed part plus a part per inch) can be edited under "Assumptions and method". They are saved on the device, and a reset button restores the defaults.
+- **Works offline and installs as an app** (manifest, icons and the `sw.js` service worker, scoped to `/pipe/`). This needs https, so it works on GitHub Pages.
 - **Copy these values** puts a plain-text summary of the selected pipe on the clipboard.
 - **Shareable links:** the address keeps the selection, for example `/pipe/#6in-sch40` or `/pipe/#1-1_2in-schxs`.
-- Remembers your last size, schedule, units and material on this device (localStorage, `bw_s` key).
+- Remembers your last size, schedule, units, material, pressure inputs, weld settings, shop numbers and joint list on this device (localStorage keys `bw_s` and `bw_jl`).
 - Keyboard: ← / → step through sizes, Tab reaches every control, table rows open with Enter.
 - Light and dark themes follow the system setting.
 
@@ -65,7 +73,8 @@ These are planning numbers. Calibrate them against your own shop's records befor
 
 ## Files
 
-- `index.html`: the whole tool (HTML, CSS, JS and data in one file, about 492 lines). Its only outside request is Google Fonts.
+- `manifest.webmanifest`, `sw.js`, `icon-192.png`, `icon-512.png`: install and offline support. Bump `V` in `sw.js` on each release.
+- `index.html`: the whole tool (HTML, CSS, JS and data in one file, about 610 lines). Its only outside request is Google Fonts.
 
 ## Privacy
 
