@@ -560,7 +560,9 @@ function renderJL(){
   </tbody><tfoot><tr><td style="text-align:left">Total</td><td></td><td></td><td>${tn}</td><td></td><td>${fx(td,td%1?2:0)}</td><td>${fx(th,1)}</td><td></td></tr></tfoot></table></div>
   <p class="note">${fx(th,1)} welder-hours, about ${fx(sh,1)} shifts of ${S.whs} h with ${S.ww} welder${S.ww>1?'s':''}. Average ${fx(th/td,2)} h per inch-dia.</p>`;
 }
-function download(name,text,type){try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+text],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},800);toast('CSV downloaded')}catch(e){copy(text,'Download blocked: copied instead')}}
+async function download(name,text,type){
+  if(window.claude&&window.claude.use){try{const dl=await window.claude.use('downloads');if(dl){await dl.save({filename:name,data:'\ufeff'+text});toast('CSV saved');return}}catch(e){copy(text,'Save declined: copied instead');return}}
+  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+text],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},800);toast('CSV downloaded')}catch(e){copy(text,'Download blocked: copied instead')}}
 
 /* ---------- copy ---------- */
 function toast(m){const e=$('toast');e.textContent=m;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),1600)}
