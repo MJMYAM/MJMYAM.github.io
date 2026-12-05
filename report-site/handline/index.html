@@ -22,12 +22,22 @@ nav.toc a{font-size:13px;background:#fff;border:1px solid var(--rule);border-rad
 .proto{max-width:1180px;margin:16px auto;padding:0 20px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px}
 @media (max-width:900px){.proto{grid-template-columns:1fr}}
 @media (max-width:600px){.stage .hint{position:static;padding:8px 12px 10px;font-size:12px;line-height:1.7;background:#0b2f39}.stage .btnrow{position:static;padding:10px 0 2px;background:#0b2f39}.stage .msg span{font-size:13.5px}}
-.stage{position:relative;background:#0d3d4a;border-radius:16px;overflow:hidden;box-shadow:0 0 0 1px var(--rule);touch-action:none;user-select:none;-webkit-user-select:none}
+.stage{align-self:start;position:relative;background:#0d3d4a;border-radius:16px;overflow:hidden;box-shadow:0 0 0 1px var(--rule);touch-action:none;user-select:none;-webkit-user-select:none}
 canvas{display:block;width:100%;height:auto;aspect-ratio:16/10;cursor:grab;touch-action:none}
 canvas.grip{cursor:grabbing}
 .msg{position:absolute;top:12px;right:12px;left:12px;display:flex;justify-content:center;pointer-events:none}
 .msg span{background:rgba(9,30,36,.82);color:#fff;border-radius:12px;padding:6px 14px;font-size:15px;font-weight:500;max-width:90%;text-align:center;transition:opacity .25s}
 .hint{position:absolute;bottom:10px;right:12px;left:12px;color:#d5ecef;font-size:12.5px;text-align:center;pointer-events:none;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.ccard{position:absolute;top:50%;left:50%;transform:translate(-50%,-56%);width:min(340px,82%);background:#fbf8f2;color:var(--ink);border-radius:16px;padding:14px 18px 12px;box-shadow:0 10px 30px rgba(0,0,0,.35);text-align:center;pointer-events:none}
+.ccard .k{font-size:12px;color:#b9482a;font-weight:700}
+.ccard h3{margin:2px 0 6px;font-family:"Reem Kufi",var(--font);color:var(--teal);font-size:26px}
+.ccard .row{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:6px 0}
+.ccard .row div{background:#fff;border-radius:10px;padding:5px 2px;box-shadow:0 0 0 1px var(--rule)}
+.ccard .row b{display:block;font-size:17px;color:var(--teal);line-height:1.2}
+.ccard .row span{font-size:11px;color:var(--muted)}
+.ccard .q{font-size:14px;margin-top:4px}
+.ccard .f{font-size:11px;color:var(--muted);margin-top:4px}
+@media (max-width:600px){.ccard{top:28%;padding:10px 12px}.ccard h3{font-size:20px}.ccard .row b{font-size:14px}}
 .btnrow{position:absolute;bottom:38px;left:0;right:0;display:flex;justify-content:center;gap:10px}
 .btn{font:700 15px var(--font);border:0;border-radius:12px;padding:10px 18px;min-height:44px;cursor:pointer;background:#fff;color:var(--teal)}
 .btn.pri{background:var(--coral);color:#fff}
@@ -90,6 +100,7 @@ footer.foot{max-width:1180px;margin:0 auto;padding:20px;color:var(--muted);font-
 <section class="proto" id="play" aria-label="النموذج التجريبي">
 <div class="stage" id="stage">
 <canvas id="cv" width="1280" height="800" aria-label="مشهد الحداق: اضغط وامسك للقبضة، اسحب لتحت للسحب"></canvas>
+<div class="ccard" id="ccard" hidden></div>
 <div class="msg"><span id="msg">جهّز عدّتك من اللوحة، وبعدين «شوّح الخيط»</span></div>
 <div class="btnrow"><button class="btn pri" id="bDrop">شوّح الخيط</button><button class="btn pri" id="bNet" hidden>اليزة!</button><button class="btn" id="bAgain" hidden>طلعة ثانية</button></div>
 <div class="hint" id="hint">امسك = قبضة · اسحب لتحت = سحب · سحبة سريعة = لشطة · ارفع إصبعك = فلّت الخيط · (لوحة المفاتيح: مسافة = قبضة، ↓ = سحب، L = لشطة، N = يزة)</div>
@@ -169,7 +180,7 @@ break  if T > strength(line) × (1 − wear)
 S  −= dt · (T/P) / staminaSec   (T > 0.2P)     S += 0.04·dt  (T < 0.15P)
 strength(n) ≈ 65 × (n/100)²  kgf   # 25→4 · 35→8 · 50→16 · 70→32 · 120→94</div>
 <div class="grid2" style="margin-top:12px">
-<div class="card"><h4>ليش هالشكل؟</h4><ul><li>قوة السحب تكبر أبطأ من الوزن (أُس 0.67) عشان السمكة الكبيرة ما تصير مستحيلة. هذا الانتقاد المشهور لـFishing Planet <span class="tag v">من بحثنا</span>.</li><li>القبضة بدل «الدراق»: الخيط ينسحب من الأصابع، وهذا يحرّ الإيد. نفس فكرة احتكاك البكرة بس بالجسم <span class="tag i">تصميم</span>.</li><li>عداد واحد للشد، مثل RF4، أوضح من ثلاث عدادات <span class="tag v">من بحثنا</span>.</li></ul></div>
+<div class="card"><h4>ليش هالشكل؟</h4><ul><li>قوة السحب تكبر أبطأ من الوزن (أُس 0.67) عشان السمكة الكبيرة ما تصير مستحيلة. وهذا انتقاد مشهور للعبة Fishing Planet <span class="tag v">من بحثنا</span>.</li><li>القبضة بدل «الدراق»: الخيط ينسحب من الأصابع، وهذا يحرّ الإيد. نفس فكرة احتكاك البكرة بس بالجسم <span class="tag i">تصميم</span>.</li><li>عداد واحد للشد، مثل RF4، أوضح من ثلاث عدادات <span class="tag v">من بحثنا</span>.</li></ul></div>
 <div class="card alt"><h4>رقم الخيط وقوته <span class="tag t">قيم ضبط</span></h4><p>رقم الخيط عند الحداقة الأرجح إنه السمك بأجزاء المئة من المليمتر (35 = 0.35 مم) <span class="tag i">استنتاج من الأطلس</span>. والقوة التقريبية للنايلون تكبر مع مربع السمك. الخيط الرفيع يجيب عضات أكثر: «40 أو أقل بالرملي والطيني لأنه يصيد أكثر» <span class="tag v">الأنباء</span>، بس ينقطع أسرع.</p></div>
 </div>
 </section>
@@ -227,7 +238,7 @@ strength(n) ≈ 65 × (n/100)²  kgf   # 25→4 · 35→8 · 50→16 · 70→32 
 <section class="sec" id="tune"><h2>10. الضبط والقياس</h2>
 <div class="grid3">
 <div class="card"><h4>صعوبات</h4><ul><li><b>هاوي:</b> نافذة ×1.5، قبضة +30%، تظهر النافذة.</li><li><b>حداق:</b> القيم الأساسية.</li><li><b>نوخذة:</b> بدون مساعدة، والسمكة تتعافى أسرع.</li></ul></div>
-<div class="card"><h4>أهداف قياس للتجربة</h4><ul><li>نسبة اللشطة الصح بعد 10 محاولات: 60–75%.</li><li>مدة الموادع: شعم 8–20 ث، هامور كبير 45–120 ث.</li><li>نسبة الخسارة بالقطع: 15–25% بالعدّة المناسبة.</li><li><b>أول اختبار آلي (روبوت، 18 طلعة):</b> شعم 25–35 ث (أطول شوي من الهدف)، هامور 6 كجم 50 ث، هامور 12 كجم أكثر من 90 ث، نويبي انشرم مرتين من السحب القوي، وخيط 25 انقطع مع السبيطي كل مرة ما فلّت بعد اللشطة. ما في جولة علقت أو خطأ.</li></ul></div>
+<div class="card"><h4>أهداف قياس للتجربة</h4><ul><li>نسبة اللشطة الصح بعد 10 محاولات: 60–75%.</li><li>مدة الموادع: شعم 8–20 ث، هامور كبير 45–120 ث.</li><li>نسبة الخسارة بالقطع: 15–25% بالعدّة المناسبة.</li><li><b>أول اختبار آلي (روبوت، 18 طلعة بعد ضبط السحب):</b> انصادت 11، وخيط 25 انقطع 3 مرات مع السبيطي لأن الروبوت ما فلّت بعد اللشطة، ونويبي انشرم مرة، و3 هوامير كانت بعدها تقاتل لما وقف الاختبار. شعم 25–35 ث (أطول شوي من الهدف)، وهامور 6 كجم 50 ث. ما صار ولا خطأ برمجي.</li></ul></div>
 <div class="card"><h4>وضع المصمم</h4><p>في النموذج: علّم «وضع المصمم» تشوف T وF وG وS برسم حي، وكل الأرقام. هذا يساعد على الضبط بدل التخمين.</p></div>
 </div>
 </section>
@@ -343,7 +354,7 @@ function net(){ if(S.phase==='land'&&S.needNet){cueFX('land');end('caught','رف
 // ---------- buttons ----------
 $('bDrop').onclick=()=>{ if(AC===null)tone(1,0.01,'sine',0.0001); startDrop()};
 $('bNet').onclick=net;
-$('bAgain').onclick=()=>{S.phase='setup';$('bAgain').hidden=true;$('bDrop').hidden=false;flash('جهّز عدّتك وشوّح');draw()};
+$('bAgain').onclick=()=>{S.phase='setup';$('ccard').hidden=true;$('bAgain').hidden=true;$('bDrop').hidden=false;flash('جهّز عدّتك وشوّح');draw()};
 function startDrop(){ Object.assign(S,{phase:'drop',t:0,lineOut:0,bait:100,events:[],fish:null,T:0,wear:0,struct:0,den:0,heat:0,burnT:0,window:null,hist:[],reachedBottom:false,needNet:false,result:null,jerk:0,slackT:0});
  S.depth=(cfg.spot==='rock'?R(6,10):R(3,6))*BA; $('bDrop').hidden=true; flash('فلّت الخيط (لا تمسك) لين يلمس البلد القاع')}
 // ---------- bite scheduling ----------
@@ -387,9 +398,12 @@ function twitch(kind,a){S.twitch=Math.min(1.6,a*(S.grip?1:0.35)+0.15);S.twitchKi
 function end(kind,why,word){
  S.phase='result'; S.result={kind,why}; $('bNet').hidden=true; $('bAgain').hidden=false;
  if(kind==='caught'){ const w=S.fishW, L=Math.round(Math.cbrt(w*1000/0.015));
-  flash(`${S.fish.n} · ${w} كجم · ${L} سم (≈ ${(L/22).toFixed(1)} شبر) · ${why}`,6);
-  logRow(`<span>${S.fish.n} ${w} كجم</span><span class="mono">${Math.round(S.fightT)}s · ${(S.depth/BA).toFixed(0)} باع</span>`);
- } else { cueFX('snap'); flash(why,4); logRow(`<span class="x">${word}${S.fish?' · '+S.fish.n:''}</span><span class="mono">${Math.round(S.fightT)}s</span>`) }
+  flash(why,3);
+  const sec=Math.round(S.fightT), q=S.fightT<12?'لشطة بالوقت، وجبتها بسرعة':S.heat>0.4?'موادع طويلة، وإيدك حرقت شوي':'لشطة بالوقت، وسايستها زين';
+  $('ccard').innerHTML=`<div class="k">صيدة جديدة · دفتر الصيد</div><h3>${S.fish.n}</h3><div class="row"><div><b>${w}</b><span>كجم</span></div><div><b>${L}</b><span>سم · ${(L/22).toFixed(1)} شبر</span></div><div><b>${(S.depth/BA).toFixed(0)}</b><span>باع</span></div><div><b>${sec}</b><span>ثانية موادع</span></div></div><div class="q">«${q}»</div><div class="f">بدون سعر: الهاوي ما يبيع صيده (قرار 222/2020)</div>`;
+  $('ccard').hidden=false;
+  logRow(`<span>${S.fish.n} ${w} كجم</span><span>${Math.round(S.fightT)} ث · ${(S.depth/BA).toFixed(0)} باع</span>`);
+ } else { cueFX('snap'); flash(why,4); logRow(`<span class="x">${word}${S.fish?' · '+S.fish.n:''}</span><span>${Math.round(S.fightT)} ث</span>`) }
 }
 // ---------- simulation ----------
 function step(dt){
