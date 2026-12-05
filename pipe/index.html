@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bore &amp; Wall pipe schedules</title>
+<meta name="description" content="Steel pipe sizes NPS 1/8 to 48 to ASME B36.10M and B36.19M: outside diameter, wall, bore, weight, flow area and section properties, with a to-scale cross-section.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work tool for piping people: exact, quiet, fast
+   IDEA a mill stencil on a steel pipe end: heavy condensed lettering, safety-orange end-cap mark
+   PICTURE the pipe end drawn to scale on a dark steel field, with every other schedule's bore ghosted inside
+   COLOUR white ground, near-black ink, steel #262b31 field, safety orange #f26a1b accent, cool grey support
+   TYPE Barlow Semi Condensed 700 for figures and titles + Barlow for text
+   LAYOUT laptop: picture left, size picker and big figures right, schedule bars under; then values and the full table. phone: title, picture, picker, values */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111315);--ink:light-dark(#15181c,#eceef0);--mute:light-dark(#5c6670,#9aa4ae);--line:light-dark(#dde1e5,#2b3036);--soft:light-dark(#f3f4f6,#1a1d21);--steel:#262b31;--steel2:#3a414a;--acc:#f26a1b;--accInk:light-dark(#b8480a,#ff9a5c);--sel:light-dark(#fff1e8,#3a2214)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.fig-n{font-family:"Barlow Semi Condensed",Barlow,sans-serif;letter-spacing:-.01em}
+h1{font-size:clamp(32px,4.4vw,46px);line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:24px;line-height:1.15;margin:0 0 4px}
+p{margin:0}
+a{color:var(--accInk)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(16px,4vw)}
+header.top{border-bottom:1px solid var(--line)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding-block:14px}
+.brand{display:flex;align-items:center;gap:10px;font:700 20px/1 "Barlow Semi Condensed",sans-serif;color:var(--ink);text-decoration:none;margin-right:auto}
+.brand svg{flex:none}
+.matl{font-size:14px;color:var(--mute);margin-right:-10px}
+@media(max-width:600px){.matl{position:absolute;left:-9999px}}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;padding:3px;background:var(--soft)}
+.seg button{font:600 15px Barlow,sans-serif;border:0;background:none;color:var(--mute);padding:8px 14px;min-height:38px;border-radius:7px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.sel{font:500 16px Barlow,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 34px 9px 12px;min-height:44px;appearance:none;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 18px) 52%,calc(100% - 13px) 52%;background-size:5px 5px;background-repeat:no-repeat}
+button:focus-visible,select:focus-visible,input:focus-visible,tr:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.intro{padding-block:26px 18px;display:grid;gap:8px}
+.intro p{color:var(--mute);max-width:68ch}
+.main{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px;align-items:stretch}
+.pic{background:var(--steel);border-radius:16px;position:relative;min-height:460px;overflow:hidden;color:#e9edf1;display:flex;flex-direction:column}
+.pic .fig{position:relative;flex:1;min-height:360px}
+.pic svg{position:absolute;inset:0;width:100%;height:100%}
+.pic .cap{display:flex;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;font-size:14px;color:#b9c2cb;padding:10px 18px 14px;border-top:1px solid #3d454e}
+.stencil{position:absolute;left:18px;top:14px;font:700 15px/1.2 "Barlow Semi Condensed",sans-serif;letter-spacing:.04em;color:#f3f5f7;opacity:.9}
+.side{display:grid;gap:18px;align-content:start}
+.pick{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.pick label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+.step{width:44px;height:44px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;font-size:20px;cursor:pointer}
+.step:hover,.sch:hover{border-color:var(--ink)}
+.big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:3px solid var(--ink)}
+.big div{padding:10px 0 4px;border-bottom:1px solid var(--line)}
+.big div+div{padding-left:14px;border-left:1px solid var(--line)}
+.big small{display:block;font-size:14px;color:var(--mute)}
+.fig-n{font-size:clamp(30px,3.6vw,44px);font-weight:700;line-height:1.05;white-space:nowrap}
+.fig-n span{font:500 15px Barlow,sans-serif;color:var(--mute);margin-left:3px}
+.big .t .fig-n{color:var(--accInk)}
+.schs{display:grid;gap:4px}
+.schs h3{font-size:14px;font-weight:600;color:var(--mute);margin:0 0 2px}
+.sch{display:grid;grid-template-columns:3.4em minmax(0,1fr) 5.4em;align-items:center;gap:10px;width:100%;border:1px solid transparent;background:none;color:var(--ink);font:500 15px Barlow,sans-serif;padding:5px 8px;border-radius:8px;cursor:pointer;text-align:left;min-height:36px}
+.sch b{font-weight:700}
+.sch i{display:block;height:10px;border-radius:2px;background:var(--steel2);font-style:normal}
+:root[data-theme=dark] .sch i{background:#6b7682}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .sch i{background:#6b7682}}
+.sch em{font-style:normal;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sch[aria-pressed=true]{background:var(--sel);border-color:var(--acc)}
+.sch[aria-pressed=true] i{background:var(--acc)}
+.sch small{color:var(--mute);font-size:13px}
+.band{padding-block:clamp(28px,4vw,48px)}
+.vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:0 28px;margin-top:14px}
+.vals div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.vals dt{color:var(--mute)}
+.vals dd{margin:0;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.vals dd span{font-weight:400;color:var(--mute);font-size:14px;margin-left:3px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.btn{font:600 15px Barlow,sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:9px 14px;min-height:44px;cursor:pointer}
+.btn:hover{border-color:var(--ink)}
+.inp{font:16px Barlow,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 12px;min-height:44px;width:14em}
+.note{font-size:14px;color:var(--mute);margin-top:10px;max-width:80ch}
+.tools{margin:16px 0 10px}
+.tools .l{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px}
+caption{text-align:left;padding:10px 12px;color:var(--mute);font-size:14px}
+th,td{padding:7px 10px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}
+th{position:sticky;top:0;background:var(--soft);font-weight:600}
+thead th small{display:block;font-weight:400;color:var(--mute);font-size:12px}
+th:first-child,td:first-child{text-align:left}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:var(--soft)}
+tbody tr.on{background:var(--sel)}
+td.na{color:var(--mute)}
+td.hit{outline:2px solid var(--acc);outline-offset:-2px;font-weight:700}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer .wrap{padding-block:22px;display:grid;gap:6px}
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}.pic{min-height:400px}.pic .fig{min-height:340px}}
+@media(max-width:600px){.pic .fig{min-height:300px}.pic{min-height:0}.big div+div{padding-left:10px}.inp{width:100%}.tools .l{width:100%}}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap bar">
+  <a class="brand" href="./"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="#262b31"/><circle cx="15" cy="15" r="8.5" fill="#f26a1b"/><circle cx="15" cy="15" r="6" fill="#fff"/></svg>Bore &amp; Wall</a>
+  <div class="seg" role="group" aria-label="Units"><button type="button" id="uMm" aria-pressed="true">mm</button><button type="button" id="uIn" aria-pressed="false">inch</button></div>
+  <label class="matl" for="mat">Material</label>
+  <select class="sel" id="mat"></select>
+</div></header>
+
+<main>
+<div class="wrap">
+  <section class="intro">
+    <h1>Pipe sizes and schedules</h1>
+    <p>Pick a nominal size and schedule. The section is drawn to scale and every value updates at once. Data: ASME B36.10M (carbon and alloy steel) and B36.19M (stainless, S schedules).</p>
+  </section>
+
+  <section class="main" aria-label="Selected pipe">
+    <div class="pic" id="pic">
+      <div class="stencil" id="stencil"></div>
+      <div class="fig"><svg id="sec" role="img" aria-labelledby="secT"><title id="secT">Pipe cross-section</title></svg></div>
+      <div class="cap"><span>Drawn to scale. Dashed rings: the bore at every other schedule.</span><span id="ratio"></span></div>
+    </div>
+    <div class="side">
+      <div class="pick">
+        <button type="button" class="step" id="prev" aria-label="Smaller size">‹</button>
+        <label>Nominal size<select class="sel" id="nps"></select></label>
+        <button type="button" class="step" id="next" aria-label="Larger size">›</button>
+      </div>
+      <div class="big" aria-live="polite">
+        <div><small>Outside diameter</small><div class="fig-n" id="bOD"></div></div>
+        <div class="t"><small>Wall</small><div class="fig-n" id="bT"></div></div>
+        <div><small>Bore</small><div class="fig-n" id="bID"></div></div>
+      </div>
+      <div class="schs" role="group" aria-labelledby="schH"><h3 id="schH">Schedule (bar length = wall thickness)</h3><div id="schs"></div></div>
+    </div>
+  </section>
+</div>
+
+<section class="band"><div class="wrap">
+  <div class="row"><div><h2 id="valH">All values</h2><p class="note" style="margin:0" id="valSub"></p></div>
+    <button type="button" class="btn" id="copyOne">Copy these values</button></div>
+  <dl class="vals" id="vals"></dl>
+  <p class="note" id="sNote"></p>
+</div></section>
+
+<section class="band" style="background:var(--soft)"><div class="wrap">
+  <h2>Full schedule table</h2>
+  <p class="note" style="margin:0">Every size and schedule in one grid. Select a row to load that size; the selected schedule is outlined.</p>
+  <div class="row tools">
+    <div class="l">
+      <div class="seg" role="group" aria-label="Table shows"><button type="button" data-v="t" aria-pressed="true">Wall</button><button type="button" data-v="id" aria-pressed="false">Bore</button><button type="button" data-v="w" aria-pressed="false">Weight</button></div>
+      <label for="flt" style="position:absolute;left:-9999px">Filter sizes</label><input class="inp" id="flt" type="search" placeholder="Filter, e.g. 6 or DN 150" autocomplete="off">
+    </div>
+    <button type="button" class="btn" id="copyAll">Copy table</button>
+  </div>
+  <div class="scroll"><table id="tbl"><caption id="cap"></caption><thead></thead><tbody></tbody></table></div>
+  <p class="note">A dash means the schedule is not listed for that size. Weights are plain-end, empty, for the material picked above.</p>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <p>Bore &amp; Wall is an independent reference. Check every value against the current edition of ASME B36.10M / B36.19M and your project piping class before issuing drawings or material take-offs.</p>
+  <p>Runs entirely in your browser: no tracking, no cookies, no accounts. Your last size, schedule and units are remembered on this device only.</p>
+</div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+/* ---------- data: OD and wall in inches (ASME B36.10M / B36.19M); metric OD as listed in B36.10M ---------- */
+const SCH=['5S','10S','10','20','30','STD','40','60','XS','80','100','120','140','160','XXS'];
+const P=[
+['1/8',6,.405,10.3,{'10S':.049,STD:.068,'40':.068,XS:.095,'80':.095}],
+['1/4',8,.540,13.7,{'10S':.065,STD:.088,'40':.088,XS:.119,'80':.119}],
+['3/8',10,.675,17.1,{'10S':.065,STD:.091,'40':.091,XS:.126,'80':.126}],
+['1/2',15,.840,21.3,{'5S':.065,'10S':.083,STD:.109,'40':.109,XS:.147,'80':.147,'160':.188,XXS:.294}],
+['3/4',20,1.050,26.7,{'5S':.065,'10S':.083,STD:.113,'40':.113,XS:.154,'80':.154,'160':.219,XXS:.308}],
+['1',25,1.315,33.4,{'5S':.065,'10S':.109,STD:.133,'40':.133,XS:.179,'80':.179,'160':.250,XXS:.358}],
+['1-1/4',32,1.660,42.2,{'5S':.065,'10S':.109,STD:.140,'40':.140,XS:.191,'80':.191,'160':.250,XXS:.382}],
+['1-1/2',40,1.900,48.3,{'5S':.065,'10S':.109,STD:.145,'40':.145,XS:.200,'80':.200,'160':.281,XXS:.400}],
+['2',50,2.375,60.3,{'5S':.065,'10S':.109,STD:.154,'40':.154,XS:.218,'80':.218,'160':.344,XXS:.436}],
+['2-1/2',65,2.875,73.0,{'5S':.083,'10S':.120,STD:.203,'40':.203,XS:.276,'80':.276,'160':.375,XXS:.552}],
+['3',80,3.500,88.9,{'5S':.083,'10S':.120,STD:.216,'40':.216,XS:.300,'80':.300,'160':.438,XXS:.600}],
+['3-1/2',90,4.000,101.6,{'5S':.083,'10S':.120,STD:.226,'40':.226,XS:.318,'80':.318}],
+['4',100,4.500,114.3,{'5S':.083,'10S':.120,STD:.237,'40':.237,XS:.337,'80':.337,'120':.438,'160':.531,XXS:.674}],
+['5',125,5.563,141.3,{'5S':.109,'10S':.134,STD:.258,'40':.258,XS:.375,'80':.375,'120':.500,'160':.625,XXS:.750}],
+['6',150,6.625,168.3,{'5S':.109,'10S':.134,STD:.280,'40':.280,XS:.432,'80':.432,'120':.562,'160':.719,XXS:.864}],
+['8',200,8.625,219.1,{'5S':.109,'10S':.148,'20':.250,'30':.277,STD:.322,'40':.322,'60':.406,XS:.500,'80':.500,'100':.594,'120':.719,'140':.812,'160':.906,XXS:.875}],
+['10',250,10.750,273.1,{'5S':.134,'10S':.165,'20':.250,'30':.307,STD:.365,'40':.365,'60':.500,XS:.500,'80':.594,'100':.719,'120':.844,'140':1.000,'160':1.125,XXS:1.000}],
+['12',300,12.750,323.8,{'5S':.156,'10S':.180,'20':.250,'30':.330,STD:.375,'40':.406,'60':.562,XS:.500,'80':.688,'100':.844,'120':1.000,'140':1.125,'160':1.312,XXS:1.000}],
+['14',350,14,355.6,{'5S':.156,'10S':.188,'10':.250,'20':.312,'30':.375,STD:.375,'40':.438,'60':.594,XS:.500,'80':.750,'100':.938,'120':1.094,'140':1.250,'160':1.406}],
+['16',400,16,406.4,{'5S':.165,'10S':.188,'10':.250,'20':.312,'30':.375,STD:.375,'40':.500,'60':.656,XS:.500,'80':.844,'100':1.031,'120':1.219,'140':1.438,'160':1.594}],
+['18',450,18,457,{'5S':.165,'10S':.188,'10':.250,'20':.312,'30':.438,STD:.375,'40':.562,'60':.750,XS:.500,'80':.938,'100':1.156,'120':1.375,'140':1.562,'160':1.781}],
+['20',500,20,508,{'5S':.188,'10S':.218,'10':.250,'20':.375,'30':.500,STD:.375,'40':.594,'60':.812,XS:.500,'80':1.031,'100':1.281,'120':1.500,'140':1.750,'160':1.969}],
+['22',550,22,559,{'5S':.188,'10S':.218,'10':.250,'20':.375,'30':.500,STD:.375,'60':.875,XS:.500,'80':1.125,'100':1.375,'120':1.625,'140':1.875,'160':2.125}],
+['24',600,24,610,{'5S':.218,'10S':.250,'10':.250,'20':.375,'30':.562,STD:.375,'40':.688,'60':.969,XS:.500,'80':1.219,'100':1.531,'120':1.812,'140':2.062,'160':2.344}],
+['26',650,26,660,{'10':.312,'20':.500,STD:.375,XS:.500}],
+['28',700,28,711,{'10':.312,'20':.500,'30':.625,STD:.375,XS:.500}],
+['30',750,30,762,{'5S':.250,'10S':.312,'10':.312,'20':.500,'30':.625,STD:.375,XS:.500}],
+['32',800,32,813,{'10':.312,'20':.500,'30':.625,'40':.688,STD:.375,XS:.500}],
+['34',850,34,864,{'10':.344,'20':.500,'30':.625,'40':.688,STD:.375,XS:.500}],
+['36',900,36,914,{'10':.312,'20':.500,'30':.625,'40':.750,STD:.375,XS:.500}],
+['38',950,38,965,{STD:.375,XS:.500}],
+['40',1000,40,1016,{STD:.375,XS:.500}],
+['42',1050,42,1067,{STD:.375,XS:.500}],
+['44',1100,44,1118,{STD:.375,XS:.500}],
+['46',1150,46,1168,{STD:.375,XS:.500}],
+['48',1200,48,1219,{STD:.375,XS:.500}]];
+const MAT=[['Carbon steel',7850],['Stainless 304 / 304L',7930],['Stainless 316 / 316L',7980],['Duplex 2205',7800],['Chrome-moly P11 / P22',7860]];
+
+/* ---------- state ---------- */
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{const v=localStorage.getItem('bw_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('bw_'+k,JSON.stringify(v))}catch(e){}}};
+const S={i:8,s:'STD',u:'mm',m:0,v:'t',f:''};
+Object.assign(S,store.get('s',{}));S.v='t';S.f='';
+const fromHash=()=>{const m=location.hash.match(/^#([\d_-]+)in-sch([0-9a-z]+)$/i);if(!m)return;const n=m[1].replace('_','/');const i=P.findIndex(p=>p[0]===n);if(i<0)return;S.i=i;const s=m[2].toUpperCase();if(P[i][4][s])S.s=s};
+fromHash();
+if(!P[S.i])S.i=8;if(!P[S.i][4][S.s])S.s=pickSch(P[S.i],'STD');
+
+function pickSch(p,want){const w=p[4];if(w[want])return want;for(const k of ['STD','40','10S','XS'])if(w[k])return k;return Object.keys(w)[0]}
+const mmT=t=>Math.round(t*2540)/100;
+/* returns geometry in the display unit */
+function geo(p,s){const t=p[4][s];if(t==null)return null;
+  if(S.u==='mm'){const D=p[3],T=mmT(t);return{D,T,d:D-2*T}}
+  return{D:p[2],T:t,d:p[2]-2*t}}
+const fx=(v,n)=>v.toLocaleString('en-US',{minimumFractionDigits:n,maximumFractionDigits:n});
+const fmtL=v=>S.u==='mm'?fx(v,v>=100?1:2):fx(v,3);
+const fmtOD=v=>S.u==='mm'?fx(v,1):fx(v,3);
+const fmtT=v=>S.u==='mm'?fx(v,2):fx(v,3);
+const sig=v=>v>=1000?fx(v,0):v>=100?fx(v,1):v>=1?fx(v,2):fx(v,3);
+/* derived values; mm: kg/m etc.  inch: lb/ft etc. */
+function derive(p,s){const g=geo(p,s);if(!g)return null;const{D,T,d}=g,rho=MAT[S.m][1],PI=Math.PI;
+  if(S.u==='mm'){const w=PI*rho*1e-6*(D-T)*T,a=PI/4*d*d,I=PI/64*(D**4-d**4);
+    return{g,w,ww:w+a*1e-3,a:a/100,ma:PI/4*(D*D-d*d)/100,vol:a/1000,surf:PI*D/1000,isurf:PI*d/1000,tm:T*.875,dt:D/T,I:I/1e4,Z:2*I/D/1e3,r:Math.sqrt(I/(PI/4*(D*D-d*d)))/10}}
+  const w=10.69*(D-T)*T*rho/7850,a=PI/4*d*d,I=PI/64*(D**4-d**4);
+  return{g,w,ww:w+.3405*d*d,a,ma:PI/4*(D*D-d*d),vol:a*12/231,surf:PI*D/12,isurf:PI*d/12,tm:T*.875,dt:D/T,I,Z:2*I/D,r:Math.sqrt(I/(PI/4*(D*D-d*d)))}}
+const U=()=>S.u==='mm'?{L:'mm',w:'kg/m',a:'cm²',vol:'L/m',surf:'m²/m',I:'cm⁴',Z:'cm³',r:'cm'}:{L:'in',w:'lb/ft',a:'in²',vol:'US gal/ft',surf:'ft²/ft',I:'in⁴',Z:'in³',r:'in'};
+const nm=p=>p[0].replace('/','⁄')+'″';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- controls ---------- */
+$('nps').innerHTML=P.map((p,i)=>`<option value="${i}">${nm(p)} · DN ${p[1]}</option>`).join('');
+$('mat').innerHTML=MAT.map((m,i)=>`<option value="${i}">${m[0]}</option>`).join('');
+
+function drawSection(){
+  const svg=$('sec'),W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
+  const p=P[S.i],g=geo(p,S.s),cx=W/2,R=Math.min(W*.4,(H-110)/2),cy=Math.max(R+40,H/2-22),k=2*R/g.D,r=g.d/2*k;
+  const ghosts=SCH.filter(s=>p[4][s]&&s!==S.s).map(s=>geo(p,s).d/2*k).filter((v,i,a)=>a.indexOf(v)===i&&Math.abs(v-r)>.6);
+  const L=U().L,lab=(x,y,t,a='middle')=>`<text x="${x}" y="${y}" text-anchor="${a}" font-size="14" font-weight="600" fill="#f3f5f7">${t}</text>`;
+  const ang=-Math.PI/4,lx=cx+Math.cos(ang)*(R+r)/2,ly=cy+Math.sin(ang)*(R+r)/2,tx=Math.min(W-16,cx+R+14);
+  svg.innerHTML=`<title id="secT">NPS ${esc(p[0])} schedule ${esc(S.s)}: OD ${fmtOD(g.D)} ${L}, wall ${fmtT(g.T)} ${L}, bore ${fmtL(g.d)} ${L}</title>
+  <defs><pattern id="hat" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#c9d0d7"/><line x1="0" y1="0" x2="0" y2="7" stroke="#9aa5b0" stroke-width="2"/></pattern>
+  <radialGradient id="bore" cx=".42" cy=".38" r=".7"><stop offset="0" stop-color="#1b1f24"/><stop offset="1" stop-color="#0c0e10"/></radialGradient></defs>
+  <g stroke="#3d454e" stroke-width="1">${Array.from({length:Math.ceil(W/24)},(_,i)=>`<line x1="${i*24}" y1="0" x2="${i*24}" y2="${H}"/>`).join('')}${Array.from({length:Math.ceil(H/24)},(_,i)=>`<line x1="0" y1="${i*24}" x2="${W}" y2="${i*24}"/>`).join('')}</g>
+  <ellipse cx="${cx}" cy="${cy+R+16}" rx="${R*.9}" ry="7" fill="#000" opacity=".25"/>
+  <circle cx="${cx}" cy="${cy}" r="${R}" fill="url(#hat)"/>
+  <circle cx="${cx}" cy="${cy}" r="${R-.5}" fill="none" stroke="#f3f5f7" stroke-width="1.5"/>
+  <circle cx="${cx}" cy="${cy}" r="${Math.max(r,1)}" fill="url(#bore)" stroke="#f26a1b" stroke-width="2"/>
+  ${ghosts.map(gr=>`<circle cx="${cx}" cy="${cy}" r="${gr}" fill="none" stroke="#8b97a3" stroke-width="1" stroke-dasharray="3 4"/>`).join('')}
+  <g stroke="#6f7a85" stroke-dasharray="10 4 2 4"><line x1="${cx-R-14}" y1="${cy}" x2="${cx+R+14}" y2="${cy}"/><line x1="${cx}" y1="${cy-R-14}" x2="${cx}" y2="${cy+R+14}"/></g>
+  <g stroke="#f3f5f7" stroke-width="1.2" fill="#f3f5f7"><line x1="${cx-R}" y1="${cy+R+34}" x2="${cx+R}" y2="${cy+R+34}"/><line x1="${cx-R}" y1="${cy+R+4}" x2="${cx-R}" y2="${cy+R+40}"/><line x1="${cx+R}" y1="${cy+R+4}" x2="${cx+R}" y2="${cy+R+40}"/>
+  <path d="M${cx-R} ${cy+R+34}l9 -4v8z M${cx+R} ${cy+R+34}l-9 -4v8z" stroke="none"/></g>
+  <rect x="${cx-58}" y="${cy+R+24}" width="116" height="20" rx="4" fill="#262b31"/>${lab(cx,cy+R+39,'OD '+fmtOD(g.D)+' '+L)}
+  ${r>34?`<g stroke="#f26a1b" stroke-width="1.4" fill="#f26a1b"><line x1="${cx-r+2}" y1="${cy-18}" x2="${cx+r-2}" y2="${cy-18}"/><path d="M${cx-r+2} ${cy-18}l8 -3.5v7z M${cx+r-2} ${cy-18}l-8 -3.5v7z" stroke="none"/></g>${lab(cx,cy-26,'ID '+fmtL(g.d))}`:''}
+  <line x1="${lx}" y1="${ly}" x2="${tx-4}" y2="${cy-R-12}" stroke="#f26a1b" stroke-width="1.4"/><circle cx="${lx}" cy="${ly}" r="3" fill="#f26a1b"/>
+  ${lab(tx,cy-R-18,'Wall '+fmtT(g.T)+' '+L,'end')}`;
+  $('ratio').textContent='Wall is '+fx(g.T/g.D*100,1)+'% of OD';
+}
+const roSec=new ResizeObserver(drawSection);roSec.observe($('sec'));
+
+function render(){
+  const p=P[S.i],L=U().L;if(!p[4][S.s])S.s=pickSch(p,S.s);
+  const d=derive(p,S.s),g=d.g,u=U();
+  $('nps').value=S.i;$('mat').value=S.m;$('prev').disabled=S.i===0;$('next').disabled=S.i===P.length-1;
+  $('uMm').setAttribute('aria-pressed',S.u==='mm');$('uIn').setAttribute('aria-pressed',S.u==='in');
+  $('stencil').textContent=`NPS ${p[0]}  DN ${p[1]}  SCH ${S.s}`;
+  $('bOD').innerHTML=`${fmtOD(g.D)}<span>${L}</span>`;$('bT').innerHTML=`${fmtT(g.T)}<span>${L}</span>`;$('bID').innerHTML=`${fmtL(g.d)}<span>${L}</span>`;
+  const list=SCH.filter(s=>p[4][s]),maxT=Math.max(...list.map(s=>p[4][s]));
+  const same=s=>list.filter(o=>o!==s&&p[4][o]===p[4][s]);
+  $('schs').innerHTML=list.map(s=>{const gg=geo(p,s),eq=same(s);return `<button type="button" class="sch" data-s="${s}" aria-pressed="${s===S.s}"><b>${s}</b><i style="width:${(p[4][s]/maxT*100).toFixed(1)}%"></i><em>${fmtT(gg.T)} <small>${L}</small></em></button>`}).join('');
+  const eq=same(S.s);
+  $('valH').textContent=`All values · NPS ${p[0]} Sch ${S.s}`;
+  $('valSub').textContent=`${MAT[S.m][0]}, density ${MAT[S.m][1]} kg/m³.`+(eq.length?` Sch ${S.s} has the same wall as ${eq.join(', ')}.`:'');
+  const rows=[['Outside diameter',fmtOD(g.D),L],['Wall thickness',fmtT(g.T),L],['Bore (inside diameter)',fmtL(g.d),L],['Weight, empty',sig(d.w),u.w],['Weight, full of water',sig(d.ww),u.w],['Flow area',sig(d.a),u.a],['Internal volume',sig(d.vol),u.vol],['Outside surface',fx(d.surf,3),u.surf],['Inside surface',fx(d.isurf,3),u.surf],['Metal (wall) area',sig(d.ma),u.a],['Wall less 12.5% mill tolerance',fmtT(d.tm),L],['D/t ratio',fx(d.dt,1),''],['Moment of inertia',sig(d.I),u.I],['Section modulus',sig(d.Z),u.Z],['Radius of gyration',sig(d.r),u.r],[S.u==='mm'?'Weight of a 6 m length':'Weight of a 20 ft length',sig(d.w*(S.u==='mm'?6:20)),S.u==='mm'?'kg':'lb']];
+  $('vals').innerHTML=rows.map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}<span>${r[2]}</span></dd></div>`).join('');
+  $('sNote').textContent=(S.i<=17?'Stainless 40S and 80S walls equal STD and XS up to NPS 12. ':'')+(p[0]==='12'?'At NPS 12, Sch 40 (0.406″) and Sch 80 (0.688″) are heavier than 40S/STD (0.375″) and 80S/XS (0.500″): do not mix them up on stainless lines. ':'')+'Weight uses the B36.10M plain-end formula scaled by material density.';
+  drawSection();drawTable();
+  store.set('s',{i:S.i,s:S.s,u:S.u,m:S.m});
+  const h='#'+p[0].replace('/','_')+'in-sch'+S.s.toLowerCase();if(location.hash!==h)history.replaceState(null,'',h);
+}
+
+function cell(p,s){const t=p[4][s];if(t==null)return null;const g=geo(p,s);
+  if(S.v==='t')return fmtT(g.T);if(S.v==='id')return fmtL(g.d);
+  const T=g.T,D=g.D,w=S.u==='mm'?Math.PI*MAT[S.m][1]*1e-6*(D-T)*T:10.69*(D-T)*T*MAT[S.m][1]/7850;return sig(w)}
+function drawTable(){
+  const t=$('tbl'),L=U().L,unit=S.v==='w'?U().w:L,f=S.f.trim().toLowerCase().replace(/^dn\s*/,'');
+  $('cap').textContent=`${S.v==='t'?'Wall thickness':S.v==='id'?'Bore (inside diameter)':'Weight, empty'} in ${unit}, ${MAT[S.m][0].toLowerCase()} where weight is shown`;
+  t.tHead.innerHTML=`<tr><th scope="col">NPS</th><th scope="col">DN</th><th scope="col">OD<small>${L}</small></th>${SCH.map(s=>`<th scope="col">${s}<small>${unit}</small></th>`).join('')}</tr>`;
+  t.tBodies[0].innerHTML=P.map((p,i)=>{if(f&&!(p[0].startsWith(f)||String(p[1]).startsWith(f)))return '';
+    return `<tr data-i="${i}" tabindex="0" class="${i===S.i?'on':''}"><th scope="row" style="text-align:left">${nm(p)}</th><td>${p[1]}</td><td>${S.u==='mm'?fmtOD(p[3]):fmtOD(p[2])}</td>${SCH.map(s=>{const v=cell(p,s);return v==null?'<td class="na">–</td>':`<td class="${i===S.i&&s===S.s?'hit':''}">${v}</td>`}).join('')}</tr>`}).join('')||`<tr><td colspan="${SCH.length+3}" style="text-align:left">No size matches “${esc(S.f)}”.</td></tr>`;
+}
+
+/* ---------- copy ---------- */
+function toast(m){const e=$('toast');e.textContent=m;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),1600)}
+async function copy(txt,msg){try{await navigator.clipboard.writeText(txt);toast(msg)}catch(e){const a=document.createElement('textarea');a.value=txt;document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}a.remove();toast(ok?msg:'Copy was blocked by the browser')}}
+$('copyOne').onclick=()=>{const p=P[S.i];copy(`NPS ${p[0]} (DN ${p[1]}) Sch ${S.s}, ${MAT[S.m][0]}\n`+[...document.querySelectorAll('#vals div')].map(d=>d.querySelector('dt').textContent+': '+d.querySelector('dd').textContent.replace(/(\d)([a-zA-Z²³⁴%/])/,'$1 $2')).join('\n')+'\nSource: ASME B36.10M / B36.19M','Values copied')};
+$('copyAll').onclick=()=>{const t=$('tbl');copy([...t.rows].filter(r=>r.parentElement.tagName!=='CAPTION').map(r=>[...r.cells].map(c=>c.firstChild?c.firstChild.textContent:'').join('\t')).join('\n'),'Table copied, paste into Excel')};
+
+/* ---------- events ---------- */
+$('nps').onchange=e=>{S.i=+e.target.value;render()};
+$('prev').onclick=()=>{if(S.i>0){S.i--;render()}};
+$('next').onclick=()=>{if(S.i<P.length-1){S.i++;render()}};
+$('mat').onchange=e=>{S.m=+e.target.value;render()};
+$('uMm').onclick=()=>{S.u='mm';render()};$('uIn').onclick=()=>{S.u='in';render()};
+$('schs').onclick=e=>{const b=e.target.closest('.sch');if(b){S.s=b.dataset.s;render()}};
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{S.v=b.dataset.v;document.querySelectorAll('[data-v]').forEach(x=>x.setAttribute('aria-pressed',x===b));drawTable()});
+$('flt').oninput=e=>{S.f=e.target.value;drawTable()};
+const pickRow=tr=>{if(!tr||!tr.dataset.i)return;S.i=+tr.dataset.i;render();$('pic').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'})};
+$('tbl').onclick=e=>pickRow(e.target.closest('tr'));
+$('tbl').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pickRow(e.target.closest('tr'))}};
+window.addEventListener('hashchange',()=>{fromHash();render()});
+document.addEventListener('keydown',e=>{if(e.target.matches('input,select,textarea'))return;if(e.key==='ArrowRight'&&!e.target.closest('table')){$('next').click()}else if(e.key==='ArrowLeft'&&!e.target.closest('table')){$('prev').click()}});
+render();
+}
+</script>
+</body>
+</html>
