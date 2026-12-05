@@ -227,7 +227,7 @@ strength(n) ≈ 65 × (n/100)²  kgf   # 25→4 · 35→8 · 50→16 · 70→32 
 <section class="sec" id="tune"><h2>10. الضبط والقياس</h2>
 <div class="grid3">
 <div class="card"><h4>صعوبات</h4><ul><li><b>هاوي:</b> نافذة ×1.5، قبضة +30%، تظهر النافذة.</li><li><b>حداق:</b> القيم الأساسية.</li><li><b>نوخذة:</b> بدون مساعدة، والسمكة تتعافى أسرع.</li></ul></div>
-<div class="card"><h4>أهداف قياس للتجربة</h4><ul><li>نسبة اللشطة الصح بعد 10 محاولات: 60–75%.</li><li>مدة الموادع: شعم 8–20 ث، هامور كبير 45–120 ث.</li><li>نسبة الخسارة بالقطع: 15–25% بالعدّة المناسبة.</li></ul></div>
+<div class="card"><h4>أهداف قياس للتجربة</h4><ul><li>نسبة اللشطة الصح بعد 10 محاولات: 60–75%.</li><li>مدة الموادع: شعم 8–20 ث، هامور كبير 45–120 ث.</li><li>نسبة الخسارة بالقطع: 15–25% بالعدّة المناسبة.</li><li><b>أول اختبار آلي (روبوت، 18 طلعة):</b> شعم 25–35 ث (أطول شوي من الهدف)، هامور 6 كجم 50 ث، هامور 12 كجم أكثر من 90 ث، نويبي انشرم مرتين من السحب القوي، وخيط 25 انقطع مع السبيطي كل مرة ما فلّت بعد اللشطة. ما في جولة علقت أو خطأ.</li></ul></div>
 <div class="card"><h4>وضع المصمم</h4><p>في النموذج: علّم «وضع المصمم» تشوف T وF وG وS برسم حي، وكل الأرقام. هذا يساعد على الضبط بدل التخمين.</p></div>
 </div>
 </section>
@@ -447,7 +447,9 @@ function step(dt){
   } else if(S.grip){
    T=Math.min(F,G)+hv*P*0.3;
    if(F>G){const slip=(F-G)/P*BA*1.6;S.lineOut+=slip*dt;S.heat+=dt*(F-G)/G*0.9; if(S.heat>=1){S.burnT=1.2;S.heat=0.7;flash('حرقت إيدك! فلّتت غصب');cueFX('nibble',true)}}
-   else if(S.haul>0){lineIn=S.haul/60*0.7*(1-F/G*0.6)}
+   else if(S.haul>0){ // يد على يد: سقف ~0.6 باع/ث (≈1.1 م)، والسمكة اللي تفر تاكل السحبة
+    let eff=Math.max(0.05,Math.min(1,1-F/(0.75*G))); if(S.beh==='run')eff*=0.25;
+    lineIn=Math.min(S.haul/60*0.7,dt*0.6*BA)*eff}
    if(S.beh==='run'&&F<G*0.98)S.lineOut+=0;
    S.haul=0;
   } else {
@@ -474,7 +476,7 @@ function step(dt){
   // break
   const str=strength(+cfg.line)*(1-S.wear);
   if(S.wear>=1){end('lost','قص الخيط بالصخر','قص');return}
-  if(T>str){end('lost',`انقطع الخيط: الشد ${T.toFixed(1)} كجم فوق قوة خيط ${cfg.line} (${str.toFixed(1)})`,'قطع');return}
+  if(T>str){end('lost',`انقطع الخيط: الشد ${T.toFixed(1)} كجم فوق قوة خيط ${cfg.line} (${str.toFixed(1)})`+(S.fightT<1.5?'. على خيط رقيق: فلّت أول ما تعلق وخلها تجري':''),'قطع');return}
   S.T=T;S.F=F;S.G=G;
   // landing
   if(S.phase==='fight'&&S.lineOut<1.6&&S.fishS<0.4&&!S.den){S.phase='land';S.surfT=0;S.needNet=S.fishW>3;
