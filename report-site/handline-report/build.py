@@ -1,6 +1,6 @@
 import re,os
 D='/tmp/claude-0/s/483508931157/scratchpad/hlr/'
-IMG={n:'data:image/jpeg;base64,'+open(D+n+'.b64').read() for n in ['fight','catch','phone','proto']}
+IMG={n:'data:image/jpeg;base64,'+open(D+n+'.b64').read() for n in ['fight','catch','phone','proto','troll','trollfight','jig']}
 base=open('/home/user/MJMYAM.github.io/report-site/aljoun/index.html').read()
 css=re.search(r'<style>(.*?)</style>',base,re.S).group(1)
 css+='''
@@ -25,21 +25,21 @@ for m in re.finditer(r'<section class="sec" id="(\w+)"><h2>.*?</h2>(.*?)</sectio
     SEC[m.group(1)]=m.group(2).strip()
 def tables(k): return re.findall(r'<div class="tw">.*?</div>',SEC[k],re.S)
 def paras(k): return re.findall(r'<p[^>]*>.*?</p>',SEC[k],re.S)
-TOTAL=10
+TOTAL=13
 def foot(n,t): return f'<footer class="ft"><span>ميكانيكية الحداق اليدوي · وثيقة تصميم · {t}</span><span class="pn">{n} / {TOTAL}</span></footer>'
 def head(k,h,sub=''): return f'<header class="ph"><p class="kicker">{k}</p><h2>{h}</h2>'+(f'<p class="lede">{sub}</p>' if sub else '')+'</header>'
 P=[]
 # 1 cover
 P.append(f'''<section class="pg cover">
 <div><p class="k" style="color:#f3c79a;font-weight:700;font-size:10pt;margin:0">وثيقة تصميم · لعبة الحداقة الكويتية · ديسمبر 2026</p><h1>ميكانيكية الحداق اليدوي</h1></div>
-<p class="sub">الخيط في إيدك هو الواجهة: بدون عصا ولا بكرة. تحس العضة بأصابعك، وتلشط بالتوقيت، وتوادع السمكة (تعطيها وتاخذ منها)، وتسايسها لين اليزة.</p>
+<p class="sub">الخيط في إيدك هو الواجهة: بدون عصا ولا بكرة. تحس العضة بأصابعك، وتلشط بالتوقيت، وتوادع السمكة، وتسايسها لين اليزة. بثلاث أساليب: حداق قاعي، وتشخيط، وجق.</p>
 <img class="hero" src="{IMG['fight']}" alt="لقطة من النموذج: هامور معلّق ووضع المصمم">
 <div class="stats">
 <div class="stat"><b>8</b><span>مراحل من الترديع لدفتر الصيد</span></div>
+<div class="stat c"><b>3</b><span>أساليب بنفس الإيد</span></div>
+<div class="stat"><b>8</b><span>أسماك بسلوك مختلف</span></div>
 <div class="stat"><b>7</b><span>إشارات بالخيط والصوت والاهتزاز</span></div>
-<div class="stat"><b>5</b><span>أسماك بسلوك مختلف</span></div>
 <div class="stat"><b>8</b><span>طرق خسارة وكل وحدة تعلّم</span></div>
-<div class="stat c"><b>18</b><span>طلعة اختبار آلي</span></div>
 </div>
 <h3 style="margin-top:2mm">ثلاث أفكار تخلي اللعبة مختلفة</h3>
 <div class="grid3">
@@ -59,7 +59,7 @@ P.append(f'''<section class="pg sec">
 {pill}
 <div class="grid2">
 <div class="card"><h4>ليش هذا بالذات؟</h4><ul><li>ما لقينا لعبة مشهورة مبنية على حداق يدوي بدون عصا <span class="tag v">من بحثنا</span>. مساحة فاضية.</li><li>لاعبين الجون طلبوه بالاسم: «حداق الخيط بدون السنانير» <span class="tag v">مراجعات المتجر</span>.</li><li>أكبر نقطة ضعف بالجون (6.2/10) كانت إن الحداق نفسه ما يبين، والمحتوى ينخلص بيوم.</li></ul></div>
-<div class="card alt"><h4>شنو تسلّمنا</h4><ul><li><b>وثيقة تصميم</b> فيها 11 قسم: المراحل، التحكم، الإشارات، نموذج القتال، السمك، العدّة، الخسارة، الواجهة، الضبط، والخطوات الجاية.</li><li><b>نموذج تجريبي ينلعب</b> بالمتصفح، فيه «وضع المصمم» يرسم الأرقام حية.</li><li><b>اختبار آلي</b>: روبوت لعب 18 طلعة وكشف خلل في سرعة السحب وانصلح.</li></ul></div>
+<div class="card alt"><h4>شنو تسلّمنا</h4><ul><li><b>وثيقة تصميم</b> فيها 12 قسم: المراحل، التحكم، الإشارات، نموذج القتال، السمك، العدّة، الخسارة، الواجهة، الضبط، والخطوات الجاية.</li><li><b>نموذج تجريبي ينلعب</b> بالمتصفح بثلاث أساليب (حداق قاعي، تشخيط، جق)، وفيه «وضع المصمم» يرسم الأرقام حية.</li><li><b>اختبار آلي</b>: روبوت لعب 18 طلعة وكشف خلل في سرعة السحب وانصلح.</li></ul></div>
 </div>
 <div class="card hot"><h4>اللي ما نسويه</h4><p>ما في سعر بيع للصيدة، لأن قرار 222/2020 يمنع الهاوي يبيع صيده. التقدم يكون بدفتر الصيد والأرقام القياسية والسمعة بدل الفلوس.</p></div>
 {foot(2,'الخلاصة')}</section>''')
@@ -161,12 +161,46 @@ P.append(f'''<section class="pg sec">
 <tr><th>ييمة حية · قوع · 70 · علاق · وقفة</th><td class="num">9</td><td><span class="ok">6 انصادت</span>: هامور 6 كجم (50 ث)، سبيطي 4–4.2 كجم (28–44 ث)، سبيطي 1.8 (47 ث)، شعمتين. و<span class="mid">3 هوامير بعدها تقاتل</span> لما وقف الاختبار، منها هامور 12 كجم بعد 90 ث وطاقته 10%</td></tr>
 <tr><th>ربيان · قوع · 25 · ركة · بلد 1 · زلازل</th><td class="num">3</td><td><span class="bad">3 مرات انقطع الخيط</span> مع سبيطي 2.8–5 كجم بأول ثانية، لأن الروبوت ما فلّت بعد اللشطة. هذا مقصود: الخيط الرفيع لازم تفلّته</td></tr>
 </tbody></table></div>
-<p style="font-size:9.6pt;color:var(--muted)">المجموع: 11 انصادت، 4 خسارة لها سبب واضح، 3 بعدها تقاتل. ولا خطأ برمجي ولا طلعة علقت. الشعم أطول شوي من الهدف (25–35 ث بدل 8–20)، ونضبطه بعد ما نجرب مع لاعبين حقيقيين لأن الروبوت أبطأ من الإنسان بالسحب.</p>
+<p style="font-size:9.6pt;color:var(--muted)">المجموع: 11 انصادت، 4 خسارة لها سبب واضح، 3 بعدها تقاتل. ولا خطأ برمجي ولا طلعة علقت. الشعم كان أطول شوي من الهدف (25–35 ث بدل 8–20). وبعد ضبط ثاني للسحب على السمكة التعبانة (القسم 11) صار الشعم 17–25 ث والهامور 27–32 ث.</p>
 {foot(9,'الضبط والاختبار')}</section>''')
+# methods pages
+M=SEC['methods']; MT=re.findall(r'<div class="tw">.*?</div>',M,re.S); MP=re.findall(r'<p>.*?</p>',M,re.S)
+MC=re.findall(r'<div class="card"><h4>.*?</ul></div>',M,re.S)
+P.append(f'''<section class="pg sec">
+{head('القسم 11','التشخيط والجق بنفس نظام الإيد','أسلوبين جداد بنفس التحكم، وكل واحد يفتح سمك ما يجي بغيره.')}
+{MP[0]}
+{MT[0]}
+<div class="grid2">
+<figure><img class="shot" src="{IMG['troll']}" alt="التشخيط في النموذج"><figcaption>التشخيط: الخيط 20 باع ورا الطراد، والقفشة الحمرا على 5 م، والطراد 5 عقد.</figcaption></figure>
+<figure><img class="shot" src="{IMG['trollfight']}" alt="موادع على التشخيط"><figcaption>موادع چنعد على التشخيط، وزر «وقّف الطراد» يخفف الشد.</figcaption></figure>
+</div>
+<div style="font-size:9.4pt">{MC[0]}</div>
+{foot(10,'التشخيط')}</section>''')
+P.append(f'''<section class="pg sec">
+{head('القسم 11 (تكملة)','الجق، والأسماك الجديدة، والاختبار','الضربة تجي والجق نازل، وتنحس كثقل بالسحبة اللي بعدها.')}
+<div class="shot2" style="grid-template-columns:1fr 1fr">
+<figure><img class="shot" src="{IMG['jig']}" alt="الجق في النموذج"><figcaption>الجق: عداد الإيقاع والارتفاع عن القاع. والرسالة لما سمكة تضرب والجق نازل واللاعب ما حس.</figcaption></figure>
+<div style="font-size:9.6pt">{MC[1]}</div>
+</div>
+<h3>أسماك جديدة</h3>
+{MT[1]}
+{MP[1]}
+<div class="card alt"><h4>كيف يختار اللاعب</h4><p>كل أسلوب يفتح سمك ما يجي بغيره: الچنعد ما يجي إلا بالتشخيط أو الجق، والشماهي بالجق بالأرياق والطبعانات. وكرت الصيدة ودفتر الصيد يكتبون الأسلوب، فيصير الدفتر نفسه خريطة معرفة: أي سمكة بأي أسلوب وأي موسم.</p></div>
+{foot(11,'الجق والأسماك')}</section>''')
+P.append(f'''<section class="pg sec">
+{head('القسم 11 (تكملة)','الاختبار الآلي، وقرار التصميم','روبوت لعب الأسلوبين بنفس سياسة الحداق، وبعدها أعدنا اختبار الحداق القاعي.')}
+{MT[2]}
+{MP[2]}
+<div class="grid2">
+<div class="card"><h4>ليش نظام الإيد مو القصبة؟</h4><ul><li>المصادر تقول إن التشخيط والجق اليوم غالباً بالقصبة والمكينة وخيط حرير وليدر <span class="tag v">مصدر</span>.</li><li>إحنا نحولهم لنظام الإيد عشان اللعبة كلها تنلعب بنفس الإحساس وبإصبع واحد <span class="tag i">تصميم</span>.</li><li>نسأل الحداقة: هل في أحد يشخط أو يجق بالخيط باليد؟ ولو القصبة لازمة، تنضاف كعدّة تغيّر قبضة G مو كنظام تحكم ثاني.</li></ul></div>
+<div class="card"><h4>شنو تغيّر بالنموذج</h4><ul><li>خانة «الأسلوب» باللوحة، والإعدادات تتغير حسبه.</li><li>سرعة الطراد، والقفشة الحمرا والصفرا والخضرا، والميرور، والبورد رقم 9، ووزن الجق.</li><li>زر «وقّف الطراد» بالموادع، وعداد الإيقاع وارتفاع الجق بالمشهد.</li><li>السحب يد على يد أسرع لما السمكة تعبانة (0.9 باع/ث بدل 0.6).</li></ul></div>
+</div>
+<div class="card hot"><h4>حدود</h4><p>أرقام العمق والسرعة والارتفاع والأوزان قيم ضبط للعب، مو قياسات. و«أسنان الچنعد تقص الخيط» استنتاج يحتاج تأكيد. والروبوت يقيس سلامة النظام والتوازن، مو المتعة.</p></div>
+{foot(12,'الاختبار والقرار')}</section>''')
 # 10 next
 nx=re.search(r'<div class="grid2">.*?</div>\s*</div>',SEC['next'],re.S).group(0)
 P.append(f'''<section class="pg sec">
-{head('القسم 11','الخطوات الجاية','اللي نتحقق منه مع حداقة حقيقيين، واللي نبنيه بعدين.')}
+{head('القسم 12','الخطوات الجاية','اللي نتحقق منه مع حداقة حقيقيين، واللي نبنيه بعدين.')}
 {nx}
 <h3>خطة الأسابيع الجاية</h3>
 <div class="tw"><table><thead><tr><th>#</th><th>الخطوة</th><th>الناتج</th></tr></thead><tbody>
@@ -178,7 +212,7 @@ P.append(f'''<section class="pg sec">
 </tbody></table></div>
 <div class="card alt"><h4>حدود هذي الوثيقة</h4><p>الأرقام الرقمية (قوة السمك، قوة الخيط، القبضة، النوافذ) قيم ضبط للعب، مو بيانات مقاسة. السلوكيات اللي عليها «مصدر» من الأطلس، واللي عليها «استنتاج» تحتاج تأكيد من حداقة. والاختبار الآلي يقيس سلامة النظام والتوازن العام، مو متعة اللعب.</p></div>
 <div class="card"><h4>المصادر</h4><p class="src">أطلس الحداقة في الكويت (العدّة والترديع، الطعوم، المواقع، المصطلحات، قرار 222/2020) · تحليل ألعاب الصيد: Russian Fishing 4، Fishing Planet، Call of the Wild: The Angler، Fishing Clash · تفكيك وتحليل REA للعبة الجون (App Store الكويت، 26 مراجعة) · إرشادات Apple للواجهات (44 نقطة) · Vibration API وCore Haptics · النموذج التجريبي واختباره الآلي (5 ديسمبر 2026)</p></div>
-{foot(10,'الخطوات الجاية')}</section>''')
+{foot(13,'الخطوات الجاية')}</section>''')
 html=f'''<!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>تقرير الحداق اليدوي</title>
