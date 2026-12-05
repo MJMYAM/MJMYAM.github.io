@@ -8,6 +8,7 @@ It was written from scratch as an independent alternative to the pipe page at pi
 
 ## What it does
 
+- **English and Arabic.** The language button in the header switches every label, note, message, export and the drawings to Arabic. The layout flips to right to left. Digits and units (mm, kg/m, bar, psi) stay in Latin script, as on drawings. The choice is remembered, and `?lang=ar` or `?lang=en` in the address forces it.
 - Pick a nominal size (NPS / DN) and a schedule. Every value updates at once.
 - **To-scale cross-section.** The selected wall is hatched and the bore is outlined in orange. Dashed rings show the bore at every other schedule of the same size, so you can see how the bore shrinks as the wall gets heavier.
 - **Schedule bars.** Each schedule is a row whose bar length is its wall thickness. Click a row to select it.
@@ -16,7 +17,9 @@ It was written from scratch as an independent alternative to the pipe page at pi
 - **Material:** carbon steel, 304/304L, 316/316L, duplex 2205 or chrome-moly. The weight is scaled by typical density.
 - **Full table** of every size and schedule, showing wall, bore or weight. You can filter it by NPS or DN, and copy it as tab-separated text that pastes straight into Excel.
 - **Weld to another schedule.** Plan a butt weld between two pipes of the same NPS with different walls, for example Sch 40 to Sch XS:
-  - A to-scale drawing of the joint profile shows the V groove, the root and the cap. When the walls differ by more than 1.6 mm, it also shows the 1:4 internal taper bored into the thicker pipe (ASME B16.25 / B31.3 Fig. 328.4.3).
+  - A to-scale drawing of the joint profile shows the V groove split into its passes: root, hot pass, fill passes laid in layers, and cap beads.
+  - **Weld animation.** Press play to watch the joint fill pass by pass. Each bead glows while it is laid and cools to its colour. A ring beside it shows the arc travelling round the pipe for the current pass, with the pass name and the arc time so far. It plays once when you scroll to it (not if the system asks for reduced motion), and you can pause or replay it.
+  - When the walls differ by more than 1.6 mm, it also shows the 1:4 internal taper bored into the thicker pipe (ASME B16.25 / B31.3 Fig. 328.4.3).
   - Time per joint is broken into bevel, taper, fit-up, preheat, root and hot pass, fill and cap, and final clean.
   - It also gives hours per inch-dia, total welder-hours and shifts for N joints and W welders, and compares the time with an equal-wall joint of each schedule.
   - It works out weld metal and filler to buy, and passes for four processes: GTAW+SMAW, GTAW, SMAW, GTAW+FCAW.
@@ -32,8 +35,9 @@ It was written from scratch as an independent alternative to the pipe page at pi
 - **Works offline and installs as an app** (manifest, icons and the `sw.js` service worker, scoped to `/pipe/`). This needs https, so it works on GitHub Pages.
 - **Copy these values** puts a plain-text summary of the selected pipe on the clipboard.
 - **Shareable links:** the address keeps the selection, for example `/pipe/#6in-sch40` or `/pipe/#1-1_2in-schxs`.
-- Remembers your last size, schedule, units, material, pressure inputs, weld settings, shop numbers and joint list on this device (localStorage keys `bw_s` and `bw_jl`).
-- Keyboard: ← / → step through sizes, Tab reaches every control, table rows open with Enter.
+- Remembers your last size, schedule, units, material, pressure inputs, weld settings, shop numbers, joint list and language on this device (localStorage keys `bw_s`, `bw_jl` and `bw_lang`).
+- Keyboard: ← / → step through sizes (mirrored in Arabic), Tab reaches every control, table rows open with Enter.
+- A sticky section bar (Size, Values, Pressure, Welding, Table) jumps to each part and highlights the one in view.
 - Light and dark themes follow the system setting.
 
 ## Data and formulas
@@ -59,7 +63,7 @@ Always check values against the current edition of the standard and your project
 
 - Groove: B16.25 single V. 37.5° bevel, 1.6 mm land, 2.4 mm gap, cap 1.5 mm proud. A compound 37.5°/10° bevel is used above 22 mm.
 - Weld depth = the thinner wall when the thicker end is tapered, otherwise the thicker wall.
-- Passes: root and hot pass with the root process, fill passes = fill area ÷ bead area, cap passes = crown width ÷ bead width.
+- Passes: root and hot pass with the root process. Fill passes are stacked in layers: beads per layer = groove width ÷ bead width (√(3 × bead area)), and layer height = bead area × beads ÷ groove width. Cap passes = crown width ÷ bead width.
 - Arc time = passes × circumference ÷ travel speed. Welding time = arc time ÷ operating factor (35% by default).
 - Prep, in minutes, with N = NPS in inches:
   - bevel 2 × (4 + 0.8N)
@@ -74,7 +78,7 @@ These are planning numbers. Calibrate them against your own shop's records befor
 ## Files
 
 - `manifest.webmanifest`, `sw.js`, `icon-192.png`, `icon-512.png`: install and offline support. Bump `V` in `sw.js` on each release.
-- `index.html`: the whole tool (HTML, CSS, JS and data in one file, about 610 lines). Its only outside request is Google Fonts.
+- `index.html`: the whole tool (HTML, CSS, JS and data in one file, about 950 lines, both languages included). Its only outside request is Google Fonts (Barlow and IBM Plex Sans Arabic).
 
 ## Privacy
 
