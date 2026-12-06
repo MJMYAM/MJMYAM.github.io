@@ -9,7 +9,8 @@ It was written from scratch as an independent alternative to the pipe page at pi
 ## What it does
 
 - **Blueprint look, clear and deep.** Drawings sit on a drafting-blue field with white linework; the interface uses blue for selections and amber for heat and the weld. IBM Plex type. Daylight is white paper with navy ink (text 18:1); night is a deep navy that runs from the drawings into every surface, with raised cards one step lighter (text 14:1). Both follow the system setting.
-- **"What is this?" in every section.** Each of the five sections opens with a card that explains the idea with a three-step animated drawing (OD and wall, weight and water, pressure and hoop stress, bevel–taper–passes, reading the table) and a worked example that uses the live numbers for the size on screen. Drawings play from step one when they scroll into view, rest on their last frame otherwise, stop under reduced motion, and are pure CSS. Cards remember being folded.
+- **"What is this?" in every section.** Each section opens with a card that explains the idea with a three-step animated drawing (OD and wall, weight and water, pressure and hoop stress, bevel–taper–passes, reading the table) and a worked example that uses the live numbers for the size on screen. Drawings play from step one when they scroll into view, rest on their last frame otherwise, stop under reduced motion, and are pure CSS. Cards remember being folded.
+- **Water pipes.** PE100 (HDPE), PP-R and uPVC pressure pipe by metric OD. Pick a size and a class (SDR / PN) to get wall, bore, weight, PN, the pressure allowed at your water temperature (PE100 to 40 °C, uPVC to 45 °C; PP-R hot water is sent to the maker's ISO 15874 class table), the EN 805 test pressure, flow, Hazen-Williams head loss and the Joukowsky surge if a valve slams, with advice on class, velocity and surge. Walls are built the way the standard tables are (exact ISO 4065 series, rounded up to 0.1 mm) and match EN 12201-2, DIN 8077 and ISO 1452-2; 49 table values are checked. Two more explainers: SDR and PN, and an animated joint for the chosen material (butt fusion, socket fusion or solvent cement) with times, bead and force for the size on screen (DVS 2207 pattern). Then a five-step handling guide (store, prepare, join, lay, test and commission) that changes with the material and computes expansion, cold bend radius and test pressure.
 - **Info section.** Version, standards, privacy, a roadmap, and dashed slots reserved for release notes, support contact, store pages and licences.
 - Pick a nominal size (NPS / DN) and a schedule. Every value updates at once.
 - **To-scale cross-section.** The selected wall is hatched and the bore is outlined in orange. Dashed rings show the bore at every other schedule of the same size, so you can see how the bore shrinks as the wall gets heavier.
@@ -41,7 +42,7 @@ It was written from scratch as an independent alternative to the pipe page at pi
 - **Shareable links:** the address keeps the selection, for example `/pipe/#6in-sch40` or `/pipe/#1-1_2in-schxs`.
 - Remembers your last size, schedule, units, material, pressure inputs, weld settings, shop numbers, and joint list on this device (localStorage keys `bw_s` and `bw_jl`).
 - Keyboard: ← / → step through sizes, Tab reaches every control, table rows open with Enter.
-- A sticky section bar (Size, Values, Pressure, Welding, Table, Info) jumps to each part and highlights the one in view.
+- A sticky section bar (Size, Values, Pressure, Welding, Table, Water, Info) jumps to each part and highlights the one in view.
 - **Layout preview** ([`preview.html`](preview.html)): the live app inside a 3D phone you can turn, tilt and zoom (drag, sliders, Ctrl + scroll or pinch, arrow keys), in four device sizes (360, 390, 430 px and a 744 px tablet), with the app theme and section switchable from outside. Below it: the screen anatomy, the theme tokens with contrast, the explainers and design notes. The preview talks to the app only through `postMessage` (`theme`, `go` to a section, and `sec` back), and the app accepts those only from its parent frame.
 
 ## Data and formulas
@@ -82,7 +83,7 @@ These are planning numbers. Calibrate them against your own shop's records befor
 ## Files
 
 - `manifest.webmanifest`, `sw.js`, `icon-192.png`, `icon-512.png`: install and offline support. Bump `V` in `sw.js` on each release.
-- `index.html`: the whole tool (HTML, CSS, JS and data in one file, about 1,100 lines).
+- `index.html`: the whole tool (HTML, CSS, JS and data in one file, about 1,430 lines).
 - `preview.html`: the layout review with the 3D phone; it loads `index.html` in an iframe.
 - `fonts/`: IBM Plex Sans (variable, 400–600) and IBM Plex Sans Condensed 500/600/700, latin subset, with the SIL Open Font License. Served from this folder, so the page makes no outside requests.
 

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bore &amp; Wall pipe schedules</title>
-<meta name="description" content="Steel pipe sizes NPS 1/8 to 48 to ASME B36.10M and B36.19M: OD, wall, bore, weight, B31.3 pressure and an animated weld planner.">
+<meta name="description" content="Steel pipe sizes NPS 1/8 to 48 to ASME B36.10M and B36.19M: OD, wall, bore, weight, B31.3 pressure, an animated weld planner, and PE100, PP-R and uPVC water pipes with joining and handling.">
 <meta name="theme-color" content="#0b2440">
 <meta name="color-scheme" content="light dark">
 <link rel="manifest" href="manifest.webmanifest">
@@ -291,6 +291,49 @@ footer .fb{display:flex;align-items:center;gap:8px;color:var(--ink);font:700 18p
 .slot .tag{justify-self:start;border-style:dashed}
 .sloth{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;justify-content:space-between;margin:26px 0 10px}
 .sloth h3{font:700 19px var(--fh);margin:0}
+/* water pipes: material cards, class list, nine tiles, joint animations, handling steps */
+.wmats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0 18px}
+.wmat{display:flex;gap:12px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:12px 14px;cursor:pointer;box-shadow:var(--sh);min-height:64px;font:inherit}
+.wmat i{flex:none;width:36px;height:36px;border-radius:50%;background:radial-gradient(circle,var(--bg) 0 40%,var(--c) 41% 80%,var(--c2) 81%);box-shadow:0 0 0 1px var(--line)}
+.wmat b{display:block;font:700 17px/1.2 var(--fh)}
+.wmat small{display:block;font-size:13px;color:var(--mute);line-height:1.35;margin-top:2px}
+.wmat:hover{border-color:var(--acc)}
+.wmat[aria-pressed=true]{background:var(--sel);border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc),var(--sh)}
+.wform{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}
+.wform label{display:grid;gap:4px;font-size:14px;color:var(--mute);align-content:start}
+.wform label:first-child{grid-column:1/-1}
+.wform .inp,.wform .sel{width:100%}
+.wcls .sch{grid-template-columns:5.6em minmax(0,1fr) 9.4em}
+.wtiles{margin-top:18px}
+.xr{transform-box:fill-box;transform-origin:center;transform:scale(.73);animation:xr 9s infinite}
+@keyframes xr{0%,31%{transform:scale(.882)}36%,62%{transform:scale(.818)}69%,96%{transform:scale(.73)}100%{transform:scale(.882)}}
+.jl{transform:translateX(6px);animation:jl 9s infinite}.jr{transform:translateX(-6px);animation:jr 9s infinite}
+.jh,.sh{transform:translateY(-180px);animation:jh 9s infinite}
+.jb{transform-box:fill-box;transform-origin:center;animation:jb 9s infinite}
+.sp{transform:translateX(36px);animation:sp 9s infinite}.sf{transform:translateX(-20px);animation:sf 9s infinite}
+.vp{transform:translateX(85px);animation:vp 9s infinite}
+.vpr{animation:vpr 9s infinite}.vce{animation:vce 9s infinite}
+.vb{opacity:0;animation:vb 9s infinite}
+@keyframes jl{0%,31%{transform:none}37%,64%{transform:translateX(-8px)}71%,96%{transform:translateX(6px)}100%{transform:none}}
+@keyframes jr{0%,31%{transform:none}37%,64%{transform:translateX(8px)}71%,96%{transform:translateX(-6px)}100%{transform:none}}
+@keyframes jh{0%,32%{transform:none}42%,96%{transform:translateY(-180px)}100%{transform:none}}
+@keyframes jb{0%,68%{opacity:0;transform:scale(.2)}76%,96%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes sp{0%,31%{transform:none}37%,64%{transform:translateX(-10px)}72%,96%{transform:translateX(36px)}100%{transform:none}}
+@keyframes sf{0%,31%{transform:none}37%,64%{transform:translateX(10px)}72%,96%{transform:translateX(-20px)}100%{transform:none}}
+@keyframes vp{0%,64%{transform:none}74%,96%{transform:translateX(85px)}100%{transform:none}}
+@keyframes vpr{0%,4%{opacity:0}14%,96%{opacity:1}100%{opacity:0}}
+@keyframes vce{0%,38%{opacity:0}50%,96%{opacity:1}100%{opacity:0}}
+@keyframes vb{0%,34%{opacity:0;transform:none}37%{opacity:1;transform:none}44%{transform:translateX(26px)}51%{transform:translateX(0)}58%{opacity:1;transform:translateX(26px)}63%,100%{opacity:0;transform:none}}
+.hsteps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13.4em),1fr));gap:12px}
+.hstep{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:var(--sh)}
+.hstep h3{display:flex;gap:10px;align-items:center;font:700 18px/1.2 var(--fh);margin:0 0 10px}
+.hstep h3 i{font:700 13px var(--fh);font-style:normal;color:var(--onAcc);background:var(--acc);border-radius:5px;padding:2px 7px}
+.hstep ul{margin:0;padding-left:18px;display:grid;gap:7px;font-size:15px}
+.hstep li[hidden]{display:none}
+#xjP{display:grid;gap:10px}
+.hstep b{white-space:nowrap}
+.tile .fig-n small{font:500 13px var(--f);color:var(--mute);display:block;white-space:normal;margin:2px 0 0;text-transform:none;letter-spacing:0}
+@media(max-width:600px){.wmats{grid-template-columns:minmax(0,1fr)}.wmat{min-height:56px;padding:10px 12px}.wcls .sch{grid-template-columns:5em minmax(0,1fr) 8.6em;font-size:14px}.wtiles{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.wtiles .hero{grid-column:1/-1;order:-1}}
 @media(max-width:1000px){.info{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.info>:first-child{grid-column:1/-1}.slots{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 @media(max-width:900px){.main,.wgrid,.pgrid,.wlow,.xpb{grid-template-columns:minmax(0,1fr)}.pic{min-height:400px}.pic .fig{min-height:340px}}
 @media(max-width:600px){
@@ -322,7 +365,8 @@ footer .fb{display:flex;align-items:center;gap:8px;color:var(--ink);font:700 18p
   <a href="#secPrs" data-go="secPrs"><i aria-hidden="true">03</i><span data-t="navPrs">Pressure</span></a>
   <a href="#weld" data-go="weld"><i aria-hidden="true">04</i><span data-t="navWeld">Welding</span></a>
   <a href="#secTbl" data-go="secTbl"><i aria-hidden="true">05</i><span data-t="navTbl">Table</span></a>
-  <a href="#secInfo" data-go="secInfo"><i aria-hidden="true">06</i><span>Info</span></a>
+  <a href="#secWater" data-go="secWater"><i aria-hidden="true">06</i><span>Water</span></a>
+  <a href="#secInfo" data-go="secInfo"><i aria-hidden="true">07</i><span>Info</span></a>
 </div></nav>
 
 <main>
@@ -530,18 +574,160 @@ footer .fb{display:flex;align-items:center;gap:8px;color:var(--ink);font:700 18p
   <p class="note" data-t="tblNote">A dash means the schedule is not listed for that size.</p>
 </div></section>
 
-<section class="band" id="secInfo"><div class="wrap">
+<section class="band" id="secWater"><div class="wrap">
+  <h2>Water pipes</h2>
+  <p class="note" style="margin:0">Plastic pressure pipes for water supply: size, pressure class, flow, and how to store, join, lay and test them. Plastic water pipes are sized by metric outside diameter, so this section always works in mm and bar.</p>
+  <div class="wmats" id="wMats" role="group" aria-label="Pipe material">
+    <button type="button" class="wmat" data-m="pe" style="--c:#1d232b;--c2:#3d8bff"><i aria-hidden="true"></i><span><b>PE100 · HDPE</b><small>Mains, networks, irrigation, fire water. Butt or electrofusion.</small></span></button>
+    <button type="button" class="wmat" data-m="pp" style="--c:#3f8f58;--c2:#3f8f58"><i aria-hidden="true"></i><span><b>PP-R</b><small>Hot and cold water inside buildings. Socket fusion.</small></span></button>
+    <button type="button" class="wmat" data-m="pvc" style="--c:#8d99a6;--c2:#8d99a6"><i aria-hidden="true"></i><span><b>uPVC · PVC-U</b><small>Cold water mains and services. Solvent cement or rubber ring.</small></span></button>
+  </div>
+  <div class="main">
+    <div class="pic" id="wpic">
+      <span class="stencil" id="wSt"></span>
+      <div class="fig"><svg id="wasvg" viewBox="0 0 400 320" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Cross-section of the selected water pipe, drawn to scale"></svg></div>
+      <div class="cap"><span id="wCap1"></span><span id="wCap2"></span></div>
+    </div>
+    <div class="side">
+      <div class="wform">
+        <label><span>Outside diameter</span><select class="sel" id="wOD"></select></label>
+        <label><span>Water temperature, °C</span><input class="inp" id="wTemp" type="number" min="0" max="95" step="1" inputmode="decimal"></label>
+        <label><span>Working pressure, bar</span><input class="inp" id="wMdp" type="number" min="0.5" max="40" step="0.5" inputmode="decimal"></label>
+        <label><span>Velocity, m/s</span><input class="inp" id="wV" type="number" min="0.1" max="5" step="0.1" inputmode="decimal"></label>
+        <label><span>Temperature swing, K</span><input class="inp" id="wDT" type="number" min="0" max="80" step="1" inputmode="decimal"></label>
+      </div>
+      <div class="schs wcls" id="wCls"></div>
+    </div>
+  </div>
+  <div class="tiles big wtiles" aria-live="polite">
+    <div class="tile"><small>Wall, e</small><div class="fig-n" id="wE"></div></div>
+    <div class="tile"><small>Bore</small><div class="fig-n" id="wD"></div></div>
+    <div class="tile"><small>Weight, empty</small><div class="fig-n" id="wKg"></div></div>
+    <div class="tile"><small id="wPNl">Rated, PN</small><div class="fig-n" id="wPN"></div></div>
+    <div class="tile hero"><small id="wPAl">Allowed</small><div class="fig-n" id="wPA"></div></div>
+    <div class="tile"><small>Test pressure, EN 805</small><div class="fig-n" id="wStp"></div></div>
+    <div class="tile"><small id="wQl">Flow</small><div class="fig-n" id="wQ"></div></div>
+    <div class="tile"><small>Head loss, Hazen-Williams C 150</small><div class="fig-n" id="wHf"></div></div>
+    <div class="tile"><small>Surge if a valve slams</small><div class="fig-n" id="wSg"></div></div>
+  </div>
+  <ul class="wmsg" id="wMsgW" style="margin-top:14px"></ul>
+
+  <details class="xp" id="xpSdr" open>
+    <summary><span class="xpq" aria-hidden="true">?</span><span><b>What is this? SDR and PN</b><small>How the wall-to-diameter ratio sets the pressure class, and why warm water lowers it</small></span><span class="xpc" aria-hidden="true"></span></summary>
+    <div class="xpb">
+      <figure class="xpf"><svg viewBox="0 0 320 200" role="img" aria-label="Animation: the same pipe drawn with a thin, a thicker and a thickest wall. SDR 17 is PN 10, SDR 11 is PN 16 and SDR 7.4 is PN 25 in PE100.">
+<circle cx="100" cy="100" r="76" fill="#1d232b" stroke="#eaf2fc" stroke-width="1.2"/>
+<g stroke="#3d8bff" stroke-width="5" fill="none"><path d="M151.4 41.2A74 74 0 0 1 167.3 62"/><path d="M48.6 158.8A74 74 0 0 1 32.7 138"/></g>
+<circle class="xr" cx="100" cy="100" r="76" fill="#123c6e" stroke="#eaf2fc" stroke-width="1.2"/>
+<circle cx="100" cy="100" r="8" fill="none" stroke="#8db8ff" stroke-width="1.5"/><circle cx="100" cy="100" r="2.5" fill="#8db8ff"/>
+<g stroke="#ffd27a" fill="#ffd27a" stroke-width="1.5"><line x1="24" y1="14" x2="176" y2="14"/><path d="M24 14l7-4v8zM176 14l-7-4v8z" stroke="none"/></g>
+<text x="100" y="10" text-anchor="middle" style="font-size:11px;fill:#ffd27a">OD</text>
+<text x="196" y="34">SDR = OD ÷ wall</text>
+<g class="on1"><text class="big" x="196" y="84">SDR 17</text><text class="v" x="196" y="108">PN 10</text><text x="196" y="130" style="font-size:12px;fill:#a9c0dc">thin wall</text></g>
+<g class="on2"><text class="big" x="196" y="84">SDR 11</text><text class="v" x="196" y="108">PN 16</text><text x="196" y="130" style="font-size:12px;fill:#a9c0dc">thicker wall</text></g>
+<g class="in3"><text class="big" x="196" y="84">SDR 7.4</text><text class="v" x="196" y="108">PN 25</text><text x="196" y="130" style="font-size:12px;fill:#a9c0dc">thickest wall</text></g>
+<text x="196" y="176" style="font-size:12px;fill:#a9c0dc">PE100, water at 20 °C</text>
+</svg><ol class="xpst" aria-hidden="true"><li><b>Thin</b>SDR 17 carries PN 10</li><li><b>Thicker</b>SDR 11 carries PN 16</li><li><b>Thickest</b>SDR 7.4 carries PN 25</li></ol></figure>
+      <div class="xpt"><p><b>SDR</b> (standard dimension ratio) is the outside diameter divided by the wall. Pipes with the same SDR have the same wall-to-diameter proportion, so they carry the same pressure at any size: a 32 mm and a 630 mm SDR 11 PE100 pipe are both PN 16. A lower SDR means a thicker wall and a higher class.</p><p><b>PN</b> is the pressure in bar the pipe holds for 50 years with water at 20 °C (25 °C for uPVC). It comes from the material's design stress: PN = 20 × σ ÷ (SDR − 1), with σ = 8 MPa for PE100, 12.5 or 10 MPa for uPVC, and 5 MPa for PP-R at 20 °C. Warmer water weakens plastic, so the allowed pressure drops as the temperature rises.</p><div class="xpe"><b id="xeSdrH">Worked example</b><ol class="calc" id="xeSdr"></ol></div></div>
+    </div>
+  </details>
+
+  <details class="xp" id="xpJoin" open>
+    <summary><span class="xpq" aria-hidden="true">?</span><span><b id="xjT">How it is joined</b><small id="xjS">The joint for this material, step by step, with times for the size on screen</small></span><span class="xpc" aria-hidden="true"></span></summary>
+    <div class="xpb">
+      <figure class="xpf"><svg viewBox="0 0 320 200" role="img" id="xjSvg" aria-label="Animation of the joining method for the selected material">
+<defs><pattern id="xhw" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#2a3340"/><line x1="0" y1="0" x2="0" y2="6" stroke="#46546a" stroke-width="2"/></pattern></defs>
+<g id="j_pe">
+  <g class="jl"><rect x="-10" y="62" width="164" height="18" fill="url(#xhw)" stroke="#eaf2fc"/><rect x="-10" y="120" width="164" height="18" fill="url(#xhw)" stroke="#eaf2fc"/><rect x="-10" y="80" width="164" height="40" fill="#123c6e"/></g>
+  <g class="jr"><rect x="166" y="62" width="164" height="18" fill="url(#xhw)" stroke="#eaf2fc"/><rect x="166" y="120" width="164" height="18" fill="url(#xhw)" stroke="#eaf2fc"/><rect x="166" y="80" width="164" height="40" fill="#123c6e"/></g>
+  <g class="jh"><line x1="160" y1="-30" x2="160" y2="44" stroke="#a9c0dc" stroke-width="3"/><rect x="154" y="44" width="12" height="112" rx="3" fill="#ff8a2a" stroke="#ffd27a"/></g>
+  <g class="jb" fill="#2a3340" stroke="#eaf2fc"><ellipse cx="160" cy="60" rx="7" ry="4"/><ellipse cx="160" cy="82" rx="7" ry="4"/><ellipse cx="160" cy="118" rx="7" ry="4"/><ellipse cx="160" cy="140" rx="7" ry="4"/></g>
+  <g class="on1"><text x="160" y="182" text-anchor="middle">Heat on the plate · about 220 °C</text></g>
+  <g class="on2"><text x="160" y="182" text-anchor="middle">Plate out, ends back together fast</text></g>
+  <g class="in3"><text x="160" y="182" text-anchor="middle">Fusion pressure, double bead, cool</text></g>
+</g>
+<g id="j_pp">
+  <g class="sf"><rect x="170" y="70" width="160" height="60" fill="#3f8f58" stroke="#eaf2fc"/><rect x="170" y="82" width="36" height="36" fill="#081d38"/><rect x="206" y="90" width="124" height="20" fill="#123c6e"/></g>
+  <g class="sp"><rect x="-10" y="82" width="160" height="36" fill="#3f8f58" stroke="#eaf2fc"/><rect x="-10" y="90" width="160" height="20" fill="#123c6e"/><line x1="114" y1="76" x2="114" y2="124" stroke="#ffd27a" stroke-width="2" stroke-dasharray="3 2"/></g>
+  <g class="sh"><line x1="160" y1="-30" x2="160" y2="44" stroke="#a9c0dc" stroke-width="3"/><rect x="150" y="44" width="20" height="112" rx="3" fill="#ff8a2a" stroke="#ffd27a"/><rect x="140" y="76" width="10" height="48" fill="none" stroke="#ffd27a" stroke-width="2"/><rect x="170" y="84" width="10" height="32" fill="#ff8a2a" stroke="#ffd27a"/></g>
+  <g class="on1"><text x="160" y="182" text-anchor="middle">Pipe and socket on the tool · 260 °C</text></g>
+  <g class="on2"><text x="160" y="182" text-anchor="middle">Tool out within seconds</text></g>
+  <g class="in3"><text x="160" y="182" text-anchor="middle">Push straight in to the mark, no twist</text></g>
+</g>
+<g id="j_pvc">
+  <rect x="180" y="70" width="150" height="60" fill="#8d99a6" stroke="#eaf2fc"/><rect x="180" y="82" width="46" height="36" fill="#081d38"/><rect x="226" y="90" width="104" height="20" fill="#123c6e"/>
+  <g class="vce"><rect x="180" y="82" width="46" height="3" fill="#e8d27a"/><rect x="180" y="115" width="46" height="3" fill="#e8d27a"/></g>
+  <g class="vp"><path d="M-10 82H138L141 85V115L138 118H-10Z" fill="#8d99a6" stroke="#eaf2fc"/><rect x="-10" y="90" width="151" height="20" fill="#123c6e"/>
+    <g class="vpr"><rect x="96" y="80" width="44" height="3" fill="#a77bff"/><rect x="96" y="117" width="44" height="3" fill="#a77bff"/></g>
+    <g class="vce"><rect x="96" y="79" width="44" height="4" fill="#e8d27a"/><rect x="96" y="117" width="44" height="4" fill="#e8d27a"/></g></g>
+  <g class="vb"><line x1="100" y1="40" x2="112" y2="70" stroke="#c9a46a" stroke-width="4" stroke-linecap="round"/><rect x="106" y="68" width="14" height="10" rx="2" fill="#e8d27a"/></g>
+  <g class="in3" fill="none" stroke="#ffd27a" stroke-width="2"><path d="M196 52A18 10 0 1 1 232 52"/><path d="M232 52l-7-3 3 8z" fill="#ffd27a"/></g>
+  <g class="on1"><text x="160" y="182" text-anchor="middle">Cut square, chamfer, clean and prime</text></g>
+  <g class="on2"><text x="160" y="182" text-anchor="middle">Cement: thin in the socket, full on the pipe</text></g>
+  <g class="in3"><text x="160" y="182" text-anchor="middle">Push home, quarter turn, hold</text></g>
+</g>
+</svg><ol class="xpst" aria-hidden="true" id="xjSt"><li></li><li></li><li></li></ol></figure>
+      <div class="xpt"><div id="xjP"></div><div class="xpe"><b id="xeJoinH">Worked example</b><ol class="calc" id="xeJoin"></ol></div></div>
+    </div>
+  </details>
+
+  <div class="sloth"><h3>How to handle it, start to finish</h3><p class="note" style="margin:0" id="hFor"></p></div>
+  <div class="hsteps" id="hSteps">
+    <div class="hstep"><h3><i>1</i>Receive and store</h3><ul>
+      <li>Check the print line on every length: material, OD × wall, SDR or PN, standard, maker and batch. It must match the drawing.</li>
+      <li>Reject pipe with scores or gouges deeper than 10% of the wall.</li>
+      <li data-m="pe">Black PE100 holds carbon black and takes sunlight. Cover blue pipe and coils if they will sit outside for months.</li>
+      <li data-m="pe">Keep coils strapped. Release them from the inside out, in a cradle; they spring hard.</li>
+      <li data-m="pp">Keep PP-R under cover. It is not made for sunlight, and it turns brittle in sun and in the cold, so do not drop or throw it.</li>
+      <li data-m="pvc">Shade uPVC from the sun and support it along its whole length, or it bows. Below about 5 °C it cracks if dropped.</li>
+      <li>Stack straight lengths no higher than about 1.5 m on level timbers, with the ends capped against dirt and animals.</li>
+    </ul></div>
+    <div class="hstep"><h3><i>2</i>Cut and prepare</h3><ul>
+      <li>Cut square with a wheel or guillotine pipe cutter, then remove burrs and chips.</li>
+      <li data-m="pe">Butt fusion: face both ends until the shavings are continuous on both sides. Misalignment must stay under 10% of the wall.</li>
+      <li data-m="pe">Electrofusion: scrape about 0.2 mm off the surface over the fusion zone, wipe with PE cleaner, mark the insertion depth and clamp.</li>
+      <li data-m="pp">Mark the welding depth on the pipe. For aluminium-layer (stabi) pipe, shave the layer off first; fibre-composite pipe needs no shaving.</li>
+      <li data-m="pvc">Chamfer the spigot at 15° to about half the wall, dry-fit, mark the socket depth, then clean both surfaces with the maker's cleaner.</li>
+    </ul></div>
+    <div class="hstep"><h3><i>3</i>Join</h3><ul>
+      <li data-m="pe">Butt fusion from about 63 mm, electrofusion for any size, repairs and tight trenches. Follow the explainer above and your machine's welding table.</li>
+      <li data-m="pp">Socket fusion up to 125 mm on a 260 °C tool; butt fusion or electrofusion above. Never twist the joint while it sets.</li>
+      <li data-m="pvc">Solvent cement for small sizes and services; rubber-ring sockets for mains. Rubber-ring joints need thrust blocks at bends, tees, valves and ends.</li>
+      <li>Do not move or load a joint until its cooling or curing time has passed. Write the joint number, date and welder on the pipe.</li>
+    </ul></div>
+    <div class="hstep"><h3><i>4</i>Lay and support</h3><ul>
+      <li>Buried: lay on 100 mm of sand or fine fill, surround it by 150 mm, and keep about 0.9 to 1.0 m of cover (more under roads, or as the authority asks). Lay warning tape 300 mm above.</li>
+      <li>Plastic moves with temperature. Over 10 m with a <b id="hDT"></b> K swing this pipe changes length by <b id="hExp"></b><span id="hExp2"></span>. Leave loops or offsets, and use sliding clips between the fixed points.</li>
+      <li data-m="pe">Snake the pipe in the trench and let it cool to ground temperature before the final tie-in. Cold bend radius at least <b id="hBend"></b> with no fitting in the bend (PPI guide).</li>
+      <li data-m="pe">Lay a tracer wire with buried PE so the line can be found later.</li>
+      <li data-m="pp">Space clips closer on hot lines than on cold ones, and use fibre-composite PP-R for hot water to cut expansion by about three quarters.</li>
+      <li data-m="pvc">Do not bend uPVC to change direction; use fittings. Anchor every bend and tee on rubber-ring lines.</li>
+    </ul></div>
+    <div class="hstep"><h3><i>5</i>Test and commission</h3><ul>
+      <li>Fill slowly from the low end and let the air out at the high points.</li>
+      <li>System test pressure (EN 805) is the smaller of 1.5 × working pressure and working pressure + 5 bar: <b id="hStp"></b> for <b id="hMdp"></b> working pressure.</li>
+      <li data-m="pe">PE creeps, so the pressure falls even with no leak. Use the visco-elastic test procedure (EN 805 annex A.27), not a plain “no drop” test.</li>
+      <li data-m="pp">Inside buildings, follow EN 806-4 or the maker's procedure. Let fusion joints cool at least an hour before the test.</li>
+      <li data-m="pvc">Let solvent joints cure, typically 24 h, before full test pressure. Leave the joints uncovered during the test.</li>
+      <li>Flush, disinfect (often chlorine at about 50 mg/L for 24 h, or as the water authority requires), flush again and take a water sample before handing over.</li>
+    </ul></div>
+  </div>
+  <p class="note">Walls come from the SDR the same way the standard tables are built (ISO 4065 series, rounded up to 0.1 mm), so they match EN 12201-2, DIN 8077 and ISO 1452-2 for the sizes listed. Joining times follow the DVS 2207 pattern and are a guide only: always use the pipe maker's data sheet and your fusion machine's welding table.</p>
+</div></section>
+
+<section class="band alt" id="secInfo"><div class="wrap">
   <h2>About Bore &amp; Wall</h2>
   <p class="note" style="margin:0">What the app is, where its numbers come from, what comes next, and the spaces kept for future app information.</p>
   <div class="info">
     <div class="panel">
-      <div class="idt"><svg width="52" height="52" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="#0b2440"/><circle cx="15" cy="15" r="8.5" fill="#ffb020"/><circle cx="15" cy="15" r="6" fill="#fff"/></svg><div><b>Bore &amp; Wall</b><small>Version <span id="appVer">1.1</span> · December 2026</small></div></div>
+      <div class="idt"><svg width="52" height="52" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="#0b2440"/><circle cx="15" cy="15" r="8.5" fill="#ffb020"/><circle cx="15" cy="15" r="6" fill="#fff"/></svg><div><b>Bore &amp; Wall</b><small>Version <span id="appVer">1.2</span> · December 2026</small></div></div>
       <div class="plat"><span>Web</span><span>Android</span><span>iOS</span><span>Works offline</span></div>
       <dl class="vals">
         <div><dt>Pipe data</dt><dd>ASME B36.10M / B36.19M</dd></div>
         <div><dt>Pressure</dt><dd>ASME B31.3 eq. (3a)</dd></div>
         <div><dt>Weld prep</dt><dd>ASME B16.25</dd></div>
         <div><dt>Sizes</dt><dd>NPS 1/8 to 48 · 15 schedules</dd></div>
+        <div><dt>Water pipes</dt><dd>EN 12201 · DIN 8077 · ISO 1452</dd></div>
         <div><dt>Units</dt><dd>mm or inch</dd></div>
       </dl>
     </div>
@@ -553,6 +739,7 @@ footer .fb{display:flex;align-items:center;gap:8px;color:var(--ink);font:700 18p
         <li><b>Pressure</b>: allowable pressure and hydrotest</li>
         <li><b>Welding</b>: groove, passes and time per joint, with a joint list to copy or share</li>
         <li><b>Table</b>: every size and schedule in one grid</li>
+        <li><b>Water</b>: PE100, PP-R and uPVC pipe classes, flow, surge, joining and site handling</li>
       </ul>
       <h3 style="margin-top:16px">Privacy</h3>
       <p>No account, no tracking, no cookies. Your settings and joint list stay on this device. A CSV leaves the device only when you share it.</p>
@@ -564,6 +751,7 @@ footer .fb{display:flex;align-items:center;gap:8px;color:var(--ink);font:700 18p
         <li>Elbows, tees and reducers, B16.9 <span class="tag">Planned</span></li>
         <li>Weld report as PDF <span class="tag">Planned</span></li>
         <li>Saved jobs with several joint lists <span class="tag">Planned</span></li>
+        <li>Ductile iron and GRP water pipes <span class="tag">Planned</span></li>
         <li>External pressure and vacuum <span class="tag">Idea</span></li>
       </ul>
     </div>
@@ -1077,6 +1265,135 @@ for(const[id,k,lo,hi]of[['wN','wn',1,9999],['wW','ww',1,99],['wHs','whs',1,24],[
 window.addEventListener('hashchange',()=>{fromHash();render()});
 document.addEventListener('keydown',e=>{if(e.target.matches('input,select,textarea')||e.target.closest('table'))return;if(e.key==='ArrowRight')$('next').click();else if(e.key==='ArrowLeft')$('prev').click()});
 
+/* ---------- water pipes: PE100, PP-R and uPVC, metric OD, wall from the SDR ---------- */
+/* sig: design stress at 20 °C (25 °C for uPVC) in MPa, so PN = 20·sig/(SDR−1); tf: temperature factors; E: short-term modulus in GPa for the surge wave speed */
+const WM={
+  pe:{n:'PE100',full:'PE100 (HDPE)',std:'EN 12201-2 / ISO 4427-2',sig:8,rho:.96,a:.2,E:1.0,min:2,tmax:40,t0:20,col:'#1d232b',str:'#3d8bff',
+    ods:[20,25,32,40,50,63,75,90,110,125,140,160,180,200,225,250,280,315,355,400,450,500,560,630,710,800,900,1000],sdr:[41,33,26,21,17,13.6,11,9,7.4],tf:[[20,1],[30,.87],[40,.74]]},
+  pp:{n:'PP-R',full:'PP-R',std:'DIN 8077 / 8078, ISO 15874',sig:5,rho:.9,a:.15,E:.9,min:1.8,tmax:70,t0:20,col:'#3f8f58',
+    ods:[20,25,32,40,50,63,75,90,110,125,160],sdr:[11,7.4,6,5],tf:null},
+  pvc:{n:'uPVC',full:'uPVC (PVC-U)',std:'ISO 1452-2 / EN 1452-2',sig:0,rho:1.4,a:.08,E:3.0,min:1.5,tmax:45,t0:25,col:'#8d99a6',
+    ods:[20,25,32,40,50,63,75,90,110,125,140,160,200,225,250,280,315,355,400,450,500,630],sdr:[41,33,26,21,17,13.6,11],tf:[[25,1],[30,.88],[35,.78],[40,.7],[45,.63]]}
+};
+const R10=[2.5,3.2,4,5,6.3,8,10,12.5,16,20,25,32,40];
+const r10=v=>R10.reduce((b,x)=>Math.abs(Math.log(x/v))<Math.abs(Math.log(b/v))?x:b);
+const wSig=(m,od)=>m==='pvc'?(od<90?10:12.5):WM[m].sig;
+/* the series S behind each SDR is an exact R10 number (S5 = 10^0.7 = 5.012 …); walls are OD over the exact SDR, rounded up to 0.1 mm */
+const sdrX=sdr=>2*10**(Math.round(10*Math.log10((sdr-1)/2))/10)+1;
+const ceil1=x=>Math.ceil(Math.round((x-.006)*1e4)/1e3)/10;
+function wPipe(m,od,sdr){const M=WM[m],ec=od/sdrX(sdr);if(ec<.9*M.min)return null;
+  const e=Math.max(M.min,ceil1(ec)),d=od-2*e,sg=wSig(m,od);
+  return{od,sdr,e,d,ec,sg,pn:20*sg/(sdr-1),PN:r10(20*sg/(sdr-1)),kg:Math.PI*(od-e)*e*M.rho/1000,L:Math.PI*d*d/4000}}
+function wTf(m,T){const tf=WM[m].tf;if(!tf)return T<=25?1:null;if(T<=tf[0][0])return 1;if(T>tf[tf.length-1][0])return null;
+  for(let i=1;i<tf.length;i++)if(T<=tf[i][0]){const[a,fa]=tf[i-1],[b,fb]=tf[i];return fa+(fb-fa)*(T-a)/(b-a)}return null}
+/* butt fusion, PE (DVS 2207-1 pattern): wall upper bound, bead height mm, change-over s, pressure build-up s, cooling min */
+const DVS=[[4.5,.5,5,5,6],[7,1,6,6,10],[12,1.5,8,8,16],[19,2,10,11,24],[26,2.5,12,14,32],[37,3,16,19,45],[50,3.5,20,25,60],[70,4,25,35,80]];
+function dvs(e){let i=DVS.findIndex(r=>e<=r[0]);if(i<0)i=DVS.length-1;const r=DVS[i],q=i?DVS[i-1]:r,f=i?Math.min(1,(e-q[0])/(r[0]-q[0])):1,L=(a,b)=>a+(b-a)*f;
+  return{bead:r[1],soak:Math.round(10*e),co:Math.round(L(q[2],r[2])),pb:Math.round(L(q[3],r[3])),cool:Math.round(L(q[4],r[4]))}}
+/* socket fusion, PP-R at 260 °C (DVS 2207-11 pattern): welding depth mm, heating s, change-over s, fixing s, cooling min */
+const SOCK={20:[14.5,5,4,6,2],25:[16,7,4,10,2],32:[18,8,6,10,4],40:[20.5,12,6,20,4],50:[23.5,18,6,20,4],63:[27.5,24,8,30,6],75:[30,30,8,30,6],90:[33,40,8,40,6],110:[37,50,10,50,8],125:[40,60,10,60,8]};
+const W=Object.assign({m:'pe',od:110,sdr:11,T:20,v:1.5,mdp:6,dT:30},store.get('w',{}));
+if(!WM[W.m])W.m='pe';
+const wSave=()=>store.set('w',W);
+const wList=()=>WM[W.m].sdr.map(s=>wPipe(W.m,W.od,s)).filter(Boolean);
+function wHyd(p){const D=p.d/1000,Q=Math.PI*D*D/4*W.v,hf=10.67*100*Q**1.852/(150**1.852*D**4.87);return{Q,hf}}
+function wSurge(p){const a=1/Math.sqrt(1000*(1/2.2e9+p.d/(WM[W.m].E*1e9*p.e)));return{a,dp:1000*a*W.v/1e5}}
+const stpOf=m=>Math.min(1.5*m,m+5);
+const wb=v=>fx(v,v>=100?0:1);
+
+function renderWater(){
+  const M=WM[W.m];
+  if(!M.ods.includes(W.od))W.od=M.ods.reduce((b,x)=>Math.abs(x-W.od)<Math.abs(b-W.od)?x:b);
+  const list=wList();let p=list.find(x=>x.sdr===W.sdr);
+  if(!p){p=list.reduce((b,x)=>Math.abs(Math.log(x.PN/10))<Math.abs(Math.log(b.PN/10))?x:b);W.sdr=p.sdr}
+  document.querySelectorAll('.wmat').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===W.m));
+  const os=$('wOD');if(os.dataset.m!==W.m){os.innerHTML=M.ods.map(o=>`<option value="${o}">${o} mm</option>`).join('');os.dataset.m=W.m}
+  os.value=W.od;
+  for(const[id,k]of[['wTemp','T'],['wMdp','mdp'],['wV','v'],['wDT','dT']])if(document.activeElement!==$(id))$(id).value=W[k];
+  const emax=Math.max(...list.map(x=>x.e));
+  $('wCls').innerHTML=`<h3>Class · wall · PN at ${M.t0} °C</h3>`+list.map(x=>`<button type="button" class="sch" data-sdr="${x.sdr}" aria-pressed="${x.sdr===p.sdr}"><b>SDR ${x.sdr}</b><i style="width:${(x.e/emax*100).toFixed(1)}%"></i><em>${fx(x.e,1)} mm · PN ${x.PN}</em></button>`).join('');
+  const f=wTf(W.m,W.T),PA=f==null?null:p.PN*f,h=wHyd(p),sg=wSurge(p),stp=stpOf(W.mdp);
+  $('wSt').textContent=`${M.n} · ${W.od} × ${fx(p.e,1)} · SDR ${p.sdr} · PN ${p.PN}`;
+  $('wCap1').textContent=`${M.full} · ${M.std}`;$('wCap2').textContent=`${fx(p.L,2)} L of water per metre`;
+  $('wE').innerHTML=nu(fx(p.e,1),'mm');$('wD').innerHTML=nu(fx(p.d,1),'mm');$('wKg').innerHTML=nu(sig(p.kg),'kg/m');
+  $('wPNl').textContent=`Rated PN, ${M.t0} °C, 50 years`;$('wPN').innerHTML=nu(p.PN,'bar');
+  $('wPAl').textContent=`Allowed at ${W.T} °C`;
+  $('wPA').innerHTML=PA!=null?nu(fx(PA,1),'bar')+(f<1?`<small>${p.PN} × ${fx(f,2)}</small>`:''):W.T>M.tmax?`<span style="font-size:.6em">Above ${M.tmax} °C</span>`:`<span style="font-size:.6em">Maker’s table</span><small>ISO 15874 class</small>`;
+  $('wStp').innerHTML=nu(fx(stp,1),'bar')+`<small>for ${fx(W.mdp,1)} bar working</small>`;
+  $('wQl').textContent=`Flow at ${fx(W.v,1)} m/s`;$('wQ').innerHTML=nu(sig(h.Q*3600),'m³/h')+`<small>${sig(h.Q*1000)} L/s</small>`;
+  $('wHf').innerHTML=nu(h.hf<10?fx(h.hf,2):fx(h.hf,1),'m')+`<small>per 100 m = ${fx(h.hf*.0981,2)} bar</small>`;
+  $('wSg').innerHTML=nu(wb(sg.dp),'bar')+`<small>wave speed ${fx(sg.a,0)} m/s</small>`;
+  /* advice */
+  const msg=[],byPN=[...list].sort((a,b)=>a.PN-b.PN);
+  if(W.T>M.tmax)msg.push(W.m==='pe'?`PE100 is for water up to 40 °C. For hot water use PP-R, PE-RT or PE-X.`:W.m==='pvc'?`uPVC is for cold water, up to 45 °C. For hot water use PP-R or CPVC.`:`PP-R runs continuously up to 70 °C. Hotter than that, use PP-RCT, PE-X or metal.`);
+  else if(PA==null)msg.push(`Hot water in PP-R: use PN 20 or PN 25 (or PP-RCT) and check the maker's ISO 15874 class table for ${W.T} °C at ${fx(W.mdp,1)} bar. Fibre-composite pipe cuts expansion by about 75%.`);
+  else{const ok=byPN.find(x=>x.PN*f>=W.mdp);
+    if(PA<W.mdp)msg.push(`Too light: SDR ${p.sdr} allows ${fx(PA,1)} bar at ${W.T} °C, below the ${fx(W.mdp,1)} bar working pressure. `+(ok?`The lightest class that holds is SDR ${ok.sdr} (PN ${ok.PN}).`:`No class of this material holds it at this temperature.`));
+    else msg.push(`Holds ${fx(W.mdp,1)} bar at ${W.T} °C with ${Math.round((PA/W.mdp-1)*100)}% margin.`+(ok&&ok.sdr!==p.sdr?` SDR ${ok.sdr} (PN ${ok.PN}) would also hold and is lighter.`:''))}
+  if(W.v>2)msg.push(`Above 2 m/s the line gets noisy, wears at fittings and surges harder. Try the next size up.`);
+  else if(W.v<.5)msg.push(`Below 0.5 m/s water sits, air and sediment collect and water ages. A smaller size may suit if the demand allows.`);
+  const tot=W.mdp+sg.dp,cap=PA??p.PN;
+  msg.push(`Closing a valve fast adds about ${wb(sg.dp)} bar (Joukowsky: ρ × a × v), so the line sees ${wb(tot)} bar.`+(tot>cap?` That is above ${PA!=null?`the ${fx(cap,1)} bar the class allows`:`its PN ${p.PN} rating at 20 °C`}: close valves slowly and ask the designer to check surge.`:''));
+  if(PA!=null&&stp>1.5*PA)msg.push(`The ${fx(stp,1)} bar test pressure is more than 1.5 × the allowed pressure of this class. Pick a heavier class or agree the test pressure with the engineer.`);
+  $('wMsgW').innerHTML=msg.map(x=>`<li>${esc(x)}</li>`).join('');
+  drawWater(p);renderWaterXP(p,f);renderHandle(p);
+}
+function drawWater(p){const M=WM[W.m],cx=200,cy=158,R=108,r=R*p.d/p.od,PI=Math.PI;
+  const circ=(rr)=>`M${cx-rr} ${cy}a${rr} ${rr} 0 1 0 ${2*rr} 0a${rr} ${rr} 0 1 0 ${-2*rr} 0z`;
+  const ar=(x1,y1,x2,y2,c)=>{const a=Math.atan2(y2-y1,x2-x1),h=(x,y,s)=>`M${x} ${y}l${(Math.cos(a+s)*7).toFixed(2)} ${(Math.sin(a+s)*7).toFixed(2)}l${(Math.cos(a-s)*7-Math.cos(a+s)*7).toFixed(2)} ${(Math.sin(a-s)*7-Math.sin(a+s)*7).toFixed(2)}z`;
+    return`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="1.5"/><path d="${h(x1,y1,.4)}${h(x2,y2,PI+.4)}" fill="${c}"/>`};
+  let s=`<defs><radialGradient id="wwg" cx="50%" cy="38%" r="65%"><stop offset="0" stop-color="#4b97ee" stop-opacity=".6"/><stop offset="1" stop-color="#1b4f9a" stop-opacity=".45"/></radialGradient></defs>`;
+  s+=`<circle cx="${cx}" cy="${cy}" r="${r.toFixed(2)}" fill="url(#wwg)"/>`;
+  s+=`<path fill-rule="evenodd" fill="${M.col}" stroke="#eaf2fc" stroke-width="1.2" d="${circ(R)}${circ(+r.toFixed(2))}"/>`;
+  if(W.m==='pe'){const rr=R-3.2;for(let k=0;k<4;k++){const a0=(k*90+30)*PI/180,a1=a0+22*PI/180;s+=`<path d="M${(cx+rr*Math.cos(a0)).toFixed(1)} ${(cy+rr*Math.sin(a0)).toFixed(1)}A${rr} ${rr} 0 0 1 ${(cx+rr*Math.cos(a1)).toFixed(1)} ${(cy+rr*Math.sin(a1)).toFixed(1)}" stroke="${M.str}" stroke-width="5" fill="none"/>`}}
+  const y0=cy+R+18;
+  s+=`<line x1="${cx-R}" y1="${cy}" x2="${cx-R}" y2="${y0+6}" stroke="#a9c0dc" stroke-width=".8" stroke-dasharray="3 3"/><line x1="${cx+R}" y1="${cy}" x2="${cx+R}" y2="${y0+6}" stroke="#a9c0dc" stroke-width=".8" stroke-dasharray="3 3"/>`;
+  s+=ar(cx-R,y0,cx+R,y0,'#ffd27a')+svgText(cx,y0+20,`OD ${p.od} mm`,'middle','#ffd27a');
+  s+=`<line x1="${cx+R}" y1="${cy}" x2="${cx+R+26}" y2="${cy}" stroke="#ffd27a" stroke-width="1.5"/>`+ar(cx+r,cy,cx+R,cy,'#ffd27a');
+  s+=svgText(cx+R+8,cy-10,`e ${fx(p.e,1)}`,'start','#ffd27a');
+  s+=`<circle cx="${cx}" cy="${cy}" r="9" fill="none" stroke="#eaf2fc" stroke-width="1.5"/><circle cx="${cx}" cy="${cy}" r="3" fill="#eaf2fc"/>`;
+  s+=svgText(cx,cy+30,`Bore ${fx(p.d,1)}`,'middle','#eaf2fc')+svgText(cx,cy+48,`${fx(W.v,1)} m/s`,'middle','#8db8ff','style="font-size:13px"');
+  $('wasvg').innerHTML=s}
+function renderWaterXP(p,f){const M=WM[W.m],li=(a,b,c)=>`<li${c?' class="r"':''}><span>${esc(a)}</span><em>${esc(b)}</em></li>`;
+  $('xeSdrH').textContent=`Worked example · ${M.n} ${W.od} mm SDR ${p.sdr}`;
+  $('xeSdr').innerHTML=li('Wall = OD ÷ SDR',`${W.od} ÷ ${p.sdr} = ${fx(p.ec,2)} → ${fx(p.e,1)} mm${p.e>ceil1(p.ec)?' (the minimum wall)':' (rounded up)'}`)
+    +li('Bore = OD − 2 × wall',`${W.od} − 2 × ${fx(p.e,1)} = ${fx(p.d,1)} mm`)
+    +li('PN = 20 × σ ÷ (SDR − 1)',`20 × ${p.sg} ÷ (${p.sdr} − 1) = ${fx(p.pn,1)} → PN ${p.PN}`)
+    +(f!=null?li(`Allowed at ${W.T} °C`,f<1?`${p.PN} × ${fx(f,2)} = ${fx(p.PN*f,1)} bar`:`${p.PN} bar (no reduction up to ${M.tf?M.tf[0][0]:25} °C)`,1):li(`At ${W.T} °C`,W.T>M.tmax?`above the ${M.tmax} °C limit of ${M.n}`:'use the maker’s ISO 15874 class table',1));
+  const J={pe:{t:'How it is joined: butt fusion (PE100)',s:'Ends melted on a hot plate and pressed together; the joint becomes the pipe',st:[['Heat','ends pressed on the plate, then soaked'],['Change over','plate out, ends together fast'],['Join','fusion pressure, double bead, cool clamped']],
+      p:`<p>Butt fusion melts both pipe ends on a heater plate at about 220 °C, then presses them together. The two melts flow into one, leaving a double bead, and the joint ends up as strong as the pipe. No fittings, no glue. It suits sizes from about 63 mm.</p><p>Electrofusion is the other way: a coupler with a buried heating wire, powered by a control box that reads the fitting's barcode. It is the choice for small sizes, repairs, tees and tight trenches. Scrape the pipe surface first; dirt and oxide are the usual cause of a bad joint.</p>`},
+    pp:{t:'How it is joined: socket fusion (PP-R)',s:'Pipe outside and fitting inside heated together, then pushed home',st:[['Heat','pipe into the bush, socket onto the spigot'],['Change over','tool out within seconds'],['Push','straight in to the mark, no twist']],
+      p:`<p>Socket fusion heats the outside of the pipe and the inside of the fitting at the same time, on a tool at 260 °C. Then the pipe goes straight into the fitting up to the depth mark, and the two melts become one ring. Do not twist while pushing or during the fixing time, and do not push the pipe past the mark: a melt ring inside narrows the bore.</p><p>Above 125 mm, use butt fusion or electrofusion. Keep the tool faces clean and coated, and check the temperature with a contact thermometer before the first joint of the day.</p>`},
+    pvc:{t:'How it is joined: solvent cement (uPVC)',s:'Both surfaces softened by solvent, then pushed together so they weld',st:[['Prime','clean and soften both surfaces'],['Cement','thin in the socket, full on the pipe'],['Insert','push home, quarter turn, hold']],
+      p:`<p>Solvent cement is not a glue. It softens both surfaces, and as the solvent leaves they weld into one. The steps: cut square, chamfer, dry-fit, clean or prime, cement the socket thinly and the spigot fully, push home in one go with a quarter turn, hold, and wipe off the excess.</p><p>Mains from about 63 mm often use rubber-ring (push-fit) sockets instead: chamfer, lubricate, push to the mark. Those joints can pull apart under pressure, so they need thrust blocks at bends, tees, valves and dead ends.</p>`}}[W.m];
+  $('xjT').textContent=J.t;$('xjS').textContent=J.s;$('xjP').innerHTML=J.p;
+  $('xjSt').innerHTML=J.st.map(x=>`<li><b>${esc(x[0])}</b>${esc(x[1])}</li>`).join('');
+  for(const k of['pe','pp','pvc'])$('j_'+k).style.display=k===W.m?'':'none';
+  $('xjSvg').setAttribute('aria-label',`Animation: ${J.st.map(x=>x[0]+', '+x[1]).join('; ')}.`);
+  $('xeJoinH').textContent=`Worked example · ${M.n} ${W.od} mm SDR ${p.sdr}`;
+  let h='';
+  if(W.m==='pe'){const d=dvs(p.e),F=.15*Math.PI*(W.od-p.e)*p.e/1000;
+    h=li('Wall e',`${fx(p.e,1)} mm`)+li('Heater plate','about 220 °C, clean')+li('Bead before change-over',`≈ ${fx(d.bead,1)} mm all round`)+li('Heat soak',`≈ 10 × e = ${d.soak} s, at almost no pressure`)
+      +li('Change-over',`≤ ${d.co} s`)+li('Pressure build-up',`≈ ${d.pb} s`)+li('Fusion force, 0.15 N/mm²',`0.15 × π × (${W.od} − ${fx(p.e,1)}) × ${fx(p.e,1)} = ${F>=10?fx(F,1):fx(F,2)} kN + drag`)+li('Cool, still clamped',`≥ ${d.cool} min`,1);
+    if(W.od<63)h+=li('Below 63 mm','electrofusion is the usual choice',1)}
+  else if(W.m==='pp'){const s=SOCK[W.od];
+    h=s?li('Welding depth',`${fx(s[0],1)} mm, marked on the pipe`)+li('Heating at 260 °C',`${s[1]} s`)+li('Change-over',`≤ ${s[2]} s`)+li('Fixing, no twisting',`${s[3]} s`)+li('Cool before any load',`${s[4]} min`,1)
+      :li(`${W.od} mm`,'too large for socket fusion: use butt fusion or electrofusion',1)}
+  else{const m=.5*W.od+6;
+    h=li('Socket depth ≥ 0.5 × OD + 6',`0.5 × ${W.od} + 6 = ${fx(m,0)} mm`)+li('Chamfer',`15°, about half the wall = ${fx(p.e/2,1)} mm`)+li('Insert',`push home, quarter turn, hold about ${W.od>=110?60:30} s`)+li('Handle after','about 10 min')+li('Full test pressure after','about 24 h at 20 °C, longer when cold',1)}
+  $('xeJoin').innerHTML=h}
+function renderHandle(p){const M=WM[W.m];
+  document.querySelectorAll('#hSteps li[data-m]').forEach(l=>l.hidden=l.dataset.m!==W.m);
+  $('hFor').textContent=`Steps for ${M.full}, ${W.od} mm SDR ${p.sdr}.`;
+  $('hDT').textContent=fx(W.dT,0);$('hExp').textContent=`${fx(M.a*10*W.dT,0)} mm`;
+  $('hExp2').textContent=W.m==='pp'?` (fibre-composite PP-R: about ${fx(.035*10*W.dT,0)} mm)`:'';
+  const k=p.sdr<=9?20:p.sdr<=13.6?25:p.sdr<=21?27:30;$('hBend').textContent=`${k} × OD = ${fx(k*W.od/1000,2)} m`;
+  $('hStp').textContent=`${fx(stpOf(W.mdp),1)} bar`;$('hMdp').textContent=`${fx(W.mdp,1)} bar`}
+$('wMats').onclick=e=>{const b=e.target.closest('.wmat');if(!b||b.dataset.m===W.m)return;W.m=b.dataset.m;W.sdr=0;renderWater();wSave()};
+$('wOD').onchange=e=>{W.od=+e.target.value;renderWater();wSave()};
+$('wCls').onclick=e=>{const b=e.target.closest('.sch');if(b){W.sdr=+b.dataset.sdr;renderWater();wSave()}};
+for(const[id,k,lo,hi]of[['wTemp','T',0,95],['wMdp','mdp',.5,40],['wV','v',.1,5],['wDT','dT',0,80]])$(id).oninput=e=>{const v=parseFloat(e.target.value);if(!isFinite(v))return;W[k]=Math.min(hi,Math.max(lo,v));renderWater();wSave()};
+
 /* ---------- explainers: live worked examples for the current pipe ---------- */
 function renderXP(){
   const p=P[S.i],g=geo(p,S.s),L=U().L,d=derive(p,S.s),u=U(),PI=Math.PI,mm=S.u==='mm',r=WR;
@@ -1108,9 +1425,9 @@ if(window.parent!==window)addEventListener('message',e=>{if(e.source!==window.pa
 /* section nav: smooth scroll, highlight the section in view */
 const goSec=el=>{const nav=document.querySelector('.secnav');scrollTo({top:el.getBoundingClientRect().top+scrollY-(nav?nav.offsetHeight:0)+1,behavior:smooth()})};
 document.querySelectorAll('.secnav a').forEach(a=>a.onclick=e=>{e.preventDefault();goSec($(a.dataset.go))});
-if('IntersectionObserver' in window){const navIO=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){document.querySelectorAll('.secnav a').forEach(a=>a.classList.toggle('on',a.dataset.go===e.target.id));if(window.parent!==window)parent.postMessage({bw:'sec',id:e.target.id},'*')}},(()=>{const o={rootMargin:'-45% 0px -50% 0px'};try{new IntersectionObserver(()=>{},{root:document});o.root=document}catch(e){}return o})());['secSize','secVals','secPrs','weld','secTbl','secInfo'].forEach(id=>navIO.observe($(id)))}
+if('IntersectionObserver' in window){const navIO=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){document.querySelectorAll('.secnav a').forEach(a=>a.classList.toggle('on',a.dataset.go===e.target.id));if(window.parent!==window)parent.postMessage({bw:'sec',id:e.target.id},'*')}},(()=>{const o={rootMargin:'-45% 0px -50% 0px'};try{new IntersectionObserver(()=>{},{root:document});o.root=document}catch(e){}return o})());['secSize','secVals','secPrs','weld','secTbl','secWater','secInfo'].forEach(id=>navIO.observe($(id)))}
 
-fillText();render();
+fillText();render();renderWater();
 try{if('serviceWorker' in navigator&&location.protocol==='https:'&&window.top===window.self&&!window.Capacitor)navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(()=>{})}catch(e){}
 }
 </script>
