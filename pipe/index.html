@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bore &amp; Wall pipe schedules</title>
-<meta name="description" content="Steel pipe sizes NPS 1/8 to 48 to ASME B36.10M and B36.19M: OD, wall, bore, weight, B31.3 pressure, an animated weld planner, and PE100, PP-R and uPVC water pipes with joining and handling.">
+<meta name="description" content="Steel pipe sizes NPS 1/8 to 48 to ASME B36.10M and B36.19M: OD, wall, bore, weight, B31.3 pressure, an animated weld planner, and PE100, PP-R, uPVC and GRP water pipes with joining and handling.">
 <meta name="theme-color" content="#0b2440">
 <meta name="color-scheme" content="light dark">
 <link rel="manifest" href="manifest.webmanifest">
@@ -292,7 +292,8 @@ footer .fb{display:flex;align-items:center;gap:8px;color:var(--ink);font:700 18p
 .sloth{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;justify-content:space-between;margin:26px 0 10px}
 .sloth h3{font:700 19px var(--fh);margin:0}
 /* water pipes: material cards, class list, nine tiles, joint animations, handling steps */
-.wmats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0 18px}
+.wmats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0 18px}
+@media(max-width:1000px){.wmats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .wmat{display:flex;gap:12px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:12px 14px;cursor:pointer;box-shadow:var(--sh);min-height:64px;font:inherit}
 .wmat i{flex:none;width:36px;height:36px;border-radius:50%;background:radial-gradient(circle,var(--bg) 0 40%,var(--c) 41% 80%,var(--c2) 81%);box-shadow:0 0 0 1px var(--line)}
 .wmat b{display:block;font:700 17px/1.2 var(--fh)}
@@ -301,7 +302,8 @@ footer .fb{display:flex;align-items:center;gap:8px;color:var(--ink);font:700 18p
 .wmat[aria-pressed=true]{background:var(--sel);border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc),var(--sh)}
 .wform{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}
 .wform label{display:grid;gap:4px;font-size:14px;color:var(--mute);align-content:start}
-.wform label:first-child{grid-column:1/-1}
+.wform .wfull{grid-column:1/-1}
+.wform [hidden],.xp[hidden]{display:none!important}
 .wform .inp,.wform .sel{width:100%}
 .wcls .sch{grid-template-columns:5.6em minmax(0,1fr) 9.4em}
 .wtiles{margin-top:18px}
@@ -324,6 +326,14 @@ footer .fb{display:flex;align-items:center;gap:8px;color:var(--ink);font:700 18p
 @keyframes vpr{0%,4%{opacity:0}14%,96%{opacity:1}100%{opacity:0}}
 @keyframes vce{0%,38%{opacity:0}50%,96%{opacity:1}100%{opacity:0}}
 @keyframes vb{0%,34%{opacity:0;transform:none}37%{opacity:1;transform:none}44%{transform:translateX(26px)}51%{transform:translateX(0)}58%{opacity:1;transform:translateX(26px)}63%,100%{opacity:0;transform:none}}
+.xd{transform-box:fill-box;transform-origin:center;transform:scale(1.01,.98);animation:xd 9s infinite}
+@keyframes xd{0%,31%{transform:none}36%,62%{transform:scale(1.08,.86)}69%,96%{transform:scale(1.01,.98)}100%{transform:none}}
+.cp{transform:translateX(48px);animation:cp 9s infinite}.cp2{transform:translateX(50px);animation:cp2 9s infinite}
+.jt0{opacity:0;animation:jt0 9s infinite}.jt1{animation:jt1 9s infinite}
+@keyframes cp{0%,36%{transform:none}41%,64%{transform:translateX(6px)}73%,96%{transform:translateX(48px)}100%{transform:none}}
+@keyframes cp2{0%,64%{transform:none}74%,96%{transform:translateX(50px)}100%{transform:none}}
+@keyframes jt0{0%,8%{opacity:1}16%,97%{opacity:0}100%{opacity:1}}
+@keyframes jt1{0%,8%{opacity:0}16%,97%{opacity:1}100%{opacity:0}}
 .hsteps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13.4em),1fr));gap:12px}
 .hstep{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:var(--sh)}
 .hstep h3{display:flex;gap:10px;align-items:center;font:700 18px/1.2 var(--fh);margin:0 0 10px}
@@ -576,11 +586,12 @@ footer .fb{display:flex;align-items:center;gap:8px;color:var(--ink);font:700 18p
 
 <section class="band" id="secWater"><div class="wrap">
   <h2>Water pipes</h2>
-  <p class="note" style="margin:0">Plastic pressure pipes for water supply: size, pressure class, flow, and how to store, join, lay and test them. Plastic water pipes are sized by metric outside diameter, so this section always works in mm and bar.</p>
+  <p class="note" style="margin:0">Plastic and fibreglass (GRP) pressure pipes for water: size, pressure class, flow, and how to store, join, lay and test them. Water pipes are sized in millimetres, so this section always works in mm and bar.</p>
   <div class="wmats" id="wMats" role="group" aria-label="Pipe material">
     <button type="button" class="wmat" data-m="pe" style="--c:#1d232b;--c2:#3d8bff"><i aria-hidden="true"></i><span><b>PE100 · HDPE</b><small>Mains, networks, irrigation, fire water. Butt or electrofusion.</small></span></button>
     <button type="button" class="wmat" data-m="pp" style="--c:#3f8f58;--c2:#3f8f58"><i aria-hidden="true"></i><span><b>PP-R</b><small>Hot and cold water inside buildings. Socket fusion.</small></span></button>
     <button type="button" class="wmat" data-m="pvc" style="--c:#8d99a6;--c2:#8d99a6"><i aria-hidden="true"></i><span><b>uPVC · PVC-U</b><small>Cold water mains and services. Solvent cement or rubber ring.</small></span></button>
+    <button type="button" class="wmat" data-m="grp" style="--c:#c9b27a;--c2:#c9b27a"><i aria-hidden="true"></i><span><b>GRP · RTRP</b><small>Large mains, firewater, seawater, oil fields. Couplings or bonded joints.</small></span></button>
   </div>
   <div class="main">
     <div class="pic" id="wpic">
@@ -590,22 +601,27 @@ footer .fb{display:flex;align-items:center;gap:8px;color:var(--ink);font:700 18p
     </div>
     <div class="side">
       <div class="wform">
-        <label><span>Outside diameter</span><select class="sel" id="wOD"></select></label>
+        <label class="wfull gonly" hidden><span>Type</span><select class="sel" id="gType"><option value="up">GRP, polyester (GRP-UP): coupling joints</option><option value="ep">GRE, epoxy (RTRP): bonded joints</option></select></label>
+        <label class="wfull"><span id="wODl">Outside diameter</span><select class="sel" id="wOD"></select></label>
         <label><span>Water temperature, °C</span><input class="inp" id="wTemp" type="number" min="0" max="95" step="1" inputmode="decimal"></label>
         <label><span>Working pressure, bar</span><input class="inp" id="wMdp" type="number" min="0.5" max="40" step="0.5" inputmode="decimal"></label>
         <label><span>Velocity, m/s</span><input class="inp" id="wV" type="number" min="0.1" max="5" step="0.1" inputmode="decimal"></label>
         <label><span>Temperature swing, K</span><input class="inp" id="wDT" type="number" min="0" max="80" step="1" inputmode="decimal"></label>
+        <label class="gonly" hidden><span>Stiffness class, SN</span><select class="sel" id="gSN"><option value="2500">SN 2500</option><option value="5000">SN 5000</option><option value="10000">SN 10000</option></select></label>
+        <label class="gonly" hidden><span>Cover depth, m</span><input class="inp" id="gH" type="number" min="0.5" max="10" step="0.1" inputmode="decimal"></label>
+        <label class="wfull gonly" hidden><span>Pipe-zone backfill, compaction</span><select class="sel" id="gSoil"><option value="1.4">Dumped or loose, no compaction (E′ 1.4 MPa)</option><option value="3.4">Slight, below 85% Proctor (E′ 3.4 MPa)</option><option value="6.9">Moderate, 85 to 95% Proctor (E′ 6.9 MPa)</option><option value="13.8">High, above 95% Proctor (E′ 13.8 MPa)</option></select></label>
+        <label class="gonly" hidden><span>Wave speed, m/s (maker)</span><input class="inp" id="gA" type="number" min="200" max="1400" step="10" inputmode="decimal"></label>
       </div>
       <div class="schs wcls" id="wCls"></div>
     </div>
   </div>
   <div class="tiles big wtiles" aria-live="polite">
-    <div class="tile"><small>Wall, e</small><div class="fig-n" id="wE"></div></div>
-    <div class="tile"><small>Bore</small><div class="fig-n" id="wD"></div></div>
-    <div class="tile"><small>Weight, empty</small><div class="fig-n" id="wKg"></div></div>
+    <div class="tile"><small id="wEl">Wall, e</small><div class="fig-n" id="wE"></div></div>
+    <div class="tile"><small id="wDl">Bore</small><div class="fig-n" id="wD"></div></div>
+    <div class="tile"><small id="wKgl">Weight, empty</small><div class="fig-n" id="wKg"></div></div>
     <div class="tile"><small id="wPNl">Rated, PN</small><div class="fig-n" id="wPN"></div></div>
     <div class="tile hero"><small id="wPAl">Allowed</small><div class="fig-n" id="wPA"></div></div>
-    <div class="tile"><small>Test pressure, EN 805</small><div class="fig-n" id="wStp"></div></div>
+    <div class="tile"><small id="wStpl">Test pressure, EN 805</small><div class="fig-n" id="wStp"></div></div>
     <div class="tile"><small id="wQl">Flow</small><div class="fig-n" id="wQ"></div></div>
     <div class="tile"><small>Head loss, Hazen-Williams C 150</small><div class="fig-n" id="wHf"></div></div>
     <div class="tile"><small>Surge if a valve slams</small><div class="fig-n" id="wSg"></div></div>
@@ -629,6 +645,24 @@ footer .fb{display:flex;align-items:center;gap:8px;color:var(--ink);font:700 18p
 <text x="196" y="176" style="font-size:12px;fill:#a9c0dc">PE100, water at 20 °C</text>
 </svg><ol class="xpst" aria-hidden="true"><li><b>Thin</b>SDR 17 carries PN 10</li><li><b>Thicker</b>SDR 11 carries PN 16</li><li><b>Thickest</b>SDR 7.4 carries PN 25</li></ol></figure>
       <div class="xpt"><p><b>SDR</b> (standard dimension ratio) is the outside diameter divided by the wall. Pipes with the same SDR have the same wall-to-diameter proportion, so they carry the same pressure at any size: a 32 mm and a 630 mm SDR 11 PE100 pipe are both PN 16. A lower SDR means a thicker wall and a higher class.</p><p><b>PN</b> is the pressure in bar the pipe holds for 50 years with water at 20 °C (25 °C for uPVC). It comes from the material's design stress: PN = 20 × σ ÷ (SDR − 1), with σ = 8 MPa for PE100, 12.5 or 10 MPa for uPVC, and 5 MPa for PP-R at 20 °C. Warmer water weakens plastic, so the allowed pressure drops as the temperature rises.</p><div class="xpe"><b id="xeSdrH">Worked example</b><ol class="calc" id="xeSdr"></ol></div></div>
+    </div>
+  </details>
+
+  <details class="xp" id="xpSn" open hidden>
+    <summary><span class="xpq" aria-hidden="true">?</span><span><b>What is this? PN and SN for GRP</b><small>Pressure class against internal pressure, stiffness class and compaction against the soil</small></span><span class="xpc" aria-hidden="true"></span></summary>
+    <div class="xpb">
+      <figure class="xpf"><svg viewBox="0 0 320 200" role="img" aria-label="Animation: soil load presses on a buried GRP pipe; an SN 2500 pipe in loose fill squashes to about 5 percent, an SN 5000 pipe in compacted fill stays nearly round.">
+<defs><pattern id="xsoil" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#0f2a4a"/><line x1="0" y1="0" x2="0" y2="8" stroke="#28507e" stroke-width="2"/></pattern></defs>
+<rect x="0" y="22" width="190" height="178" fill="url(#xsoil)"/><line x1="0" y1="22" x2="190" y2="22" stroke="#eaf2fc" stroke-width="1.5"/>
+<g class="e1" stroke="#ffb020" fill="#ffb020" stroke-width="2.5"><line x1="70" y1="30" x2="70" y2="46"/><line x1="95" y1="30" x2="95" y2="46"/><line x1="120" y1="30" x2="120" y2="46"/><path d="M70 54l-5-9h10zM95 54l-5-9h10zM120 54l-5-9h10z" stroke="none"/></g>
+<g class="xd"><ellipse cx="95" cy="122" rx="52" ry="52" fill="#123c6e" stroke="#c9b27a" stroke-width="8"/><ellipse cx="95" cy="122" rx="46" ry="46" fill="none" stroke="#eaf2fc" stroke-width="1"/></g>
+<g class="in3" stroke="#8db8ff" fill="#8db8ff" stroke-width="2.5"><line x1="10" y1="122" x2="26" y2="122"/><line x1="180" y1="122" x2="164" y2="122"/><path d="M34 122l-9-5v10zM156 122l9-5v10z" stroke="none"/></g>
+<g class="on1"><text class="big" x="200" y="84">Soil load</text><text class="v" x="200" y="108">γ × H on top</text></g>
+<g class="on2"><text class="big" x="200" y="84">SN 2500</text><text class="v" x="200" y="108">loose fill</text><text x="200" y="130" style="font-size:12px;fill:#ff9a8a">≈ 5.4%, too much</text></g>
+<g class="in3"><text class="big" x="200" y="84">SN 5000</text><text class="v" x="200" y="108">compacted</text><text x="200" y="130" style="font-size:12px;fill:#9fe0b0">≈ 1.2%, fine</text></g>
+<text x="200" y="176" style="font-size:12px;fill:#a9c0dc">2 m cover, soil only</text>
+</svg><ol class="xpst" aria-hidden="true"><li><b>Load</b>soil presses on the crown</li><li><b>Soft</b>low SN, loose fill: it squashes</li><li><b>Stiff</b>higher SN, compacted: it holds</li></ol></figure>
+      <div class="xpt"><p><b>PN</b> is the pressure class: the internal working pressure in bar the pipe is made for. AWWA M45 lets working pressure plus surge reach 1.4 × PN, and the field test go to 1.5 × PN. Unlike plastic pipe, a GRP wall is designed by its maker for the PN and SN asked for, so there is no SDR table.</p><p><b>SN</b> is the ring stiffness in N/m² (ISO 7685): how hard the pipe resists being squashed. GRP is a flexible pipe. As it ovalises it pushes into the soil at its sides, and that soil carries most of the load, so stiffness and compaction work together. Keep the deflection under about 3% after backfill and under 5% for the long term.</p><div class="xpe"><b id="xeSnH">Worked example</b><ol class="calc" id="xeSn"></ol></div></div>
     </div>
   </details>
 
@@ -666,6 +700,31 @@ footer .fb{display:flex;align-items:center;gap:8px;color:var(--ink);font:700 18p
   <g class="on2"><text x="160" y="182" text-anchor="middle">Cement: thin in the socket, full on the pipe</text></g>
   <g class="in3"><text x="160" y="182" text-anchor="middle">Push home, quarter turn, hold</text></g>
 </g>
+<g id="j_cpl">
+  <rect x="192" y="77" width="140" height="46" fill="#c9b27a" stroke="#eaf2fc"/><rect x="192" y="85" width="140" height="30" fill="#123c6e"/>
+  <g class="cp"><path d="M-10 77H136L140 81V119L136 123H-10Z" fill="#c9b27a" stroke="#eaf2fc"/><rect x="-10" y="85" width="150" height="30" fill="#123c6e"/>
+    <g class="vpr"><rect x="104" y="73" width="34" height="3" fill="#8db8ff"/><rect x="104" y="124" width="34" height="3" fill="#8db8ff"/></g></g>
+  <g fill="#b39c62" stroke="#eaf2fc"><rect x="150" y="63" width="80" height="14"/><rect x="150" y="123" width="80" height="14"/></g>
+  <g fill="#0b0f14" stroke="#eaf2fc" stroke-width=".8"><circle cx="162" cy="79.5" r="3.5"/><circle cx="218" cy="79.5" r="3.5"/><circle cx="162" cy="120.5" r="3.5"/><circle cx="218" cy="120.5" r="3.5"/></g>
+  <rect x="188" y="77" width="4" height="8" fill="#b39c62"/><rect x="188" y="115" width="4" height="8" fill="#b39c62"/>
+  <g class="in3" stroke="#ffd27a" stroke-width="2" fill="none"><path d="M40 48H250" stroke-dasharray="6 3"/><path d="M40 40v16M250 40v16"/><path d="M150 48l-10-5v10z" fill="#ffd27a" stroke="none"/></g>
+  <g class="on1"><text x="160" y="182" text-anchor="middle">Clean and lubricate spigot and gasket</text></g>
+  <g class="on2"><text x="160" y="182" text-anchor="middle">Line it up square, inside the angle limit</text></g>
+  <g class="in3"><text x="160" y="182" text-anchor="middle">Pull home to the line with a come-along</text></g>
+</g>
+<g id="j_adh">
+  <rect x="200" y="80" width="130" height="40" fill="#c9b27a" stroke="#eaf2fc"/><rect x="200" y="88" width="130" height="24" fill="#123c6e"/>
+  <path d="M150 68H200V132H150Z" fill="#c9b27a" stroke="#eaf2fc"/><path d="M150 78L200 84V116L150 122Z" fill="#081d38"/>
+  <g class="vce"><path d="M150 78L200 84M150 122L200 116" stroke="#e8d27a" stroke-width="3"/></g>
+  <g class="cp2"><rect x="-10" y="80" width="120" height="40" fill="#c9b27a" stroke="#eaf2fc"/>
+    <rect class="jt0" x="110" y="80" width="40" height="40" fill="#c9b27a" stroke="#eaf2fc"/><path class="jt1" d="M110 80L150 84V116L110 120Z" fill="#c9b27a" stroke="#eaf2fc"/>
+    <rect x="-10" y="88" width="160" height="24" fill="#123c6e"/>
+    <g class="vce"><path d="M110 80L150 84M110 120L150 116" stroke="#e8d27a" stroke-width="3"/></g></g>
+  <g class="in3"><rect x="142" y="58" width="66" height="84" rx="5" fill="#ff8a2a" fill-opacity=".35" stroke="#ffb020" stroke-width="2"/></g>
+  <g class="on1"><text x="160" y="182" text-anchor="middle">Shave the taper, sand it, keep it dry</text></g>
+  <g class="on2"><text x="160" y="182" text-anchor="middle">Adhesive on the spigot and in the bell</text></g>
+  <g class="in3"><text x="160" y="182" text-anchor="middle">Push home, cure under a heating blanket</text></g>
+</g>
 </svg><ol class="xpst" aria-hidden="true" id="xjSt"><li></li><li></li><li></li></ol></figure>
       <div class="xpt"><div id="xjP"></div><div class="xpe"><b id="xeJoinH">Worked example</b><ol class="calc" id="xeJoin"></ol></div></div>
     </div>
@@ -680,6 +739,8 @@ footer .fb{display:flex;align-items:center;gap:8px;color:var(--ink);font:700 18p
       <li data-m="pe">Keep coils strapped. Release them from the inside out, in a cradle; they spring hard.</li>
       <li data-m="pp">Keep PP-R under cover. It is not made for sunlight, and it turns brittle in sun and in the cold, so do not drop or throw it.</li>
       <li data-m="pvc">Shade uPVC from the sun and support it along its whole length, or it bows. Below about 5 °C it cracks if dropped.</li>
+      <li data-m="grp">GRP and GRE can crack inside before anything shows outside. After every lift, look for star cracks, white patches and crushed ends; mark them, then reject or repair to the maker's method.</li>
+      <li data-m="grp">Lift with wide nylon slings at two points, a quarter of the length from each end. Never use chains, hooks or a rope through the bore. Store on level timbers at the same points, chocked, and keep gaskets cool and out of light.</li>
       <li>Stack straight lengths no higher than about 1.5 m on level timbers, with the ends capped against dirt and animals.</li>
     </ul></div>
     <div class="hstep"><h3><i>2</i>Cut and prepare</h3><ul>
@@ -687,12 +748,14 @@ footer .fb{display:flex;align-items:center;gap:8px;color:var(--ink);font:700 18p
       <li data-m="pe">Butt fusion: face both ends until the shavings are continuous on both sides. Misalignment must stay under 10% of the wall.</li>
       <li data-m="pe">Electrofusion: scrape about 0.2 mm off the surface over the fusion zone, wipe with PE cleaner, mark the insertion depth and clamp.</li>
       <li data-m="pp">Mark the welding depth on the pipe. For aluminium-layer (stabi) pipe, shave the layer off first; fibre-composite pipe needs no shaving.</li>
+      <li data-m="grp">Cut with a diamond or abrasive wheel and wear a dust mask; seal every cut end with the maker's resin. Chamfer spigots for couplings; for bonded GRE, shave the taper with the taper tool and sand just before bonding.</li>
       <li data-m="pvc">Chamfer the spigot at 15° to about half the wall, dry-fit, mark the socket depth, then clean both surfaces with the maker's cleaner.</li>
     </ul></div>
     <div class="hstep"><h3><i>3</i>Join</h3><ul>
       <li data-m="pe">Butt fusion from about 63 mm, electrofusion for any size, repairs and tight trenches. Follow the explainer above and your machine's welding table.</li>
       <li data-m="pp">Socket fusion up to 125 mm on a 260 °C tool; butt fusion or electrofusion above. Never twist the joint while it sets.</li>
       <li data-m="pvc">Solvent cement for small sizes and services; rubber-ring sockets for mains. Rubber-ring joints need thrust blocks at bends, tees, valves and ends.</li>
+      <li data-m="grp">Couplings: clean, lubricate, pull straight in to the home line, never push with an excavator bucket, and keep each joint inside its angle limit. Bonded GRE: a certified bonder, adhesive mixed by weight, heating-blanket cure. Flanges: flat face, the right gasket, bolts tightened in a star pattern to the maker's torque and no more.</li>
       <li>Do not move or load a joint until its cooling or curing time has passed. Write the joint number, date and welder on the pipe.</li>
     </ul></div>
     <div class="hstep"><h3><i>4</i>Lay and support</h3><ul>
@@ -701,6 +764,8 @@ footer .fb{display:flex;align-items:center;gap:8px;color:var(--ink);font:700 18p
       <li data-m="pe">Snake the pipe in the trench and let it cool to ground temperature before the final tie-in. Cold bend radius at least <b id="hBend"></b> with no fitting in the bend (PPI guide).</li>
       <li data-m="pe">Lay a tracer wire with buried PE so the line can be found later.</li>
       <li data-m="pp">Space clips closer on hot lines than on cold ones, and use fibre-composite PP-R for hot water to cut expansion by about three quarters.</li>
+      <li data-m="grp">GRP is a flexible pipe: the soil at its sides carries the load. Use granular fill in the pipe zone, work it under the haunches and compact in layers. Expected deflection from the soil: <b id="hDef"></b>. Measure it after backfill: aim under 3%, limit 5% long-term.</li>
+      <li data-m="grp">Where the pipe enters a wall or chamber, fit a short rocker pipe so settlement cannot crack it. Coupled lines need thrust blocks at bends, tees, reducers and ends.</li>
       <li data-m="pvc">Do not bend uPVC to change direction; use fittings. Anchor every bend and tee on rubber-ring lines.</li>
     </ul></div>
     <div class="hstep"><h3><i>5</i>Test and commission</h3><ul>
@@ -708,11 +773,12 @@ footer .fb{display:flex;align-items:center;gap:8px;color:var(--ink);font:700 18p
       <li>System test pressure (EN 805) is the smaller of 1.5 × working pressure and working pressure + 5 bar: <b id="hStp"></b> for <b id="hMdp"></b> working pressure.</li>
       <li data-m="pe">PE creeps, so the pressure falls even with no leak. Use the visco-elastic test procedure (EN 805 annex A.27), not a plain “no drop” test.</li>
       <li data-m="pp">Inside buildings, follow EN 806-4 or the maker's procedure. Let fusion joints cool at least an hour before the test.</li>
+      <li data-m="grp">Field test pressure may reach 1.5 × PN (AWWA M45): <b id="hGT"></b> for this class. Big couplings can be tested one by one from inside with a joint tester before backfill.</li>
       <li data-m="pvc">Let solvent joints cure, typically 24 h, before full test pressure. Leave the joints uncovered during the test.</li>
       <li>Flush, disinfect (often chlorine at about 50 mg/L for 24 h, or as the water authority requires), flush again and take a water sample before handing over.</li>
     </ul></div>
   </div>
-  <p class="note">Walls come from the SDR the same way the standard tables are built (ISO 4065 series, rounded up to 0.1 mm), so they match EN 12201-2, DIN 8077 and ISO 1452-2 for the sizes listed. Joining times follow the DVS 2207 pattern and are a guide only: always use the pipe maker's data sheet and your fusion machine's welding table.</p>
+  <p class="note">Walls come from the SDR the same way the standard tables are built (ISO 4065 series, rounded up to 0.1 mm), so they match EN 12201-2, DIN 8077 and ISO 1452-2 for the sizes listed. Joining times follow the DVS 2207 pattern and are a guide only: always use the pipe maker's data sheet and your fusion machine's welding table. GRP and GRE walls are designed by each maker for the PN and SN ordered, so for GRP the app gives classes, hydraulics, surge and a soil-only deflection screen (modified Iowa formula, AWWA M45), not a wall thickness or a final buried-pipe design.</p>
 </div></section>
 
 <section class="band alt" id="secInfo"><div class="wrap">
@@ -720,7 +786,7 @@ footer .fb{display:flex;align-items:center;gap:8px;color:var(--ink);font:700 18p
   <p class="note" style="margin:0">What the app is, where its numbers come from, what comes next, and the spaces kept for future app information.</p>
   <div class="info">
     <div class="panel">
-      <div class="idt"><svg width="52" height="52" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="#0b2440"/><circle cx="15" cy="15" r="8.5" fill="#ffb020"/><circle cx="15" cy="15" r="6" fill="#fff"/></svg><div><b>Bore &amp; Wall</b><small>Version <span id="appVer">1.2</span> · December 2026</small></div></div>
+      <div class="idt"><svg width="52" height="52" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="#0b2440"/><circle cx="15" cy="15" r="8.5" fill="#ffb020"/><circle cx="15" cy="15" r="6" fill="#fff"/></svg><div><b>Bore &amp; Wall</b><small>Version <span id="appVer">1.3</span> · December 2026</small></div></div>
       <div class="plat"><span>Web</span><span>Android</span><span>iOS</span><span>Works offline</span></div>
       <dl class="vals">
         <div><dt>Pipe data</dt><dd>ASME B36.10M / B36.19M</dd></div>
@@ -728,6 +794,7 @@ footer .fb{display:flex;align-items:center;gap:8px;color:var(--ink);font:700 18p
         <div><dt>Weld prep</dt><dd>ASME B16.25</dd></div>
         <div><dt>Sizes</dt><dd>NPS 1/8 to 48 · 15 schedules</dd></div>
         <div><dt>Water pipes</dt><dd>EN 12201 · DIN 8077 · ISO 1452</dd></div>
+        <div><dt>GRP / RTRP</dt><dd>AWWA C950 · ISO 14692</dd></div>
         <div><dt>Units</dt><dd>mm or inch</dd></div>
       </dl>
     </div>
@@ -739,7 +806,7 @@ footer .fb{display:flex;align-items:center;gap:8px;color:var(--ink);font:700 18p
         <li><b>Pressure</b>: allowable pressure and hydrotest</li>
         <li><b>Welding</b>: groove, passes and time per joint, with a joint list to copy or share</li>
         <li><b>Table</b>: every size and schedule in one grid</li>
-        <li><b>Water</b>: PE100, PP-R and uPVC pipe classes, flow, surge, joining and site handling</li>
+        <li><b>Water</b>: PE100, PP-R, uPVC and GRP / RTRP pipe classes, flow, surge, joining and site handling</li>
       </ul>
       <h3 style="margin-top:16px">Privacy</h3>
       <p>No account, no tracking, no cookies. Your settings and joint list stay on this device. A CSV leaves the device only when you share it.</p>
@@ -751,7 +818,7 @@ footer .fb{display:flex;align-items:center;gap:8px;color:var(--ink);font:700 18p
         <li>Elbows, tees and reducers, B16.9 <span class="tag">Planned</span></li>
         <li>Weld report as PDF <span class="tag">Planned</span></li>
         <li>Saved jobs with several joint lists <span class="tag">Planned</span></li>
-        <li>Ductile iron and GRP water pipes <span class="tag">Planned</span></li>
+        <li>Ductile iron water pipes <span class="tag">Planned</span></li>
         <li>External pressure and vacuum <span class="tag">Idea</span></li>
       </ul>
     </div>
@@ -1292,8 +1359,8 @@ function dvs(e){let i=DVS.findIndex(r=>e<=r[0]);if(i<0)i=DVS.length-1;const r=DV
   return{bead:r[1],soak:Math.round(10*e),co:Math.round(L(q[2],r[2])),pb:Math.round(L(q[3],r[3])),cool:Math.round(L(q[4],r[4]))}}
 /* socket fusion, PP-R at 260 °C (DVS 2207-11 pattern): welding depth mm, heating s, change-over s, fixing s, cooling min */
 const SOCK={20:[14.5,5,4,6,2],25:[16,7,4,10,2],32:[18,8,6,10,4],40:[20.5,12,6,20,4],50:[23.5,18,6,20,4],63:[27.5,24,8,30,6],75:[30,30,8,30,6],90:[33,40,8,40,6],110:[37,50,10,50,8],125:[40,60,10,60,8]};
-const W=Object.assign({m:'pe',od:110,sdr:11,T:20,v:1.5,mdp:6,dT:30},store.get('w',{}));
-if(!WM[W.m])W.m='pe';
+const W=Object.assign({m:'pe',od:110,sdr:11,T:20,v:1.5,mdp:6,dT:30,gt:'up',dn:600,pn:10,sn:5000,H:2,es:6.9,wa:400},store.get('w',{}));
+if(!WM[W.m]&&W.m!=='grp')W.m='pe';
 const wSave=()=>store.set('w',W);
 const wList=()=>WM[W.m].sdr.map(s=>wPipe(W.m,W.od,s)).filter(Boolean);
 function wHyd(p){const D=p.d/1000,Q=Math.PI*D*D/4*W.v,hf=10.67*100*Q**1.852/(150**1.852*D**4.87);return{Q,hf}}
@@ -1301,12 +1368,18 @@ function wSurge(p){const a=1/Math.sqrt(1000*(1/2.2e9+p.d/(WM[W.m].E*1e9*p.e)));r
 const stpOf=m=>Math.min(1.5*m,m+5);
 const wb=v=>fx(v,v>=100?0:1);
 
+const PLAB={wEl:'Wall, e',wDl:'Bore',wKgl:'Weight, empty',wStpl:'Test pressure, EN 805',wODl:'Outside diameter'};
 function renderWater(){
+  const G=W.m==='grp';
+  document.querySelectorAll('.wmat').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===W.m));
+  document.querySelectorAll('.gonly').forEach(e=>e.hidden=!G);
+  $('xpSdr').hidden=G;$('xpSn').hidden=!G;
+  if(G)return renderGRP();
+  for(const k in PLAB)$(k).textContent=PLAB[k];
   const M=WM[W.m];
   if(!M.ods.includes(W.od))W.od=M.ods.reduce((b,x)=>Math.abs(x-W.od)<Math.abs(b-W.od)?x:b);
   const list=wList();let p=list.find(x=>x.sdr===W.sdr);
   if(!p){p=list.reduce((b,x)=>Math.abs(Math.log(x.PN/10))<Math.abs(Math.log(b.PN/10))?x:b);W.sdr=p.sdr}
-  document.querySelectorAll('.wmat').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===W.m));
   const os=$('wOD');if(os.dataset.m!==W.m){os.innerHTML=M.ods.map(o=>`<option value="${o}">${o} mm</option>`).join('');os.dataset.m=W.m}
   os.value=W.od;
   for(const[id,k]of[['wTemp','T'],['wMdp','mdp'],['wV','v'],['wDT','dT']])if(document.activeElement!==$(id))$(id).value=W[k];
@@ -1368,7 +1441,7 @@ function renderWaterXP(p,f){const M=WM[W.m],li=(a,b,c)=>`<li${c?' class="r"':''}
       p:`<p>Solvent cement is not a glue. It softens both surfaces, and as the solvent leaves they weld into one. The steps: cut square, chamfer, dry-fit, clean or prime, cement the socket thinly and the spigot fully, push home in one go with a quarter turn, hold, and wipe off the excess.</p><p>Mains from about 63 mm often use rubber-ring (push-fit) sockets instead: chamfer, lubricate, push to the mark. Those joints can pull apart under pressure, so they need thrust blocks at bends, tees, valves and dead ends.</p>`}}[W.m];
   $('xjT').textContent=J.t;$('xjS').textContent=J.s;$('xjP').innerHTML=J.p;
   $('xjSt').innerHTML=J.st.map(x=>`<li><b>${esc(x[0])}</b>${esc(x[1])}</li>`).join('');
-  for(const k of['pe','pp','pvc'])$('j_'+k).style.display=k===W.m?'':'none';
+  for(const k of['pe','pp','pvc','cpl','adh'])$('j_'+k).style.display=k===W.m?'':'none';
   $('xjSvg').setAttribute('aria-label',`Animation: ${J.st.map(x=>x[0]+', '+x[1]).join('; ')}.`);
   $('xeJoinH').textContent=`Worked example · ${M.n} ${W.od} mm SDR ${p.sdr}`;
   let h='';
@@ -1382,16 +1455,91 @@ function renderWaterXP(p,f){const M=WM[W.m],li=(a,b,c)=>`<li${c?' class="r"':''}
   else{const m=.5*W.od+6;
     h=li('Socket depth ≥ 0.5 × OD + 6',`0.5 × ${W.od} + 6 = ${fx(m,0)} mm`)+li('Chamfer',`15°, about half the wall = ${fx(p.e/2,1)} mm`)+li('Insert',`push home, quarter turn, hold about ${W.od>=110?60:30} s`)+li('Handle after','about 10 min')+li('Full test pressure after','about 24 h at 20 °C, longer when cold',1)}
   $('xeJoin').innerHTML=h}
-function renderHandle(p){const M=WM[W.m];
+function renderHandle(p){const G=W.m==='grp',M=G?{full:GT[W.gt].n,a:W.gt==='ep'?.02:.025}:WM[W.m];
   document.querySelectorAll('#hSteps li[data-m]').forEach(l=>l.hidden=l.dataset.m!==W.m);
-  $('hFor').textContent=`Steps for ${M.full}, ${W.od} mm SDR ${p.sdr}.`;
+  $('hFor').textContent=G?`Steps for ${M.full}, DN ${W.dn}, PN ${W.pn}, SN ${W.sn}.`:`Steps for ${M.full}, ${W.od} mm SDR ${p.sdr}.`;
   $('hDT').textContent=fx(W.dT,0);$('hExp').textContent=`${fx(M.a*10*W.dT,0)} mm`;
   $('hExp2').textContent=W.m==='pp'?` (fibre-composite PP-R: about ${fx(.035*10*W.dT,0)} mm)`:'';
-  const k=p.sdr<=9?20:p.sdr<=13.6?25:p.sdr<=21?27:30;$('hBend').textContent=`${k} × OD = ${fx(k*W.od/1000,2)} m`;
+  if(G){$('hDef').textContent=`${fx(gDef(),1)}%`;$('hGT').textContent=W.pn>1?`up to ${fx(1.5*W.pn,1)} bar`:'a low-head test as the maker says'}
+  else{const k=p.sdr<=9?20:p.sdr<=13.6?25:p.sdr<=21?27:30;$('hBend').textContent=`${k} × OD = ${fx(k*W.od/1000,2)} m`}
   $('hStp').textContent=`${fx(stpOf(W.mdp),1)} bar`;$('hMdp').textContent=`${fx(W.mdp,1)} bar`}
+/* GRP / RTRP: walls are designed by the maker for PN and SN, so this gives classes, hydraulics, surge and a soil-only deflection screen */
+const GT={up:{n:'GRP-UP, polyester',s:'GRP-UP',std:'AWWA C950 · ISO 10639 · EN 1796',dn:[100,150,200,250,300,350,400,450,500,600,700,800,900,1000,1100,1200,1400,1600,1800,2000,2200,2400,2600,2800,3000],pn:[1,6,10,16,20,25,32],tmax:35,j:'cpl'},
+  ep:{n:'GRE, epoxy RTRP',s:'GRE',std:'ISO 14692 · API 15LR',dn:[25,40,50,80,100,150,200,250,300,350,400,450,500,600,700,800,900,1000],pn:[10,16,20,25,32,40,50],tmax:90,j:'adh'}};
+const near=(arr,v)=>arr.reduce((b,x)=>Math.abs(x-v)<Math.abs(b-v)?x:b);
+/* modified Iowa: Δy/D = K·DL·γH / (8·SN + 0.061·E'), K 0.1, DL 1.5, γ 18.8 kN/m³, soil prism only */
+const gDef=()=>100*.1*1.5*18.8*W.H/(8*W.sn/1000+.061*W.es*1000);
+const gAng=dn=>dn<=500?3:dn<=900?2:dn<=1800?1:.5;
+function renderGRP(){const g=GT[W.gt]||(W.gt='up',GT.up);
+  if(!g.dn.includes(W.dn))W.dn=near(g.dn,W.dn);if(!g.pn.includes(W.pn))W.pn=near(g.pn,10);
+  const os=$('wOD'),key='grp-'+W.gt;if(os.dataset.m!==key){os.innerHTML=g.dn.map(o=>`<option value="${o}">DN ${o}</option>`).join('');os.dataset.m=key}os.value=W.dn;
+  $('wODl').textContent='Nominal size, DN (about the bore)';
+  for(const[id,k]of[['wTemp','T'],['wMdp','mdp'],['wV','v'],['wDT','dT'],['gH','H'],['gA','wa']])if(document.activeElement!==$(id))$(id).value=W[k];
+  $('gType').value=W.gt;$('gSN').value=W.sn;$('gSoil').value=W.es;
+  const pmax=Math.max(...g.pn);
+  $('wCls').innerHTML=`<h3>Pressure class · limit with surge</h3>`+g.pn.map(x=>`<button type="button" class="sch" data-pn="${x}" aria-pressed="${x===W.pn}"><b>PN ${x}</b><i style="width:${(x/pmax*100).toFixed(1)}%"></i><em>${x===1?'gravity, no pressure':`${fx(1.4*x,1)} bar with surge`}</em></button>`).join('');
+  const D=W.dn/1000,Q=Math.PI*D*D/4*W.v,hf=10.67*100*Q**1.852/(150**1.852*D**4.87),dp=1000*W.wa*W.v/1e5,stp=stpOf(W.mdp),def=gDef();
+  $('wSt').textContent=`${g.s} · DN ${W.dn} · PN ${W.pn} · SN ${W.sn}`;
+  $('wCap1').textContent=`${g.n} · ${g.std}`;$('wCap2').textContent=`${fx(Math.PI*W.dn*W.dn/4000,W.dn>=300?0:2)} L of water per metre`;
+  $('wEl').textContent='Stiffness class';$('wE').innerHTML=nu(fx(W.sn,0),'N/m²');
+  $('wDl').textContent='Bore, about DN';$('wD').innerHTML=nu(W.dn,'mm');
+  $('wKgl').textContent='Deflection, soil load';$('wKg').innerHTML=nu(fx(def,1),'%')+`<small>aim under 3%, limit 5%</small>`;
+  $('wPNl').textContent='Pressure class';$('wPN').innerHTML=W.pn===1?nu('PN 1','gravity'):nu(W.pn,'bar');
+  $('wPAl').textContent='Working + surge limit';$('wPA').innerHTML=nu(fx(1.4*W.pn,1),'bar')+`<small>1.4 × PN, AWWA M45</small>`;
+  $('wStpl').textContent='Test pressure, EN 805';$('wStp').innerHTML=nu(fx(stp,1),'bar')+`<small>field test max 1.5 × PN = ${fx(1.5*W.pn,1)} bar</small>`;
+  $('wQl').textContent=`Flow at ${fx(W.v,1)} m/s`;$('wQ').innerHTML=nu(sig(Q*3600),'m³/h')+`<small>${sig(Q*1000)} L/s</small>`;
+  $('wHf').innerHTML=nu(hf<10?fx(hf,2):fx(hf,1),'m')+`<small>per 100 m = ${fx(hf*.0981,2)} bar</small>`;
+  $('wSg').innerHTML=nu(wb(dp),'bar')+`<small>wave speed ${fx(W.wa,0)} m/s, from the maker</small>`;
+  const msg=[],ok=g.pn.find(x=>x>=W.mdp&&W.mdp+dp<=1.4*x);
+  if(W.mdp>W.pn)msg.push(`PN ${W.pn} is below the ${fx(W.mdp,1)} bar working pressure. `+(ok?`PN ${ok} holds it, surge included.`:`No ${g.s} class here holds it with this surge; reduce the surge or ask the maker.`));
+  else if(W.mdp+dp>1.4*W.pn)msg.push(`Working pressure plus surge is ${wb(W.mdp+dp)} bar, above the ${fx(1.4*W.pn,1)} bar limit of PN ${W.pn} (1.4 × PN). `+(ok?`PN ${ok} covers it, or close valves more slowly.`:`Close valves more slowly or add surge protection.`));
+  else msg.push(`PN ${W.pn} holds ${fx(W.mdp,1)} bar, and with a ${wb(dp)} bar surge the ${wb(W.mdp+dp)} bar total stays inside the ${fx(1.4*W.pn,1)} bar limit.`);
+  if(stp>1.5*W.pn)msg.push(`The ${fx(stp,1)} bar test pressure is above 1.5 × PN = ${fx(1.5*W.pn,1)} bar. Pick a higher class or agree a lower test pressure with the engineer.`);
+  if(def>5)msg.push(`Deflection ${fx(def,1)}% is above the 5% long-term limit. Choose a higher SN, compact the pipe zone better, or both.`);
+  else if(def>3)msg.push(`Deflection ${fx(def,1)}% is above the 3% to aim for after backfill. Better compaction or a higher SN gives margin.`);
+  else msg.push(`Soil deflection ${fx(def,1)}% is inside the 3% target. This screen leaves out traffic: with less than about 1 m of cover under a road, the maker must check wheel loads.`);
+  if(W.H<1)msg.push(`Cover under 1 m: protect the pipe from traffic and from floating when the trench floods.`);
+  if(W.T>g.tmax)msg.push(W.gt==='up'?`Polyester GRP is rated for water to about 35 °C; above that the maker must derate it. For hot lines use epoxy GRE.`:`Epoxy GRE runs to about 90 °C depending on the system; check the maker's rating above that.`);
+  if(W.v>3)msg.push(`Above 3 m/s, check erosion and surge with the maker; GRP mains are usually designed for up to 3 m/s.`);
+  else if(W.v<.5)msg.push(`Below 0.5 m/s water sits and sediment settles. A smaller DN may suit if the demand allows.`);
+  $('wMsgW').innerHTML=msg.map(x=>`<li>${esc(x)}</li>`).join('');
+  drawGRP(def);renderGRPXP(g,def);renderHandle(null)}
+function drawGRP(def){const cx=200,cy=214,R=52,k=Math.min(.35,5*def/100),ry=R*(1-k),rx=R*(1+.9*k),gy=70;
+  const ar=(x,y1,y2,c)=>`<line x1="${x}" y1="${y1}" x2="${x}" y2="${y2-7}" stroke="${c}" stroke-width="2"/><path d="M${x} ${y2}l-5-8h10z" fill="${c}"/>`;
+  let s=`<defs><pattern id="gsoil" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#0d2440"/><line x1="0" y1="0" x2="0" y2="10" stroke="#24456e" stroke-width="2"/></pattern><pattern id="gfill" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#15304f"/><circle cx="2" cy="2" r="1.1" fill="#4d6f99"/><circle cx="6" cy="6" r="1.1" fill="#4d6f99"/></pattern><radialGradient id="gwg" cx="50%" cy="38%" r="65%"><stop offset="0" stop-color="#4b97ee" stop-opacity=".6"/><stop offset="1" stop-color="#1b4f9a" stop-opacity=".45"/></radialGradient></defs>`;
+  s+=`<rect x="14" y="${gy}" width="372" height="${306-gy}" fill="url(#gsoil)"/><path d="M118 ${gy}H282L272 306H128Z" fill="url(#gfill)"/><path d="M129 ${cy+R}H271L272 306H128Z" fill="#24456e"/>`;
+  s+=`<line x1="14" y1="${gy}" x2="386" y2="${gy}" stroke="#eaf2fc" stroke-width="1.5"/>`;
+  s+=`<ellipse cx="${cx}" cy="${cy}" rx="${rx.toFixed(1)}" ry="${ry.toFixed(1)}" fill="url(#gwg)" stroke="#c9b27a" stroke-width="8"/><ellipse cx="${cx}" cy="${cy}" rx="${(rx-6).toFixed(1)}" ry="${(ry-6).toFixed(1)}" fill="none" stroke="#eaf2fc" stroke-width="1"/>`;
+  for(const x of[176,200,224])s+=ar(x,gy+10,cy-ry-10,'#ffb020');
+  s+=`<line x1="318" y1="${gy}" x2="318" y2="${cy-ry}" stroke="#ffd27a" stroke-width="1.5"/><path d="M318 ${gy}l-4 8h8zM318 ${(cy-ry).toFixed(1)}l-4-8h8z" fill="#ffd27a"/><line x1="${cx+rx+6}" y1="${(cy-ry).toFixed(1)}" x2="326" y2="${(cy-ry).toFixed(1)}" stroke="#ffd27a" stroke-width=".8" stroke-dasharray="3 3"/>`;
+  s+=svgText(326,(gy+cy-ry)/2+5,`H ${fx(W.H,1)} m`,'start','#ffd27a');
+  s+=svgText(cx,cy+5,`DN ${W.dn}`,'middle','#eaf2fc')+svgText(cx,cy+22,`${fx(W.v,1)} m/s`,'middle','#8db8ff','style="font-size:12px"');
+  s+=svgText(22,gy+26,`Deflection ${fx(def,1)}%`,'start',def>5?'#ff9a8a':def>3?'#ffd27a':'#9fe0b0')+svgText(22,gy+44,'shape drawn ×5','start','#a9c0dc','style="font-size:12px"');
+  s+=svgText(200,300,'bedding','middle','#a9c0dc','style="font-size:11px"');
+  $('wasvg').innerHTML=s}
+function renderGRPXP(g,def){const li=(a,b,c)=>`<li${c?' class="r"':''}><span>${esc(a)}</span><em>${esc(b)}</em></li>`,q=18.8*W.H,ps=8*W.sn/1000,ss=.061*W.es*1000;
+  $('xeSnH').textContent=`Worked example · DN ${W.dn} SN ${W.sn}, ${fx(W.H,1)} m cover`;
+  $('xeSn').innerHTML=li('Soil on the crown, q = γ × H',`18.8 kN/m³ × ${fx(W.H,1)} m = ${fx(q,1)} kPa`)+li('Pipe stiffness term, 8 × SN',`8 × ${fx(W.sn/1000,1)} kPa = ${fx(ps,0)} kPa`)+li("Soil term, 0.061 × E′",`0.061 × ${fx(W.es*1000,0)} kPa = ${fx(ss,0)} kPa`)
+    +li('Δy/D = 0.1 × 1.5 × q ÷ (sum)',`0.15 × ${fx(q,1)} ÷ ${fx(ps+ss,0)} = ${fx(def,2)}%`,1);
+  const C=g.j==='cpl',J=C?{t:'How it is joined: double-bell coupling (GRP)',s:'A sleeve with a gasket each end; the spigot is pulled in to the home line',st:[['Prepare','clean, lubricate spigot and gasket'],['Align','square, inside the angle limit'],['Pull','home to the line with a come-along']],
+      p:`<p>Most GRP water mains use double-bell couplings: a GRP sleeve with an elastomeric gasket at each end and a centre stop. Clean the spigot and gasket, lubricate them with the maker's lubricant, then pull the spigot straight in to the home line with a come-along or lever. Never push it with an excavator bucket.</p><p>Each coupling can turn a little, so the line can follow a gentle curve without fittings. It takes no end thrust, so bends, tees and ends need thrust blocks. Flanges connect valves and pumps; laminated (butt-and-wrap) joints are used for repairs and restrained lines.</p>`}
+    :{t:'How it is joined: taper adhesive joint (GRE / RTRP)',s:'Spigot shaved to the bell taper, bonded with epoxy and heat-cured',st:[['Prepare','shave the taper, sand, keep dry'],['Bond','adhesive on spigot and bell'],['Cure','push home, heating blanket']],
+      p:`<p>Glass-reinforced epoxy (GRE), the RTRP used by oil companies and for firewater, cooling water and hot lines, is usually joined with a taper-taper adhesive joint. Shave the spigot to the bell's taper, sand and clean both surfaces, spread two-part epoxy adhesive on both, push the joint home and hold it while a heating blanket cures it.</p><p>Key-lock joints (a locking strip in a groove) are the quick choice for long buried runs, and flanges serve valves. Bonders should be trained and qualified to ISO 14692 or the maker's scheme.</p>`};
+  $('xjT').textContent=J.t;$('xjS').textContent=J.s;$('xjP').innerHTML=J.p;
+  $('xjSt').innerHTML=J.st.map(x=>`<li><b>${esc(x[0])}</b>${esc(x[1])}</li>`).join('');
+  for(const k of['pe','pp','pvc','cpl','adh'])$('j_'+k).style.display=k===g.j?'':'none';
+  $('xjSvg').setAttribute('aria-label',`Animation: ${J.st.map(x=>x[0]+', '+x[1]).join('; ')}.`);
+  if(C){const a=gAng(W.dn),r=a*Math.PI/180;
+    $('xeJoinH').textContent=`Worked example · GRP DN ${W.dn}, 12 m lengths`;
+    $('xeJoin').innerHTML=li('Angle per coupling, typical',`${fx(a,1)}° for DN ${W.dn}`)+li('Offset at the end of 12 m',`12 000 × sin ${fx(a,1)}° = ${fx(12000*Math.sin(r),0)} mm`)+li('Tightest curve, couplings only',`12 ÷ (2 × sin ${fx(a/2,2)}°) = ${fx(12/(2*Math.sin(r/2)),0)} m radius`)
+      +li('Lubricant','the maker’s only; oil-based grease attacks the gasket')+li('End thrust','none: blocks at bends, tees, reducers and ends',1)}
+  else{$('xeJoinH').textContent=`Checklist · GRE DN ${W.dn} bonded joint`;
+    $('xeJoin').innerHTML=li('Taper','cut with the maker’s shaver to the bell’s angle and length')+li('Surface','sanded, clean and dry, bonded within the maker’s time')+li('Adhesive','mixed by weight; pot life drops fast in Gulf heat')+li('Cure','heating blanket at the maker’s temperature and time')+li('Before load or test','fully cured, checked against the maker’s cure chart',1)}}
 $('wMats').onclick=e=>{const b=e.target.closest('.wmat');if(!b||b.dataset.m===W.m)return;W.m=b.dataset.m;W.sdr=0;renderWater();wSave()};
-$('wOD').onchange=e=>{W.od=+e.target.value;renderWater();wSave()};
-$('wCls').onclick=e=>{const b=e.target.closest('.sch');if(b){W.sdr=+b.dataset.sdr;renderWater();wSave()}};
+$('wOD').onchange=e=>{if(W.m==='grp')W.dn=+e.target.value;else W.od=+e.target.value;renderWater();wSave()};
+$('wCls').onclick=e=>{const b=e.target.closest('.sch');if(!b)return;if(b.dataset.pn)W.pn=+b.dataset.pn;else W.sdr=+b.dataset.sdr;renderWater();wSave()};
+for(const[id,k]of[['gType','gt'],['gSN','sn'],['gSoil','es']])$(id).onchange=e=>{W[k]=k==='gt'?e.target.value:+e.target.value;renderWater();wSave()};
+for(const[id,k,lo,hi]of[['gH','H',.3,12],['gA','wa',150,1500]])$(id).oninput=e=>{const v=parseFloat(e.target.value);if(!isFinite(v))return;W[k]=Math.min(hi,Math.max(lo,v));renderWater();wSave()};
 for(const[id,k,lo,hi]of[['wTemp','T',0,95],['wMdp','mdp',.5,40],['wV','v',.1,5],['wDT','dT',0,80]])$(id).oninput=e=>{const v=parseFloat(e.target.value);if(!isFinite(v))return;W[k]=Math.min(hi,Math.max(lo,v));renderWater();wSave()};
 
 /* ---------- explainers: live worked examples for the current pipe ---------- */
