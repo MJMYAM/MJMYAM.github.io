@@ -1,118 +1,132 @@
 # piperef.net/pipe.html: review, documentation and technical analysis
 
 Page reviewed: <https://piperef.net/pipe.html> ("Pipe Dimensions & Weights – ASME B36.10M / B36.19M | Pipe Ref")
-Tested 5 December 2026 with headless Chromium 158 from a cloud datacentre in the US, at 1366×900 (desktop) and 390×844 (phone). The asset version was `20261205c`.
 
-**Verdict.** The engineering content is accurate and the tool is pleasant to use. The page is held back by its delivery. Every page of the site loads and builds the whole app. The data a search engine should index is not in the HTML. A handful of accessibility and privacy details need fixing. None of the fixes needs a redesign.
+| | First review | Refresh |
+|---|---|---|
+| Date | 5 December 2026 | 6 December 2026 |
+| Asset version | `20261205c` | `20261206p` (HTML last modified 6 Dec, 14:13 UTC) |
+| Method | Headless Chromium 158, US datacentre, 1366×900 and 390×844 | Same scripts, same viewports; timings are the median of three runs |
+
+**Verdict (refresh).** The site shipped a large update between the two visits. The biggest performance problem in the first review is mostly fixed: the page now builds only the tool on screen, so it has 76% fewer elements and 1 table instead of 20. The site also added a paid **Pipe Ref Pro** tier, a "Smart tools" group and a new logo. The pipe tool itself, and its data, did not change. Every accessibility, data, SEO, consent and header fix from the first review is still open. A new gap: the privacy policy does not mention Google Analytics.
 
 ---
 
-## 1. Priority fix list
+## 0. What changed since 5 December
+
+### Status of the first review's fix list
+
+| # | Fix | Status on 6 Dec | Evidence |
+|---|---|---|---|
+| 1 | Pre-render the pipe panel and table into the HTML | Open | Static HTML still has only empty `<section class="panel">` placeholders (93 now, was 91) |
+| 2 | Build only the active panel | **Done** | New `coreRender()` with a `STALE` set: "Build only the tool on screen; hidden ones are built when first shown." DOM: 8,932 → 2,168 elements; tables 20 → 1 |
+| 3 | Split `app.js` per tool | Open | 374 KB raw / 123 KB gzip (+1.5%). Still one file with every tool's data |
+| 3b | Stop loading unrelated widgets | **Mostly done** | `daily.js` and `challenges.js` no longer load on this page. `news.js` still loads at idle time |
+| 4 | Consent before Google Analytics; reword footer claim | **Partly** | Footer now says "your files are not uploaded" (narrower, and true). GA4 still sets `_ga` and `_ga_HPZW05GS2D` on first visit with no prompt |
+| 5 | Accessible name for `<select id="pvN">` | Open | Same markup: the `<label>` still wraps the ‹ button first |
+| 6 | Keyboard-operable table rows | Open | `<tr data-nps>` still has no `tabindex` or key handler |
+| 7 | 40S / 80S schedules | Open | Still absent. NPS 12 row unchanged (Sch 40 = 0.406″, no 40S = 0.375″) |
+| 8 | NPS 34 Sch 10 | Open | Still 0.312″; B36.10M lists 0.344″ |
+| 9 | Remove off-topic H2s, add real ones | Open | The only `<h2>`s are still "Contact & corrections" and "Isometric revision compare" |
+| 10 | Security headers | Open | No HSTS, CSP, `X-Content-Type-Options`, `Referrer-Policy` or `frame-ancestors` |
+| 11 | "—" cells: speakable text and contrast | Open | Still 1.51:1 at 13 px, read as "em dash" |
+| 12 | Clipped header NPS picker on phones | **Done** | At 390 px the header picker is hidden; the header now shows search, units, language, theme and "Go Pro". Desktop still shows two NPS pickers |
+
+### New in this release
+
+- **Pipe Ref Pro**, a paid tier at ₹199 a month or ₹1,499 a year, paid through Razorpay (UPI or card). A "Go Pro" button sits in the header, a "Download calculator / Download CAD symbols" button is added to calculator pages, and there is a new `pro.html` page. All on-screen tools stay free. Pro adds Excel downloads with live formulas, DXF CAD symbols and saved workspaces.
+- The "Buy me a coffee" links in the sidebar and footer are gone; the footer now links to Pro.
+- **Smart tools**, a new navigation group: Iso compare, Iso MTO extractor (new page `iso-mto.html`, PDF/PCF), P&ID take-off, Spec assistant and MTO calculator. The home page lists it first.
+- **"Your daily tools"** on the home page, ranked by how often this browser opens each tool, with a 30-day half-life. Stored in a new localStorage key `piperef-use`.
+- A new SVG logo in the header, and a button that collapses the sidebar.
+- Two new sitemap URLs (`iso-mto.html`, `pro.html`), 93 in total.
+- The embedded iso-compare tool grew from 59 KB to 87 KB. Its text now says "single-page PDFs".
+
+### New findings
+
+| # | Finding | Area | Effort | Impact |
+|---|---|---|---|---|
+| 13 | The privacy policy names Razorpay, Cloudflare and an email service as processors, but not Google (Tag Manager and GA4 load on every page and set cookies). Add it, along with what GA collects and how to opt out | Privacy | Low | Medium |
+| 14 | Console warning on every load: "Allow attribute will take precedence over 'allowfullscreen'". The iso iframe has both `allow="fullscreen"` and `allowfullscreen`; drop the second | Hygiene | Low | Low |
+| 15 | Pro state is read from localStorage (`piperef-pro`: key, expiry, revoked) to decide what the UI shows. That is fine: downloads are only issued after the server checks the key (`POST shop.piperef.net/api/pro/link`). Keep it that way. Any check that stays client-only can be bypassed by editing localStorage | Security | — | Note |
+
+---
+
+## 1. Priority fix list (still open)
+
+Renumbered from the first review. The fixes marked done above are removed.
 
 | # | Fix | Area | Effort | Impact |
 |---|---|---|---|---|
 | 1 | Pre-render the pipe panel and the full B36.10M/B36.19M table into `pipe.html` at build time, so crawlers and link previews see the data | SEO | Medium | High |
-| 2 | Build only the active panel. 8,932 elements and 20 tables are built on load, though only one panel is visible | Performance | Medium | High |
-| 3 | Split `app.js` (368 KB raw / 121 KB gzip, every tool's data and code) into a shared core plus one small module per tool | Performance | Medium | High |
-| 4 | Ask for consent before Google Analytics runs (it sets `_ga` cookies on first visit, with no prompt), and reword the footer claim about inputs and tracking | Privacy | Low | High (EU/UK) |
-| 5 | Give the NPS `<select id="pvN">` an accessible name. Its `<label>` also wraps the ‹ button, so the label points at the button and the select is unnamed | Accessibility | Low | Medium |
-| 6 | Make table rows keyboard-operable (`tabindex="0"` and Enter/Space). Right now "tap a row to select" works by mouse only | Accessibility | Low | Medium |
-| 7 | Add 40S / 80S schedules or a warning. At NPS 12, stainless 40S = 9.53 mm but Sch 40 = 10.31 mm, and 80S = 12.70 mm but Sch 80 = 17.48 mm | Data | Low | Medium |
-| 8 | Check NPS 34 Sch 10. The site has 0.312″ (7.92 mm). B36.10M lists 0.344″ (8.74 mm) | Data | Low | Low |
-| 9 | Remove the unrelated "Contact & corrections" form and "Isometric revision compare" section from this page's static HTML (they are its only `<h2>`s) and add real H2s inside the tool | SEO / a11y | Low | Medium |
-| 10 | Add security headers through Cloudflare (HSTS, CSP, X-Content-Type-Options, Referrer-Policy, frame-ancestors) | Security | Low | Low |
-| 11 | Give the "—" (not listed) cells text a screen reader can say, and raise their 1.5:1 contrast | Accessibility | Low | Low |
-| 12 | The header's global NPS picker is clipped at 390 px ("2″ (DN 50)" is cut off) and repeats the panel's own NPS picker | Mobile UX | Low | Low |
+| 2 | Split `app.js` (374 KB raw / 123 KB gzip) into a shared core plus one module per tool. The lazy build fixed the CPU cost; the download and parse cost is still there | Performance | Medium | High |
+| 3 | Ask for consent before Google Analytics runs, and name Google in the privacy policy (new finding 13) | Privacy | Low | High (EU/UK) |
+| 4 | Give `<select id="pvN">` an accessible name | Accessibility | Low | Medium |
+| 5 | Make table rows keyboard-operable (`tabindex="0"` and Enter/Space) | Accessibility | Low | Medium |
+| 6 | Add 40S / 80S schedules, or a warning. At NPS 12, 40S = 9.53 mm vs Sch 40 = 10.31 mm, and 80S = 12.70 mm vs Sch 80 = 17.48 mm | Data | Low | Medium |
+| 7 | Check NPS 34 Sch 10: 0.312″ on the site, 0.344″ in B36.10M | Data | Low | Low |
+| 8 | Move the contact form and iso-compare section off this page, and add real H2s inside the tool | SEO / a11y | Low | Medium |
+| 9 | Add security headers through a Cloudflare Transform Rule | Security | Low | Low |
+| 10 | Give the "—" cells speakable text and stronger contrast | Accessibility | Low | Low |
+| 11 | Remove the duplicate `allowfullscreen` attribute (finding 14) | Hygiene | Low | Low |
+| 12 | Desktop still shows two NPS pickers (header and panel) | UX | Low | Low |
 
 ---
 
 ## 2. Audit
 
-### Performance (good in practice, heavy by design)
+### Performance (much lighter at runtime, same download)
 
-| Measure | Desktop | Phone viewport |
-|---|---|---|
-| First contentful paint | 0.24 s | 0.18 s |
-| DOMContentLoaded | 0.42 s | 0.41 s |
-| Load event | 0.56 s | 0.53 s |
-| Requests | 16 | 16 |
-| DOM elements after load | 8,932 | 8,932 |
-| Console errors | 0 | 0 |
+| Measure | Desktop 5 Dec | Desktop 6 Dec | Phone 5 Dec | Phone 6 Dec |
+|---|---|---|---|---|
+| First contentful paint | 0.24 s | 0.43 s | 0.18 s | 0.17 s |
+| DOMContentLoaded | 0.42 s | 0.72 s | 0.41 s | 0.23 s |
+| Load event | 0.56 s | 0.82 s | 0.53 s | 0.36 s |
+| Requests | 16 | 13 | 16 | 13 |
+| DOM elements after load | 8,932 | **2,168** | 8,932 | **2,168** |
+| Tables in the DOM | 20 | **1** | 20 | **1** |
+| Console messages | 0 | 1 warning | 0 | 1 warning |
 
-These timings come from a fast datacentre connection. On a mid-range phone on 4G, the 121 KB gzip `app.js` (368 KB to parse) is the main cost.
+These are fast-datacentre numbers, and desktop timings varied from run to run (FCP 0.16–0.64 s on 6 Dec). The phone viewport, with steadier runs, is now about 40% faster to DOMContentLoaded. Building 1 panel instead of 20 is the cause. On a real mid-range phone the gain is larger, because building the DOM costs more there.
 
-| File | Raw | Over the wire |
-|---|---|---|
-| `pipe.html` | 39.7 KB | 12 KB (zstd) |
-| `assets/app.js` | 368 KB | 121 KB (gzip) |
-| `assets/app.css` | 111 KB | 24 KB |
-| `assets/ui.js` | 42 KB | 18 KB |
-| `assets/fonts/Geist-Variable.woff2` | 69 KB | 70 KB |
-| `assets/challenges.js` | 30 KB | 10 KB |
-| `assets/news.js` | 13 KB | 5 KB |
-| `assets/daily.js` | 3 KB | 2 KB |
+| File | 5 Dec raw | 6 Dec raw | 6 Dec gzip |
+|---|---|---|---|
+| `pipe.html` | 39.7 KB | 40.9 KB | 12 KB |
+| `assets/app.js` | 368 KB | 374 KB | 123 KB |
+| `assets/app.css` | 111 KB | 116 KB | 24 KB |
+| `assets/ui.js` | 42 KB | 43 KB | 18 KB |
+| `assets/fonts/Geist-Variable.woff2` | 69 KB | 69 KB | (already compressed) |
+| `assets/news.js` | 13 KB | 14 KB | 5 KB |
+| `assets/challenges.js`, `daily.js` | loaded | **not loaded** | — |
+| `assets/pro.js` | — | 22 KB, loaded only on click | — |
 
-What is already right:
-- Assets are versioned (`?v=20261205c`) and the service worker caches them cache-first.
-- The font is preloaded.
-- HTML is cached for 10 minutes.
-- No console errors.
-
-To fix:
-- `app.js` holds the data and render functions for every tool on the site (`renderPipe`, `renderFlange`, `renderBW`, `renderSW`, `renderGasket`, `renderPT`, `renderSpan`, and others), and every page loads all of it.
-- At load the script also fills hidden panels. The flange, butt-weld, socket-weld and gasket pickers (`#fvN`, `#bwN`, `#swN`, `#gkN`) exist in the DOM of the pipe page, and so do 20 tables.
-- `challenges.js`, `daily.js` and `news.js` (the daily challenge and news widgets) load on a reference page that does not show them.
+Still right: versioned assets, cache-first service worker (cache `piperef-20261206p`), preloaded font, 10-minute HTML cache.
 
 ### SEO
 
-Good:
-- Unique title and description, and a canonical URL.
-- Open Graph and Twitter cards with a 1200×630 image.
-- JSON-LD `WebPage` with `BreadcrumbList`.
-- `sitemap.xml` (91 URLs) and a permissive `robots.txt`.
-- `lang="en"` and a sensible URL.
-
-Problems:
-- **The content is not in the HTML.** The static file has 91 empty `<section class="panel">` placeholders. The table of 36 sizes × 15 schedules, the values and the drawing are all injected by JavaScript. Google renders JavaScript, but later and less reliably. Most other crawlers, AI answer engines and chat link previews do not.
-- The only text in the static HTML is the navigation, a contact form, the iso-compare section and the footer. The only `<h2>`s are "Contact & corrections" and "Isometric revision compare", which are off-topic for this URL.
-- After rendering, the outline is one H1 and then nothing until the footer's H3s. "Dimensions" and "All sizes & schedules table" are not headings.
-- Opportunity: pre-rendering the table also allows `Dataset` or table markup in JSON-LD, and "NPS 6 schedule 40 dimensions"-style anchors that could rank on their own.
+Unchanged. Title, description, canonical, Open Graph/Twitter, JSON-LD and sitemap are all good. The data is still not in the HTML. The only static `<h2>`s are off-topic. After rendering, the visible outline is one H1 ("Pipe dimensions & weights") and then the footer's H3s.
 
 ### Accessibility
 
-Good:
-- Skip link and a solid focus outline.
-- The SVG drawing has `role="img"` and a full description ("Pipe cross-section NPS 2 schedule STD: OD 60.3 mm, wall 3.91 mm, ID 52.5 mm").
-- Schedule chips and view toggles use `aria-pressed`.
-- The filter box is labelled, and the column heads are buttons.
-
-Problems:
-- `#pvN` (the NPS select) has no accessible name. Its `<label class="ctrl">` wraps the ‹ button, the select and the › button. A label names only its first labelable descendant, which is the ‹ button (and that already has `aria-label`).
-- Table rows can be selected only with a mouse or touch (`<tr data-nps>` with no `tabindex` or key handler).
-- The table has no `<caption>`, and its header cells have no `scope`.
-- The "—" cells for schedules that are not listed are 1.5:1 contrast and read as "em dash".
-- 37 sidebar links come before the content (the skip link mitigates this). Footer links are about 17 px tall, which is small on a phone.
+Unchanged. Fixes 4, 5 and 10 above still apply. There is still no table `<caption>` or `scope`. The footer links are still about 17 px tall on a phone. The new header logo has `aria-label="Pipe Ref home"`, and the new sidebar button has `aria-label="Close menu"`, which is good.
 
 ### Data accuracy
 
-All 283 wall-thickness cells (36 sizes, NPS 1/8 to 48) were compared with ASME B36.10M / B36.19M.
-
-- **282 match.** NPS 34 Sch 10 is stored as 0.312″ (7.92 mm). B36.10M lists 0.344″ (8.74 mm). Check it against your edition.
-- The derived values for NPS 2 STD check out: weight 5.44 kg/m (B36.10M formula), flow area 21.6 cm², outside surface 0.190 m²/m, D/t 15.4.
-- Water-filled weight is 7.61 kg/m on the site and 7.60 kg/m unrounded. The site seems to add rounded parts. This is negligible.
-- **Gap:** there are no 40S/80S schedules, although the page cites B36.19M. Up to NPS 10 they equal STD/XS, but at NPS 12 they do not (see fix 7). Someone sizing a stainless line who picks "40" gets 10.31 mm, not 9.53 mm.
+The `PIPE` array is byte-for-byte the same as on 5 December: 282 of 283 wall-thickness cells match B36.10M/B36.19M, and NPS 34 Sch 10 is still the outlier. The derived values for NPS 2 STD are unchanged (5.44 kg/m, water-filled 7.61 kg/m, flow area 21.6 cm², D/t 15.4).
 
 ### Privacy and security
 
-- Google Tag Manager and GA4 run on the first visit and set `_ga` and `_ga_HPZW05GS2D` cookies. No consent prompt appeared. Under GDPR/ePrivacy, EU and UK visitors normally have to opt in first. The footer says "no ads" and "your inputs are not uploaded". Both are true, but readers may take them to mean "no tracking".
-- Other third parties: Cloudflare Web Analytics beacon, Cloudflare email obfuscation, the postyourstartup.com badge image, and `shop.piperef.net/api/news` and `/api/versions`.
-- The contact form posts to Web3Forms with a client-side access key. That is normal for that service, and it has a honeypot field.
-- Response headers: no `Strict-Transport-Security`, `Content-Security-Policy`, `X-Content-Type-Options`, `Referrer-Policy` or `frame-ancestors`. GitHub Pages cannot set them, but Cloudflare (already in front) can, with a Transform Rule.
+- GA4 cookies `_ga` and `_ga_HPZW05GS2D` are still set on the first visit, with no consent prompt.
+- The privacy policy now covers Pro and Razorpay well. It says card and UPI details go to Razorpay only, and saved workspaces stay in the browser. But it does not mention Google Analytics (finding 13).
+- Pro flow:
+  - Razorpay checkout script (`checkout.razorpay.com/v1/checkout.js`) loads only when the buyer starts a purchase.
+  - Order, verify, resend and download-link calls go to `shop.piperef.net/api/pro/*`. The buyer's email is sent there to deliver the key.
+- Third parties on load (6 Dec): Cloudflare Insights beacon and RUM, Cloudflare email-decode, Google Tag Manager, GA4 collect, the postyourstartup badge image, and `shop.piperef.net/api/versions`. The `/api/news` call no longer happens on load.
+- Response headers: still no security headers.
 
 ### Mobile UX
 
-- The layout is responsive with no sideways scroll at 390 px. The drawing and schedule chips stack well.
-- The header's global NPS picker is truncated, and the page shows two NPS pickers (header and panel). That is confusing on a small screen.
+No sideways scroll at 390 px. The clipped duplicate NPS picker is gone from the phone header. "Go Pro" takes its place, as a dark button on the right.
 
 ---
 
@@ -121,69 +135,97 @@ All 283 wall-thickness cells (36 sizes, NPS 1/8 to 48) were compared with ASME B
 **Purpose:** a quick reference for pipe dimensions and weights to ASME B36.10M (carbon/alloy) and B36.19M (stainless), NPS 1/8 to 48 (DN 6 to 1200).
 
 **Controls**
-- NPS picker with ‹ / › steppers, plus a global NPS picker in the header that is shared across tools.
+- NPS picker with ‹ / › steppers. On desktop there is also a global NPS picker in the header, shared across tools.
 - Schedule picker (dropdown and chips under the drawing). Each chip shows its wall thickness.
 - Units: mm or inch (global). Language switch (EN). Light or dark theme.
 - Ctrl+K search palette for sizes, standards and tools (e.g. "6 sch 40", "4 cl300 flange").
+- "Ask a question" button. "Go Pro" button (opens the Pro sheet). A button to collapse the sidebar.
 
-**Outputs for the selected pipe**
+**Outputs for the selected pipe** (unchanged)
 - To-scale cross-section with OD, ID and wall callouts. Click a dimension to highlight it.
 - OD, wall (T), ID = OD − 2T, DN/NPS, schedule equivalence (e.g. "STD = 40").
 - Weight empty (carbon steel) and water-filled, flow area, internal volume per metre, outside surface per metre, wall less 12.5% mill tolerance, and D/t.
 
-**Full table**
+**Full table** (unchanged)
 - All sizes × schedules 5S, 10S, 10, 20, 30, STD, 40, 60, XS, 80, 100, 120, 140, 160, XXS.
-- Switch between wall, bore (ID) and weight. Filter rows. Sortable columns. Tap a row to select it. Double-click a value to copy it.
+- Wall, bore (ID) or weight view. Filter rows. Sortable columns. Tap a row to select it. Double-click a value to copy it.
 - "Copy 2″ for chat" and "Copy table" buttons.
 
-**Other parts of the page:** a correction/contact form, an embedded isometric revision compare tool (loaded lazily in an iframe), a "report a value" input per table row, a "What's new" feed, and the install-app (PWA) prompt.
+**Other parts of the page:**
+- the correction/contact form
+- the embedded isometric revision compare tool (loaded lazily in an iframe)
+- a "report a value" input per table row
+- the "What's new" feed
+- the install-app (PWA) prompt
+- the footer link to Pipe Ref Pro
 
-**Data basis:** see the footer "Data basis". Pipe data is ASME B36.10M and B36.19M. Weights use the B36.10M plain-end formula, 0.0246615 (D − t) t kg/m.
+**Data basis:** ASME B36.10M and B36.19M. Weights use the B36.10M plain-end formula, 0.0246615 (D − t) t kg/m.
 
 ---
 
 ## 4. How it works (technical analysis)
 
-**Hosting:** GitHub Pages behind Cloudflare (with Fastly/Varnish at the GitHub edge). It is a static site with no server code. Dynamic bits (news, versions) come from `shop.piperef.net/api/*`.
+**Hosting:** GitHub Pages behind Cloudflare, with Fastly/Varnish at the GitHub edge. The site itself is static. Its dynamic parts are on `shop.piperef.net/api/*`: versions, news, and now Pro (`/api/pro/plans`, `/order`, `/verify`, `/link`, `/resend`).
 
 **Architecture: one shell, many pages.**
-- Every HTML page (`pipe.html`, `flanges.html`, …) is the same shell, with `<body data-page="pipe">` and 91 empty `<section class="panel" data-tab="…" hidden>` placeholders.
-- `assets/app.js` (2,844 lines) is the engine. Data tables come first (`DN`, `SCH`, `PIPE`, `FL` flanges, `BW` butt-weld, `SW` socket-weld, `PT` pressure–temperature ratings, `SPAN` support spans, …). Then come the helpers (`L()`, `wt()`, `ul()`, unit conversion), `TABS` / `PAGE` maps from tab id to file name, and one `render*()` function per tool (`renderPipe`, `renderFlange`, `renderBW`, …). `goTab()` shows the panel for the current page.
-- `assets/ui.js` is the interface layer. It runs after `app.js`, reads its globals (`PIPEMAP`, `FL`, `TABS`, `PAGE`, `store`, …), and adds the Ctrl+K command palette, menus and search answers. By its own header comment, it computes no engineering values of its own.
-- `assets/app.css` holds every style for every tool.
+- Every HTML page is the same shell, with `<body data-page="…">` and 93 empty `<section class="panel" data-tab="…" hidden>` placeholders. The two new ones are `imto` and `pro`.
+- `assets/app.js` (2,877 lines) holds:
+  - the data tables (`DN`, `SCH`, `PIPE`, `FL`, `BW`, `SW`, `PT`, `SPAN`, …)
+  - the helpers
+  - the `TABS`, `PAGE` and `NAV_GROUPS` maps (which now include a "Smart tools" group)
+  - one `render*()` function per tool
+- `assets/ui.js` (315 lines) adds the Ctrl+K palette, menus and the new sidebar-collapse button.
 
-**Data model (pipe):** an array of `[NPS, OD_inch, {schedule: wall_inch}]`. For example:
+**New lazy build (fix 2 of the first review):**
+
+```js
+var CORE={size:()=>renderSize(),pipe:()=>renderPipe(),flange:()=>renderFlange(), /* … 13 tools */};
+function coreRender(){if(STALE&&STALE.has(TAB)){STALE.delete(TAB);CORE[TAB]();}}
+```
+
+- On start-up only the current tab is rendered. The other core tools are marked stale.
+- `goTab()` calls `coreRender()`, so a tool is built the first time it is shown.
+- Tools that are not core (`valve`, `shoe`, `eqck`, `calc`) are now rendered only when they are the current tab.
+
+**Pro module:**
+- At the end of `app.js`, an inline module paints the "Go Pro" button.
+- A MutationObserver on `#main` adds a "Download" button to each visible calculator page that has a Pro file (`wt`, `hydro`, `lsz`, `npsh`, `span`, `bt`, `pid`, …).
+- `assets/pro.js` loads on demand. It draws the plan sheet and loads Razorpay checkout, and `download()` asks the server for a signed link.
+
+**Data model (pipe):** unchanged, e.g.
 
 ```js
 ['2', 2.375, {'5S':.065,'10S':.109,STD:.154,'40':.154,XS:.218,'80':.218,'160':.344,XXS:.436}]
 ```
 
-Metric values are converted at render time. DN comes from a separate `DN` map.
+**State and storage (localStorage):**
+- unchanged: `piperef_theme`, `piperef_visits`, `piperef_last_seen`, the panel-open states (`piperef_pvopen`, …), `piperef-news-follow` and `pr_api`
+- new: `piperef-use` (per-tool open count and last-used time, for "Your daily tools") and `piperef-pro` (key, plan, expiry, revoked)
 
-**State and storage:**
-- localStorage keys use the prefix `piperef_` (`piperef_theme`, `piperef_visits`, `piperef_last_seen`, and the panel-open states `piperef_pvopen`, `piperef_fvopen`, `piperef_bwopen`, `piperef_swopen`, `piperef_gkopen`).
-- `piperef-news-follow` stores the news feed follow setting, and `pr_api` (in `ui.js`) stores an API setting.
-- The theme is applied before first paint by an inline script, which avoids a flash.
+**Service worker (`/sw.js`):** the same code, with the cache renamed to `piperef-20261206p`. Pages are network-first with an offline fallback. Versioned assets are cache-first. Other assets are stale-while-revalidate. `.json` is not cached.
 
-**Service worker (`/sw.js`):**
-- Cache `piperef-20261205c`.
-- Pages are network-first, with the cached copy or a built-in offline page as fallback.
-- Versioned assets are cache-first. Unversioned assets are stale-while-revalidate. `.json` files are not cached.
-- Old caches are removed on activate.
-- The manifest (`manifest.webmanifest`) makes the site installable, with shortcuts to Flanges, Pipe, Cut length and Glossary.
-
-**Requests on load (16):** document, CSS, font, `ui.js`, `app.js`, `daily.js`, `challenges.js`, `news.js`, Cloudflare email-decode, Cloudflare Insights beacon and RUM, GTM, GA4 collect, postyourstartup badge, and `shop.piperef.net/api/news` and `/api/versions`.
+**Requests on load (13, was 16):**
+- the document, CSS, font, `app.js`, `ui.js` and `news.js` (at idle time)
+- Cloudflare email-decode, the Insights beacon and RUM
+- GTM and GA4 collect
+- the postyourstartup badge
+- `shop.piperef.net/api/versions`
 
 ---
 
 ## 5. The rebuild in this repo
 
-[`index.html`](index.html) in this folder is **Bore & Wall**, an independent pipe-schedule tool written from scratch with its own code and design. It applies the fixes above:
+[`index.html`](index.html) in this folder is **Bore & Wall**, an independent pipe tool written from scratch with its own code and design. Since the first review it has grown from a dimensions table into a small shop tool. It still applies every open fix above:
 
-- No trackers and no cookies.
-- One small file, about 30 KB.
+- No trackers, no cookies, and no outside network calls. Fonts are self-hosted.
+- The whole tool is one file: 80 KB raw, about 28 KB gzip.
 - Labelled controls, keyboard-selectable table rows, and a captioned table with scoped headers.
 - 40S/80S guidance, and NPS 34 Sch 10 = 0.344″.
-- Extras: material density, moment of inertia, section modulus, radius of gyration, metal area, length weight, and shareable links.
+- Section properties, material density, length weight and shareable links.
+- An ASME B31.3 pressure check.
+- A butt-weld time estimator for joining pipes of different schedules, with a pass-by-pass animation, a joint list and CSV export.
+- Installable as a PWA, and packaged as Android and iOS apps (see [`../mobile/README.md`](../mobile/README.md)).
+
+What piperef.net has that Bore & Wall does not: the wider site (flanges, fittings, valves, 90-odd pages), Ctrl+K search, the iso-compare and MTO tools, and the new Pro downloads. Bore & Wall stays focused on one job.
 
 See [`README.md`](README.md).
