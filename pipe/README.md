@@ -8,7 +8,9 @@ It was written from scratch as an independent alternative to the pipe page at pi
 
 ## What it does
 
-- **Blueprint look.** Drawings sit on a drafting-blue field with white linework; the interface uses blue for selections and amber for heat and the weld. IBM Plex type. Light and dark themes follow the system setting.
+- **Blueprint look, clear and deep.** Drawings sit on a drafting-blue field with white linework; the interface uses blue for selections and amber for heat and the weld. IBM Plex type. Daylight is white paper with navy ink (text 18:1); night is a deep navy that runs from the drawings into every surface, with raised cards one step lighter (text 14:1). Both follow the system setting.
+- **"What is this?" in every section.** Each of the five sections opens with a card that explains the idea with a three-step animated drawing (OD and wall, weight and water, pressure and hoop stress, bevel–taper–passes, reading the table) and a worked example that uses the live numbers for the size on screen. Drawings play from step one when they scroll into view, rest on their last frame otherwise, stop under reduced motion, and are pure CSS. Cards remember being folded.
+- **Info section.** Version, standards, privacy, a roadmap, and dashed slots reserved for release notes, support contact, store pages and licences.
 - Pick a nominal size (NPS / DN) and a schedule. Every value updates at once.
 - **To-scale cross-section.** The selected wall is hatched and the bore is outlined in orange. Dashed rings show the bore at every other schedule of the same size, so you can see how the bore shrinks as the wall gets heavier.
 - **Schedule bars.** Each schedule is a row whose bar length is its wall thickness. Click a row to select it.
@@ -39,7 +41,8 @@ It was written from scratch as an independent alternative to the pipe page at pi
 - **Shareable links:** the address keeps the selection, for example `/pipe/#6in-sch40` or `/pipe/#1-1_2in-schxs`.
 - Remembers your last size, schedule, units, material, pressure inputs, weld settings, shop numbers, and joint list on this device (localStorage keys `bw_s` and `bw_jl`).
 - Keyboard: ← / → step through sizes, Tab reaches every control, table rows open with Enter.
-- A sticky section bar (Size, Values, Pressure, Welding, Table) jumps to each part and highlights the one in view.
+- A sticky section bar (Size, Values, Pressure, Welding, Table, Info) jumps to each part and highlights the one in view.
+- **Layout preview** ([`preview.html`](preview.html)): the live app inside a 3D phone you can turn, tilt and zoom (drag, sliders, Ctrl + scroll or pinch, arrow keys), in four device sizes (360, 390, 430 px and a 744 px tablet), with the app theme and section switchable from outside. Below it: the screen anatomy, the theme tokens with contrast, the explainers and design notes. The preview talks to the app only through `postMessage` (`theme`, `go` to a section, and `sec` back), and the app accepts those only from its parent frame.
 
 ## Data and formulas
 
@@ -79,7 +82,8 @@ These are planning numbers. Calibrate them against your own shop's records befor
 ## Files
 
 - `manifest.webmanifest`, `sw.js`, `icon-192.png`, `icon-512.png`: install and offline support. Bump `V` in `sw.js` on each release.
-- `index.html`: the whole tool (HTML, CSS, JS and data in one file, about 860 lines).
+- `index.html`: the whole tool (HTML, CSS, JS and data in one file, about 1,100 lines).
+- `preview.html`: the layout review with the 3D phone; it loads `index.html` in an iframe.
 - `fonts/`: IBM Plex Sans (variable, 400–600) and IBM Plex Sans Condensed 500/600/700, latin subset, with the SIL Open Font License. Served from this folder, so the page makes no outside requests.
 
 ## Privacy

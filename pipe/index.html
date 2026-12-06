@@ -6,6 +6,7 @@
 <title>Bore &amp; Wall pipe schedules</title>
 <meta name="description" content="Steel pipe sizes NPS 1/8 to 48 to ASME B36.10M and B36.19M: OD, wall, bore, weight, B31.3 pressure and an animated weld planner.">
 <meta name="theme-color" content="#0b2440">
+<meta name="color-scheme" content="light dark">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -21,11 +22,12 @@
    TYPE IBM Plex Sans Condensed for figures and titles + IBM Plex Sans for text
    LAYOUT laptop: drawing left, picker and big figures right; then values, pressure, welding, table. phone: one column */
 :root{color-scheme:light dark;
-  --bg:light-dark(#f8fafd,#08111e);--bg2:light-dark(#eef3fa,#0c1728);--card:light-dark(#ffffff,#0f1c30);
-  --ink:light-dark(#0d1b2e,#e5edf8);--mute:light-dark(#4c5d73,#93a5bd);--line:light-dark(#d3ddea,#1d2c44);
-  --soft:light-dark(#e9f0f9,#14243b);--bar:light-dark(#9fb3cc,#3d5677);--grid:light-dark(rgb(31 91 214/.07),rgb(91 155 255/.06));
-  --acc:light-dark(#1f5bd6,#5b9bff);--accInk:light-dark(#1a4fbd,#8db8ff);--onAcc:light-dark(#ffffff,#06101e);--sel:light-dark(#e6eefe,#132a52);
-  --heat:#ffb020;--sh:0 1px 2px rgb(13 27 46/.05),0 10px 26px -16px rgb(13 27 46/.28);
+  --bg:light-dark(#f5f8fc,#061428);--bg2:light-dark(#eaf1fa,#0a1c35);--card:light-dark(#ffffff,#0e2240);
+  --ink:light-dark(#0a1729,#edf3fc);--mute:light-dark(#44566e,#a6b9d2);--line:light-dark(#cfdbe9,#20385c);
+  --soft:light-dark(#e8f0fa,#132b4d);--bar:light-dark(#9fb3cc,#44628a);--grid:light-dark(rgb(31 91 214/.07),rgb(106 166 255/.07));
+  --acc:light-dark(#1f5bd6,#6aa6ff);--accInk:light-dark(#1a4fbd,#9cc3ff);--onAcc:light-dark(#ffffff,#06101e);--sel:light-dark(#e3ecfe,#17396e);
+  --heat:#ffb020;--shc:light-dark(rgb(13 27 46/.2),rgb(0 0 0/.55));--hl:light-dark(rgb(255 255 255/0),rgb(255 255 255/.06));
+  --sh:inset 0 1px 0 var(--hl),0 1px 2px var(--shc),0 14px 30px -18px var(--shc);
   --f:"IBM Plex Sans",system-ui,sans-serif;--fh:"IBM Plex Sans Condensed","IBM Plex Sans",sans-serif}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
@@ -200,8 +202,99 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;backgro
 footer .wrap{padding-block:26px calc(26px + env(safe-area-inset-bottom,0px));display:grid;gap:8px}
 footer .fb{display:flex;align-items:center;gap:8px;color:var(--ink);font:700 18px var(--fh)}
 
-@media(max-width:900px){.main,.wgrid,.pgrid,.wlow{grid-template-columns:minmax(0,1fr)}.pic{min-height:400px}.pic .fig{min-height:340px}}
+
+/* "What is this?" explainers: an animated drawing (9 s loop, three steps) beside the idea and a live worked example */
+.xp{margin-top:20px;border:1px solid var(--line);border-radius:12px;background:var(--card);box-shadow:var(--sh);overflow:hidden}
+.xp>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:12px 16px;cursor:pointer;min-height:58px}
+.xp>summary::-webkit-details-marker{display:none}
+.xpq{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--heat);color:#1d1200;font:700 18px var(--fh)}
+.xp summary b{display:block;font:700 18px/1.2 var(--fh)}
+.xp summary small{display:block;font-size:14px;color:var(--mute);line-height:1.35}
+.xpc{flex:none;margin-left:auto;width:10px;height:10px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:translateY(-3px) rotate(45deg);transition:transform .2s}
+.xp[open] .xpc{transform:translateY(2px) rotate(-135deg)}
+.xpb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:18px 26px;padding:16px;border-top:1px solid var(--line)}
+.xpf{margin:0;border-radius:10px;overflow:hidden;background:radial-gradient(120% 100% at 30% 10%,#16416f 0%,#0d2b4f 52%,#081c35 100%);border:1px solid #1d4270;align-self:start}
+.xpf svg{display:block;width:100%;height:auto}
+.xpf:not(.run) *{animation:none!important}
+.xpf text{font:600 13px var(--fh);fill:#eaf2fc;letter-spacing:.02em}
+.xpf text.v{font-size:15px;fill:#ffd27a}
+.xpf text.big{font-size:22px;font-weight:700;fill:#ffd27a}
+.xpst{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:8px;margin:0;list-style:none;border-top:1px solid rgb(234 242 252/.12)}
+.xpst li{padding:6px 8px;border-radius:6px;font-size:13px;line-height:1.3;color:#a9c0dc;animation:xs 9s infinite}
+.xpst li:nth-child(2){animation-delay:-6s}
+.xpst li:nth-child(3){animation-delay:-3s}
+.xpst li b{display:block;font:700 13px var(--fh);color:#ffb020}
+.xpt{display:grid;gap:14px;align-content:start}
+.xpt p{max-width:62ch}
+.xpe{background:var(--soft);border-radius:10px;padding:12px 14px;border-left:3px solid var(--acc)}
+.xpe b{display:block;font:700 15px var(--fh);color:var(--accInk)}
+.calc{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:6px;font-variant-numeric:tabular-nums;font-size:15px}
+.calc li{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:4px 14px;align-items:baseline}
+.calc li span{color:var(--mute);font-size:14px}
+.calc li em{font-style:normal;overflow-wrap:anywhere}
+.calc li.r{border-top:1px solid var(--line);padding-top:6px}
+.calc li.r em{font-weight:700;color:var(--accInk);font-size:16px}
+.x1b{transform-box:fill-box;transform-origin:center;transform:scale(.6);animation:x1b 9s infinite}
+.x2w{transform-box:fill-box;transform-origin:0 50%;animation:x2w 9s infinite}
+.x3t{animation:x3t 9s infinite}.x3u{animation:x3u 9s infinite}
+.x3p{transform-box:view-box;transform-origin:100px 100px;animation:x3p 9s infinite}
+.x5r{transform:translateY(56px);animation:x5r 9s infinite}
+.x5x{transform-box:fill-box;transform-origin:center;animation:x5x 9s infinite}
+.e1{animation:e1 9s infinite}.e2{animation:e2 9s infinite}.in2{animation:in2 9s infinite}.in3{animation:in3 9s infinite}
+.on1{opacity:0;animation:on1 9s infinite}.on2{opacity:0;animation:on2 9s infinite}
+.w1{opacity:0;animation:w1 9s infinite}.w2{opacity:0;animation:w2 9s infinite}
+.t10{opacity:0;animation:t10 9s infinite}.t40{opacity:0;animation:t40 9s infinite}.t160{animation:t160 9s infinite}
+.b1{animation:b1 9s infinite}.b2{animation:b2 9s infinite}.b3{animation:b3 9s infinite}.b4{animation:b4 9s infinite}
+@keyframes xs{0%,31%{background:rgb(255 176 32/.16);color:#eaf2fc}34%,100%{background:transparent;color:#a9c0dc}}
+@keyframes e1{0%,31%{opacity:1}36%,96%{opacity:.35}100%{opacity:1}}
+@keyframes e2{0%,31%{opacity:.3}36%,64%{opacity:1}69%,100%{opacity:.3}}
+@keyframes in2{0%,31%{opacity:0}36%,96%{opacity:1}100%{opacity:0}}
+@keyframes in3{0%,64%{opacity:0}69%,96%{opacity:1}100%{opacity:0}}
+@keyframes on1{0%,29%{opacity:1}34%,100%{opacity:0}}
+@keyframes on2{0%,31%{opacity:0}36%,62%{opacity:1}67%,100%{opacity:0}}
+@keyframes x1b{0%,36%{transform:scale(.886)}44%,50%{transform:scale(.743)}58%,96%{transform:scale(.6)}100%{transform:scale(.886)}}
+@keyframes t10{0%,43%{opacity:1}46%,100%{opacity:0}}
+@keyframes t40{0%,43%{opacity:0}46%,54%{opacity:1}57%,100%{opacity:0}}
+@keyframes t160{0%,54%{opacity:0}57%,96%{opacity:1}100%{opacity:0}}
+@keyframes x2w{0%,36%{transform:scaleX(0)}60%,96%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+@keyframes x3p{0%,16%,32%{transform:scale(.78)}8%,24%{transform:scale(1.04)}36%,100%{transform:scale(.9);opacity:.45}}
+@keyframes x3t{0%,36%{transform:none}43%,58%{transform:translateY(-7px)}65%,100%{transform:none}}
+@keyframes x3u{0%,36%{transform:none}43%,58%{transform:translateY(7px)}65%,100%{transform:none}}
+@keyframes w1{0%,9%{opacity:1}24%,97%{opacity:0}100%{opacity:1}}
+@keyframes w2{0%,40%{opacity:1}56%,97%{opacity:0}100%{opacity:1}}
+@keyframes b1{0%,68%{opacity:0}70%{opacity:1;fill:#fff0c2}76%,97%{opacity:1;fill:#b4410f}100%{opacity:0}}
+@keyframes b2{0%,74%{opacity:0}76%{opacity:1;fill:#fff0c2}82%,97%{opacity:1;fill:#d0561a}100%{opacity:0}}
+@keyframes b3{0%,80%{opacity:0}82%{opacity:1;fill:#fff0c2}88%,97%{opacity:1;fill:#f08a24}100%{opacity:0}}
+@keyframes b4{0%,86%{opacity:0}88%{opacity:1;fill:#fff0c2}93%,97%{opacity:1;fill:#ffb347}100%{opacity:0}}
+@keyframes x5r{0%,6%{transform:translateY(0)}14%{transform:translateY(28px)}24%,96%{transform:translateY(56px)}100%{transform:translateY(0)}}
+@keyframes x5x{0%,64%{opacity:0;transform:scale(.6)}70%{opacity:1;transform:scale(1.12)}74%,96%{opacity:1;transform:scale(1)}100%{opacity:0}}
+
+/* info: what the app is, and slots reserved for future app information */
+.info{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:18px;align-items:stretch}
+.info h3{font:700 19px/1.25 var(--fh);margin:0 0 8px}
+.idt{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.idt b{display:block;font:700 24px/1.1 var(--fh)}
+.idt small{display:block;color:var(--mute);font-size:14px}
+.plat{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 2px}
+.plat span{font:600 13px var(--fh);border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--soft)}
+.info .vals{grid-template-columns:minmax(0,1fr);margin-top:8px}
+.info .vals div{padding:8px 2px}
+.info ul{margin:0;padding-left:18px;display:grid;gap:6px;font-size:15px}
+.info p{font-size:15px}
+.road{list-style:none;padding:0!important}
+.road li{display:flex;justify-content:space-between;gap:10px;align-items:baseline;border-bottom:1px dashed var(--line);padding-bottom:6px}
+.tag{flex:none;font:600 12px var(--fh);border:1px solid var(--line);border-radius:4px;padding:1px 7px;color:var(--mute);background:var(--card)}
+.slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.slot{border:1.5px dashed var(--bar);border-radius:12px;padding:14px 16px;display:grid;gap:6px;align-content:start;background:color-mix(in srgb,var(--soft) 55%,transparent)}
+.slot b{font:700 17px/1.2 var(--fh)}
+.slot p{font-size:14px;color:var(--mute)}
+.slot .tag{justify-self:start;border-style:dashed}
+.sloth{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;justify-content:space-between;margin:26px 0 10px}
+.sloth h3{font:700 19px var(--fh);margin:0}
+@media(max-width:1000px){.info{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.info>:first-child{grid-column:1/-1}.slots{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:900px){.main,.wgrid,.pgrid,.wlow,.xpb{grid-template-columns:minmax(0,1fr)}.pic{min-height:400px}.pic .fig{min-height:340px}}
 @media(max-width:600px){
+  .info,.slots{grid-template-columns:minmax(0,1fr)}.calc li{grid-template-columns:minmax(0,1fr)}.xp>summary{padding:12px}.xpb{padding:12px}
   .pic .fig{min-height:300px}.pic{min-height:0}
   .big .fig-n{font-size:26px}.big .fig-n span{display:block;font-size:13px;margin-top:2px}.big .tile{padding:10px}
   .tiles.sm{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tiles.sm .hero{grid-column:1/-1}
@@ -211,7 +304,8 @@ footer .fb{display:flex;align-items:center;gap:8px;color:var(--ink);font:700 18p
   .anim{gap:10px;padding:10px 12px}.ring{width:48px;height:48px}
 }
 @media print{header,.secnav,.tools,.btn,.step,.seg,.toast,.anim{display:none!important}.band{padding-block:12px}.pic{break-inside:avoid}body{font-size:12px}}
-@media(prefers-reduced-motion:reduce){.toast,.bd,.sch i{transition:none}.play.on{animation:none}}
+@media(prefers-reduced-motion:reduce){.toast,.bd,.sch i{transition:none}.play.on{animation:none}.xpf *,.xpst li{animation:none!important}}
+@media print{.xpf{display:none}.xpb{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -228,6 +322,7 @@ footer .fb{display:flex;align-items:center;gap:8px;color:var(--ink);font:700 18p
   <a href="#secPrs" data-go="secPrs"><i aria-hidden="true">03</i><span data-t="navPrs">Pressure</span></a>
   <a href="#weld" data-go="weld"><i aria-hidden="true">04</i><span data-t="navWeld">Welding</span></a>
   <a href="#secTbl" data-go="secTbl"><i aria-hidden="true">05</i><span data-t="navTbl">Table</span></a>
+  <a href="#secInfo" data-go="secInfo"><i aria-hidden="true">06</i><span>Info</span></a>
 </div></nav>
 
 <main>
@@ -257,11 +352,44 @@ footer .fb{display:flex;align-items:center;gap:8px;color:var(--ink);font:700 18p
       <div class="schs" role="group" aria-labelledby="schH"><h3 id="schH" data-t="schH">Schedule</h3><div id="schs"></div></div>
     </div>
   </div>
+  <details class="xp" id="xpSize" open>
+    <summary><span class="xpq" aria-hidden="true">?</span><span><b>What is this? Size, wall and bore</b><small>How one nominal size gives one outside diameter, and what the schedule changes</small></span><span class="xpc" aria-hidden="true"></span></summary>
+    <div class="xpb">
+      <figure class="xpf"><svg viewBox="0 0 320 200" role="img" aria-label="Animation: the outside diameter stays fixed while heavier schedules thicken the wall inward, so the bore shrinks."><defs><pattern id="xh1" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#d6e3f2"/><line x1="0" y1="0" x2="0" y2="6" stroke="#9db4cf" stroke-width="2"/></pattern></defs>
+<circle cx="118" cy="96" r="70" fill="url(#xh1)" stroke="#eaf2fc" stroke-width="1.5"/>
+<circle class="x1b" cx="118" cy="96" r="70" fill="#081d38" stroke="#ffb020" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<g class="e1" stroke="#8db8ff" fill="#8db8ff"><line x1="48" y1="100" x2="48" y2="188" stroke-width="1"/><line x1="188" y1="100" x2="188" y2="188" stroke-width="1"/><line x1="54" y1="181" x2="182" y2="181" stroke-width="1.5"/><path d="M48 181l8-4v8zM188 181l-8-4v8z" stroke="none"/></g>
+<text class="e1" x="198" y="186">OD stays</text>
+<g class="e2"><line x1="169" y1="53" x2="210" y2="32" stroke="#ffb020" stroke-width="1.5"/><circle cx="169" cy="53" r="3" fill="#ffb020"/><text x="214" y="36">Wall</text></g>
+<text class="t10 v" x="214" y="56">Sch 10</text><text class="t40 v" x="214" y="56">Sch 40</text><text class="t160 v" x="214" y="56">Sch 160</text>
+<g class="in3"><line x1="82" y1="96" x2="154" y2="96" stroke="#ffd27a" stroke-width="1.5"/><path d="M76 96l8-4v8zM160 96l-8-4v8z" fill="#ffd27a"/><text x="118" y="88" text-anchor="middle">Bore</text></g>
+</svg><ol class="xpst" aria-hidden="true"><li><b>OD</b>fixed by the nominal size</li><li><b>Wall</b>set by the schedule, grows inward</li><li><b>Bore</b>OD − 2 × wall</li></ol></figure>
+      <div class="xpt"><p>NPS (nominal pipe size) is a name, not a measurement. Each NPS has one fixed outside diameter, so every schedule of that size fits the same fittings, flanges and clamps. The schedule sets the wall: a heavier schedule adds metal on the inside, so the bore gets smaller while the OD stays the same.</p><div class="xpe"><b id="xeSizeH">Worked example</b><ol class="calc" id="xeSize"></ol></div></div>
+    </div>
+  </details>
 </div></section>
 
 <section class="band" id="secVals"><div class="wrap">
   <div class="row"><div><h2 id="valH">All values</h2><p class="note" style="margin:0" id="valSub"></p></div>
     <button type="button" class="btn" id="copyOne" data-t="copyOne">Copy these values</button></div>
+  <details class="xp" id="xpVals" open>
+    <summary><span class="xpq" aria-hidden="true">?</span><span><b>What is this? Weights and section values</b><small>Where weight, water weight and the other values come from</small></span><span class="xpc" aria-hidden="true"></span></summary>
+    <div class="xpb">
+      <figure class="xpf"><svg viewBox="0 0 320 200" role="img" aria-label="Animation: one metre of pipe; the steel wall is weighed, then the bore fills with water, giving the full weight per metre."><defs><pattern id="xh2" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#d6e3f2"/><line x1="0" y1="0" x2="0" y2="6" stroke="#9db4cf" stroke-width="2"/></pattern></defs>
+<rect x="20" y="70" width="180" height="52" fill="#081d38"/>
+<rect class="x2w" x="20" y="70" width="180" height="52" fill="#3d8bff" fill-opacity=".6"/>
+<rect x="20" y="54" width="180" height="16" fill="url(#xh2)"/><rect x="20" y="122" width="180" height="16" fill="url(#xh2)"/>
+<rect x="20" y="54" width="180" height="84" fill="none" stroke="#eaf2fc" stroke-width="1.5"/>
+<g class="on1" fill="none" stroke="#ffb020" stroke-width="2.5"><rect x="20" y="54" width="180" height="16"/><rect x="20" y="122" width="180" height="16"/></g>
+<g stroke="#8db8ff" fill="#8db8ff"><line x1="20" y1="146" x2="20" y2="166" stroke-width="1"/><line x1="200" y1="146" x2="200" y2="166" stroke-width="1"/><line x1="26" y1="158" x2="194" y2="158" stroke-width="1.5"/><path d="M20 158l8-4v8zM200 158l-8-4v8z" stroke="none"/></g>
+<text x="110" y="182" text-anchor="middle" id="x2L">1 m</text>
+<g class="e1"><text x="214" y="62">Steel</text><text class="v" x="214" y="80" id="x2s">–</text></g>
+<g class="in2"><text x="214" y="106">+ Water</text><text class="v" x="214" y="124" id="x2w">–</text></g>
+<g class="in3"><text x="214" y="152">= Full</text><text class="big" x="214" y="176" id="x2f">–</text></g>
+</svg><ol class="xpst" aria-hidden="true"><li><b>Steel</b>ring area × density</li><li><b>Water</b>bore area × 1000 kg/m³</li><li><b>Full</b>steel + water per metre</li></ol></figure>
+      <div class="xpt"><p>Every value in the list comes from three numbers: OD, wall and the density of the material picked at the top. Weight is the area of the steel ring times density, for one metre. Water weight is the bore full of water. Support loads, lifting plans and hydrotest weights start here; inertia and section modulus feed span and stress checks.</p><div class="xpe"><b id="xeValsH">Worked example</b><ol class="calc" id="xeVals"></ol></div></div>
+    </div>
+  </details>
   <dl class="vals" id="vals"></dl>
   <p class="note" id="sNote"></p>
 </div></section>
@@ -269,6 +397,23 @@ footer .fb{display:flex;align-items:center;gap:8px;color:var(--ink);font:700 18p
 <section class="band alt" id="secPrs"><div class="wrap">
   <h2 id="pH">Allowable pressure</h2>
   <p class="note" style="margin:0" data-t="pIntro">Internal pressure design.</p>
+  <details class="xp" id="xpPrs" open>
+    <summary><span class="xpq" aria-hidden="true">?</span><span><b>What is this? Allowable pressure</b><small>How the wall holds internal pressure, and the B31.3 sum behind the number</small></span><span class="xpc" aria-hidden="true"></span></summary>
+    <div class="xpb">
+      <figure class="xpf"><svg viewBox="0 0 320 200" role="img" aria-label="Animation: internal pressure pushes the wall outward, the wall stress holds the two halves together, and only the wall left after mill tolerance and corrosion allowance counts."><defs><pattern id="xh3" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#d6e3f2"/><line x1="0" y1="0" x2="0" y2="6" stroke="#9db4cf" stroke-width="2"/></pattern></defs>
+<circle cx="100" cy="100" r="58" fill="#081d38"/>
+<g class="x3p" stroke="#8db8ff" fill="#8db8ff" stroke-width="2"><line x1="114.0" y1="100.0" x2="138.0" y2="100.0"/><path d="M146.0 100.0L138.0 104.0L138.0 96.0z" stroke="none"/><line x1="109.9" y1="109.9" x2="126.9" y2="126.9"/><path d="M132.5 132.5L124.0 129.7L129.7 124.0z" stroke="none"/><line x1="100.0" y1="114.0" x2="100.0" y2="138.0"/><path d="M100.0 146.0L96.0 138.0L104.0 138.0z" stroke="none"/><line x1="90.1" y1="109.9" x2="73.1" y2="126.9"/><path d="M67.5 132.5L70.3 124.0L76.0 129.7z" stroke="none"/><line x1="86.0" y1="100.0" x2="62.0" y2="100.0"/><path d="M54.0 100.0L62.0 96.0L62.0 104.0z" stroke="none"/><line x1="90.1" y1="90.1" x2="73.1" y2="73.1"/><path d="M67.5 67.5L76.0 70.3L70.3 76.0z" stroke="none"/><line x1="100.0" y1="86.0" x2="100.0" y2="62.0"/><path d="M100.0 54.0L104.0 62.0L96.0 62.0z" stroke="none"/><line x1="109.9" y1="90.1" x2="126.9" y2="73.1"/><path d="M132.5 67.5L129.7 76.0L124.0 70.3z" stroke="none"/></g>
+<path class="x3t" d="M24 100A76 76 0 0 1 176 100L158 100A58 58 0 0 0 42 100Z" fill="url(#xh3)" stroke="#eaf2fc" stroke-width="1.2"/>
+<path class="x3u" d="M24 100A76 76 0 0 0 176 100L158 100A58 58 0 0 1 42 100Z" fill="url(#xh3)" stroke="#eaf2fc" stroke-width="1.2"/>
+<g class="on2" stroke="#ffb020" fill="#ffb020" stroke-width="2.5"><line x1="33" y1="78" x2="33" y2="90"/><line x1="33" y1="122" x2="33" y2="110"/><line x1="167" y1="78" x2="167" y2="90"/><line x1="167" y1="122" x2="167" y2="110"/><path d="M33 96l-5-8h10zM33 104l-5 8h10zM167 96l-5-8h10zM167 104l-5 8h10z" stroke="none"/></g>
+<g class="in3" fill="none" stroke="#ff9a8a" stroke-dasharray="3 2"><circle cx="100" cy="100" r="74.9" stroke-width="2.25"/><circle cx="100" cy="100" r="58.8" stroke-width="1.5"/></g>
+<text class="e1" x="196" y="40">Pressure p</text>
+<text class="e2" x="196" y="64">Wall stress S</text>
+<g class="in3"><text x="196" y="118">Allowable</text><text class="big" x="196" y="146" id="x3P">–</text><text x="196" y="168" style="font-size:12px;fill:#a9c0dc">B31.3 eq. 3a</text></g>
+</svg><ol class="xpst" aria-hidden="true"><li><b>Push</b>pressure p pushes the wall out</li><li><b>Hold</b>wall stress S holds it together</li><li><b>Count</b>only the sound wall t counts</li></ol></figure>
+      <div class="xpt"><p>Internal pressure tries to split the pipe along its length. The wall resists with hoop stress, and the material's allowable stress S sets how much it may carry. ASME B31.3 equation 3a turns that into the highest pressure the wall can hold, using only the wall left after the 12.5% mill tolerance and the corrosion allowance.</p><div class="xpe"><b id="xePrsH">Worked example</b><ol class="calc" id="xePrs"></ol></div></div>
+    </div>
+  </details>
   <div class="pgrid">
     <div class="panel pform">
       <label><span id="pSL">Allowable stress S</span><input class="inp" id="pS" type="number" min="1" step="0.1" inputmode="decimal"></label>
@@ -287,6 +432,26 @@ footer .fb{display:flex;align-items:center;gap:8px;color:var(--ink);font:700 18p
 <section class="band" id="weld"><div class="wrap">
   <div class="row"><div><h2 id="wH">Weld to another schedule</h2><p class="note" style="margin:0" data-t="wIntro">Butt-weld two pipes of this size with different walls.</p></div>
     <button type="button" class="btn" id="copyW" data-t="copyW">Copy weld estimate</button></div>
+  <details class="xp" id="xpWeld" open>
+    <summary><span class="xpq" aria-hidden="true">?</span><span><b>What is this? Welding two schedules</b><small>Bevel, taper and passes: how the joint is made and timed</small></span><span class="xpc" aria-hidden="true"></span></summary>
+    <div class="xpb">
+      <figure class="xpf"><svg viewBox="0 0 320 200" role="img" aria-label="Animation: both pipe ends are bevelled, the thicker wall is trimmed with a 1:4 internal taper, then the groove is filled with root, fill and cap passes."><defs><pattern id="xh4" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#d6e3f2"/><line x1="0" y1="0" x2="0" y2="6" stroke="#9db4cf" stroke-width="2"/></pattern></defs>
+<polygon points="16,62 131,62 157,96 157,102 16,102" fill="url(#xh4)" stroke="#eaf2fc" stroke-width="1.2"/>
+<polygon points="189,62 304,62 304,122 243,122 163,102 163,96" fill="url(#xh4)" stroke="#eaf2fc" stroke-width="1.2"/>
+<g class="w1" fill="url(#xh4)" stroke="#ffb020" stroke-width="1.5" stroke-dasharray="3 2"><polygon points="131,62 157,62 157,96"/><polygon points="189,62 163,62 163,96"/></g>
+<polygon class="w2" points="163,102 243,122 163,122" fill="url(#xh4)" stroke="#ffb020" stroke-width="1.5" stroke-dasharray="3 2"/>
+<polygon class="b1" points="157,96 163,96 163.5,102 160,106 156.5,102" fill="#b4410f" stroke="#5a2207" stroke-width=".8"/>
+<polygon class="b2" points="147.8,84 172.2,84 163,96 157,96" fill="#d0561a" stroke="#5a2207" stroke-width=".8"/>
+<polygon class="b3" points="138.6,72 181.4,72 172.2,84 147.8,84" fill="#f08a24" stroke="#5a2207" stroke-width=".8"/>
+<path class="b4" d="M138.6 72L131 62L128 62Q160 49 192 62L189 62L181.4 72Z" fill="#ffb347" stroke="#5a2207" stroke-width=".8"/>
+<g class="e1"><line x1="78" y1="44" x2="143" y2="78" stroke="#ffb020" stroke-width="1.5"/><text x="18" y="42">37.5° bevel</text></g>
+<g class="e2"><line x1="203" y1="112" x2="214" y2="142" stroke="#ffb020" stroke-width="1.5"/><text x="196" y="158">1:4 taper</text></g>
+<text x="18" y="122" style="fill:#a9c0dc" id="x4a">Sch A</text><text x="304" y="142" text-anchor="end" style="fill:#a9c0dc" id="x4b">Sch B</text>
+<g class="in3"><text class="big" x="304" y="30" text-anchor="end" id="x4T">–</text><text x="304" y="48" text-anchor="end" style="fill:#a9c0dc">per joint</text></g>
+</svg><ol class="xpst" aria-hidden="true"><li><b>Bevel</b>37.5° on both ends</li><li><b>Taper</b>trim the thicker wall 1:4</li><li><b>Weld</b>root, fill and cap passes</li></ol></figure>
+      <div class="xpt"><p>To butt-weld two pipes, each end is bevelled to form a V-groove. If the walls differ by more than 1.6 mm, the thicker end is bored with a 1:4 taper so the bores line up. The groove is then filled pass by pass. The time per joint is the arc time of every pass divided by the operating factor, plus the prep.</p><div class="xpe"><b id="xeWeldH">Worked example</b><ol class="calc" id="xeWeld"></ol></div></div>
+    </div>
+  </details>
   <div class="wgrid">
     <div class="pic wpic">
       <div class="fig"><svg id="wsvg" role="img" aria-labelledby="wT"><title id="wT">Weld joint profile</title></svg></div>
@@ -341,6 +506,19 @@ footer .fb{display:flex;align-items:center;gap:8px;color:var(--ink);font:700 18p
 <section class="band alt" id="secTbl"><div class="wrap">
   <h2 data-t="tblH">Full schedule table</h2>
   <p class="note" style="margin:0" data-t="tblIntro">Every size and schedule in one grid.</p>
+  <details class="xp" id="xpTbl" open>
+    <summary><span class="xpq" aria-hidden="true">?</span><span><b>What is this? Reading the table</b><small>Find a value for any size and schedule in two moves</small></span><span class="xpc" aria-hidden="true"></span></summary>
+    <div class="xpb">
+      <figure class="xpf"><svg viewBox="0 0 320 200" role="img" aria-label="Animation: a highlight finds the NPS 6 row, then the Sch 40 column; the cell where they cross gives the wall, 7.11 mm.">
+<rect class="in2" x="134" y="14" width="60" height="164" fill="#5b9bff" fill-opacity=".18" stroke="#8db8ff"/>
+<rect class="x5r" x="14" y="38" width="300" height="28" fill="#5b9bff" fill-opacity=".22" stroke="#8db8ff"/>
+<rect x="14" y="14" width="300" height="24" fill="#eaf2fc" fill-opacity=".08"/><text x="22" y="31">NPS</text><text x="104" y="31" text-anchor="middle">10</text><text x="164" y="31" text-anchor="middle">40</text><text x="224" y="31" text-anchor="middle">80</text><text x="284" y="31" text-anchor="middle">160</text><line x1="14" y1="38" x2="314" y2="38" stroke="#eaf2fc" stroke-opacity=".14"/><text x="22" y="57">4″</text><text x="104" y="57" text-anchor="middle" style="fill:#c9d8ea;font-weight:500">3.05</text><text x="164" y="57" text-anchor="middle" style="fill:#c9d8ea;font-weight:500">6.02</text><text x="224" y="57" text-anchor="middle" style="fill:#c9d8ea;font-weight:500">8.56</text><text x="284" y="57" text-anchor="middle" style="fill:#c9d8ea;font-weight:500">13.49</text><line x1="14" y1="66" x2="314" y2="66" stroke="#eaf2fc" stroke-opacity=".14"/><text x="22" y="85">5″</text><text x="104" y="85" text-anchor="middle" style="fill:#c9d8ea;font-weight:500">3.40</text><text x="164" y="85" text-anchor="middle" style="fill:#c9d8ea;font-weight:500">6.55</text><text x="224" y="85" text-anchor="middle" style="fill:#c9d8ea;font-weight:500">9.53</text><text x="284" y="85" text-anchor="middle" style="fill:#c9d8ea;font-weight:500">15.88</text><line x1="14" y1="94" x2="314" y2="94" stroke="#eaf2fc" stroke-opacity=".14"/><text x="22" y="113">6″</text><text x="104" y="113" text-anchor="middle" style="fill:#c9d8ea;font-weight:500">3.40</text><text x="164" y="113" text-anchor="middle" style="fill:#c9d8ea;font-weight:500">7.11</text><text x="224" y="113" text-anchor="middle" style="fill:#c9d8ea;font-weight:500">10.97</text><text x="284" y="113" text-anchor="middle" style="fill:#c9d8ea;font-weight:500">18.26</text><line x1="14" y1="122" x2="314" y2="122" stroke="#eaf2fc" stroke-opacity=".14"/><text x="22" y="141">8″</text><text x="104" y="141" text-anchor="middle" style="fill:#c9d8ea;font-weight:500">3.76</text><text x="164" y="141" text-anchor="middle" style="fill:#c9d8ea;font-weight:500">8.18</text><text x="224" y="141" text-anchor="middle" style="fill:#c9d8ea;font-weight:500">12.70</text><text x="284" y="141" text-anchor="middle" style="fill:#c9d8ea;font-weight:500">23.01</text><line x1="14" y1="150" x2="314" y2="150" stroke="#eaf2fc" stroke-opacity=".14"/><text x="22" y="169">10″</text><text x="104" y="169" text-anchor="middle" style="fill:#c9d8ea;font-weight:500">4.19</text><text x="164" y="169" text-anchor="middle" style="fill:#c9d8ea;font-weight:500">9.27</text><text x="224" y="169" text-anchor="middle" style="fill:#c9d8ea;font-weight:500">15.09</text><text x="284" y="169" text-anchor="middle" style="fill:#c9d8ea;font-weight:500">28.58</text>
+<g class="x5x"><rect x="134" y="94" width="60" height="28" rx="3" fill="#ffb020"/><text x="164" y="113" text-anchor="middle" style="fill:#1d1200;font-weight:700">7.11</text></g>
+<text class="in3" x="164" y="195" text-anchor="middle">NPS 6 × Sch 40 = 7.11 mm wall</text>
+</svg><ol class="xpst" aria-hidden="true"><li><b>Row</b>find your size</li><li><b>Column</b>find the schedule</li><li><b>Read</b>the cell is the answer</li></ol></figure>
+      <div class="xpt"><p>The grid holds every size and schedule. Find your size down the left and your schedule along the top; the cell where they meet is the wall. Switch the grid to Bore, Weight or Pressure to read those instead. A dash means that schedule is not made in that size. Select a row to load it into the drawing at the top.</p><div class="xpe"><b id="xeTblH">Worked example</b><ol class="calc" id="xeTbl"></ol></div></div>
+    </div>
+  </details>
   <div class="row tools">
     <div class="l">
       <div class="seg" role="group" aria-label="Table shows" data-ta="segAria"><button type="button" data-v="t" aria-pressed="true" data-t="sgT">Wall</button><button type="button" data-v="id" aria-pressed="false" data-t="sgID">Bore</button><button type="button" data-v="w" aria-pressed="false" data-t="sgW">Weight</button><button type="button" data-v="p" aria-pressed="false" data-t="sgP">Pressure</button></div>
@@ -350,6 +528,54 @@ footer .fb{display:flex;align-items:center;gap:8px;color:var(--ink);font:700 18p
   </div>
   <div class="scroll"><table id="tbl"><caption id="cap"></caption><thead></thead><tbody></tbody></table></div>
   <p class="note" data-t="tblNote">A dash means the schedule is not listed for that size.</p>
+</div></section>
+
+<section class="band" id="secInfo"><div class="wrap">
+  <h2>About Bore &amp; Wall</h2>
+  <p class="note" style="margin:0">What the app is, where its numbers come from, what comes next, and the spaces kept for future app information.</p>
+  <div class="info">
+    <div class="panel">
+      <div class="idt"><svg width="52" height="52" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="#0b2440"/><circle cx="15" cy="15" r="8.5" fill="#ffb020"/><circle cx="15" cy="15" r="6" fill="#fff"/></svg><div><b>Bore &amp; Wall</b><small>Version <span id="appVer">1.1</span> · December 2026</small></div></div>
+      <div class="plat"><span>Web</span><span>Android</span><span>iOS</span><span>Works offline</span></div>
+      <dl class="vals">
+        <div><dt>Pipe data</dt><dd>ASME B36.10M / B36.19M</dd></div>
+        <div><dt>Pressure</dt><dd>ASME B31.3 eq. (3a)</dd></div>
+        <div><dt>Weld prep</dt><dd>ASME B16.25</dd></div>
+        <div><dt>Sizes</dt><dd>NPS 1/8 to 48 · 15 schedules</dd></div>
+        <div><dt>Units</dt><dd>mm or inch</dd></div>
+      </dl>
+    </div>
+    <div class="panel">
+      <h3>What it does</h3>
+      <ul>
+        <li><b>Size</b>: OD, wall and bore drawn to scale</li>
+        <li><b>Values</b>: weights, areas, inertia, modulus</li>
+        <li><b>Pressure</b>: allowable pressure and hydrotest</li>
+        <li><b>Welding</b>: groove, passes and time per joint, with a joint list to copy or share</li>
+        <li><b>Table</b>: every size and schedule in one grid</li>
+      </ul>
+      <h3 style="margin-top:16px">Privacy</h3>
+      <p>No account, no tracking, no cookies. Your settings and joint list stay on this device. A CSV leaves the device only when you share it.</p>
+    </div>
+    <div class="panel">
+      <h3>Coming next</h3>
+      <ul class="road">
+        <li>Flanges to ASME B16.5 <span class="tag">Planned</span></li>
+        <li>Elbows, tees and reducers, B16.9 <span class="tag">Planned</span></li>
+        <li>Weld report as PDF <span class="tag">Planned</span></li>
+        <li>Saved jobs with several joint lists <span class="tag">Planned</span></li>
+        <li>External pressure and vacuum <span class="tag">Idea</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="sloth"><h3>Reserved for future app information</h3><p class="note" style="margin:0">These spaces are kept in the layout; their content arrives with later releases.</p></div>
+  <div class="slots">
+    <div class="slot"><span class="tag">Reserved</span><b>Release notes</b><p>What changed in each version, newest first.</p></div>
+    <div class="slot"><span class="tag">Reserved</span><b>Support and feedback</b><p>Contact address and a way to report a value or ask for a feature.</p></div>
+    <div class="slot"><span class="tag">Reserved</span><b>Store pages</b><p>Links to Google Play and the App Store, with ratings.</p></div>
+    <div class="slot"><span class="tag">Reserved</span><b>Licences and credits</b><p>Open-source notices. Today: IBM Plex typefaces, SIL Open Font License 1.1.</p></div>
+  </div>
+  <p class="note">Bore &amp; Wall is an independent reference. Check every value against the current edition of the standards and your project piping class before issuing drawings or material take-offs.</p>
 </div></section>
 </main>
 
@@ -698,6 +924,7 @@ function renderWeld(){
   $('wcap').textContent=t('wcap',{d:wallU(r.t),n:r.passes.length});
   animSync();
   drawWeld();
+  renderXP();
 }
 const BC={root:'#b4410f',hot:'#d0561a',cap:'#ffb347'};
 function drawWeld(){
@@ -849,9 +1076,39 @@ $('wPre').onchange=e=>{S.pre=e.target.checked;renderWeld();save()};
 for(const[id,k,lo,hi]of[['wN','wn',1,9999],['wW','ww',1,99],['wHs','whs',1,24],['wOF','of',10,90]])$(id).oninput=e=>{const v=parseFloat(e.target.value);if(!isFinite(v))return;S[k]=Math.min(hi,Math.max(lo,k==='whs'?v:Math.round(v)));renderWeld();if(k!=='of')renderJL();save()};
 window.addEventListener('hashchange',()=>{fromHash();render()});
 document.addEventListener('keydown',e=>{if(e.target.matches('input,select,textarea')||e.target.closest('table'))return;if(e.key==='ArrowRight')$('next').click();else if(e.key==='ArrowLeft')$('prev').click()});
+
+/* ---------- explainers: live worked examples for the current pipe ---------- */
+function renderXP(){
+  const p=P[S.i],g=geo(p,S.s),L=U().L,d=derive(p,S.s),u=U(),PI=Math.PI,mm=S.u==='mm',r=WR;
+  const li=(a,b,c)=>`<li${c?' class="r"':''}><span>${esc(a)}</span><em>${esc(b)}</em></li>`;
+  const head=`Worked example · NPS ${p[0]} Sch ${S.s}`;
+  $('xeSizeH').textContent=head;$('xeValsH').textContent=head;$('xePrsH').textContent=head;$('xeTblH').textContent=head;
+  $('xeSize').innerHTML=li(`OD, set by NPS ${p[0]}`,`${fmtOD(g.D)} ${L}`)+li(`Wall, Sch ${S.s}`,`${fmtT(g.T)} ${L}`)+li('Bore = OD − 2 × wall',`${fmtOD(g.D)} − 2 × ${fmtT(g.T)}`)+li('Bore',`${fmtL(g.d)} ${L}`,1);
+  const rho=MAT[S.m][0],wat=d.ww-d.w;
+  if(mm){$('xeVals').innerHTML=li('Steel ring area',`π × (${fmtOD(g.D)} − ${fmtT(g.T)}) × ${fmtT(g.T)} = ${fx(PI*(g.D-g.T)*g.T,0)} mm²`)+li('× density',`× ${rho} kg/m³ = ${sig(d.w)} kg/m`)+li('Water in the bore',`π/4 × ${fmtL(g.d)}² mm² × 1000 kg/m³ = ${sig(wat)} kg/m`)+li('Full of water',`${sig(d.w)} + ${sig(wat)} = ${sig(d.ww)} kg/m`,1)}
+  else{$('xeVals').innerHTML=li('Steel',`10.69 × (${fmtOD(g.D)} − ${fmtT(g.T)}) × ${fmtT(g.T)}${rho!==7850?` × ${rho}/7850`:''} = ${sig(d.w)} lb/ft`)+li('Water in the bore',`0.3405 × ${fmtL(g.d)}² = ${sig(wat)} lb/ft`)+li('Full of water',`${sig(d.w)} + ${sig(wat)} = ${sig(d.ww)} lb/ft`,1)}
+  $('x2L').textContent=mm?'1 m':'1 ft';$('x2s').textContent=`${sig(d.w)} ${u.w}`;$('x2w').textContent=`${sig(wat)} ${u.w}`;$('x2f').textContent=`${sig(d.ww)} ${u.w}`;
+  const pa=pAllow(p,S.s),T=mmT(p[4][S.s]),Sv=sAllow(),pu=presU(pa.P);
+  $('xePrs').innerHTML=li('Wall used t',`${fx(T,2)} × 0.875 − ${fx(S.pc,1)} = ${fx(Math.max(pa.t,0),2)} mm`)+(pa.P>0?li('P = 2·S·E·t / (D − 0.8·t)',`2 × ${fx(Sv,0)} × ${S.pe} × ${fx(pa.t,2)} / (${fx(p[3],1)} − 0.8 × ${fx(pa.t,2)})`)+li('Allowable pressure',`${fx(pa.P,2)} MPa = ${pu.n} ${pu.u}`,1):li('Result','No wall left after tolerance and allowance',1));
+  $('x3P').textContent=pa.P>0?`${pu.n} ${pu.u}`:'–';
+  if(r){const k=q=>r.passes.filter(x=>x.k===q).length,prep=r.tot-r.arc/r.of;
+    $('xeWeldH').textContent=`Worked example · NPS ${p[0]} Sch ${S.s} to Sch ${S.wb}`;
+    $('xeWeld').innerHTML=li('Walls',`${wallU(r.tA)} and ${wallU(r.tB)}`)+(r.taper?li('Taper = 4 × difference',`4 × ${wallU(r.dt)} = ${lenU(r.tl)}`):li('Difference',`${wallU(r.dt)}, no taper`))
+      +li('Passes',`${r.passes.length}: root${k('hot')?', hot':''}, ${k('fill')} fill, ${k('cap')} cap`)+li('Arc time ÷ operating factor',`${fx(r.arc,1)} min ÷ ${Math.round(r.of*100)}% = ${txtMin(r.arc/r.of)}`)+li('+ prep',txtMin(prep))+li('Time per joint',txtMin(r.tot),1);
+    $('x4a').textContent=`Sch ${r.tA<=r.tB?S.s:S.wb}`;$('x4b').textContent=`Sch ${r.tA<=r.tB?S.wb:S.s}`;$('x4T').textContent=txtMin(r.tot)}
+  $('xeTbl').innerHTML=li('Row',`NPS ${p[0]} (DN ${p[1]})`)+li('Column',`Sch ${S.s}`)+li('Cell, wall view',`${fmtT(g.T)} ${L}`,1);
+}
+/* each drawing plays from its first step when it scrolls into view, and rests on its last frame when out of view */
+{const fs=document.querySelectorAll('.xpf');if('IntersectionObserver' in window){const xpIO=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('run',e.isIntersecting)),{threshold:.4});fs.forEach(f=>xpIO.observe(f))}else fs.forEach(f=>f.classList.add('run'))}
+{const xo=store.get('xp',{});document.querySelectorAll('details.xp').forEach(x=>{if(xo[x.id]===false)x.open=false;x.addEventListener('toggle',()=>{xo[x.id]=x.open;store.set('xp',xo)})})}
+/* a parent page (the layout preview) may set the theme or jump to a section; nothing else is accepted */
+if(window.parent!==window)addEventListener('message',e=>{if(e.source!==window.parent)return;const m=e.data||{};
+  if(m.bw==='theme'){if(m.v==='light'||m.v==='dark')document.documentElement.dataset.theme=m.v;else delete document.documentElement.dataset.theme}
+  else if(m.bw==='go'&&typeof m.id==='string'&&/^sec[A-Za-z]+$|^weld$/.test(m.id)&&$(m.id))goSec($(m.id))});
 /* section nav: smooth scroll, highlight the section in view */
-document.querySelectorAll('.secnav a').forEach(a=>a.onclick=e=>{e.preventDefault();$(a.dataset.go).scrollIntoView({behavior:smooth(),block:'start'})});
-if('IntersectionObserver' in window){const navIO=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)document.querySelectorAll('.secnav a').forEach(a=>a.classList.toggle('on',a.dataset.go===e.target.id))},{rootMargin:'-45% 0px -50% 0px'});['secSize','secVals','secPrs','weld','secTbl'].forEach(id=>navIO.observe($(id)))}
+const goSec=el=>{const nav=document.querySelector('.secnav');scrollTo({top:el.getBoundingClientRect().top+scrollY-(nav?nav.offsetHeight:0)+1,behavior:smooth()})};
+document.querySelectorAll('.secnav a').forEach(a=>a.onclick=e=>{e.preventDefault();goSec($(a.dataset.go))});
+if('IntersectionObserver' in window){const navIO=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){document.querySelectorAll('.secnav a').forEach(a=>a.classList.toggle('on',a.dataset.go===e.target.id));if(window.parent!==window)parent.postMessage({bw:'sec',id:e.target.id},'*')}},(()=>{const o={rootMargin:'-45% 0px -50% 0px'};try{new IntersectionObserver(()=>{},{root:document});o.root=document}catch(e){}return o})());['secSize','secVals','secPrs','weld','secTbl','secInfo'].forEach(id=>navIO.observe($(id)))}
 
 fillText();render();
 try{if('serviceWorker' in navigator&&location.protocol==='https:'&&window.top===window.self&&!window.Capacitor)navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(()=>{})}catch(e){}
