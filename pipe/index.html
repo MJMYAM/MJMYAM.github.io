@@ -300,6 +300,33 @@ footer .fb{display:flex;align-items:center;gap:8px;color:var(--ink);font:700 18p
 .wmat small{display:block;font-size:13px;color:var(--mute);line-height:1.35;margin-top:2px}
 .wmat:hover{border-color:var(--acc)}
 .wmat[aria-pressed=true]{background:var(--sel);border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc),var(--sh)}
+/* water: view switch (section, 3D model, photos) */
+.wvbar{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;justify-content:space-between;padding:10px 16px 0}
+.pic .seg{background:rgb(8 28 53/.6);border-color:rgb(234 242 252/.25)}
+.pic .seg button{color:#a9c0dc;font-size:14px;min-height:34px;padding:5px 12px}
+.pic .seg button[aria-pressed=true]{color:var(--onAcc)}
+.wvt{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.wvt[hidden],.pic .fig[hidden]{display:none!important}
+.w3b{font:600 14px var(--f);color:#eaf2fc;background:rgb(8 28 53/.55);border:1px solid rgb(234 242 252/.3);border-radius:6px;min-height:34px;min-width:34px;padding:4px 10px;cursor:pointer}
+.w3b:hover{border-color:#ffd27a}
+.w3b[aria-pressed=true]{background:#ffb020;border-color:#ffb020;color:#081c35}
+.w3b:focus-visible,#w3c:focus-visible,.wphs:focus-visible{outline:2px solid #ffd27a;outline-offset:2px}
+#w3c{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}
+#w3c:active{cursor:grabbing}
+.w3h{position:absolute;right:14px;bottom:10px;margin:0;font-size:13px;color:#a9c0dc;pointer-events:none;text-align:right}
+.wphs{position:absolute;inset:44px 14px 12px;border-radius:10px;overflow:hidden;touch-action:pan-y;background:#0b2a4a}
+.wsl{position:absolute;inset:0;margin:0;opacity:0;transition:opacity .9s ease;pointer-events:none}
+.wsl.on{opacity:1;pointer-events:auto}
+.wsl img,.wsl video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:var(--ox,50%) var(--oy,50%)}
+.wsl.on img{animation:kb 7s ease-out both}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.09)}}
+.wsl figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 14px 10px;font-size:14px;line-height:1.35;color:#eaf2fc;background:linear-gradient(transparent,rgb(6 20 38/.85))}
+.wsl figcaption b{display:block;font:700 15px var(--fh);color:#ffd27a;letter-spacing:.02em}
+.wphd{display:flex;gap:5px;margin-left:4px}
+.wphd i{width:8px;height:8px;border-radius:50%;background:rgb(234 242 252/.3)}
+.wphd i.on{background:#ffd27a}
+@media(prefers-reduced-motion:reduce){.wsl{transition:none}.wsl.on img{animation:none}}
+@media print{.wvbar,#wv3d,#wvPh{display:none!important}}
 .wform{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}
 .wform label{display:grid;gap:4px;font-size:14px;color:var(--mute);align-content:start}
 .wform .wfull{grid-column:1/-1}
@@ -596,7 +623,14 @@ footer .fb{display:flex;align-items:center;gap:8px;color:var(--ink);font:700 18p
   <div class="main">
     <div class="pic" id="wpic">
       <span class="stencil" id="wSt"></span>
-      <div class="fig"><svg id="wasvg" viewBox="0 0 400 320" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Cross-section of the selected water pipe, drawn to scale"></svg></div>
+      <div class="fig" id="wvSec"><svg id="wasvg" viewBox="0 0 400 320" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Cross-section of the selected water pipe, drawn to scale"></svg></div>
+      <div class="fig" id="wv3d" hidden><canvas id="w3c" tabindex="0" role="img" aria-label="3D model of the selected pipe joint"></canvas><p class="w3h" id="w3H">Drag to turn · pinch or Ctrl + wheel to zoom</p></div>
+      <div class="fig" id="wvPh" hidden><div class="wphs" id="wPhS" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Photos of the selected pipe and its joint"></div></div>
+      <div class="wvbar">
+        <div class="seg" role="group" aria-label="Picture shows" id="wView"><button type="button" data-wv="sec" aria-pressed="true">Section</button><button type="button" data-wv="3d" aria-pressed="false">3D</button><button type="button" data-wv="ph" aria-pressed="false">Photos</button></div>
+        <div class="wvt" id="w3T" hidden><button type="button" class="w3b" id="w3Cut" aria-pressed="true">Cut away</button><button type="button" class="w3b" id="w3Tilt" aria-pressed="false" hidden>Tilt phone</button><button type="button" class="w3b" id="w3Reset">Reset</button></div>
+        <div class="wvt" id="wPhC" hidden><button type="button" class="w3b" id="wPhPrev" aria-label="Previous photo">‹</button><button type="button" class="w3b" id="wPhPlay" aria-label="Pause the slideshow">❚❚</button><button type="button" class="w3b" id="wPhNext" aria-label="Next photo">›</button><span class="wphd" id="wPhD" aria-hidden="true"></span></div>
+      </div>
       <div class="cap"><span id="wCap1"></span><span id="wCap2"></span></div>
     </div>
     <div class="side">
@@ -786,7 +820,7 @@ footer .fb{display:flex;align-items:center;gap:8px;color:var(--ink);font:700 18p
   <p class="note" style="margin:0">What the app is, where its numbers come from, what comes next, and the spaces kept for future app information.</p>
   <div class="info">
     <div class="panel">
-      <div class="idt"><svg width="52" height="52" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="#0b2440"/><circle cx="15" cy="15" r="8.5" fill="#ffb020"/><circle cx="15" cy="15" r="6" fill="#fff"/></svg><div><b>Bore &amp; Wall</b><small>Version <span id="appVer">1.3</span> · December 2026</small></div></div>
+      <div class="idt"><svg width="52" height="52" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="#0b2440"/><circle cx="15" cy="15" r="8.5" fill="#ffb020"/><circle cx="15" cy="15" r="6" fill="#fff"/></svg><div><b>Bore &amp; Wall</b><small>Version <span id="appVer">1.4</span> · December 2026</small></div></div>
       <div class="plat"><span>Web</span><span>Android</span><span>iOS</span><span>Works offline</span></div>
       <dl class="vals">
         <div><dt>Pipe data</dt><dd>ASME B36.10M / B36.19M</dd></div>
@@ -1409,7 +1443,7 @@ function renderWater(){
   msg.push(`Closing a valve fast adds about ${wb(sg.dp)} bar (Joukowsky: ρ × a × v), so the line sees ${wb(tot)} bar.`+(tot>cap?` That is above ${PA!=null?`the ${fx(cap,1)} bar the class allows`:`its PN ${p.PN} rating at 20 °C`}: close valves slowly and ask the designer to check surge.`:''));
   if(PA!=null&&stp>1.5*PA)msg.push(`The ${fx(stp,1)} bar test pressure is more than 1.5 × the allowed pressure of this class. Pick a heavier class or agree the test pressure with the engineer.`);
   $('wMsgW').innerHTML=msg.map(x=>`<li>${esc(x)}</li>`).join('');
-  drawWater(p);renderWaterXP(p,f);renderHandle(p);
+  WP=p;drawWater(p);renderWaterXP(p,f);renderHandle(p);wViews();
 }
 function drawWater(p){const M=WM[W.m],cx=200,cy=158,R=108,r=R*p.d/p.od,PI=Math.PI;
   const circ=(rr)=>`M${cx-rr} ${cy}a${rr} ${rr} 0 1 0 ${2*rr} 0a${rr} ${rr} 0 1 0 ${-2*rr} 0z`;
@@ -1503,7 +1537,7 @@ function renderGRP(){const g=GT[W.gt]||(W.gt='up',GT.up);
   if(W.v>3)msg.push(`Above 3 m/s, check erosion and surge with the maker; GRP mains are usually designed for up to 3 m/s.`);
   else if(W.v<.5)msg.push(`Below 0.5 m/s water sits and sediment settles. A smaller DN may suit if the demand allows.`);
   $('wMsgW').innerHTML=msg.map(x=>`<li>${esc(x)}</li>`).join('');
-  drawGRP(def);renderGRPXP(g,def);renderHandle(null)}
+  WP=null;drawGRP(def);renderGRPXP(g,def);renderHandle(null);wViews()}
 function drawGRP(def){const cx=200,cy=214,R=52,k=Math.min(.35,5*def/100),ry=R*(1-k),rx=R*(1+.9*k),gy=70;
   const ar=(x,y1,y2,c)=>`<line x1="${x}" y1="${y1}" x2="${x}" y2="${y2-7}" stroke="${c}" stroke-width="2"/><path d="M${x} ${y2}l-5-8h10z" fill="${c}"/>`;
   let s=`<defs><pattern id="gsoil" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#0d2440"/><line x1="0" y1="0" x2="0" y2="10" stroke="#24456e" stroke-width="2"/></pattern><pattern id="gfill" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#15304f"/><circle cx="2" cy="2" r="1.1" fill="#4d6f99"/><circle cx="6" cy="6" r="1.1" fill="#4d6f99"/></pattern><radialGradient id="gwg" cx="50%" cy="38%" r="65%"><stop offset="0" stop-color="#4b97ee" stop-opacity=".6"/><stop offset="1" stop-color="#1b4f9a" stop-opacity=".45"/></radialGradient></defs>`;
@@ -1541,6 +1575,144 @@ $('wCls').onclick=e=>{const b=e.target.closest('.sch');if(!b)return;if(b.dataset
 for(const[id,k]of[['gType','gt'],['gSN','sn'],['gSoil','es']])$(id).onchange=e=>{W[k]=k==='gt'?e.target.value:+e.target.value;renderWater();wSave()};
 for(const[id,k,lo,hi]of[['gH','H',.3,12],['gA','wa',150,1500]])$(id).oninput=e=>{const v=parseFloat(e.target.value);if(!isFinite(v))return;W[k]=Math.min(hi,Math.max(lo,v));renderWater();wSave()};
 for(const[id,k,lo,hi]of[['wTemp','T',0,95],['wMdp','mdp',.5,40],['wV','v',.1,5],['wDT','dT',0,80]])$(id).oninput=e=>{const v=parseFloat(e.target.value);if(!isFinite(v))return;W[k]=Math.min(hi,Math.max(lo,v));renderWater();wSave()};
+
+/* ---------- water: three views of the pipe on screen: section drawing, 3D model, photos ---------- */
+/* The 3D model is drawn on a 2D canvas, no library: each part is a lathe of stations [x, inner r, outer r] in mm,
+   built from the class on screen, so wall, bead and socket keep their true proportions. */
+let WP=null;
+const V3={yaw:-.6,pitch:.36,zoom:1,cut:true,ty:0,tp:0,auto:!RM.matches,last:0,faces:null,rad:1,dirty:true,raf:0,seen:true,key:''};
+const C3={pe:[29,35,43],ps:[61,139,255],pp:[63,143,88],pvc:[141,153,166],grp:[201,178,122],gre:[184,150,90],gk:[24,26,30]};
+const clampN=(v,a,b)=>Math.min(b,Math.max(a,v));
+function w3Parts(){const G=W.m==='grp',P=[];let R,r,e,J;
+  if(G){r=W.dn/2;e=Math.max(6,W.dn*.016+W.pn*.3);R=r+e;J=W.gt==='ep'?'adh':'cpl'}else{R=WP.od/2;r=WP.d/2;e=WP.e;J=W.m}
+  const L=Math.max(1.5*R,R+30),add=(st,c,stripe,cut)=>P.push({st,c,stripe,cut:cut||c.map(v=>Math.min(255,v*1.28+18))});
+  if(J==='pe'){const h=Math.max(.32*e,1),b=Math.max(.55*e,1.4),xs=[-L,-2.3*b,-1.7*b,-1.05*b,-.5*b,0,.5*b,1.05*b,1.7*b,2.3*b,L],k=[0,0,.7,1,.62,.25,.62,1,.7,0,0];
+    add(xs.map((x,i)=>[x,r-.6*h*k[i],R+h*k[i]]),C3.pe,C3.ps)}
+  else if(J==='pp'){const d=(SOCK[WP.od]||[.5*WP.od+6])[0],ef=Math.max(1.05*e,2.4),g=Math.max(2,.12*R),h=Math.max(.28*e,.8),Rf=R+ef;
+    add([[0,R,Rf-.45*ef],[.5*ef,R,Rf],[d,R,Rf],[d,r,Rf],[d+g,r,Rf],[d+g,R,Rf],[2*d+g-.5*ef,R,Rf],[2*d+g,R,Rf-.45*ef]],C3.pp);
+    add([[-L,r,R],[d,r,R]],C3.pp);add([[d+g,r,R],[2*d+g+L,r,R]],C3.pp);
+    add([[-2.2*h,R,R+.05],[-1.2*h,R,R+.75*h],[0,R,R+.9*h]],C3.pp);add([[2*d+g,R,R+.9*h],[2*d+g+1.2*h,R,R+.75*h],[2*d+g+2.2*h,R,R+.05]],C3.pp)}
+  else if(J==='pvc'){const d=.5*WP.od+6,eb=Math.max(.85*e,1.2),c=e/2,ax=c/Math.tan(15*Math.PI/180),tl=1.4*e+2;
+    add([[0,R,R+.55*eb],[.6*eb,R,R+eb],[d,R,R+eb],[d+tl,r,R],[d+tl+L,r,R]],C3.pvc);
+    add([[-L,r,R],[d-ax,r,R],[d-.6,r,R-c]],C3.pvc)}
+  else if(J==='cpl'){const ec=1.15*e,cl=clampN(.45*W.dn,170,340),g=12,gw=Math.max(10,.08*cl),ge=.45*ec,Rs=R+ec;
+    add([[0,R,Rs-.5*ec],[ec,R,Rs],[.2*cl,R,Rs],[.2*cl,R+ge,Rs],[.2*cl+gw,R+ge,Rs],[.2*cl+gw,R,Rs],[cl/2-g/2,R,Rs],[cl/2-g/2,R-.5*e,Rs],[cl/2+g/2,R-.5*e,Rs],[cl/2+g/2,R,Rs],
+      [.8*cl-gw,R,Rs],[.8*cl-gw,R+ge,Rs],[.8*cl,R+ge,Rs],[.8*cl,R,Rs],[cl-ec,R,Rs],[cl,R,Rs-.5*ec]],C3.grp);
+    add([[.2*cl,R,R+ge],[.2*cl+gw,R,R+ge]],C3.gk);add([[.8*cl-gw,R,R+ge],[.8*cl,R,R+ge]],C3.gk);
+    add([[-L,r,R],[cl/2-g/2,r,R]],C3.grp);add([[cl/2+g/2,r,R],[cl+L,r,R]],C3.grp)}
+  else{const tl=Math.max(2.2*e,.22*2*R),eb=.9*e,rt=r+.28*e;
+    add([[-L,r,R],[0,r,R],[tl,r,rt]],C3.gre);
+    add([[0,R,R+.5*eb],[.4*eb,R,R+eb],[tl,rt,R+eb],[tl,r,R+eb],[tl+1.2*e,r,R],[tl+1.2*e+L,r,R]],C3.gre)}
+  let x0=1e9,x1=-1e9,rm=0;for(const p of P)for(const s of p.st){x0=Math.min(x0,s[0]);x1=Math.max(x1,s[0]);rm=Math.max(rm,s[2])}
+  const mid=(x0+x1)/2;for(const p of P)for(const s of p.st)s[0]-=mid;
+  return{P,rad:Math.hypot((x1-x0)/2,rm),J,R,e}}
+function w3Build(){const m=w3Parts(),N=80,cut=V3.cut,a0=cut?Math.PI/2:0,n=cut?60:N,da=(cut?1.5*Math.PI:2*Math.PI)/n,F=[];
+  const pt=(x,rr,a)=>[x,rr*Math.cos(a),rr*Math.sin(a)];
+  for(const p of m.P){const st=p.st;
+    for(let j=0;j<n;j++){const a=a0+j*da,b=a+da,am=(a+b)/2;
+      let col=p.c;if(p.stripe){const deg=((am*180/Math.PI)%90+90)%90;if(deg>24&&deg<36)col=p.stripe}
+      for(let i=0;i<st.length-1;i++){const s=st[i],t=st[i+1];
+        if(s[2]!==t[2]||s[0]!==t[0])F.push({p:[pt(s[0],s[2],a),pt(t[0],t[2],a),pt(t[0],t[2],b),pt(s[0],s[2],b)],c:col});
+        if(s[1]!==t[1]||s[0]!==t[0])F.push({p:[pt(s[0],s[1],a),pt(t[0],t[1],a),pt(t[0],t[1],b),pt(s[0],s[1],b)],c:p.c})}
+      for(const s of[st[0],st[st.length-1]])if(s[2]>s[1])F.push({p:[pt(s[0],s[1],a),pt(s[0],s[2],a),pt(s[0],s[2],b),pt(s[0],s[1],b)],c:p.c})}
+    if(cut)for(const a of[a0,a0+n*da])for(let i=0;i<st.length-1;i++){const s=st[i],t=st[i+1];
+      if(s[0]!==t[0])F.push({p:[pt(s[0],s[1],a),pt(t[0],t[1],a),pt(t[0],t[2],a),pt(s[0],s[2],a)],c:p.cut,k:1})}}
+  V3.faces=F;V3.rad=m.rad;V3.m=m;V3.dirty=true}
+function w3Size(){const c=$('w3c'),r=c.getBoundingClientRect(),k=Math.min(2,devicePixelRatio||1),w=Math.round(r.width*k),h=Math.round(r.height*k);
+  if(w&&h&&(c.width!==w||c.height!==h)){c.width=w;c.height=h;V3.dirty=true}}
+function w3Draw(){const c=$('w3c'),x=c.getContext('2d'),w=c.width,h=c.height;if(!w||!h||!V3.faces)return;
+  x.clearRect(0,0,w,h);
+  const yaw=V3.yaw+V3.ty,pi=clampN(V3.pitch+V3.tp,-1.45,1.45),cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pi),sp=Math.sin(pi);
+  const f=Math.min(w,h*1.15)*.46/V3.rad*V3.zoom,D=V3.rad*4.5,ox=w/2,oy=h*.47;
+  const g=x.createRadialGradient(ox,h*.86,0,ox,h*.86,w*.38);g.addColorStop(0,'rgba(0,0,0,.34)');g.addColorStop(1,'rgba(0,0,0,0)');
+  x.save();x.translate(ox,h*.86);x.scale(1,.18);x.translate(-ox,-h*.86);x.fillStyle=g;x.beginPath();x.arc(ox,h*.86,w*.38,0,7);x.fill();x.restore();
+  const Lx=-.38,Ly=.56,Lz=.74,out=[];
+  for(const F of V3.faces){const q=new Array(4);let zs=0;
+    for(let i=0;i<4;i++){const P=F.p[i],X=P[0]*cy+P[2]*sy,Z1=-P[0]*sy+P[2]*cy,Y=P[1]*cp-Z1*sp,Z=P[1]*sp+Z1*cp;q[i]=[X,Y,Z];zs+=Z}
+    const ux=q[1][0]-q[0][0],uy=q[1][1]-q[0][1],uz=q[1][2]-q[0][2],vx=q[3][0]-q[0][0],vy=q[3][1]-q[0][1],vz=q[3][2]-q[0][2];
+    let nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx;const nl=Math.hypot(nx,ny,nz);
+    if(!nl){const wx=q[2][0]-q[1][0],wy=q[2][1]-q[1][1],wz=q[2][2]-q[1][2];nx=uy*wz-uz*wy;ny=uz*wx-ux*wz;nz=ux*wy-uy*wx}
+    const l2=Math.hypot(nx,ny,nz)||1;nx/=l2;ny/=l2;nz/=l2;if(nz<0){nx=-nx;ny=-ny;nz=-nz}
+    const d=Math.max(0,nx*Lx+ny*Ly+nz*Lz),hv=Math.max(0,nz*.6+(nx*Lx+ny*Ly+nz*Lz)*.4),spec=hv**24*.55;
+    const k=F.k?.55+.45*d:.3+.72*d,col=F.c.map(v=>Math.round(Math.min(255,v*k+255*spec)));
+    out.push([zs,q,col])}
+  out.sort((a,b)=>a[0]-b[0]);x.lineJoin='round';x.lineWidth=Math.max(.8,w/900);
+  for(const[,q,col]of out){x.beginPath();for(let i=0;i<4;i++){const s=D/(D-q[i][2]),X=ox+q[i][0]*f*s,Y=oy-q[i][1]*f*s;i?x.lineTo(X,Y):x.moveTo(X,Y)}
+    x.closePath();const cs=`rgb(${col[0]},${col[1]},${col[2]})`;x.fillStyle=cs;x.strokeStyle=cs;x.fill();x.stroke()}
+  V3.dirty=false}
+function w3Loop(t){V3.raf=0;if(W.vw!=='3d'||!V3.seen||document.hidden)return;
+  const dt=Math.min(.05,(t-(V3.t||t))/1000);V3.t=t;
+  if(V3.auto&&!V3.drag&&t-V3.last>7000){V3.yaw+=dt*.32;V3.dirty=true}
+  if(V3.dirty)w3Draw();
+  if(V3.auto||V3.dirty||V3.tilt||V3.drag)V3.raf=requestAnimationFrame(w3Loop)}
+const w3Kick=()=>{V3.dirty=true;if(!V3.raf){V3.t=0;V3.raf=requestAnimationFrame(w3Loop)}};
+function w3Update(){const key=[W.m,W.gt,W.dn,W.pn,W.od,W.sdr,V3.cut].join();if(key!==V3.key){V3.key=key;w3Build()}
+  const m=V3.m,nm={pe:'butt-fusion joint',pp:'socket-fusion joint',pvc:'solvent-cement socket',cpl:'double-bell coupling',adh:'taper adhesive joint'}[m.J];
+  $('w3c').setAttribute('aria-label',`3D model, to scale, of ${$('wSt').textContent}: ${nm}${V3.cut?', a quarter cut away to show the wall':''}. Drag or use the arrow keys to turn it.`);
+  $('w3H').textContent=(W.m==='grp'?'Wall indicative · ':'Wall to scale · ')+(matchMedia('(pointer:coarse)').matches?'drag to turn · pinch to zoom':'drag to turn · Ctrl + wheel to zoom');
+  w3Size();w3Kick()}
+(function(){const c=$('w3c'),pts=new Map();let p0=0,z0=1;
+  const sep=()=>{const v=[...pts.values()];return Math.hypot(v[0][0]-v[1][0],v[0][1]-v[1][1])};
+  const touch=()=>{V3.last=performance.now()};
+  c.addEventListener('pointerdown',e=>{c.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);V3.drag=true;touch();if(pts.size===2){p0=sep();z0=V3.zoom}w3Kick()});
+  c.addEventListener('pointermove',e=>{const o=pts.get(e.pointerId);if(!o)return;
+    if(pts.size===1){V3.yaw+=(e.clientX-o[0])*.011;V3.pitch=clampN(V3.pitch+(e.clientY-o[1])*.011,-1.45,1.45)}
+    pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size===2&&p0)V3.zoom=clampN(z0*sep()/p0,.6,3.2);touch();w3Kick()});
+  const up=e=>{pts.delete(e.pointerId);if(!pts.size)V3.drag=false;p0=0;touch()};
+  c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up);
+  c.addEventListener('wheel',e=>{if(!(e.ctrlKey||e.metaKey))return;e.preventDefault();V3.zoom=clampN(V3.zoom*Math.exp(-e.deltaY*.002),.6,3.2);touch();w3Kick()},{passive:false});
+  c.addEventListener('dblclick',()=>$('w3Reset').click());
+  c.addEventListener('keydown',e=>{const k={ArrowLeft:[-.12,0],ArrowRight:[.12,0],ArrowUp:[0,-.1],ArrowDown:[0,.1]}[e.key];
+    if(k){e.preventDefault();e.stopPropagation();V3.yaw+=k[0];V3.pitch=clampN(V3.pitch+k[1],-1.45,1.45)}
+    else if(e.key==='+'||e.key==='=')V3.zoom=clampN(V3.zoom*1.12,.6,3.2);else if(e.key==='-')V3.zoom=clampN(V3.zoom/1.12,.6,3.2);else return;touch();w3Kick()});
+  $('w3Cut').onclick=e=>{V3.cut=!V3.cut;e.currentTarget.setAttribute('aria-pressed',V3.cut);w3Update()};
+  $('w3Reset').onclick=()=>{Object.assign(V3,{yaw:-.6,pitch:.36,zoom:1,ty:0,tp:0,last:0});V3.base=null;w3Kick()};
+  const tb=$('w3Tilt');tb.hidden=!('DeviceOrientationEvent' in window&&matchMedia('(pointer:coarse)').matches);
+  const onTilt=e=>{if(e.beta==null)return;V3.gotTilt=true;if(!V3.base)V3.base=[e.beta,e.gamma];
+    V3.ty=clampN((e.gamma-V3.base[1])*Math.PI/180*1.4,-1.6,1.6);V3.tp=clampN((e.beta-V3.base[0])*Math.PI/180*.9,-1,1);touch();w3Kick()};
+  tb.onclick=async()=>{if(V3.tilt){V3.tilt=false;removeEventListener('deviceorientation',onTilt);tb.setAttribute('aria-pressed','false');V3.ty=V3.tp=0;w3Kick();return}
+    try{if(typeof DeviceOrientationEvent.requestPermission==='function'&&await DeviceOrientationEvent.requestPermission()!=='granted'){toast('Motion access was not allowed');return}}catch(_){toast('Motion access was not allowed');return}
+    V3.tilt=true;V3.base=null;V3.gotTilt=false;addEventListener('deviceorientation',onTilt);tb.setAttribute('aria-pressed','true');toast('Tilt the phone to turn the pipe');w3Kick();
+    setTimeout(()=>{if(V3.tilt&&!V3.gotTilt){tb.click();toast('No tilt sensor found on this device')}},1800)};
+  if('ResizeObserver' in window)new ResizeObserver(()=>{if(W.vw==='3d'){w3Size();w3Kick()}}).observe(c);
+})();
+
+/* photos: studio shots made for the app, one of the material and one of its joint, shown as a slow cross-fading slideshow */
+const PH={pe:[['pe','PE100 pipe','Black with blue stripes: the stripes mark pipe for drinking water.'],['pe-butt','Butt-fusion joint','An even double bead all round, the same size on both sides, is the sign of a good weld.'],['v:pe-butt','The bead, all the way round','Check it from every side: no gaps, no notch, no lopsided bead.']],
+  pp:[['pp','PP-R pipe and fittings','Elbow, cross and coupling are fused to the pipe: no glue, no thread.'],['pp-socket','Socket fusion','The pipe is heated in the tool bushings, then pushed into the fitting to the mark.'],['v:pp-socket','Tool and joint','The grey bushings sit on the 260 °C heater plate: one heats the pipe, one the fitting.']],
+  pvc:[['pvc','uPVC pressure pipe','A belled socket with a rubber ring for mains, and a chamfered spigot.'],['pvc-solvent','Solvent-cement joint','Primer and cement soften both faces; push home, quarter turn, hold.'],['v:pvc-solvent','The finished joint','A thin even line of cement at the mouth; wipe off the rest and let it cure.']],
+  up:[['grp','GRP pipe and coupling','Filament-wound glass in polyester resin, with a double-bell coupling sleeve.'],['gre-adhesive','GRE taper joint','The spigot is shaved to the bell taper and bonded with epoxy adhesive.'],['v:gre-adhesive','Spigot and bell','Adhesive on the shaved taper; the bell gets a thin coat too before they meet.']],
+  ep:[['gre-adhesive','GRE taper joint','The spigot is shaved to the bell taper and bonded with epoxy adhesive, then heat-cured.'],['v:gre-adhesive','Spigot and bell','Adhesive on the shaved taper; the bell gets a thin coat too before they meet.'],['grp','GRP coupling','Polyester GRP mains use double-bell couplings instead.']]};
+const VP={i:0,key:'',play:!RM.matches,tm:0};
+function phList(){return PH[W.m==='grp'?W.gt:W.m]||PH.pe}
+function phBuild(){const L=phList(),key=W.m+W.gt;if(key===VP.key)return;VP.key=key;VP.i=0;
+  $('wPhS').innerHTML=L.map((s,i)=>{const v=s[0].startsWith('v:'),src='img/'+s[0].replace('v:','');
+    return`<figure class="wsl" style="--ox:${i%2?30:70}%;--oy:${i%2?60:40}%" aria-roledescription="slide" aria-label="${i+1} of ${L.length}">${v?`<video src="${src}.mp4" poster="${src}.webp" muted playsinline preload="none" aria-label="${esc(s[1])}"></video>`:`<img src="${src}.webp" alt="${esc(s[1])}: ${esc(s[2])}" loading="lazy" decoding="async" width="1280" height="956">`}<figcaption><b>${esc(s[1])}</b>${esc(s[2])}</figcaption></figure>`}).join('');
+  $('wPhD').innerHTML=L.map(()=>'<i></i>').join('');phShow(0)}
+function phShow(i){const sl=[...$('wPhS').children],n=sl.length;if(!n)return;VP.i=(i+n)%n;
+  sl.forEach((f,k)=>{const on=k===VP.i,v=f.querySelector('video');f.classList.toggle('on',on);f.setAttribute('aria-hidden',!on);
+    if(on){const im=f.querySelector('img');if(im){im.style.animation='none';void im.offsetWidth;im.style.animation=''}}
+    if(v){if(on&&VP.play&&W.vw==='ph'){v.currentTime=0;v.play().catch(()=>{})}else v.pause()}});
+  [...$('wPhD').children].forEach((d,k)=>d.classList.toggle('on',k===VP.i));phTimer()}
+function phTimer(){clearTimeout(VP.tm);if(!VP.play||W.vw!=='ph'||!V3.seen||document.hidden)return;
+  const f=$('wPhS').children[VP.i],v=f&&f.querySelector('video');
+  if(v){v.onended=()=>phShow(VP.i+1);v.play().catch(()=>{});VP.tm=setTimeout(()=>phShow(VP.i+1),12000)}else VP.tm=setTimeout(()=>phShow(VP.i+1),6000)}
+function phPlay(on){VP.play=on;const b=$('wPhPlay');b.textContent=on?'❚❚':'▶';b.setAttribute('aria-label',on?'Pause the slideshow':'Play the slideshow');
+  const v=$('wPhS').querySelector('.on video');if(v){on?v.play().catch(()=>{}):v.pause()}phTimer()}
+$('wPhPrev').onclick=()=>phShow(VP.i-1);$('wPhNext').onclick=()=>phShow(VP.i+1);$('wPhPlay').onclick=()=>phPlay(!VP.play);
+(function(){const s=$('wPhS');let x0=null;
+  s.addEventListener('pointerdown',e=>{x0=e.clientX});
+  s.addEventListener('pointerup',e=>{if(x0==null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>40)phShow(VP.i+(dx<0?1:-1))});
+  s.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();e.stopPropagation();phShow(VP.i+(e.key==='ArrowRight'?1:-1))}})})();
+
+function wViews(){const v=W.vw||(W.vw='sec');
+  document.querySelectorAll('#wView button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.wv===v));
+  $('wvSec').hidden=v!=='sec';$('wv3d').hidden=v!=='3d';$('wvPh').hidden=v!=='ph';$('w3T').hidden=v!=='3d';$('wPhC').hidden=v!=='ph';
+  if(v==='3d')w3Update();else if(V3.raf){cancelAnimationFrame(V3.raf);V3.raf=0}
+  if(v==='ph'){phBuild();phTimer()}else{clearTimeout(VP.tm);$('wPhS').querySelectorAll('video').forEach(x=>x.pause())}}
+$('wView').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.wv===W.vw)return;W.vw=b.dataset.wv;wViews();wSave()};
+if('IntersectionObserver' in window)new IntersectionObserver(es=>{V3.seen=es[0].isIntersecting;if(V3.seen)wViews();else{clearTimeout(VP.tm);$('wPhS').querySelectorAll('video').forEach(x=>x.pause())}}).observe($('wpic'));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&V3.seen)wViews()});
 
 /* ---------- explainers: live worked examples for the current pipe ---------- */
 function renderXP(){
