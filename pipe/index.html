@@ -373,6 +373,8 @@ footer .fb{display:flex;align-items:center;gap:8px;color:var(--ink);font:700 18p
 @media(max-width:600px){.wmats{grid-template-columns:minmax(0,1fr)}.wmat{min-height:56px;padding:10px 12px}.wcls .sch{grid-template-columns:5em minmax(0,1fr) 8.6em;font-size:14px}.wtiles{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.wtiles .hero{grid-column:1/-1;order:-1}}
 @media(max-width:1000px){.info{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.info>:first-child{grid-column:1/-1}.slots{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 @media(max-width:900px){.main,.wgrid,.pgrid,.wlow,.xpb{grid-template-columns:minmax(0,1fr)}.pic{min-height:400px}.pic .fig{min-height:340px}}
+/* foldables and dual screens held open across a hinge: two equal columns, one each side, with the hinge kept clear */
+@media(horizontal-viewport-segments:2){.main,.xpb,.wgrid,.pgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:calc(env(viewport-segment-left 1 0,0px) - env(viewport-segment-right 0 0,0px) + 24px)}}
 @media(max-width:600px){
   .info,.slots{grid-template-columns:minmax(0,1fr)}.calc li{grid-template-columns:minmax(0,1fr)}.xp>summary{padding:12px}.xpb{padding:12px}
   .pic .fig{min-height:300px}.pic{min-height:0}
@@ -820,7 +822,7 @@ footer .fb{display:flex;align-items:center;gap:8px;color:var(--ink);font:700 18p
   <p class="note" style="margin:0">What the app is, where its numbers come from, what comes next, and the spaces kept for future app information.</p>
   <div class="info">
     <div class="panel">
-      <div class="idt"><svg width="52" height="52" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="#0b2440"/><circle cx="15" cy="15" r="8.5" fill="#ffb020"/><circle cx="15" cy="15" r="6" fill="#fff"/></svg><div><b>Bore &amp; Wall</b><small>Version <span id="appVer">1.4</span> · December 2026</small></div></div>
+      <div class="idt"><svg width="52" height="52" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="#0b2440"/><circle cx="15" cy="15" r="8.5" fill="#ffb020"/><circle cx="15" cy="15" r="6" fill="#fff"/></svg><div><b>Bore &amp; Wall</b><small>Version <span id="appVer">1.4.1</span> · December 2026</small></div></div>
       <div class="plat"><span>Web</span><span>Android</span><span>iOS</span><span>Works offline</span></div>
       <dl class="vals">
         <div><dt>Pipe data</dt><dd>ASME B36.10M / B36.19M</dd></div>
