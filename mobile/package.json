@@ -1,0 +1,25 @@
+{
+  "name": "bore-and-wall-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Android and iOS app for Bore & Wall (pipe sizes, B31.3 pressure, weld planner), built with Capacitor from ../pipe",
+  "scripts": {
+    "web": "node scripts/copy-web.mjs",
+    "assets": "capacitor-assets generate --iconBackgroundColor '#0b2440' --iconBackgroundColorDark '#0b2440' --splashBackgroundColor '#0b2440' --splashBackgroundColorDark '#0b2440'",
+    "sync": "npm run web && cap sync",
+    "android:debug": "npm run sync && cd android && ./gradlew assembleDebug",
+    "android:release": "npm run sync && cd android && ./gradlew bundleRelease",
+    "ios": "npm run sync && cap open ios"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.1.0",
+    "@capacitor/core": "^9.1.0",
+    "@capacitor/filesystem": "^9.0.0",
+    "@capacitor/ios": "^9.1.0",
+    "@capacitor/share": "^9.0.2"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^9.1.0"
+  }
+}

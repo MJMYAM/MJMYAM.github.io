@@ -1,0 +1,38 @@
+# Builds the Bore & Wall mobile apps from mobile/ (Capacitor) whenever pipe/ or mobile/ changes,
+# or on demand from the Actions tab. Download the results from the run's "Artifacts".
+#  - android-debug-apk: install on any Android phone (allow "install unknown apps")
+#  - ios-simulator-app: proves the iOS project compiles; a phone build needs your Apple signing (see mobile/README.md)
+name: Mobile apps
+on:
+  workflow_dispatch:
+  push:
+    paths: ['pipe/**', 'mobile/**', '.github/workflows/mobile.yml']
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: mobile } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm, cache-dependency-path: mobile/package-lock.json }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - uses: android-actions/setup-android@v3
+      - run: yes | sdkmanager --licenses > /dev/null || true
+      - run: npm ci
+      - run: npm run sync
+      - run: cd android && ./gradlew assembleDebug --no-daemon
+      - uses: actions/upload-artifact@v4
+        with: { name: android-debug-apk, path: mobile/android/app/build/outputs/apk/debug/app-debug.apk }
+  ios:
+    runs-on: macos-latest
+    defaults: { run: { working-directory: mobile } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm, cache-dependency-path: mobile/package-lock.json }
+      - run: npm ci
+      - run: npm run sync
+      - run: xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
+      - uses: actions/upload-artifact@v4
+        with: { name: ios-simulator-app, path: mobile/build/Build/Products/Debug-iphonesimulator/App.app }

@@ -2,17 +2,19 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bore &amp; Wall pipe schedules</title>
 <meta name="description" content="Steel pipe sizes NPS 1/8 to 48 to ASME B36.10M and B36.19M: OD, wall, bore, weight, B31.3 pressure and an animated weld planner.">
 <meta name="theme-color" content="#0b2440">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
+/* IBM Plex, SIL Open Font License 1.1 (fonts/OFL.txt); latin subset, served from this folder */
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:400 600;font-display:swap;src:url(fonts/ibm-plex-sans.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'IBM Plex Sans Condensed';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/ibm-plex-sans-condensed-500.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'IBM Plex Sans Condensed';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/ibm-plex-sans-condensed-600.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'IBM Plex Sans Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/ibm-plex-sans-condensed-700.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 /* VOICE work tool for piping people: exact, quiet, fast
    IDEA a drafting-room blueprint: blue field, white linework, amber for heat and the weld
    COLOUR paper white / navy ink, blueprint #0b2440 field, interface blue #1f5bd6, amber #ffb020 for heat
@@ -28,19 +30,20 @@
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:64px}
+html{scroll-padding-top:calc(64px + env(safe-area-inset-top,0px))}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--card);z-index:40}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f);overflow-x:clip}
 h1,h2,h3{font-family:var(--fh);letter-spacing:-.005em}
 h1{font-size:clamp(32px,4.4vw,50px);line-height:1.06;margin:0;text-wrap:balance;font-weight:700}
 h2{font-size:clamp(23px,2.4vw,30px);line-height:1.2;margin:0 0 6px;font-weight:700}
 p{margin:0}
 a{color:var(--accInk)}
-.wrap{max-width:1240px;margin:0 auto;padding:0 max(16px,4vw)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(16px,4vw,env(safe-area-inset-right,0px)) 0 max(16px,4vw,env(safe-area-inset-left,0px))}
 .sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 button:focus-visible,select:focus-visible,input:focus-visible,tr:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 
 /* header and section nav */
-header.top{background:var(--card)}
+header.top{background:var(--card);padding-top:env(safe-area-inset-top,0px)}
 .bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding-block:12px}
 .brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;margin-right:auto}
 .brand svg{flex:none}
@@ -53,7 +56,7 @@ header.top{background:var(--card)}
 .seg button[aria-pressed=true]{background:var(--acc);color:var(--onAcc)}
 .sel{font:500 16px var(--f);color:var(--ink);background-color:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 34px 9px 12px;min-height:44px;appearance:none;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 18px) 52%,calc(100% - 13px) 52%;background-size:5px 5px;background-repeat:no-repeat}
 .btn:hover,.step:hover,.sch:hover,.sel:hover,.inp:hover{border-color:var(--acc)}
-.secnav{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--card) 88%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(10px);backdrop-filter:saturate(1.4) blur(10px);border-block:1px solid var(--line)}
+.secnav{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:color-mix(in srgb,var(--card) 88%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(10px);backdrop-filter:saturate(1.4) blur(10px);border-block:1px solid var(--line)}
 .secnav .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
 .secnav .wrap::-webkit-scrollbar{display:none}
 .secnav a{flex:none;display:flex;align-items:center;gap:8px;color:var(--mute);text-decoration:none;font:600 14px var(--fh);letter-spacing:.06em;text-transform:uppercase;padding:13px 12px 11px;border-bottom:2px solid transparent;min-height:46px}
@@ -191,10 +194,10 @@ tbody tr.on{background:var(--sel)}
 td.na{color:var(--mute)}
 td.hit{outline:2px solid var(--acc);outline-offset:-2px;font-weight:700}
 
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(8px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-weight:600;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;z-index:50}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(8px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-weight:600;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;z-index:50}
 .toast.show{opacity:1;transform:translateX(-50%)}
 footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;background:var(--card)}
-footer .wrap{padding-block:26px;display:grid;gap:8px}
+footer .wrap{padding-block:26px calc(26px + env(safe-area-inset-bottom,0px));display:grid;gap:8px}
 footer .fb{display:flex;align-items:center;gap:8px;color:var(--ink);font:700 18px var(--fh)}
 
 @media(max-width:900px){.main,.wgrid,.pgrid,.wlow{grid-template-columns:minmax(0,1fr)}.pic{min-height:400px}.pic .fig{min-height:340px}}
@@ -454,7 +457,7 @@ m22:'Weld depth over 22 mm: B16.25 compound bevel (37.5° up to 19 mm, then 10°
 m19:'Weld thickness over 19 mm: for carbon steel (P-No. 1), ASME B31.3 normally calls for PWHT, which this estimate does not include. Check your WPS.',
 m25:'At this thickness most WPSs specify preheat. Tick “Preheat the joint” to include its time.',
 wAdd:'+ Add to joint list',wAddN:'Collect every joint of a job, then copy the list to Excel.',
-jlH:'Joint list',jlCopy:'Copy for Excel',jlCsv:'Download CSV',jlClear:'Clear list',jlArm:'Tap again to clear',
+jlH:'Joint list',jlCopy:'Copy for Excel',jlCsv:'Download CSV',jlShare:'Share CSV',jlClear:'Clear list',jlArm:'Tap again to clear',
 jlCap:'Each line keeps its own process; prep and speeds use the current shop numbers.',
 thSize:'Size',thSch:'Schedules',thProc:'Process',thN:'Joints',thPer:'Per joint',thDia:'Inch-dia',thHrs:'Welder-hours',thDel:'Remove',
 jlTaper:' · taper',jlTot:'Total',jlEmpty:'The joint list is empty. Set up a joint above and press “Add to joint list”.',
@@ -791,13 +794,17 @@ function renderJL(){
   const rows=jlRows(),box=$('jl');
   if(!rows.length){box.innerHTML=`<p class="empty">${esc(t('jlEmpty'))}</p>`;return}
   const th=rows.reduce((a,r)=>a+r.h,0),tn=rows.reduce((a,r)=>a+r.j.n,0),td=rows.reduce((a,r)=>a+r.dia,0),sh=th/(S.ww*S.whs);
-  box.innerHTML=`<div class="row"><h3 class="sub">${esc(t('jlH'))}</h3><div class="row" style="gap:8px"><button type="button" class="btn" id="jlCopy">${esc(t('jlCopy'))}</button><button type="button" class="btn" id="jlCsv">${esc(t('jlCsv'))}</button><button type="button" class="btn" id="jlClear">${esc(t('jlClear'))}</button></div></div>
+  box.innerHTML=`<div class="row"><h3 class="sub">${esc(t('jlH'))}</h3><div class="row" style="gap:8px"><button type="button" class="btn" id="jlCopy">${esc(t('jlCopy'))}</button><button type="button" class="btn" id="jlCsv">${esc(t(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform()?'jlShare':'jlCsv'))}</button><button type="button" class="btn" id="jlClear">${esc(t('jlClear'))}</button></div></div>
   <div class="scroll" style="margin-top:10px"><table><caption>${esc(t('jlCap'))}</caption><thead><tr><th scope="col">${esc(t('thSize'))}</th><th scope="col">${esc(t('thSch'))}</th><th scope="col">${esc(t('thProc'))}</th><th scope="col">${esc(t('thN'))}</th><th scope="col">${esc(t('thPer'))}</th><th scope="col">${esc(t('thDia'))}</th><th scope="col">${esc(t('thHrs'))}</th><th scope="col"><span class="sr">${esc(t('thDel'))}</span></th></tr></thead><tbody>
   ${rows.map(r=>`<tr><th scope="row">${nm(r.p)} · DN ${r.p[1]}</th><td>${esc(r.j.a)} → ${esc(r.j.b)}${r.r.taper?esc(t('jlTaper')):''}</td><td>${PROCS[r.j.wp]}</td><td><input class="inp nIn" type="number" min="1" max="9999" step="1" value="${r.j.n}" data-ix="${r.ix}" aria-label="${esc(t('jlNIn'))}"></td><td>${txtMin(r.r.tot)}</td><td>${fx(r.dia,r.dia%1?2:0)}</td><td>${fx(r.h,1)}</td><td><button type="button" class="x" data-del="${r.ix}" aria-label="${esc(t('jlDel'))}">×</button></td></tr>`).join('')}
   </tbody><tfoot><tr><td>${esc(t('jlTot'))}</td><td></td><td></td><td>${tn}</td><td></td><td>${fx(td,td%1?2:0)}</td><td>${fx(th,1)}</td><td></td></tr></tfoot></table></div>
   <p class="note">${esc(t('jlNote',{h:fx(th,1),s:fx(sh,1),hs:S.whs,w:S.ww,a:fx(th/td,2)}))}</p>`;
 }
 async function download(name,text,type){
+  const C=window.Capacitor;
+  if(C&&C.isNativePlatform&&C.isNativePlatform()){const FS=C.Plugins&&C.Plugins.Filesystem,SH=C.Plugins&&C.Plugins.Share;
+    if(FS&&SH){try{const w=await FS.writeFile({path:name,data:'\ufeff'+text,directory:'CACHE',encoding:'utf8'});await SH.share({title:name,files:[w.uri]});return}catch(e){if(/cancel/i.test(String(e&&e.message)))return}}
+    copy(text,t('tDlNo'));return}
   if(window.claude&&window.claude.use){try{const dl=await window.claude.use('downloads');if(dl){await dl.save({filename:name,data:'﻿'+text});toast(t('tSaved'));return}}catch(e){copy(text,t('tSaveNo'));return}}
   try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+text],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},800);toast(t('tDl'))}catch(e){copy(text,t('tDlNo'))}}
 
@@ -847,7 +854,7 @@ document.querySelectorAll('.secnav a').forEach(a=>a.onclick=e=>{e.preventDefault
 if('IntersectionObserver' in window){const navIO=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)document.querySelectorAll('.secnav a').forEach(a=>a.classList.toggle('on',a.dataset.go===e.target.id))},{rootMargin:'-45% 0px -50% 0px'});['secSize','secVals','secPrs','weld','secTbl'].forEach(id=>navIO.observe($(id)))}
 
 fillText();render();
-try{if('serviceWorker' in navigator&&location.protocol==='https:'&&window.top===window.self)navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(()=>{})}catch(e){}
+try{if('serviceWorker' in navigator&&location.protocol==='https:'&&window.top===window.self&&!window.Capacitor)navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(()=>{})}catch(e){}
 }
 </script>
 </body>

@@ -33,6 +33,8 @@ It was written from scratch as an independent alternative to the pipe page at pi
 - **Joint list.** Add each weld of a job (size, schedules, process, count) and see per-joint time, inch-dia and welder-hours, with totals. You can edit counts, remove lines, copy the list for Excel or download a CSV.
 - **Your shop's numbers.** Travel speeds and prep minutes (a fixed part plus a part per inch) can be edited under "Assumptions and method". They are saved on the device, and a reset button restores the defaults.
 - **Works offline and installs as an app** (manifest, icons and the `sw.js` service worker, scoped to `/pipe/`). This needs https, so it works on GitHub Pages.
+- **Native Android and iPhone apps** built from this page with Capacitor: see [`../mobile`](../mobile/README.md). The page detects the app and uses the phone's share sheet for the CSV.
+- Safe-area padding for phones with notches or rounded corners.
 - **Copy these values** puts a plain-text summary of the selected pipe on the clipboard.
 - **Shareable links:** the address keeps the selection, for example `/pipe/#6in-sch40` or `/pipe/#1-1_2in-schxs`.
 - Remembers your last size, schedule, units, material, pressure inputs, weld settings, shop numbers, and joint list on this device (localStorage keys `bw_s` and `bw_jl`).
@@ -77,8 +79,9 @@ These are planning numbers. Calibrate them against your own shop's records befor
 ## Files
 
 - `manifest.webmanifest`, `sw.js`, `icon-192.png`, `icon-512.png`: install and offline support. Bump `V` in `sw.js` on each release.
-- `index.html`: the whole tool (HTML, CSS, JS and data in one file, about 850 lines). Its only outside request is Google Fonts (IBM Plex Sans and IBM Plex Sans Condensed).
+- `index.html`: the whole tool (HTML, CSS, JS and data in one file, about 860 lines).
+- `fonts/`: IBM Plex Sans (variable, 400–600) and IBM Plex Sans Condensed 500/600/700, latin subset, with the SIL Open Font License. Served from this folder, so the page makes no outside requests.
 
 ## Privacy
 
-No analytics, no cookies, no network calls apart from the font stylesheet.
+No analytics, no cookies, no outside network calls.

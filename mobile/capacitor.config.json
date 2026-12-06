@@ -1,0 +1,20 @@
+{
+  "appId": "io.github.mjmyam.borewall",
+  "appName": "Bore & Wall",
+  "webDir": "www",
+  "backgroundColor": "#0b2440",
+  "android": {
+    "backgroundColor": "#0b2440"
+  },
+  "ios": {
+    "backgroundColor": "#0b2440",
+    "contentInset": "never"
+  },
+  "plugins": {
+    "SystemBars": {
+      "insetsHandling": "native",
+      "initialViewportFitValueHint": "cover",
+      "style": "DEFAULT"
+    }
+  }
+}
