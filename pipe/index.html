@@ -298,7 +298,22 @@ footer .fb{display:flex;align-items:center;gap:8px;color:var(--ink);font:700 18p
 .vview[hidden]{display:none}
 #vsvg{display:block;width:100%;height:auto}
 #vsvg text{font-family:var(--fh);font-weight:600}
-#vsvg .vlab{font-size:12.5px;fill:#ffd27a;font-weight:700}
+#vvSec{background:#f7f9fc;border-radius:10px;padding:6px;color:#1c2b40}
+#vsvg .vcl{stroke:#c2410c;stroke-width:.45;stroke-dasharray:12 2 2 2;opacity:.8}
+#vsvg .vph{fill:none;stroke:#8492a6;stroke-width:.7;stroke-dasharray:7 2 1.5 2}
+#vsvg .vbl path{stroke:#1c2b40;stroke-width:.55;fill:none}#vsvg .vbd{fill:#1c2b40}#vsvg .vbo{fill:#fff;stroke:#1c2b40;stroke-width:.9}
+#vsvg .vbl text{font-size:9.5px;font-weight:700;fill:#1c2b40}#vsvg .vdim text{font-size:8.6px;font-weight:600;fill:#1c2b40;paint-order:stroke;stroke:#f7f9fc;stroke-width:3px}
+#vsvg .vtb text{font-size:7.4px;fill:#1c2b40;letter-spacing:.05em;font-weight:500}#vsvg .vnote{font-size:8.5px;fill:#c2410c;font-style:italic}
+#vsvg [data-p]{transition:opacity .2s}#vsvg.hl [data-p]:not(.on){opacity:.2}#vsvg.hl .vfl{opacity:.35}
+#vsvg [data-p].on{filter:drop-shadow(0 0 1.6px #ff9d00)}#vsvg [data-p].on .vbo{fill:#ffd27a}#vsvg [data-p]{cursor:pointer}
+.vpl{padding:2px 6px 4px}.vplh{margin:8px 0 6px;font:700 11px/1.2 var(--fh);letter-spacing:.08em;text-transform:uppercase;color:#3d4f68}
+.vplh span{text-transform:none;letter-spacing:0;font-weight:500;color:#66768b;margin-left:6px}
+#vParts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:1px 10px}
+#vParts li{display:flex;gap:8px;align-items:flex-start;padding:4px 6px;border-radius:6px;cursor:pointer;line-height:1.25}
+#vParts li i{flex:none;width:18px;height:18px;border-radius:50%;border:1.3px solid #1c2b40;font:700 10px/15.5px var(--fh);text-align:center;font-style:normal;color:#1c2b40;background:#fff}
+#vParts li b{display:block;font-size:12.5px;font-weight:600;color:#1c2b40}#vParts li small{display:block;font-size:11.5px;color:#5b6b80}
+@media (max-width:600px){#vParts{grid-template-columns:1fr 1fr;gap:0 4px}#vParts li{padding:3px 4px;gap:6px}#vParts li b{font-size:12px}#vParts li small{display:none}#vParts li.on small{display:block}}
+#vParts li:hover,#vParts li.on{background:#fff1d1}#vParts li.on i{background:#ffd27a}#vParts li:focus-visible{outline:2px solid #2276cf;outline-offset:1px}
 #v3c{display:block;width:100%;aspect-ratio:360/236;touch-action:none;cursor:grab;border-radius:8px}
 #v3c:active{cursor:grabbing}
 .v3h{margin:2px 0 0;font-size:13px;color:#a9c0dc}
@@ -1048,7 +1063,7 @@ html.site .vals dd{white-space:normal;overflow-wrap:anywhere}
   <div class="vgrid">
     <div class="vpic" id="vpic">
       <div class="vtop"><b id="vH2">How it works</b><div class="seg" role="group" aria-label="Picture shows" id="vView"><button type="button" data-v="sec" aria-pressed="false">Section</button><button type="button" data-v="3d" aria-pressed="false">3D</button><button type="button" data-v="ph" aria-pressed="false">Photos</button></div></div>
-      <div class="vview" id="vvSec"><svg id="vsvg" viewBox="0 0 360 236" role="img" aria-label="Half section of the valve with its parts named; the closing part moves between open and shut while the flow passes or stops."></svg></div>
+      <div class="vview" id="vvSec"><svg id="vsvg" viewBox="0 -262 400 358" role="img" aria-label="Section drawing of the valve with its parts numbered; the closing part moves between open and shut while the flow passes or stops."></svg><div class="vpl"><p class="vplh">Parts <span id="vPlh"></span></p><ol id="vParts"></ol></div></div>
       <div class="vview" id="vv3d" hidden><canvas id="v3c" tabindex="0" role="img" aria-label="3D model of the valve, a quarter cut away; the closing part moves with the open slider. Drag or use the arrow keys to turn it."></canvas><p class="v3h">Drag to turn · pinch or Ctrl + wheel to zoom</p></div>
       <div class="vview" id="vvPh" hidden><div class="vphs" id="vPhS"></div></div>
       <div class="vbar" id="vCtl"><button type="button" class="btn" id="vPlay" aria-pressed="false">Pause</button><label class="vop"><span>Open</span><input type="range" id="vOpen" min="0" max="100" value="100" aria-label="How far the valve is open"><b id="vPct">100 %</b></label></div>
@@ -2100,69 +2115,165 @@ function vJob(p,k,c,e,pt,sch,wp){
 const VA={o:1,play:true,t:0,last:0,raf:0,vis:false,ph:0,dots:[],dir:1,vw:['sec','3d','ph'].includes(S.vv)?S.vv:'sec'};
 if(RM.matches)VA.play=false;
 const VFILE={g:'gate',gl:'globe',c:'check',b:'ball',f:'bfly'};
-/* section drawing, 360 × 236: pipe axis at y 130, bore 106 to 154; cut faces orange as on a sectioned training valve */
-const VDEF=`<defs><pattern id="vgC" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#e2602e"/><line x1="0" y1="0" x2="0" y2="6" stroke="#b0431b" stroke-width="1.6"/></pattern>
-<linearGradient id="vgM" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7f8ea1"/><stop offset=".35" stop-color="#f1f5f9"/><stop offset=".62" stop-color="#b8c4d2"/><stop offset="1" stop-color="#627084"/></linearGradient>
-<linearGradient id="vgV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7f8ea1"/><stop offset=".35" stop-color="#f1f5f9"/><stop offset=".62" stop-color="#b8c4d2"/><stop offset="1" stop-color="#627084"/></linearGradient>
-<linearGradient id="vgS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9aa7b7"/><stop offset=".5" stop-color="#5b6879"/><stop offset="1" stop-color="#344050"/></linearGradient>
-<linearGradient id="vgI" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d2c3e"/><stop offset="1" stop-color="#0a1421"/></linearGradient>
-<radialGradient id="vgB" cx=".36" cy=".3" r=".78"><stop offset="0" stop-color="#ffffff"/><stop offset=".28" stop-color="#dfe7ef"/><stop offset=".72" stop-color="#8e9cae"/><stop offset="1" stop-color="#566376"/></radialGradient></defs>`;
-const C_='url(#vgC)';
-function vPipe(k,fl){
-  const a=k==='f'?134:fl?80:104,b=k==='f'?226:fl?280:256;
-  let s=`<rect x="0" y="96" width="${a}" height="10" fill="${C_}"/><rect x="0" y="154" width="${a}" height="10" fill="${C_}"/><rect x="${b}" y="96" width="${360-b}" height="10" fill="${C_}"/><rect x="${b}" y="154" width="${360-b}" height="10" fill="${C_}"/>
-  <rect x="0" y="106" width="360" height="48" fill="url(#vgI)"/>`;
-  if(k==='f')s+=`<rect x="122" y="76" width="12" height="108" fill="${C_}"/><rect x="226" y="76" width="12" height="108" fill="${C_}"/><g fill="url(#vgS)"><rect x="116" y="68" width="128" height="6" rx="2"/><rect x="116" y="186" width="128" height="6" rx="2"/></g><g fill="#8796a8"><rect x="110" y="65" width="8" height="12" rx="1"/><rect x="242" y="65" width="8" height="12" rx="1"/><rect x="110" y="183" width="8" height="12" rx="1"/><rect x="242" y="183" width="8" height="12" rx="1"/></g>`;
-  else if(fl)s+=`<rect x="80" y="70" width="13" height="120" fill="${C_}"/><rect x="267" y="70" width="13" height="120" fill="${C_}"/><rect x="93" y="70" width="13" height="120" fill="${C_}"/><rect x="254" y="70" width="13" height="120" fill="${C_}"/><g fill="url(#vgS)"><rect x="74" y="76" width="38" height="7" rx="2"/><rect x="74" y="177" width="38" height="7" rx="2"/><rect x="248" y="76" width="38" height="7" rx="2"/><rect x="248" y="177" width="38" height="7" rx="2"/></g><g fill="#2b2f36"><rect x="92" y="70" width="1.5" height="120"/><rect x="266.5" y="70" width="1.5" height="120"/></g>`;
-  else s+=`<path d="M100 92l8 4-8 4zM100 160l8 4-8 4zM260 92l-8 4 8 4zM260 160l-8 4 8 4z" fill="#ffb347"/>`;
-  return s}
-const vWheel=y=>`<g id="vhw"><rect x="176" y="${y-2}" width="8" height="10" fill="url(#vgM)"/><ellipse cx="180" cy="${y}" rx="44" ry="7" fill="none" stroke="#3b4757" stroke-width="5"/><ellipse cx="180" cy="${y}" rx="44" ry="7" fill="none" stroke="#7c8a9c" stroke-width="1.4"/><line id="vsp1" x1="136" y1="${y}" x2="224" y2="${y}" stroke="#55626f" stroke-width="3"/></g>`;
-const vYoke=(y0,y1)=>`<g fill="url(#vgS)"><rect x="150" y="${y1}" width="7" height="${y0-y1}"/><rect x="203" y="${y1}" width="7" height="${y0-y1}"/><rect x="148" y="${y1-6}" width="64" height="7" rx="2"/></g><rect x="170" y="${y0-14}" width="20" height="14" fill="url(#vgS)"/>`;
-const VLAB={
-  g:[['Handwheel',138,10,64,14,'end'],['Stem',184,30,298,30],['Bonnet',214,66,298,66],['Wedge',196,128,298,206],['Seat rings',158,150,118,222],['Body (cut)',238,176,250,222]],
-  gl:[['Handwheel',138,10,64,14,'end'],['Stem',184,32,298,32],['Bonnet',212,64,298,64],['Disc',202,108,298,100],['Seat',162,129,118,222],['Body (cut)',232,180,250,222]],
-  c:[['Cover',234,68,298,52],['Hinge pin',154,90,64,62,'end'],['Disc',162,136,298,206],['Seat',150,150,118,222],['Body (cut)',246,178,250,222]],
-  b:[['Lever',250,37,298,26],['Stem',185,66,298,66],['Ball',210,108,298,100],['Seats (PTFE)',136,140,118,222],['Body (cut)',238,180,250,222]],
-  f:[['Lever',236,36,298,26],['Stem',184,52,298,58],['Disc',186,124,298,206],['Rubber liner',150,103,64,60,'end'],['Wafer body (cut)',200,178,250,222]]};
-function vSvg(k){
-  const fl=S.ve==='RF'&&k!=='f';let body='',move='',path='M0 130H360';
-  if(k==='g'){body=`<path d="M106 92H150V54H210V92H254V168Q254 182 240 182H120Q106 182 106 168Z" fill="${C_}"/><rect x="106" y="106" width="148" height="48" fill="url(#vgI)"/><path d="M160 58H200V170Q200 174 196 174H164Q160 174 160 170Z" fill="url(#vgI)"/>
-      <rect x="140" y="46" width="80" height="10" fill="${C_}"/><g fill="#8796a8"><rect x="143" y="40" width="9" height="6" rx="1"/><rect x="208" y="40" width="9" height="6" rx="1"/></g>${vYoke(46,16)}
-      <rect x="155" y="106" width="6" height="48" fill="#ffb020"/><rect x="199" y="106" width="6" height="48" fill="#ffb020"/>`;
-    move=`<rect id="vst" x="176.5" y="4" width="7" height="98" fill="url(#vgM)"/><polygon id="vm" points="161,100 199,100 196,160 164,160" fill="url(#vgM)" stroke="#4d6380" stroke-width="1.2"/>${vWheel(10)}`}
-  else if(k==='gl'){body=`<path d="M106 96H118Q122 74 150 68V54H210V68Q238 74 242 96H254V164H242Q238 188 180 190Q122 188 118 164H106Z" fill="${C_}"/><ellipse cx="180" cy="130" rx="58" ry="48" fill="url(#vgI)"/><rect x="106" y="106" width="26" height="48" fill="url(#vgI)"/><rect x="228" y="106" width="26" height="48" fill="url(#vgI)"/><rect x="172" y="58" width="16" height="30" fill="url(#vgI)"/>
-      <path d="M126 94L162 128M198 132L234 166" stroke="${C_}" stroke-width="10"/><rect x="154" y="125" width="10" height="7" fill="#ffb020"/><rect x="196" y="125" width="10" height="7" fill="#ffb020"/>
-      <rect x="142" y="46" width="76" height="10" fill="${C_}"/><g fill="#8796a8"><rect x="145" y="40" width="9" height="6" rx="1"/><rect x="206" y="40" width="9" height="6" rx="1"/></g>${vYoke(46,16)}`;
-    move=`<rect id="vst" x="176.5" y="4" width="7" height="112" fill="url(#vgM)"/><path id="vm" d="M160 114H200V122L192 126H168L160 122Z" fill="url(#vgM)" stroke="#4d6380" stroke-width="1.2"/>${vWheel(10)}`;
-    path='M0 146L118 148Q150 150 168 136Q182 114 210 112L360 114'}
-  else if(k==='c'){body=`<path d="M106 92H136V78H232V92H254V168Q254 182 240 182H120Q106 182 106 168Z" fill="${C_}"/><path d="M118 104H246V160Q246 172 234 172H130Q118 172 118 160Z" fill="url(#vgI)"/><rect x="106" y="106" width="148" height="48" fill="url(#vgI)"/><rect x="142" y="82" width="86" height="24" fill="url(#vgI)"/>
-      <rect x="128" y="66" width="114" height="12" fill="${C_}"/><g fill="#8796a8"><rect x="132" y="59" width="9" height="7" rx="1"/><rect x="229" y="59" width="9" height="7" rx="1"/><rect x="180" y="59" width="9" height="7" rx="1"/></g>
-      <polygon points="144,104 151,104 157,158 150,158" fill="#ffb020"/>
-      <text id="vback" x="352" y="92" text-anchor="end" style="font-size:12px;fill:#ff9a7a" opacity="0">← back-flow shuts it</text>`;
-    move=`<g id="vm"><rect x="154" y="90" width="5" height="40" rx="2" fill="url(#vgS)"/><rect x="151" y="104" width="13" height="56" rx="5" fill="url(#vgM)" stroke="#4d6380" stroke-width="1.2"/></g><circle cx="156" cy="90" r="5" fill="#c9d3df" stroke="#4d6380"/>`}
-  else if(k==='b'){body=`<path d="M106 90H164V60H196V90H254V170Q254 184 240 184H120Q106 184 106 170Z" fill="${C_}"/><circle cx="180" cy="130" r="47" fill="url(#vgI)"/><rect x="106" y="106" width="30" height="48" fill="url(#vgI)"/><rect x="224" y="106" width="30" height="48" fill="url(#vgI)"/><rect x="175" y="60" width="10" height="26" fill="url(#vgI)"/>
-      <rect x="131" y="104" width="9" height="52" rx="3" fill="#eef2f6"/><rect x="220" y="104" width="9" height="52" rx="3" fill="#eef2f6"/><clipPath id="vbc"><circle cx="180" cy="130" r="42"/></clipPath>`;
-    move=`<circle cx="180" cy="130" r="42" fill="url(#vgB)" stroke="#4d6380" stroke-width="1.2"/><g clip-path="url(#vbc)"><ellipse id="vm" cx="180" cy="130" rx="300" ry="23" fill="url(#vgI)"/><ellipse id="vmq" cx="180" cy="130" rx="300" ry="23" fill="#2f86e0" opacity=".35"/></g>
-      <rect x="176" y="40" width="8" height="50" fill="url(#vgM)"/><rect x="168" y="40" width="24" height="8" rx="2" fill="url(#vgS)"/><g id="vlev"><rect id="vlb" x="174" y="32" width="120" height="8" rx="3" fill="url(#vgV)"/><rect id="vlg" x="254" y="30" width="40" height="12" rx="5" fill="#2f6fe0"/></g>`}
-  else {body=`<path d="M146 84H170V56H190V84H214V178H146Z" fill="${C_}"/><rect x="160" y="48" width="40" height="8" fill="url(#vgS)"/><rect x="146" y="100" width="68" height="60" fill="#1b1e23"/><rect x="146" y="106" width="68" height="48" fill="url(#vgI)"/>`;
-    move=`<line x1="180" y1="50" x2="180" y2="160" stroke="#9fb4cc" stroke-width="3"/><ellipse id="vm" cx="180" cy="130" rx="3" ry="23" fill="url(#vgM)" stroke="#4d6380" stroke-width="1.2"/><g id="vlev"><rect id="vlb" x="176" y="38" width="90" height="8" rx="3" fill="url(#vgV)"/><rect id="vlg" x="236" y="36" width="30" height="12" rx="4" fill="#2f6fe0"/></g>`}
-  const labs=VLAB[k].map(([t,px,py,tx,ty,an])=>`<path d="M${px} ${py}L${tx+(an==='end'?4:tx>px?-4:0)} ${ty-4}" stroke="#ffd27a" stroke-width="1" opacity=".75" fill="none"/><circle cx="${px}" cy="${py}" r="2.2" fill="#ffd27a"/><text x="${tx}" y="${ty}" text-anchor="${an||(tx<px&&ty>200?'middle':'start')}" class="vlab">${t}</text>`).join('');
-  return `${VDEF}${vPipe(k,fl)}${body}<rect id="vqL" x="0" y="106" width="180" height="48" fill="#2f86e0" opacity=".35"/><rect id="vqR" x="180" y="106" width="180" height="48" fill="#2f86e0" opacity=".35"/>
-  <path id="vfp" d="${path}" fill="none" stroke="none"/><g id="vdots"></g>${move}<g class="vlabs">${labs}</g>
-  <text x="8" y="88" style="font-size:12px;fill:#a9c0dc">flow →</text>`}
-function vBuild(){const s=$('vsvg');if(!s)return;s.innerHTML=vSvg(S.vk);const g=$('vdots');VA.dots=Array.from({length:16},(_,i)=>{const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('r','2.6');c.setAttribute('fill','#d6ecff');g.appendChild(c);return{c,u:i/16}});VA.len=$('vfp').getTotalLength();VA.pO=null;vSet(VA.o,0)}
+/* section drawing: a general-arrangement sheet. Pipe axis at y 0, valve ends at x 98 and 302. Cut faces hatched (neighbouring parts hatched the other way);
+   shafts, studs, nuts, handwheel and yoke drawn whole, as drafting does. Parts are numbered; the list under the sheet names them. */
+const VK_='#1c2b40',VY={g:-262,gl:-236,c:-98,b:-122,f:-64};
+const VDEF=`<defs>
+<pattern id="vhB" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="4" fill="#e1e8f1"/><line x1="0" y1="0" x2="0" y2="4" stroke="#677a94" stroke-width=".6"/></pattern>
+<pattern id="vhN" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="4" height="4" fill="#e8edf4"/><line x1="0" y1="0" x2="0" y2="4" stroke="#677a94" stroke-width=".6"/></pattern>
+<pattern id="vhT" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#fbe3b6"/><line x1="0" y1="0" x2="0" y2="3" stroke="#b5862f" stroke-width=".55"/></pattern>
+<pattern id="vhS" width="3.2" height="3.2" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="3.2" height="3.2" fill="#efd9a4"/><line x1="0" y1="0" x2="0" y2="3.2" stroke="#9d7628" stroke-width=".55"/></pattern>
+<pattern id="vhP" width="3" height="3" patternUnits="userSpaceOnUse"><rect width="3" height="3" fill="#d8dee6"/><path d="M0 0L3 3M3 0L0 3" stroke="#56677d" stroke-width=".4"/></pattern>
+<linearGradient id="vgS2" x1="0" x2="1"><stop offset="0" stop-color="#97a5b7"/><stop offset=".4" stop-color="#f6f8fb"/><stop offset=".7" stop-color="#c8d1dc"/><stop offset="1" stop-color="#84919f"/></linearGradient>
+<linearGradient id="vgV2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#97a5b7"/><stop offset=".4" stop-color="#f6f8fb"/><stop offset=".7" stop-color="#c8d1dc"/><stop offset="1" stop-color="#84919f"/></linearGradient>
+<marker id="vmA" viewBox="0 0 8 8" refX="7.6" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1.2L8 4L0 6.8Z" fill="${VK_}"/></marker>
+<marker id="vmF" viewBox="0 0 8 8" refX="5" refY="4" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#2276cf"/></marker></defs>`;
+/* mirror a path of absolute commands: X about x 200, Y about the pipe axis */
+function vTf(d,X,Y){const t=d.match(/[A-Za-z]|-?\d*\.?\d+/g),o=[];let c='',i=0;const n=()=>+t[i++],x=v=>X?+(400-v).toFixed(2):v,y=v=>Y?-v:v;
+  while(i<t.length){if(/[A-Za-z]/.test(t[i])){c=t[i++];o.push(c);if(c==='Z')continue}
+    if(c==='H')o.push(x(n()));else if(c==='V')o.push(y(n()));
+    else if(c==='A'){const a=[n(),n(),n(),n(),n()],ex=x(n()),ey=y(n());o.push(a[0],a[1],a[2],a[3],X!==Y?1-a[4]:a[4],ex+','+ey)}
+    else{const px=x(n()),py=y(n());o.push(px+','+py)}}
+  return o.join(' ')}
+const vP=(d,f,w=.8)=>`<path d="${d}" fill="${f}" stroke="${VK_}" stroke-width="${w}" stroke-linejoin="round"/>`;
+const vPm=(d,f)=>vP(d,f)+vP(vTf(d,1,0),f);
+const vR=(x,y,w,h,f,rx=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${f}" stroke="${VK_}" stroke-width=".7"/>`;
+const vNut=(x,y,w,h)=>vR(x,y,w,h,'url(#vgS2)',.6)+`<path d="M${x+w/3} ${y}V${y+h}M${x+2*w/3} ${y}V${y+h}" stroke="${VK_}" stroke-width=".45"/>`;
+const vG=(n,s)=>`<g data-p="${n}">${s}</g>`;
+/* pipe ends: flanged with a 1/16 in raised face, or bevelled for a butt weld */
+const vE=fl=>fl?{ts:'M100,-46 H112 V-28',tc:'H98 V-32 H100 Z',bs:'M100,46 H112 V28',br:'H288 V46 H300 V32 H302 V20',bc:'H98 V32 H100 Z'}
+  :{ts:'M98,-22 L102.6,-28',tc:'H98 Z',bs:'M98,22 L102.6,28',br:'H297.4 L302,22 V20',bc:'H98 Z'};
+const vHoles=fl=>fl?[[100,-42],[100,34],[288,-42],[288,34]].map(([x,y])=>`<rect x="${x}" y="${y}" width="12" height="8" fill="#f7f9fc"/><path d="M${x} ${y}H${x+12}M${x} ${y+8}H${x+12}" stroke="${VK_}" stroke-width=".7"/>`).join(''):'';
+const vCL=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="vcl"/>`;
+/* bonnet, gland, yoke and handwheel of a rising-stem valve; g is the gasket line */
+function vTop(g,n){return {
+  bon:vG(n.bon,vPm(`M146,${g} H168 V${g-22} H196 V${g-38} H189 V${g-66} H184 V${g-30} H166 L156,${g-8} H146 Z`,'url(#vhN)')
+    +vR(166,g-108,8,78,'url(#vgS2)')+vR(226,g-108,8,78,'url(#vgS2)')+vR(160,g-116,80,8,'url(#vgV2)',1)),
+  gas:vG(n.gas,`<rect x="146" y="${g-1.1}" width="22" height="2.2" fill="${VK_}"/><rect x="232" y="${g-1.1}" width="22" height="2.2" fill="${VK_}"/>`),
+  pack:vG(n.pack,vR(189,g-56,7,18,'url(#vhP)')+vR(204,g-56,7,18,'url(#vhP)')),
+  gland:vG(n.gland,vPm(`M176,${g-72} H196 V${g-56} H189 V${g-66} H176 Z`,'url(#vhB)')+vR(179,g-80,4,50,'url(#vgS2)')+vR(217,g-80,4,50,'url(#vgS2)')+vNut(175,g-78,12,6)+vNut(213,g-78,12,6)),
+  sl:vG(n.sl,vR(188,g-122,8,18,'url(#vhS)')+vR(204,g-122,8,18,'url(#vhS)')),
+  hw:vG(n.hw,vR(136,g-132,128,8,'url(#vgV2)',4)+vR(186,g-136,10,16,'url(#vgV2)',1)+vR(204,g-136,10,16,'url(#vgV2)',1)
+    +[0,1,2,3].map(i=>`<rect id="vt${i}" x="200" y="${g-131}" width="3" height="6" fill="#4d5d73"/>`).join('')),
+  bolt:vG(n.bolt,[148,246].map(x=>vR(x,g-16,6,30,'url(#vgS2)')+vNut(x-3,g-14,12,6)+vNut(x-3,g+8,12,6)).join('')),
+  stem:(y0,y1,th)=>vG(n.stem,vR(196,y1,8,y0-y1,'url(#vgS2)')+`<path d="${Array.from({length:th[1]},(_,i)=>`M196 ${th[0]+i*3}L204 ${th[0]+i*3-2.4}`).join('')}" stroke="#56677d" stroke-width=".5"/>`)}}
+const VDRAW={
+ g(fl){const g=-60,E=vE(fl),T=vTop(g,{bon:2,gas:6,pack:7,gland:8,sl:9,hw:10,bolt:11,stem:5});
+  const tl=`${E.ts} H150 Q160,-28 160,-38 V-52 H146 V-60 H168 V-20 ${E.tc}`,
+    bo=`${E.bs} H150 Q160,28 160,36 V44 Q160,52 168,52 H232 Q240,52 240,44 V36 Q240,28 250,28 ${E.br} H232 V44 H168 V20 ${E.bc}`;
+  return {fluid:'M98,-20 H168 V-82 H232 V-20 H302 V20 H232 V44 H168 V20 H98 Z',U:'M0,-400 H200 V200 H0 Z',flow:'M100,0 H300',fy:0,
+   a:vG(1,vPm(tl,'url(#vhB)')+vP(bo,'url(#vhB)')+vHoles(fl))+T.bon+T.gas+T.pack+T.gland+T.sl+T.hw+T.bolt
+     +vG(4,vPm('M164,-32 H176.7 L177.3,-20 H164 Z','url(#vhS)')+vPm('M164,20 H179.4 L180.1,32 H164 Z','url(#vhS)')),
+   m:vG(3,vP('M177,-26 H223 L220,30 H180 Z','url(#vhT)'))+T.stem(-15,g-146,[g-140,16])+vG(5,vR(192,-22,16,7,'url(#vgS2)',1)),
+   b:'',cy:[g-150,58],bot:46,
+   parts:[[1,'Body','Cast carbon steel, A216 WCB',136,24,'L',30],[2,'Bonnet and yoke','A216 WCB, yoke cast on',170,-150,'L',-150],[3,'Wedge','Solid or flexible, 13Cr faces (trim 8)',214,6,'R',22,1],
+    [4,'Seat rings','Hard-faced, cobalt alloy (trim 8)',231,-26,'R',-22],[5,'Stem','13Cr stainless, A182 F6a',200,-150,'R',-150,1],[6,'Bonnet gasket','Spiral wound, 316 + graphite',250,-60,'R',-62],
+    [7,'Packing','Die-formed flexible graphite',208,-107,'R',-100],[8,'Gland, studs and nuts','Gland flange pushes the packing down',219,-129,'R',-126],[9,'Yoke sleeve','Stem nut, bronze or Ni-resist',209,-172,'R',-176],
+    [10,'Handwheel','Ductile iron',150,-188,'L',-196],[11,'Bonnet studs and nuts','A193 B7 / A194 2H',151,-70,'L',-78]]}},
+ gl(fl){const g=-64,E=vE(fl),T=vTop(g,{bon:2,gas:6,pack:7,gland:8,sl:9,hw:10,bolt:11,stem:5});
+  const tl=`${E.ts} H128 Q144,-30 156,-56 H150 V-64 H172 V-48 Q150,-46 136,-20 ${E.tc}`,
+    bo=`${E.bs} H128 Q140,30 150,48 Q170,62 200,62 Q230,62 250,48 Q260,30 272,28 ${E.br} H264 Q256,46 200,54 Q144,46 136,20 ${E.bc}`,
+    arm='M124,-21 L144,-32 L186,-2 V6 H176 Z',armE='M124,-20 L176,6 H186 V-2 L144,-31.5',arm2='M276,25 L256,36 L214,6 V-2 H224 Z',arm2E='M276,20.5 L224,-2 H214 V6 L256,33';
+  return {fluid:'M98,-20 H136 Q150,-46 172,-48 V-86 H228 V-48 Q250,-46 264,-20 H302 V20 H264 Q256,46 200,54 Q144,46 136,20 H98 Z',U:'M0,-21 L124,-21 L176,6 H214 L256,36 V200 H0 Z',
+   flow:'M100,6 H126 Q168,28 196,8 Q204,-10 224,-24 Q250,-38 266,-8 L300,-4',fy:0,
+   a:vG(1,vPm(tl,'url(#vhB)')+vP(bo,'url(#vhB)')+`<path d="${arm} ${arm2}" fill="url(#vhB)"/><path d="${armE} ${arm2E}" fill="none" stroke="${VK_}" stroke-width=".8" stroke-linejoin="round"/>`+vHoles(fl))
+     +T.bon+T.gas+T.pack+T.gland+T.sl+T.hw+T.bolt+vG(4,vR(177,-6,11,5,'url(#vhS)')+vR(212,-6,11,5,'url(#vhS)')),
+   m:vG(3,vP('M180,-20 H220 V-12 L214,-6 H186 L180,-12 Z','url(#vhT)'))+T.stem(-12,g-146,[g-140,16])+vG(5,vR(193,-18,14,6,'url(#vgS2)',1)),
+   b:'',cy:[g-150,70],bot:46,
+   parts:[[1,'Body with Z-wall','Cast carbon steel, A216 WCB',150,52,'L',36],[2,'Bonnet and yoke','A216 WCB',170,-154,'L',-154],[3,'Disc','13Cr faced, guided by the stem',210,-15,'R',-14,1],
+    [4,'Seat ring','Hard-faced, cobalt alloy',220,-3,'R',8],[5,'Stem','13Cr stainless, A182 F6a',200,-152,'R',-152,1],[6,'Bonnet gasket','Spiral wound, 316 + graphite',250,-64,'R',-64],
+    [7,'Packing','Die-formed flexible graphite',208,-111,'R',-104],[8,'Gland, studs and nuts','',219,-133,'R',-128],[9,'Yoke sleeve','Stem nut, bronze',209,-176,'R',-178],
+    [10,'Handwheel','Ductile iron',150,-192,'L',-200],[11,'Bonnet studs and nuts','A193 B7 / A194 2H',151,-74,'L',-82]]}},
+ c(fl){const E=vE(fl);
+  const tl=`${E.ts} H136 Q142,-28 142,-36 V-58 H128 V-66 H150 V-20 ${E.tc}`,
+    bo=`${E.bs} H136 Q142,28 142,36 V44 Q142,52 152,52 H248 Q258,52 258,44 V36 Q258,28 264,28 ${E.br} H250 V40 Q250,44 246,44 H154 Q150,44 150,40 V20 ${E.bc}`;
+  return {fluid:'M98,-20 H150 V-66 H250 V-20 H302 V20 H250 V40 Q250,44 246,44 H154 Q150,44 150,40 V20 H98 Z',U:'M0,-400 H158 V200 H0 Z',flow:'M100,6 H300',fy:0,
+   a:vG(1,vPm(tl,'url(#vhB)')+vP(bo,'url(#vhB)')+vHoles(fl))+vG(2,vR(128,-74,144,8,'url(#vhN)'))
+     +vG(6,`<rect x="128" y="-67.1" width="22" height="2.2" fill="${VK_}"/><rect x="250" y="-67.1" width="22" height="2.2" fill="${VK_}"/>`)
+     +vG(7,[133,263].map(x=>vR(x,-82,5,32,'url(#vgS2)')+vNut(x-4.5,-80,14,6)+vNut(x-4.5,-58,14,6)).join(''))
+     +vG(4,vP('M150,-30 H158 V-20 H150 Z M150,20 H158 V30 H150 Z','url(#vhS)'))
+     +vG(5,vP('M150,-58 H170 V-40 H150 Z','url(#vhN)')),
+   m:vG(3,vR(158,-28,8,56,'url(#vhT)',2)+vR(166,-8,8,16,'url(#vgS2)',1)+`<path d="M159,-47 L165,-45 L173,-6 L167,-6 Z" fill="url(#vgS2)" stroke="${VK_}" stroke-width=".7"/>`),
+   b:vG(5,`<circle cx="162" cy="-46" r="3.6" fill="url(#vgS2)" stroke="${VK_}" stroke-width=".7"/>`)+`<text id="vback" x="396" y="-86" text-anchor="end" class="vnote" opacity="0">back-flow swings it shut</text>`,
+   cy:null,bot:52,
+   parts:[[1,'Body','Cast carbon steel, A216 WCB',146,40,'L',44],[2,'Cover','A216 WCB, bolted',236,-70,'R',-74],[3,'Disc and hinge arm','13Cr faced; swings up with the flow',170,14,'R',18,1],
+    [4,'Seat ring','Hard-faced, cobalt alloy',154,25,'L',24],[5,'Hinge bracket and pin','Pin in 13Cr stainless',166,-52,'L',-52],[6,'Cover gasket','Spiral wound, 316 + graphite',266,-66,'R',-56],
+    [7,'Cover studs and nuts','A193 B7 / A194 2H',135,-77,'L',-80]]}},
+ b(fl){const E=vE(fl);
+  const tl=`${E.ts} H148 Q162,-28 168,-44 Q174,-54 184,-54 V-86 H189 V-70 H195 V-37.7 A38 38 0 0 0 167.7,-20 ${E.tc}`,
+    tr='M205,-37.7 A38 38 0 0 1 232.3,-20 H246 V-56 H236 Q224,-54 216,-54 V-86 H211 V-70 H205 Z',
+    bo=`${E.bs} H148 Q162,28 168,44 Q182,58 212,56 H246 V20 H232.3 A38 38 0 0 1 167.7,20 ${E.bc}`,
+    cn=`M246,-56 H258 V-36 Q262,-28 270,-28 ${fl?'H288 V-46 H300 V-32 H302 V-20':'H297.4 L302,-22 V-20'} H246 Z`,
+    seat='M164,-32 H188.5 A34 34 0 0 0 172.5,-20 H164 Z';
+  return {fluid:'M98,-20 H167.7 A38 38 0 0 1 232.3,-20 H302 V20 H232.3 A38 38 0 0 1 167.7,20 H98 Z',U:'M0,-400 H200 V200 H0 Z',flow:'M100,0 H300',fy:0,
+   a:vG(1,vP(tl,'url(#vhB)')+vP(tr,'url(#vhB)')+vP(bo,'url(#vhB)')+(fl?vHoles(fl).split('<rect').slice(0,3).join('<rect'):''))
+     +vG(2,vP(cn,'url(#vhN)')+vP(vTf(cn,0,1),'url(#vhN)')+(fl?[[288,-42],[288,34]].map(([x,y])=>`<rect x="${x}" y="${y}" width="12" height="8" fill="#f7f9fc"/><path d="M${x} ${y}H${x+12}M${x} ${y+8}H${x+12}" stroke="${VK_}" stroke-width=".7"/>`).join(''):''))
+     +vG(9,`<rect x="245" y="-56" width="2" height="36" fill="${VK_}"/><rect x="245" y="20" width="2" height="36" fill="${VK_}"/>`)
+     +vG(10,[-46,46].map(y=>vR(234,y-2.5,30,5,'url(#vgV2)')+vR(262,y-5,6,10,'url(#vgV2)',.6)).join(''))
+     +vG(4,[seat,vTf(seat,0,1),vTf(seat,1,0),vTf(seat,1,1)].map(d=>vP(d,'#f6f1e4')).join(''))
+     +vG(3,`<clipPath id="vbc"><circle cx="200" cy="0" r="34"/></clipPath><circle cx="200" cy="0" r="34" fill="url(#vhT)" stroke="${VK_}" stroke-width=".8"/><g clip-path="url(#vbc)"><ellipse id="vm" cx="200" cy="0" rx="60" ry="20" fill="#cfe6fa" stroke="${VK_}" stroke-width=".7"/></g>`)
+     +vG(5,vR(195,-104,10,70,'url(#vgS2)')+vR(190,-44,20,6,'url(#vgS2)',1))
+     +vG(6,vR(189,-82,6,12,'url(#vhP)')+vR(205,-82,6,12,'url(#vhP)'))
+     +vG(7,vPm('M186,-94 H195 V-82 H189 V-86 H186 Z','url(#vhN)'))
+     +vG(8,`<rect id="vlb" x="196" y="-110" width="120" height="7" rx="3" fill="url(#vgV2)" stroke="${VK_}" stroke-width=".7"/><rect id="vlg" x="282" y="-111.5" width="34" height="10" rx="4" fill="#2f6fe0" stroke="${VK_}" stroke-width=".7"/>`+vNut(191,-104,18,8)),
+   m:'',b:'',cy:[-116,50],bot:56,
+   parts:[[1,'Body','Cast carbon steel A216 WCB, or CF8M stainless',140,24,'L',30],[2,'Body connector','Screwed or bolted end piece',252,-40,'R',-30],[3,'Ball','Stainless, A182 F316, full port',214,-25,'R',-10],
+    [4,'Seats','PTFE or reinforced PTFE',170,-26,'L',-26],[5,'Stem','Stainless, blow-out proof',200,-60,'R',-62],[6,'Stem packing','PTFE or graphite rings',208,-76,'R',-80],
+    [7,'Gland nut','',190,-90,'L',-92],[8,'Lever','Along the pipe means open',206,-106,'R',-104],[9,'Body gasket','',246,40,'R',40],[10,'Body studs and nuts','A193 B7 / A194 2H',248,-46,'R',-46]]}},
+ f(){const top='M178,-34 H222 V-26 H178 Z',lin='M172,-38 H178 V-26 H222 V-38 H228 V-20 H172 Z',ph='M100,-26 H158 V-46 H172 V-20 H100';
+  return {fluid:'M100,-20 H300 V20 H100 Z',U:'M0,-400 H200 V200 H0 Z',flow:'M102,0 H298',fy:0,
+   a:vG(5,[ph,vTf(ph,0,1),vTf(ph,1,0),vTf(ph,1,1)].map(d=>`<path d="${d}" class="vph"/>`).join('')+[-42,42].map(y=>`<path d="M144 ${y}H256" class="vph"/><rect x="144" y="${y-4}" width="6" height="8" class="vph"/><rect x="250" y="${y-4}" width="6" height="8" class="vph"/>`).join(''))
+     +vG(1,vP(top,'url(#vhB)')+vP(vTf(top,0,1),'url(#vhB)'))+vG(2,vP(lin,'#3a4352')+vP(vTf(lin,0,1),'#3a4352')),
+   m:vG(3,vP('M180,-1.4 Q190,-4.6 200,-4.6 Q210,-4.6 220,-1.4 V1.4 Q210,4.6 200,4.6 Q190,4.6 180,1.4 Z','url(#vhT)')+`<circle cx="200" cy="0" r="7.5" fill="url(#vhT)" stroke="${VK_}" stroke-width=".8"/>`),
+   b:vG(4,`<circle cx="200" cy="0" r="4" fill="url(#vhN)" stroke="${VK_}" stroke-width=".8"/>`),cy:[-50,50],bot:46,x1:172,x2:228,
+   parts:[[1,'Body','Ductile iron A536, wafer pattern',212,-30,'R',-30],[2,'Liner','EPDM, also the gasket on both faces',175,-30,'L',-26],[3,'Disc','CF8M stainless or nickel-plated ductile iron',214,0,'R',14,1],
+    [4,'Stem','Stainless 410 or 416, seen end-on',197,-2,'L',-8],[5,'Pipe flanges and studs','Not part of the valve: shown thin, dashed',165,-44,'L',-46]]}}};
+const vXf=(k,x,y,o)=>{if(k==='g')return[x,y-50*o];if(k==='gl')return[x,y-16*o];
+  const r=(cx,cy,a)=>{const c=Math.cos(a),s=Math.sin(a);return[cx+(x-cx)*c-(y-cy)*s,cy+(x-cx)*s+(y-cy)*c]};
+  if(k==='c')return r(162,-46,-70*o*Math.PI/180);if(k==='f')return r(200,0,90*(1-o)*Math.PI/180);return[x,y]};
+function vBalloons(L,top){const out=[];VA.ml=[];
+  for(const side of['L','R']){const it=L.filter(a=>a[5]===side).sort((a,b)=>a[6]-b[6]);let y=top+14;
+    for(const a of it){a.by=Math.max(a[6],y);y=a.by+17}
+    let lim=44;for(let i=it.length-1;i>=0;i--){if(it[i].by>lim)it[i].by=lim;lim=it[i].by-17}
+    for(const a of it){const[n,,,ax,ay,s,,mv]=a,bx=s==='L'?30:370,by=a.by,ex=bx+(s==='L'?8:-8);if(mv)VA.ml.push({n,ax,ay,ex,by});
+      out.push(`<g data-p="${n}" class="vbl"><path${mv?` id="vl${n}"`:''} d="M${ex},${by}L${ax},${ay}"/><circle${mv?` id="vd${n}"`:''} class="vbd" cx="${ax}" cy="${ay}" r="1.7"/><circle class="vbo" cx="${bx}" cy="${by}" r="8"/><text x="${bx}" y="${by+3.4}" text-anchor="middle">${n}</text></g>`)}}
+  return out.join('')}
+function vSvg(k){const fl=S.ve==='RF'&&k!=='f',D=VDRAW[k](fl),top=VY[k],p=P[S.i],c=S.vc,j=vJob(p,k,c,k==='f'?'RF':S.ve,S.vp,S.s,S.wp),x1=D.x1||98,x2=D.x2||302;
+  const Lt=j.L!=null?(S.u==='mm'?`${fx(j.L,0)} mm`:`${fx(j.L/25.4,2)} in`):null,
+    dl=`${fl||k==='f'?'Face to face':'End to end'} ${Lt||(k==='f'?'per maker, API 609':'– see datasheet')}`;
+  const dim=`<g class="vdim"><path d="M${x1} ${D.bot+4}V66M${x2} ${D.bot+4}V66" stroke="${VK_}" stroke-width=".5"/><path d="M${x1} 62H${x2}" stroke="${VK_}" stroke-width=".6" marker-start="url(#vmA)" marker-end="url(#vmA)"/><text x="200" y="58.5" text-anchor="middle">${esc(dl)}</text></g>`;
+  const tb=`<g class="vtb"><rect x="4" y="72" width="392" height="20" fill="#fff" stroke="#8a9ab0" stroke-width=".6"/><path d="M90 72V92M164 72V92" stroke="#8a9ab0" stroke-width=".6"/><text x="10" y="85" font-weight="700">${k==='f'?'SECTION B–B, PLAN':'SECTION A–A'}</text><text x="96" y="85">NOT TO SCALE</text><text x="390" y="85" text-anchor="end" font-weight="700">${esc(`${VTN[k].toUpperCase()} VALVE · NPS ${p[0]} · CLASS ${c} · ${k==='f'?'WAFER':fl?'RF':'BW'}`)}</text></g>`;
+  const cl=vCL(x1-16,0,x2+16,0)+(D.cy?vCL(200,D.cy[0],200,D.cy[1]):'')+(fl?[-38,38].map(y=>vCL(92,y,120,y)+vCL(280,y,308,y)).join(''):'');
+  const svg=`${VDEF}<rect x="0.5" y="${top+.5}" width="399" height="${95.5-top}" fill="#f7f9fc" stroke="#b9c5d4" stroke-width=".8"/>
+  <path d="${D.fluid}" fill="#cfe6fa" class="vfl" clip-path="url(#vcU)"/><path id="vqR" d="${D.fluid}" fill="#cfe6fa" class="vfl" clip-path="url(#vcD)"/>
+  <clipPath id="vcU"><path d="${D.U}"/></clipPath><clipPath id="vcD"><path d="M-10,${top-10} H410 V200 H-10 Z ${D.U}" clip-rule="evenodd"/></clipPath>
+  <path id="vfp" d="${D.flow}" fill="none" stroke="none"/><g id="vdots" class="vfl"></g><path d="M103 ${D.fy}H124" stroke="#2276cf" stroke-width="1.6" marker-end="url(#vmF)" class="vfl"/>
+  ${D.a}${D.m?`<g id="vm">${D.m}</g>`:''}${D.b}${cl}${dim}${vBalloons(D.parts,top)}${tb}`;
+  const leg=D.parts.slice().sort((a,b)=>a[0]-b[0]).map(([n,t,m])=>`<li data-p="${n}" tabindex="0"><i>${n}</i><span><b>${esc(t)}</b>${m?`<small>${esc(m)}</small>`:''}</span></li>`).join('');
+  return {vb:`0 ${top} 400 ${96-top}`,svg,leg}}
+function vHL(n){const s=$('vsvg');s.classList.toggle('hl',!!n);s.querySelectorAll('[data-p]').forEach(g=>g.classList.toggle('on',+g.dataset.p===n));
+  document.querySelectorAll('#vParts li').forEach(l=>l.classList.toggle('on',+l.dataset.p===n))}
+function vBuild(){const s=$('vsvg');if(!s)return;const d=vSvg(S.vk);s.setAttribute('viewBox',d.vb);s.innerHTML=d.svg;$('vParts').innerHTML=d.leg;$('vPlh').textContent=S.vk==='f'?'typical materials, water service':S.vk==='b'?'typical materials, floating ball':'typical materials, carbon steel valve';VA.lock=0;
+  const g=$('vdots');VA.dots=Array.from({length:14},(_,i)=>{const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('r','1.9');c.setAttribute('fill','#2276cf');g.appendChild(c);return{c,u:i/14}});
+  VA.len=$('vfp').getTotalLength();VA.pO=null;vSet(VA.o,0)}
+(function(){const s=$('vsvg'),L=$('vParts'),n=e=>{const g=e.target.closest&&e.target.closest('[data-p]');return g?+g.dataset.p:0};
+  s.addEventListener('pointerover',e=>vHL(n(e)||VA.lock||0));s.addEventListener('pointerleave',()=>vHL(VA.lock||0));
+  s.addEventListener('click',e=>{const k=n(e);VA.lock=VA.lock===k?0:k;vHL(VA.lock)});
+  L.addEventListener('pointerover',e=>vHL(n(e)||VA.lock||0));L.addEventListener('pointerleave',()=>vHL(VA.lock||0));
+  L.addEventListener('focusin',e=>vHL(n(e)));L.addEventListener('focusout',()=>vHL(VA.lock||0));
+  L.addEventListener('click',e=>{const k=n(e);VA.lock=VA.lock===k?0:k;vHL(VA.lock)});
+  L.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();const k=n(e);VA.lock=VA.lock===k?0:k;vHL(VA.lock)}})})();
 function vSet(o,dt){const k=S.vk,m=$('vm');
-  if(m){
-  if(k==='g'){const y=-48*o;m.setAttribute('transform',`translate(0 ${y})`);$('vst').setAttribute('height',98+y-4)}
-  else if(k==='gl'){const y=-28*o;m.setAttribute('transform',`translate(0 ${y})`);$('vst').setAttribute('height',112+y-4)}
-  else if(k==='c')m.setAttribute('transform',`rotate(${-72*o} 156 90)`);
-  else if(k==='b'){const ph=(1-o)*Math.PI/2,rx=Math.min(300,23/Math.max(Math.sin(ph),.02));m.setAttribute('rx',rx.toFixed(1));$('vmq').setAttribute('rx',rx.toFixed(1));$('vmq').setAttribute('opacity',(.35*o).toFixed(2));
-    const L=24+96*Math.cos(ph);$('vlb').setAttribute('width',L.toFixed(1));$('vlg').setAttribute('x',(174+L-36).toFixed(1));$('vlg').setAttribute('width',Math.min(40,L).toFixed(1))}
-  else {const ph=o*Math.PI/2;m.setAttribute('rx',Math.max(3,23*Math.sin(ph)).toFixed(1));const L=20+70*Math.sin(ph);$('vlb').setAttribute('width',L.toFixed(1));$('vlg').setAttribute('x',(176+L-26).toFixed(1));$('vlg').setAttribute('width',Math.min(30,L).toFixed(1))}
-  if($('vsp1')){VA.ph+=VA.pO!=null?(o-VA.pO)*9:0;const c=Math.cos(VA.ph)*44;$('vsp1').setAttribute('x1',180-c);$('vsp1').setAttribute('x2',180+c)}
-  const fo=k==='c'?o:Math.min(1,o*1.6);$('vqR').setAttribute('opacity',(.06+.29*fo).toFixed(2));
+  if(m&&VA.vw==='sec'){
+  if(k==='g'||k==='gl')m.setAttribute('transform',`translate(0 ${(-(k==='g'?50:16)*o).toFixed(2)})`);
+  else if(k==='c')m.setAttribute('transform',`rotate(${(-70*o).toFixed(2)} 162 -46)`);
+  else if(k==='f')m.setAttribute('transform',`rotate(${(90*(1-o)).toFixed(2)} 200 0)`);
+  else{const ph=(1-o)*Math.PI/2,L=12+108*Math.cos(ph),w=Math.min(34,L);m.setAttribute('rx',Math.min(60,20/Math.max(Math.sin(ph),.02)).toFixed(1));$('vlb').setAttribute('width',L.toFixed(1));$('vlg').setAttribute('x',(196+L-w).toFixed(1));$('vlg').setAttribute('width',w.toFixed(1))}
+  if($('vt0')){VA.ph+=VA.pO!=null?(o-VA.pO)*14:0;for(let i=0;i<4;i++){const a=VA.ph+i*Math.PI/2,s=Math.sin(a),t=$('vt'+i);t.setAttribute('x',(198.5+60*Math.cos(a)).toFixed(1));t.setAttribute('opacity',s>0?(.25+.75*s).toFixed(2):0)}}
+  for(const l of VA.ml){const[x,y]=vXf(k,l.ax,l.ay,o);$('vl'+l.n).setAttribute('d',`M${l.ex},${l.by}L${x.toFixed(1)},${y.toFixed(1)}`);const d=$('vd'+l.n);d.setAttribute('cx',x.toFixed(1));d.setAttribute('cy',y.toFixed(1))}
+  const fo=k==='c'?o:Math.min(1,o*1.6);$('vqR').setAttribute('opacity',(.2+.8*fo).toFixed(2));
   const bk=$('vback');if(bk)bk.setAttribute('opacity',VA.play&&o<.95&&VA.dir<0?1:0);
-  const sp=.15*fo;VA.dots.forEach(d=>{d.u=(d.u+sp*dt)%1;const pt=$('vfp').getPointAtLength(d.u*VA.len);d.c.setAttribute('cx',pt.x.toFixed(1));d.c.setAttribute('cy',pt.y.toFixed(1));d.c.setAttribute('opacity',d.u<.5?.85:(.08+.77*fo).toFixed(2))});
+  const sp=.15*fo;VA.dots.forEach(d=>{d.u=(d.u+sp*dt)%1;const pt=$('vfp').getPointAtLength(d.u*VA.len);d.c.setAttribute('cx',pt.x.toFixed(1));d.c.setAttribute('cy',pt.y.toFixed(1));d.c.setAttribute('opacity',d.u<.5?.85:(.06+.79*fo).toFixed(2))});
   }
   if(VA.vw==='3d'&&(VQ.o!==o||!VQ.mv)){VQ.o=o;q3Move();VQ.dirty=true}
   VA.pO=o;$('vOpen').value=Math.round(o*100);$('vPct').textContent=o>.97?'Open':o<.03?'Shut':Math.round(o*100)+' %'}
@@ -2295,7 +2406,7 @@ function renderValve(){if(!$('secValve'))return;
     fs.innerHTML=`<defs><pattern id="vhat2" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#d6e3f2"/><line x1="0" y1="0" x2="0" y2="5" stroke="#9db4cf" stroke-width="1.6"/></pattern></defs><circle cx="64" cy="64" r="${R}" fill="url(#vhat2)" stroke="#eaf2fc" stroke-width="1.2"/><circle cx="64" cy="64" r="${Math.min(R-3,ri+10)}" fill="none" stroke="#9fb4cc" stroke-dasharray="3 3"/><circle cx="64" cy="64" r="${ri}" fill="#071a31" stroke="#ffb020" stroke-width="1.5"/>${Array.from({length:b.n},(_,i)=>{const a=(i+.5)/b.n*2*Math.PI;return `<circle cx="${(64+bc*Math.cos(a)).toFixed(1)}" cy="${(64+bc*Math.sin(a)).toFixed(1)}" r="${hr.toFixed(1)}" fill="#071a31" stroke="#c9d3df"/>`}).join('')}`;
     $('vflT').textContent=`Flange OD ${S.u==='mm'?fx(b.od*25.4,0)+' mm':frac(b.od)+'″'} · bolt circle ${S.u==='mm'?fx(b.bc*25.4,1)+' mm':frac(b.bc)+'″'} · ${b.n} holes`;$('vflW').hidden=false}
   else $('vflW').hidden=true;
-  const sk=k+(k==='f'?'':e);if($('vsvg').dataset.k!==sk){$('vsvg').dataset.k=sk;vBuild()}
+  const sk=[k,k==='f'?'':e,S.i,c,S.u].join();if($('vsvg').dataset.k!==sk){$('vsvg').dataset.k=sk;vBuild()}
   vViews()}
 document.querySelector('#vType').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.vk=b.dataset.k;renderValve();save()});
 document.querySelector('#vCls').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.vc=+b.dataset.c;renderValve();save()});
