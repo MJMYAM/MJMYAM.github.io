@@ -281,35 +281,72 @@ footer .fb{display:flex;align-items:center;gap:8px;color:var(--ink);font:700 18p
 @media(max-width:900px){.hubg{grid-template-columns:repeat(2,minmax(0,1fr))}.hubl{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.hubtop .siteT span{display:none}.hubg a{min-height:64px;padding:11px 12px}.hubg .hi{width:28px;height:28px}.hubg b{font-size:16px}.hsite{display:none}}
 /* valves */
-.vgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px;margin-top:18px;align-items:start}
-.vpic{background:radial-gradient(120% 100% at 30% 10%,#16416f 0%,#0d2b4f 52%,#081c35 100%);border:1px solid #1d4270;border-radius:12px;color:#e4eefa;padding:12px;box-shadow:0 22px 44px -28px rgb(8 28 53/.7)}
-.vpic .seg{display:flex;flex-wrap:wrap;background:rgb(255 255 255/.06);border-color:#2a5283}
-.vpic .seg button{flex:1;color:#c3d4ea}
+.vtypes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:16px}
+.vtypes button{display:grid;grid-template-rows:auto auto auto;text-align:left;gap:2px;padding:0 0 10px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);cursor:pointer;overflow:hidden;box-shadow:var(--sh)}
+.vtypes img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#0b2a4a}
+.vtypes b{font:700 17px var(--fh);padding:8px 12px 0}
+.vtypes small{font-size:13px;color:var(--mute);padding:0 12px;line-height:1.3}
+.vtypes button:hover{border-color:var(--acc)}
+.vtypes button[aria-pressed=true]{border-color:var(--heat);box-shadow:0 0 0 3px color-mix(in srgb,var(--heat) 40%,transparent),var(--sh)}
+.vgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;margin-top:18px;align-items:start}
+.vpic{background:radial-gradient(120% 100% at 30% 10%,#16416f 0%,#0d2b4f 52%,#081c35 100%);border:1px solid #1d4270;border-radius:12px;color:#e4eefa;padding:12px;box-shadow:0 22px 44px -28px rgb(8 28 53/.7);display:grid;gap:10px}
+.vtop{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.vtop b{font:700 18px var(--fh)}
+.vpic .seg{background:rgb(255 255 255/.06);border-color:#2a5283}
+.vpic .seg button{color:#c3d4ea}
 .vpic .seg button[aria-pressed=true]{background:#ffb020;color:#1d1200}
-#vsvg{display:block;width:100%;height:auto;margin-top:8px}
+.vview[hidden]{display:none}
+#vsvg{display:block;width:100%;height:auto}
 #vsvg text{font-family:var(--fh);font-weight:600}
-.vbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+#vsvg .vlab{font-size:12.5px;fill:#ffd27a;font-weight:700}
+#v3c{display:block;width:100%;aspect-ratio:360/236;touch-action:none;cursor:grab;border-radius:8px}
+#v3c:active{cursor:grabbing}
+.v3h{margin:2px 0 0;font-size:13px;color:#a9c0dc}
+.vphs{position:relative;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:#0b2a4a}
+.vsl{position:absolute;inset:0;margin:0;opacity:0;transition:opacity .7s}
+.vsl.on{opacity:1}
+.vsl img,.vsl video{width:100%;height:100%;object-fit:cover;display:block}
+.vsl figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 10px;font:600 14px var(--fh);color:#fff;background:linear-gradient(transparent,rgb(4 14 28/.8))}
+.vbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.vbar[hidden]{display:none}
 .vbar .btn{background:rgb(255 255 255/.08);border-color:#2a5283;color:#eaf2fc;min-width:5.5em}
-.vop{display:flex;align-items:center;gap:10px;flex:1;min-width:200px;font:600 14px var(--fh);color:#c3d4ea}
+.vbar .btn[aria-pressed=true]{border-color:#ffb020}
+.vop{display:flex;align-items:center;gap:10px;flex:1;min-width:190px;font:600 14px var(--fh);color:#c3d4ea}
 .vop input{flex:1;accent-color:#ffb020;min-height:32px}
 .vop b{min-width:3.4em;text-align:right;color:#ffd27a}
-.vhow{margin:10px 2px 2px;font-size:15px;line-height:1.5;color:#d6e3f2}
+.vphd{display:flex;gap:6px;margin-left:auto}
+.vphd button{width:12px;height:12px;border-radius:50%;border:1.5px solid #c3d4ea;background:none;padding:0;cursor:pointer;min-height:0}
+.vphd button[aria-pressed=true]{background:#ffb020;border-color:#ffb020}
+.vhow{margin:0 2px;font-size:15px;line-height:1.5;color:#d6e3f2}
+.vside{display:grid;gap:16px;align-content:start}
+.vside h3{margin:0;font:700 26px/1.15 var(--fh)}
+.vside .vhs{margin:2px 0 0;color:var(--mute);font-size:15px}
 .vsegs{display:flex;flex-wrap:wrap;gap:10px 18px}
 .vsegs>div{display:grid;gap:4px}.vsegs>[hidden]{display:none}
 .vsegs .lab,.vq span{font:600 12px var(--fh);letter-spacing:.07em;text-transform:uppercase;color:var(--mute)}
-.vtiles{grid-template-columns:repeat(3,minmax(0,1fr))}
-.vtiles .fig-n{font-size:clamp(19px,1.9vw,25px);white-space:normal}
-.vtiles .fig-n span{font-size:.55em;color:var(--mute);font-weight:600}
+.vkey{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.vkey .tile{background:var(--card);border-color:var(--line);box-shadow:var(--sh)}
+.vkey .tile.hero{background:var(--sel);border-color:var(--acc)}
+.vkey .fig-n,.vmore .fig-n{font-size:clamp(20px,2vw,27px);white-space:normal}
+.vkey .fig-n span,.vmore .fig-n span{font-size:.55em;color:var(--mute);font-weight:600}
+.vd{border:1px solid var(--line);border-radius:12px;background:var(--card);box-shadow:var(--sh)}
+.vd>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 16px;font:700 17px var(--fh);min-height:48px}
+.vd>summary::-webkit-details-marker{display:none}
+.vd>summary::after{content:'+';font:600 22px var(--f);color:var(--accInk)}
+.vd[open]>summary::after{content:'−'}
+.vd>div{padding:0 16px 16px;display:grid;gap:12px}
+.vmore{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .vfl{display:flex;gap:14px;align-items:center;background:#0b2440;border:1px solid #1d4270;border-radius:12px;padding:10px 14px;color:#d6e3f2}
 .vfl[hidden]{display:none}
-.vfl svg{width:112px;height:112px;flex:none}
+.vfl svg{width:104px;height:104px;flex:none}
 .vfl p{margin:0;font:600 15px var(--fh)}
 .vnote{margin:0;padding-left:18px;font-size:14px;color:var(--mute);display:grid;gap:4px}
 .vq{display:grid;gap:4px}.vq .inp{width:6em}
-.vtab{margin-top:22px}
 .vtab>div{grid-template-columns:7em minmax(0,1.4fr) minmax(0,1fr)}
-@media(max-width:900px){.vgrid{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.vtiles{grid-template-columns:repeat(2,minmax(0,1fr))}.vtab>div{grid-template-columns:minmax(0,1fr)}}
+.vlow{display:grid;gap:10px;margin-top:18px}
+@media(max-width:900px){.vgrid{grid-template-columns:minmax(0,1fr)}.vtypes{display:flex;overflow-x:auto;scrollbar-width:none;padding:2px 2px 6px;scroll-snap-type:x mandatory}.vtypes::-webkit-scrollbar{display:none}.vtypes button{flex:0 0 150px;scroll-snap-align:start}}
+@media(max-width:600px){.vkey{grid-template-columns:repeat(2,minmax(0,1fr))}.vkey .tile:first-child{grid-column:1/-1}.vtab>div{grid-template-columns:minmax(0,1fr)}.vbar .btn{min-width:0}.vtypes button{flex-basis:132px}.vtypes b{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.vsl{transition:none}}
 /* site mode: bigger type and targets, strong contrast in sunlight */
 html.site{color-scheme:light;--bg:#ffffff;--bg2:#f1f4f8;--card:#ffffff;--ink:#000000;--mute:#1f2d3d;--line:#55657a;--soft:#eef2f7;--acc:#0038a8;--accInk:#00307f;--onAcc:#ffffff;--sel:#dbe6ff}
 html.site body{font-size:18px}
@@ -1006,16 +1043,21 @@ html.site .vals dd{white-space:normal;overflow-wrap:anywhere}
 <section class="band" id="secValve"><div class="wrap">
   <div class="chips" aria-hidden="true"><span>ASME B16.10</span><span>B16.5</span><span>B16.20</span><span>B16.34</span></div>
   <h2>Valves</h2>
-  <p class="note" style="margin:0">Pick a valve, class and end. Watch how it opens and shuts, read its length between flanges or weld ends, the flange bolting, and the time to fit it.</p>
+  <p class="note" style="margin:0">Pick a valve. See it cut open, turn it in 3D, or look at the real thing; then read its length, bolting and fitting time.</p>
+  <div class="vtypes" id="vType" role="group" aria-label="Valve type"><button type="button" data-k="g" aria-pressed="false"><img src="img/vt-gate.webp" alt="" loading="lazy" decoding="async" width="320" height="239"><b>Gate</b><small>Isolation, open or shut</small></button><button type="button" data-k="gl" aria-pressed="false"><img src="img/vt-globe.webp" alt="" loading="lazy" decoding="async" width="320" height="239"><b>Globe</b><small>Throttling and control</small></button><button type="button" data-k="c" aria-pressed="false"><img src="img/vt-check.webp" alt="" loading="lazy" decoding="async" width="320" height="239"><b>Check</b><small>Stops backflow</small></button><button type="button" data-k="b" aria-pressed="false"><img src="img/vt-ball.webp" alt="" loading="lazy" decoding="async" width="320" height="239"><b>Ball</b><small>Quarter turn, tight shut-off</small></button><button type="button" data-k="f" aria-pressed="false"><img src="img/vt-bfly.webp" alt="" loading="lazy" decoding="async" width="320" height="239"><b>Butterfly</b><small>Quarter turn, large lines</small></button></div>
   <div class="vgrid">
-    <div class="vpic">
-      <div class="seg" role="group" aria-label="Valve type" id="vType"><button type="button" data-k="g" aria-pressed="false">Gate</button><button type="button" data-k="gl" aria-pressed="false">Globe</button><button type="button" data-k="c" aria-pressed="false">Check</button><button type="button" data-k="b" aria-pressed="false">Ball</button><button type="button" data-k="f" aria-pressed="false">Butterfly</button></div>
-      <svg id="vsvg" viewBox="0 0 320 176" role="img" aria-label="Animated valve section: the closing part moves between open and shut while flow passes or stops."></svg>
-      <div class="vbar"><button type="button" class="btn" id="vPlay" aria-pressed="false">Pause</button><label class="vop"><span>Open</span><input type="range" id="vOpen" min="0" max="100" value="100" aria-label="How far the valve is open"><b id="vPct">100 %</b></label></div>
+    <div class="vpic" id="vpic">
+      <div class="vtop"><b id="vH2">How it works</b><div class="seg" role="group" aria-label="Picture shows" id="vView"><button type="button" data-v="sec" aria-pressed="false">Section</button><button type="button" data-v="3d" aria-pressed="false">3D</button><button type="button" data-v="ph" aria-pressed="false">Photos</button></div></div>
+      <div class="vview" id="vvSec"><svg id="vsvg" viewBox="0 0 360 236" role="img" aria-label="Half section of the valve with its parts named; the closing part moves between open and shut while the flow passes or stops."></svg></div>
+      <div class="vview" id="vv3d" hidden><canvas id="v3c" tabindex="0" role="img" aria-label="3D model of the valve, a quarter cut away; the closing part moves with the open slider. Drag or use the arrow keys to turn it."></canvas><p class="v3h">Drag to turn · pinch or Ctrl + wheel to zoom</p></div>
+      <div class="vview" id="vvPh" hidden><div class="vphs" id="vPhS"></div></div>
+      <div class="vbar" id="vCtl"><button type="button" class="btn" id="vPlay" aria-pressed="false">Pause</button><label class="vop"><span>Open</span><input type="range" id="vOpen" min="0" max="100" value="100" aria-label="How far the valve is open"><b id="vPct">100 %</b></label></div>
+      <div class="vbar" id="v3T" hidden><button type="button" class="btn" id="v3Cut" aria-pressed="true">Cut away</button><button type="button" class="btn" id="v3Reset">Reset view</button></div>
+      <div class="vbar" id="vPhC" hidden><button type="button" class="btn" id="vPhPrev" aria-label="Previous photo">‹</button><button type="button" class="btn" id="vPhNext" aria-label="Next photo">›</button><div class="vphd" id="vPhD"></div></div>
       <p class="vhow" id="vHow"></p>
     </div>
-    <div class="side">
-      <h3 class="sub" id="vH"></h3>
+    <div class="vside">
+      <div><h3 id="vH"></h3><p class="vhs" id="vHs"></p></div>
       <div class="pick">
         <button type="button" class="step" id="vPrev" aria-label="Smaller size">‹</button>
         <label><span>Nominal size</span><select class="sel" id="vNps"></select></label>
@@ -1023,26 +1065,31 @@ html.site .vals dd{white-space:normal;overflow-wrap:anywhere}
       </div>
       <div class="vsegs">
         <div><span class="lab">Class</span><div class="seg" role="group" aria-label="Pressure class" id="vCls"><button type="button" data-c="150" aria-pressed="false">150</button><button type="button" data-c="300" aria-pressed="false">300</button><button type="button" data-c="600" aria-pressed="false">600</button></div></div>
-        <div><span class="lab">Ends</span><div class="seg" role="group" aria-label="End connection" id="vEnd"><button type="button" data-e="RF" aria-pressed="false">Flanged RF</button><button type="button" data-e="BW" aria-pressed="false">Butt-weld</button></div></div>
+        <div id="vEndW"><span class="lab">Ends</span><div class="seg" role="group" aria-label="End connection" id="vEnd"><button type="button" data-e="RF" aria-pressed="false">Flanged</button><button type="button" data-e="BW" aria-pressed="false">Butt-weld</button></div></div>
         <div id="vPatW" hidden><span class="lab">Pattern</span><div class="seg" role="group" aria-label="Ball valve pattern" id="vPat"><button type="button" data-p="L" aria-pressed="false">Long</button><button type="button" data-p="S" aria-pressed="false">Short</button></div></div>
       </div>
-      <div class="tiles sm vtiles" aria-live="polite"><div class="tile hero"><small id="vLL"></small><div class="fig-n" id="vL"></div></div><div class="tile"><small id="vBL"></small><div class="fig-n" id="vB"></div></div><div class="tile"><small id="vSL"></small><div class="fig-n" id="vS"></div></div><div class="tile"><small id="vNL"></small><div class="fig-n" id="vN"></div></div><div class="tile"><small id="vKL"></small><div class="fig-n" id="vK"></div></div><div class="tile hero"><small id="vTL"></small><div class="fig-n" id="vT"></div></div></div>
-      <div class="vfl" id="vflW"><svg id="vfl" viewBox="0 0 128 128" role="img" aria-label="Flange face to scale with its bolt holes"><defs><pattern id="vhat2" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#d6e3f2"/><line x1="0" y1="0" x2="0" y2="5" stroke="#9db4cf" stroke-width="1.6"/></pattern></defs></svg><p id="vflT"></p></div>
-      <ul class="vnote" id="vNote"></ul>
-      <div class="addrow" style="margin-top:4px"><label class="vq"><span>Valves</span><input class="inp" id="vQty" type="number" min="1" max="9999" step="1" value="1"></label><button type="button" class="btn pri" id="vAdd">+ Add to joint list</button></div>
+      <div class="vkey" aria-live="polite"><div class="tile hero"><small id="vLL"></small><div class="fig-n" id="vL"></div></div><div class="tile"><small id="vBL"></small><div class="fig-n" id="vB"></div></div><div class="tile hero"><small id="vTL"></small><div class="fig-n" id="vT"></div></div></div>
+      <div class="addrow" style="margin-top:0"><label class="vq"><span>Valves</span><input class="inp" id="vQty" type="number" min="1" max="9999" step="1" value="1"></label><button type="button" class="btn pri" id="vAdd">+ Add to joint list</button></div>
+      <details class="vd" id="vdB"><summary id="vBH">Bolting, gasket and flange</summary><div>
+        <div class="tiles sm vmore"><div class="tile"><small id="vSL"></small><div class="fig-n" id="vS"></div></div><div class="tile"><small id="vNL"></small><div class="fig-n" id="vN"></div></div><div class="tile"><small id="vKL"></small><div class="fig-n" id="vK"></div></div></div>
+        <div class="vfl" id="vflW"><svg id="vfl" viewBox="0 0 128 128" role="img" aria-label="Flange face to scale with its bolt holes"></svg><p id="vflT"></p></div>
+        <ul class="vnote" id="vNote"></ul></div></details>
+      <details class="vd" id="vdT"><summary>How the fitting time is worked out</summary><div><p class="note" style="margin:0" id="vTime"></p></div></details>
     </div>
   </div>
-  <div class="ptab vtab" role="table" aria-label="Valve types">
-    <div role="row" class="ph"><span role="columnheader">Valve</span><span role="columnheader">Use it for</span><span role="columnheader">Standards</span></div><div role="row"><span role="cell"><b>Gate</b></span><span role="cell">Isolation: fully open or shut; full bore, low loss</span><span role="cell">API 600 cast, API 602 forged</span></div><div role="row"><span role="cell"><b>Globe</b></span><span role="cell">Throttling and flow control; higher pressure drop</span><span role="cell">BS 1873, API 623</span></div><div role="row"><span role="cell"><b>Check</b></span><span role="cell">Stops backflow; pump discharge, no handwheel</span><span role="cell">BS 1868, API 594, API 6D</span></div><div role="row"><span role="cell"><b>Ball</b></span><span role="cell">Quarter turn, tight and quick shut-off; gas, pigging</span><span role="cell">API 608, API 6D</span></div><div role="row"><span role="cell"><b>Butterfly</b></span><span role="cell">Quarter turn, short and light; large water lines</span><span role="cell">API 609, MSS SP-67</span></div>
+  <div class="vlow">
+    <details class="vd" id="vdC"><summary>Valve types compared</summary><div><div class="ptab vtab" role="table" aria-label="Valve types">
+      <div role="row" class="ph"><span role="columnheader">Valve</span><span role="columnheader">Use it for</span><span role="columnheader">Standards</span></div><div role="row"><span role="cell"><b>Gate</b></span><span role="cell">Isolation: fully open or shut; full bore, low loss</span><span role="cell">API 600 cast, API 602 forged</span></div><div role="row"><span role="cell"><b>Globe</b></span><span role="cell">Throttling and flow control; higher pressure drop</span><span role="cell">BS 1873, API 623</span></div><div role="row"><span role="cell"><b>Check</b></span><span role="cell">Stops backflow; pump discharge, no handwheel</span><span role="cell">BS 1868, API 594, API 6D</span></div><div role="row"><span role="cell"><b>Ball</b></span><span role="cell">Quarter turn, tight and quick shut-off; gas, pigging</span><span role="cell">API 608, API 6D</span></div><div role="row"><span role="cell"><b>Butterfly</b></span><span role="cell">Quarter turn, short and light; large water lines</span><span role="cell">API 609, MSS SP-67</span></div>
+    </div></div></details>
+    <details class="vd" id="vdS"><summary>Where the numbers come from</summary><div><p class="note" style="margin:0">Lengths: ASME B16.10 face-to-face (raised face) and end-to-end (butt-weld), steel valves. Bolting: ASME B16.5 stud count, size and length for a 1/16 in raised face; spanner size for heavy hex nuts (1.5 d + 1/8 in). Stud and nut weight is worked out from the size, plain steel, threads ignored. Fitting time is a planning figure: handling grows with size, each flange joint takes line-up and gasket time plus a time per stud for running up and torquing in passes; butt-weld valves use the weld planner. Valve weights differ by maker and trim, so read them from the datasheet. Photos and clips are studio renders made for the app, not a maker's product.</p></div></details>
   </div>
-  <p class="note">Lengths: ASME B16.10 face-to-face (raised face) and end-to-end (butt-weld), steel valves. Bolting: ASME B16.5 stud count, size and length for a 1/16 in raised face; spanner size for heavy hex nuts (1.5 d + 1/8 in). Stud and nut weight is worked out from the size, plain steel, threads ignored. Fitting time is a planning figure: handling grows with size, each flange joint takes line-up and gasket time plus a time per stud for running up and torquing in passes; butt-weld valves use the weld planner. Valve weights differ by maker and trim, so read them from the datasheet.</p>
 </div></section>
 <section class="band alt" id="secInfo"><div class="wrap">
   <h2>About Bore &amp; Wall</h2>
   <p class="note" style="margin:0">What the app is, where its numbers come from, what comes next, and the spaces kept for future app information.</p>
   <div class="info">
     <div class="panel">
-      <div class="idt"><svg width="52" height="52" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="#0b2440"/><circle cx="15" cy="15" r="8.5" fill="#ffb020"/><circle cx="15" cy="15" r="6" fill="#fff"/></svg><div><b>Bore &amp; Wall</b><small>Version <span id="appVer">1.6</span> · December 2026</small></div></div>
+      <div class="idt"><svg width="52" height="52" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="#0b2440"/><circle cx="15" cy="15" r="8.5" fill="#ffb020"/><circle cx="15" cy="15" r="6" fill="#fff"/></svg><div><b>Bore &amp; Wall</b><small>Version <span id="appVer">1.7</span> · December 2026</small></div></div>
       <div class="plat"><span>Web</span><span>Android</span><span>iOS</span><span>Works offline</span></div>
       <dl class="vals">
         <div><dt>Pipe data</dt><dd>ASME B36.10M / B36.19M</dd></div>
@@ -1228,7 +1275,7 @@ tValues:'Values copied',tTable:'Table copied, paste into Excel',tWeld:'Weld esti
 const $=id=>document.getElementById(id);
 const store={get(k,d){try{const v=localStorage.getItem('bw_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('bw_'+k,JSON.stringify(v))}catch(e){}}};
 const t=(k,v={})=>{const x=I.en[k];if(x==null)return k;return typeof x==='function'?x(v):x.replace(/\{(\w+)\}/g,(m,n)=>v[n]!=null?v[n]:m)};
-const S={vk:'g',vc:150,ve:'RF',vp:'L',i:8,s:'STD',u:'mm',m:0,v:'t',f:'',wb:'XS',wp:0,wtap:'auto',pre:false,wn:1,ww:1,whs:8,of:35,ps:null,pe:1,pc:0,shop:null};
+const S={vv:'sec',vk:'g',vc:150,ve:'RF',vp:'L',i:8,s:'STD',u:'mm',m:0,v:'t',f:'',wb:'XS',wp:0,wtap:'auto',pre:false,wn:1,ww:1,whs:8,of:35,ps:null,pe:1,pc:0,shop:null};
 Object.assign(S,store.get('s',{}));S.v='t';S.f='';
 const fromHash=()=>{const m=location.hash.match(/^#([\d_-]+)in-sch([0-9a-z]+)$/i);if(!m)return;const n=m[1].replace('_','/');const i=P.findIndex(p=>p[0]===n);if(i<0)return;S.i=i;const s=m[2].toUpperCase();if(P[i][4][s])S.s=s};
 fromHash();
@@ -1302,7 +1349,7 @@ const roSec=new ResizeObserver(drawSection);roSec.observe($('sec'));
 const SHOP0={bv0:4,bv1:.8,tp0:8,tp1:1.2,fu0:10,fu1:1,ph0:10,ph1:1,fn0:5,fn1:.3,vG:70,vGr:60,vS:140,vF:220};
 S.shop=Object.assign({},SHOP0,S.shop||{});
 let JL=store.get('jl',[]);if(!Array.isArray(JL))JL=[];
-const save=()=>{store.set('s',{vk:S.vk,vc:S.vc,ve:S.ve,vp:S.vp,i:S.i,s:S.s,u:S.u,m:S.m,wb:S.wb,wp:S.wp,wtap:S.wtap,pre:S.pre,wn:S.wn,ww:S.ww,whs:S.whs,of:S.of,ps:S.ps,pe:S.pe,pc:S.pc,shop:S.shop});store.set('jl',JL)};
+const save=()=>{store.set('s',{vv:S.vv,vk:S.vk,vc:S.vc,ve:S.ve,vp:S.vp,i:S.i,s:S.s,u:S.u,m:S.m,wb:S.wb,wp:S.wp,wtap:S.wtap,pre:S.pre,wn:S.wn,ww:S.ww,whs:S.whs,of:S.of,ps:S.ps,pe:S.pe,pc:S.pc,shop:S.shop});store.set('jl',JL)};
 function render(){
   const p=P[S.i],L=U().L;if(!p[4][S.s])S.s=pickSch(p,S.s);
   const d=derive(p,S.s),g=d.g,u=U();
@@ -2049,101 +2096,221 @@ function vJob(p,k,c,e,pt,sch,wp){
   else if(out.bolt)out.tot=out.hand+2*out.bolt.joint;else out.tot=null;
   return out}
 /* ---------- valve drawing: one part moves with the open fraction o (0 shut, 1 open) ---------- */
-const VA={o:1,play:true,t:0,last:0,raf:0,vis:false,ph:0,dots:[]};
-const STEEL='url(#vhat)';
+/* ---------- valve views: one open fraction o (0 shut, 1 open) drives the section, the 3D model and the flow ---------- */
+const VA={o:1,play:true,t:0,last:0,raf:0,vis:false,ph:0,dots:[],dir:1,vw:['sec','3d','ph'].includes(S.vv)?S.vv:'sec'};
+if(RM.matches)VA.play=false;
+const VFILE={g:'gate',gl:'globe',c:'check',b:'ball',f:'bfly'};
+/* section drawing, 360 × 236: pipe axis at y 130, bore 106 to 154; cut faces orange as on a sectioned training valve */
+const VDEF=`<defs><pattern id="vgC" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#e2602e"/><line x1="0" y1="0" x2="0" y2="6" stroke="#b0431b" stroke-width="1.6"/></pattern>
+<linearGradient id="vgM" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7f8ea1"/><stop offset=".35" stop-color="#f1f5f9"/><stop offset=".62" stop-color="#b8c4d2"/><stop offset="1" stop-color="#627084"/></linearGradient>
+<linearGradient id="vgV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7f8ea1"/><stop offset=".35" stop-color="#f1f5f9"/><stop offset=".62" stop-color="#b8c4d2"/><stop offset="1" stop-color="#627084"/></linearGradient>
+<linearGradient id="vgS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9aa7b7"/><stop offset=".5" stop-color="#5b6879"/><stop offset="1" stop-color="#344050"/></linearGradient>
+<linearGradient id="vgI" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d2c3e"/><stop offset="1" stop-color="#0a1421"/></linearGradient>
+<radialGradient id="vgB" cx=".36" cy=".3" r=".78"><stop offset="0" stop-color="#ffffff"/><stop offset=".28" stop-color="#dfe7ef"/><stop offset=".72" stop-color="#8e9cae"/><stop offset="1" stop-color="#566376"/></radialGradient></defs>`;
+const C_='url(#vgC)';
+function vPipe(k,fl){
+  const a=k==='f'?134:fl?80:104,b=k==='f'?226:fl?280:256;
+  let s=`<rect x="0" y="96" width="${a}" height="10" fill="${C_}"/><rect x="0" y="154" width="${a}" height="10" fill="${C_}"/><rect x="${b}" y="96" width="${360-b}" height="10" fill="${C_}"/><rect x="${b}" y="154" width="${360-b}" height="10" fill="${C_}"/>
+  <rect x="0" y="106" width="360" height="48" fill="url(#vgI)"/>`;
+  if(k==='f')s+=`<rect x="122" y="76" width="12" height="108" fill="${C_}"/><rect x="226" y="76" width="12" height="108" fill="${C_}"/><g fill="url(#vgS)"><rect x="116" y="68" width="128" height="6" rx="2"/><rect x="116" y="186" width="128" height="6" rx="2"/></g><g fill="#8796a8"><rect x="110" y="65" width="8" height="12" rx="1"/><rect x="242" y="65" width="8" height="12" rx="1"/><rect x="110" y="183" width="8" height="12" rx="1"/><rect x="242" y="183" width="8" height="12" rx="1"/></g>`;
+  else if(fl)s+=`<rect x="80" y="70" width="13" height="120" fill="${C_}"/><rect x="267" y="70" width="13" height="120" fill="${C_}"/><rect x="93" y="70" width="13" height="120" fill="${C_}"/><rect x="254" y="70" width="13" height="120" fill="${C_}"/><g fill="url(#vgS)"><rect x="74" y="76" width="38" height="7" rx="2"/><rect x="74" y="177" width="38" height="7" rx="2"/><rect x="248" y="76" width="38" height="7" rx="2"/><rect x="248" y="177" width="38" height="7" rx="2"/></g><g fill="#2b2f36"><rect x="92" y="70" width="1.5" height="120"/><rect x="266.5" y="70" width="1.5" height="120"/></g>`;
+  else s+=`<path d="M100 92l8 4-8 4zM100 160l8 4-8 4zM260 92l-8 4 8 4zM260 160l-8 4 8 4z" fill="#ffb347"/>`;
+  return s}
+const vWheel=y=>`<g id="vhw"><rect x="176" y="${y-2}" width="8" height="10" fill="url(#vgM)"/><ellipse cx="180" cy="${y}" rx="44" ry="7" fill="none" stroke="#3b4757" stroke-width="5"/><ellipse cx="180" cy="${y}" rx="44" ry="7" fill="none" stroke="#7c8a9c" stroke-width="1.4"/><line id="vsp1" x1="136" y1="${y}" x2="224" y2="${y}" stroke="#55626f" stroke-width="3"/></g>`;
+const vYoke=(y0,y1)=>`<g fill="url(#vgS)"><rect x="150" y="${y1}" width="7" height="${y0-y1}"/><rect x="203" y="${y1}" width="7" height="${y0-y1}"/><rect x="148" y="${y1-6}" width="64" height="7" rx="2"/></g><rect x="170" y="${y0-14}" width="20" height="14" fill="url(#vgS)"/>`;
+const VLAB={
+  g:[['Handwheel',138,10,64,14,'end'],['Stem',184,30,298,30],['Bonnet',214,66,298,66],['Wedge',196,128,298,206],['Seat rings',158,150,118,222],['Body (cut)',238,176,250,222]],
+  gl:[['Handwheel',138,10,64,14,'end'],['Stem',184,32,298,32],['Bonnet',212,64,298,64],['Disc',202,108,298,100],['Seat',162,129,118,222],['Body (cut)',232,180,250,222]],
+  c:[['Cover',234,68,298,52],['Hinge pin',154,90,64,62,'end'],['Disc',162,136,298,206],['Seat',150,150,118,222],['Body (cut)',246,178,250,222]],
+  b:[['Lever',250,37,298,26],['Stem',185,66,298,66],['Ball',210,108,298,100],['Seats (PTFE)',136,140,118,222],['Body (cut)',238,180,250,222]],
+  f:[['Lever',236,36,298,26],['Stem',184,52,298,58],['Disc',186,124,298,206],['Rubber liner',150,103,64,60,'end'],['Wafer body (cut)',200,178,250,222]]};
 function vSvg(k){
-  const fl=S.ve==='RF'&&k!=='f';
-  const pipe=`<rect x="0" y="72" width="320" height="56" fill="url(#vhat)"/><rect x="0" y="80" width="320" height="40" fill="#071a31"/><rect id="vqL" x="0" y="80" width="160" height="40" fill="#2f86e0" opacity=".38"/><rect id="vqR" x="160" y="80" width="160" height="40" fill="#2f86e0" opacity=".38"/>`;
-  const ends=k==='f'?`<rect x="126" y="60" width="10" height="80" fill="url(#vhat)" stroke="#eaf2fc"/><rect x="184" y="60" width="10" height="80" fill="url(#vhat)" stroke="#eaf2fc"/>`
-    :fl?`<rect x="92" y="62" width="12" height="76" rx="2" fill="url(#vhat)" stroke="#eaf2fc"/><rect x="216" y="62" width="12" height="76" rx="2" fill="url(#vhat)" stroke="#eaf2fc"/><g fill="#9fb4cc"><rect x="86" y="66" width="24" height="5" rx="1"/><rect x="86" y="129" width="24" height="5" rx="1"/><rect x="210" y="66" width="24" height="5" rx="1"/><rect x="210" y="129" width="24" height="5" rx="1"/></g>`
-    :`<path d="M100 72l6 4-6 4zM100 120l6 4-6 4zM220 72l-6 4 6 4zM220 120l-6 4 6 4z" fill="#ffb347"/>`;
-  const hw=`<g id="vhw"><ellipse cx="160" cy="14" rx="30" ry="6" fill="none" stroke="#c9d3df" stroke-width="3"/><line id="vsp1" x1="130" y1="14" x2="190" y2="14" stroke="#c9d3df" stroke-width="2"/></g>`;
-  let body='',move='',path='',lab='Side section';
-  if(k==='g'){body=`<path d="M104 64h112v72H104z M136 64V22h48v42" fill="url(#vhat)" stroke="#eaf2fc" stroke-width="1.2"/><rect x="104" y="80" width="112" height="40" fill="#071a31"/><rect x="145" y="24" width="30" height="104" fill="#071a31"/><rect x="142" y="80" width="3" height="40" fill="#ffb020"/><rect x="175" y="80" width="3" height="40" fill="#ffb020"/><rect x="124" y="16" width="72" height="6" fill="url(#vhat)" stroke="#eaf2fc"/>`;
-    move=`<line id="vst" x1="160" y1="8" x2="160" y2="76" stroke="#c9d3df" stroke-width="4"/><polygon id="vm" points="146,76 174,76 172,124 148,124" fill="#d6e3f2" stroke="#5a7da3" stroke-width="1.5"/>${hw}`;
-    path='M0 100H320'}
-  else if(k==='gl'){body=`<ellipse cx="160" cy="100" rx="60" ry="44" fill="url(#vhat)" stroke="#eaf2fc" stroke-width="1.2"/><rect x="140" y="22" width="40" height="36" fill="url(#vhat)" stroke="#eaf2fc"/><ellipse cx="160" cy="100" rx="51" ry="36" fill="#071a31"/><rect x="100" y="80" width="12" height="40" fill="#071a31"/><rect x="208" y="80" width="12" height="40" fill="#071a31"/><rect x="155" y="40" width="10" height="26" fill="#071a31"/>
-      <path d="M118 70L146 100M174 100L202 130" stroke="#d6e3f2" stroke-width="7" stroke-linecap="round"/><rect x="142" y="99" width="8" height="4" fill="#ffb020"/><rect x="170" y="99" width="8" height="4" fill="#ffb020"/><rect x="126" y="16" width="68" height="6" fill="url(#vhat)" stroke="#eaf2fc"/>`;
-    move=`<line id="vst" x1="160" y1="8" x2="160" y2="92" stroke="#c9d3df" stroke-width="4"/><rect id="vm" x="143" y="91" width="34" height="9" rx="2" fill="#d6e3f2" stroke="#5a7da3" stroke-width="1.5"/>${hw}`;
-    path='M0 110L120 112Q148 118 160 102Q170 86 198 86L320 90'}
-  else if(k==='c'){body=`<path d="M104 64h112v72H104z" fill="url(#vhat)" stroke="#eaf2fc" stroke-width="1.2"/><rect x="132" y="50" width="70" height="14" rx="2" fill="url(#vhat)" stroke="#eaf2fc"/><rect x="104" y="80" width="112" height="40" fill="#071a31"/><path d="M146 62H204V128H150Z" fill="#071a31"/><rect x="143" y="78" width="4" height="44" fill="#ffb020"/>
-      <text id="vback" x="308" y="152" text-anchor="end" style="font-size:12px;fill:#ff9a7a" opacity="0">← back-flow shuts it</text>`;
-    move=`<g id="vm"><line x1="150" y1="66" x2="153" y2="100" stroke="#c9d3df" stroke-width="3"/><rect x="149" y="78" width="9" height="44" rx="3" fill="#d6e3f2" stroke="#5a7da3" stroke-width="1.5"/></g><circle cx="150" cy="66" r="4" fill="#c9d3df"/>`;
-    path='M0 100H320'}
-  else if(k==='b'){lab='Seen from above';body=`<rect x="104" y="60" width="112" height="80" rx="16" fill="url(#vhat)" stroke="#eaf2fc" stroke-width="1.2"/><clipPath id="vbc"><circle cx="160" cy="100" r="33"/></clipPath><circle cx="160" cy="100" r="34" fill="#d6e3f2" stroke="#5a7da3" stroke-width="1.5"/><path d="M124 84a40 40 0 0 1 0 32M196 84a40 40 0 0 0 0 32" stroke="#ffb020" stroke-width="4" fill="none"/><rect x="104" y="80" width="18" height="40" fill="#071a31"/><rect x="198" y="80" width="18" height="40" fill="#071a31"/>`;
-    move=`<g clip-path="url(#vbc)"><rect id="vm" x="120" y="81" width="80" height="38" fill="#071a31"/></g><circle cx="160" cy="100" r="6" fill="#9fb4cc"/><g id="vlev"><rect x="156" y="96" width="92" height="8" rx="4" fill="#ffb020" opacity=".92"/><circle cx="160" cy="100" r="7" fill="#c9d3df"/></g>`;
-    path='M0 100H320'}
-  else {lab='Seen from above';body=`<rect x="136" y="64" width="48" height="72" rx="4" fill="url(#vhat)" stroke="#eaf2fc" stroke-width="1.2"/><rect x="136" y="80" width="48" height="40" fill="#071a31"/>`;
-    move=`<g id="vm"><rect x="156.5" y="80" width="7" height="40" rx="3" fill="#d6e3f2" stroke="#5a7da3" stroke-width="1.5"/><line x1="160" y1="74" x2="160" y2="126" stroke="#9fb4cc" stroke-width="2"/></g><g id="vlev"><rect x="157" y="40" width="6" height="58" rx="3" fill="#ffb020" opacity=".92" transform="rotate(0 160 100)"/></g>`;
-    path='M0 100H320'}
-  return `<defs><pattern id="vhat" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#d6e3f2"/><line x1="0" y1="0" x2="0" y2="6" stroke="#9db4cf" stroke-width="2"/></pattern></defs>
-  ${pipe}${ends}${body}<path id="vfp" d="${path}" fill="none" stroke="none"/><g id="vdots"></g>${move}
-  <text x="12" y="170" style="font-size:12px;fill:#a9c0dc">${lab} · flow →</text><text id="vst8" x="308" y="170" text-anchor="end" style="font-size:12px;fill:#ffd27a"></text>`}
-function vBuild(){const s=$('vsvg');if(!s)return;s.innerHTML=vSvg(S.vk);const g=$('vdots');VA.dots=Array.from({length:14},(_,i)=>{const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('r','2.6');c.setAttribute('fill','#cfe6ff');g.appendChild(c);return{c,u:i/14}});VA.len=$('vfp').getTotalLength();vSet(VA.o,0)}
-function vSet(o,dt){const k=S.vk,m=$('vm');if(!m)return;
-  if(k==='g'){const y=-50*o;m.setAttribute('transform',`translate(0 ${y})`);$('vst').setAttribute('y2',76+y)}
-  else if(k==='gl'){const y=-26*o;m.setAttribute('transform',`translate(0 ${y})`);$('vst').setAttribute('y2',92+y)}
-  else if(k==='c')m.setAttribute('transform',`rotate(${-72*o} 150 66)`);
-  else if(k==='b'){m.setAttribute('transform',`rotate(${(1-o)*90} 160 100)`);$('vlev').setAttribute('transform',`rotate(${-(1-o)*90} 160 100)`)}
-  else {m.setAttribute('transform',`rotate(${90*o} 160 100)`);$('vlev').setAttribute('transform',`rotate(${90*o} 160 100)`)}
-  if($('vsp1')){VA.ph+=VA.pO!=null?(o-VA.pO)*9:0;const c=Math.cos(VA.ph)*30;$('vsp1').setAttribute('x1',160-c);$('vsp1').setAttribute('x2',160+c)}
-  VA.pO=o;
-  const fo=k==='c'?o:Math.min(1,o*1.6);$('vqR').setAttribute('opacity',(.08+.3*fo).toFixed(2));
+  const fl=S.ve==='RF'&&k!=='f';let body='',move='',path='M0 130H360';
+  if(k==='g'){body=`<path d="M106 92H150V54H210V92H254V168Q254 182 240 182H120Q106 182 106 168Z" fill="${C_}"/><rect x="106" y="106" width="148" height="48" fill="url(#vgI)"/><path d="M160 58H200V170Q200 174 196 174H164Q160 174 160 170Z" fill="url(#vgI)"/>
+      <rect x="140" y="46" width="80" height="10" fill="${C_}"/><g fill="#8796a8"><rect x="143" y="40" width="9" height="6" rx="1"/><rect x="208" y="40" width="9" height="6" rx="1"/></g>${vYoke(46,16)}
+      <rect x="155" y="106" width="6" height="48" fill="#ffb020"/><rect x="199" y="106" width="6" height="48" fill="#ffb020"/>`;
+    move=`<rect id="vst" x="176.5" y="4" width="7" height="98" fill="url(#vgM)"/><polygon id="vm" points="161,100 199,100 196,160 164,160" fill="url(#vgM)" stroke="#4d6380" stroke-width="1.2"/>${vWheel(10)}`}
+  else if(k==='gl'){body=`<path d="M106 96H118Q122 74 150 68V54H210V68Q238 74 242 96H254V164H242Q238 188 180 190Q122 188 118 164H106Z" fill="${C_}"/><ellipse cx="180" cy="130" rx="58" ry="48" fill="url(#vgI)"/><rect x="106" y="106" width="26" height="48" fill="url(#vgI)"/><rect x="228" y="106" width="26" height="48" fill="url(#vgI)"/><rect x="172" y="58" width="16" height="30" fill="url(#vgI)"/>
+      <path d="M126 94L162 128M198 132L234 166" stroke="${C_}" stroke-width="10"/><rect x="154" y="125" width="10" height="7" fill="#ffb020"/><rect x="196" y="125" width="10" height="7" fill="#ffb020"/>
+      <rect x="142" y="46" width="76" height="10" fill="${C_}"/><g fill="#8796a8"><rect x="145" y="40" width="9" height="6" rx="1"/><rect x="206" y="40" width="9" height="6" rx="1"/></g>${vYoke(46,16)}`;
+    move=`<rect id="vst" x="176.5" y="4" width="7" height="112" fill="url(#vgM)"/><path id="vm" d="M160 114H200V122L192 126H168L160 122Z" fill="url(#vgM)" stroke="#4d6380" stroke-width="1.2"/>${vWheel(10)}`;
+    path='M0 146L118 148Q150 150 168 136Q182 114 210 112L360 114'}
+  else if(k==='c'){body=`<path d="M106 92H136V78H232V92H254V168Q254 182 240 182H120Q106 182 106 168Z" fill="${C_}"/><path d="M118 104H246V160Q246 172 234 172H130Q118 172 118 160Z" fill="url(#vgI)"/><rect x="106" y="106" width="148" height="48" fill="url(#vgI)"/><rect x="142" y="82" width="86" height="24" fill="url(#vgI)"/>
+      <rect x="128" y="66" width="114" height="12" fill="${C_}"/><g fill="#8796a8"><rect x="132" y="59" width="9" height="7" rx="1"/><rect x="229" y="59" width="9" height="7" rx="1"/><rect x="180" y="59" width="9" height="7" rx="1"/></g>
+      <polygon points="144,104 151,104 157,158 150,158" fill="#ffb020"/>
+      <text id="vback" x="352" y="92" text-anchor="end" style="font-size:12px;fill:#ff9a7a" opacity="0">← back-flow shuts it</text>`;
+    move=`<g id="vm"><rect x="154" y="90" width="5" height="40" rx="2" fill="url(#vgS)"/><rect x="151" y="104" width="13" height="56" rx="5" fill="url(#vgM)" stroke="#4d6380" stroke-width="1.2"/></g><circle cx="156" cy="90" r="5" fill="#c9d3df" stroke="#4d6380"/>`}
+  else if(k==='b'){body=`<path d="M106 90H164V60H196V90H254V170Q254 184 240 184H120Q106 184 106 170Z" fill="${C_}"/><circle cx="180" cy="130" r="47" fill="url(#vgI)"/><rect x="106" y="106" width="30" height="48" fill="url(#vgI)"/><rect x="224" y="106" width="30" height="48" fill="url(#vgI)"/><rect x="175" y="60" width="10" height="26" fill="url(#vgI)"/>
+      <rect x="131" y="104" width="9" height="52" rx="3" fill="#eef2f6"/><rect x="220" y="104" width="9" height="52" rx="3" fill="#eef2f6"/><clipPath id="vbc"><circle cx="180" cy="130" r="42"/></clipPath>`;
+    move=`<circle cx="180" cy="130" r="42" fill="url(#vgB)" stroke="#4d6380" stroke-width="1.2"/><g clip-path="url(#vbc)"><ellipse id="vm" cx="180" cy="130" rx="300" ry="23" fill="url(#vgI)"/><ellipse id="vmq" cx="180" cy="130" rx="300" ry="23" fill="#2f86e0" opacity=".35"/></g>
+      <rect x="176" y="40" width="8" height="50" fill="url(#vgM)"/><rect x="168" y="40" width="24" height="8" rx="2" fill="url(#vgS)"/><g id="vlev"><rect id="vlb" x="174" y="32" width="120" height="8" rx="3" fill="url(#vgV)"/><rect id="vlg" x="254" y="30" width="40" height="12" rx="5" fill="#2f6fe0"/></g>`}
+  else {body=`<path d="M146 84H170V56H190V84H214V178H146Z" fill="${C_}"/><rect x="160" y="48" width="40" height="8" fill="url(#vgS)"/><rect x="146" y="100" width="68" height="60" fill="#1b1e23"/><rect x="146" y="106" width="68" height="48" fill="url(#vgI)"/>`;
+    move=`<line x1="180" y1="50" x2="180" y2="160" stroke="#9fb4cc" stroke-width="3"/><ellipse id="vm" cx="180" cy="130" rx="3" ry="23" fill="url(#vgM)" stroke="#4d6380" stroke-width="1.2"/><g id="vlev"><rect id="vlb" x="176" y="38" width="90" height="8" rx="3" fill="url(#vgV)"/><rect id="vlg" x="236" y="36" width="30" height="12" rx="4" fill="#2f6fe0"/></g>`}
+  const labs=VLAB[k].map(([t,px,py,tx,ty,an])=>`<path d="M${px} ${py}L${tx+(an==='end'?4:tx>px?-4:0)} ${ty-4}" stroke="#ffd27a" stroke-width="1" opacity=".75" fill="none"/><circle cx="${px}" cy="${py}" r="2.2" fill="#ffd27a"/><text x="${tx}" y="${ty}" text-anchor="${an||(tx<px&&ty>200?'middle':'start')}" class="vlab">${t}</text>`).join('');
+  return `${VDEF}${vPipe(k,fl)}${body}<rect id="vqL" x="0" y="106" width="180" height="48" fill="#2f86e0" opacity=".35"/><rect id="vqR" x="180" y="106" width="180" height="48" fill="#2f86e0" opacity=".35"/>
+  <path id="vfp" d="${path}" fill="none" stroke="none"/><g id="vdots"></g>${move}<g class="vlabs">${labs}</g>
+  <text x="8" y="88" style="font-size:12px;fill:#a9c0dc">flow →</text>`}
+function vBuild(){const s=$('vsvg');if(!s)return;s.innerHTML=vSvg(S.vk);const g=$('vdots');VA.dots=Array.from({length:16},(_,i)=>{const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('r','2.6');c.setAttribute('fill','#d6ecff');g.appendChild(c);return{c,u:i/16}});VA.len=$('vfp').getTotalLength();VA.pO=null;vSet(VA.o,0)}
+function vSet(o,dt){const k=S.vk,m=$('vm');
+  if(m){
+  if(k==='g'){const y=-48*o;m.setAttribute('transform',`translate(0 ${y})`);$('vst').setAttribute('height',98+y-4)}
+  else if(k==='gl'){const y=-28*o;m.setAttribute('transform',`translate(0 ${y})`);$('vst').setAttribute('height',112+y-4)}
+  else if(k==='c')m.setAttribute('transform',`rotate(${-72*o} 156 90)`);
+  else if(k==='b'){const ph=(1-o)*Math.PI/2,rx=Math.min(300,23/Math.max(Math.sin(ph),.02));m.setAttribute('rx',rx.toFixed(1));$('vmq').setAttribute('rx',rx.toFixed(1));$('vmq').setAttribute('opacity',(.35*o).toFixed(2));
+    const L=24+96*Math.cos(ph);$('vlb').setAttribute('width',L.toFixed(1));$('vlg').setAttribute('x',(174+L-36).toFixed(1));$('vlg').setAttribute('width',Math.min(40,L).toFixed(1))}
+  else {const ph=o*Math.PI/2;m.setAttribute('rx',Math.max(3,23*Math.sin(ph)).toFixed(1));const L=20+70*Math.sin(ph);$('vlb').setAttribute('width',L.toFixed(1));$('vlg').setAttribute('x',(176+L-26).toFixed(1));$('vlg').setAttribute('width',Math.min(30,L).toFixed(1))}
+  if($('vsp1')){VA.ph+=VA.pO!=null?(o-VA.pO)*9:0;const c=Math.cos(VA.ph)*44;$('vsp1').setAttribute('x1',180-c);$('vsp1').setAttribute('x2',180+c)}
+  const fo=k==='c'?o:Math.min(1,o*1.6);$('vqR').setAttribute('opacity',(.06+.29*fo).toFixed(2));
   const bk=$('vback');if(bk)bk.setAttribute('opacity',VA.play&&o<.95&&VA.dir<0?1:0);
-  const sp=.16*fo;VA.dots.forEach(d=>{d.u=(d.u+sp*dt)%1;const pt=$('vfp').getPointAtLength(d.u*VA.len);d.c.setAttribute('cx',pt.x.toFixed(1));d.c.setAttribute('cy',pt.y.toFixed(1));d.c.setAttribute('opacity',d.u<.5?.85:(.1+.75*fo).toFixed(2))});
-  $('vst8').textContent=o>.97?'open':o<.03?'shut':Math.round(o*100)+' % open';
-  $('vOpen').value=Math.round(o*100);$('vPct').textContent=Math.round(o*100)+' %'}
+  const sp=.15*fo;VA.dots.forEach(d=>{d.u=(d.u+sp*dt)%1;const pt=$('vfp').getPointAtLength(d.u*VA.len);d.c.setAttribute('cx',pt.x.toFixed(1));d.c.setAttribute('cy',pt.y.toFixed(1));d.c.setAttribute('opacity',d.u<.5?.85:(.08+.77*fo).toFixed(2))});
+  }
+  if(VA.vw==='3d'&&(VQ.o!==o||!VQ.mv)){VQ.o=o;q3Move();VQ.dirty=true}
+  VA.pO=o;$('vOpen').value=Math.round(o*100);$('vPct').textContent=o>.97?'Open':o<.03?'Shut':Math.round(o*100)+' %'}
+/* ---------- 3D: a small canvas renderer, the same light and painter's sort as the water joints ---------- */
+const VQ={yaw:-.72,pitch:.34,zoom:1,cut:true,faces:[],mv:null,rad:5,dirty:true,o:1,key:''};
+const QC={st:[96,104,116],ss:[150,158,170],cut:[226,98,48],mv:[200,210,222],seat:[255,176,32],ptfe:[236,240,244],hw:[66,72,82],grip:[40,110,224],blue:[38,92,172],rub:[30,32,36],chrome:[214,222,232]};
+const v3=(a,b,c)=>[a,b,c];
+function qLathe(F,st,O,a,u,v,th0,th1,n,col,cc){const P=(t,r,th)=>[O[0]+a[0]*t+r*(Math.cos(th)*u[0]+Math.sin(th)*v[0]),O[1]+a[1]*t+r*(Math.cos(th)*u[1]+Math.sin(th)*v[1]),O[2]+a[2]*t+r*(Math.cos(th)*u[2]+Math.sin(th)*v[2])];
+  const da=(th1-th0)/n,full=th1-th0>6.28;
+  for(let j=0;j<n;j++){const A=th0+j*da,B=A+da;
+    for(let i=0;i<st.length-1;i++){const s=st[i],t=st[i+1];
+      if(s[2]!==t[2]||s[0]!==t[0])F.push({p:[P(s[0],s[2],A),P(t[0],t[2],A),P(t[0],t[2],B),P(s[0],s[2],B)],c:col});
+      if((s[1]||t[1])&&(s[1]!==t[1]||s[0]!==t[0]))F.push({p:[P(s[0],s[1],A),P(t[0],t[1],A),P(t[0],t[1],B),P(s[0],s[1],B)],c:col})}
+    for(const s of[st[0],st[st.length-1]])if(s[2]>s[1])F.push({p:[P(s[0],s[1],A),P(s[0],s[2],A),P(s[0],s[2],B),P(s[0],s[1],B)],c:col})}
+  if(!full&&cc)for(const A of[th0,th1])for(let i=0;i<st.length-1;i++){const s=st[i],t=st[i+1];if(s[0]!==t[0])F.push({p:[P(s[0],s[1],A),P(t[0],t[1],A),P(t[0],t[2],A),P(s[0],s[2],A)],c:cc,k:1})}}
+function qBox(F,c,h,col,R=p=>p){const V=[[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]].map(s=>R([c[0]+s[0]*h[0],c[1]+s[1]*h[1],c[2]+s[2]*h[2]]));
+  for(const f of[[0,1,2,3],[4,5,6,7],[0,1,5,4],[3,2,6,7],[0,3,7,4],[1,2,6,5]])F.push({p:f.map(i=>V[i]),c:col})}
+const rotY=(p,a,o=[0,0,0])=>{const x=p[0]-o[0],z=p[2]-o[2];return[o[0]+x*Math.cos(a)-z*Math.sin(a),p[1],o[2]+x*Math.sin(a)+z*Math.cos(a)]};
+const rotZ=(p,a,o)=>{const x=p[0]-o[0],y=p[1]-o[1];return[o[0]+x*Math.cos(a)-y*Math.sin(a),o[1]+x*Math.sin(a)+y*Math.cos(a),p[2]]};
+const AX=[1,0,0],AY=[0,1,0],AZ=[0,0,1],O0=[0,0,0];
+/* body lathes run along x with the top-front quarter cut away; vertical parts are cut in half at the same plane */
+function qBodyX(F,st,col,cut){qLathe(F,st,O0,AX,AY,AZ,cut?Math.PI/2:0,2*Math.PI,cut?54:72,col,QC.cut)}
+function qBodyY(F,st,col,cut,x=0){qLathe(F,st,[x,0,0],AY,AX,AZ,cut?Math.PI:0,2*Math.PI,cut?36:72,col,QC.cut)}
+function qEnds(F,fl,cut,col,L,neck){const R=1,r=.84;
+  if(fl)qBodyX(F,[[-L,r,2.05],[-L+.32,r,2.05],[-L+.32,r,neck],[L-.32,r,neck],[L-.32,r,2.05],[L,r,2.05]],col,cut);
+  else qBodyX(F,[[-L-.6,r,R],[-L,r,R],[-L,r,neck],[L,r,neck],[L,r,R],[L+.6,r,R]],col,cut)}
+function qWheel(F,y){const n=36;for(let j=0;j<n;j++){const a=j/n*2*Math.PI,b=(j+1)/n*2*Math.PI;for(let i=0;i<6;i++){const c=i/6*2*Math.PI,d=(i+1)/6*2*Math.PI,P=(A,C)=>[(1.15+.1*Math.cos(C))*Math.cos(A),y+.1*Math.sin(C),(1.15+.1*Math.cos(C))*Math.sin(A)];F.push({p:[P(a,c),P(b,c),P(b,d),P(a,d)],c:QC.hw})}}
+  for(const a of[0,Math.PI/2])qBox(F,[0,y,0],[1.1,.05,.07],QC.hw,p=>rotY(p,a));qBodyY(F,[[y-.15,0,.22],[y+.15,0,.22]],QC.hw,false)}
+function qYoke(F,y0,y1){for(const x of[-.62,.62])qBox(F,[x,(y0+y1)/2,0],[.09,(y1-y0)/2,.18],QC.ss);qBox(F,[0,y1,0],[.75,.1,.22],QC.ss)}
+function q3Static(){const k=S.vk,fl=S.ve==='RF'&&k!=='f',cut=VQ.cut,F=[];
+  if(k==='g'){qEnds(F,fl,cut,QC.st,3,1.28);qBodyX(F,[[-1.05,.84,1.62],[1.05,.84,1.62]],QC.st,cut);qBodyY(F,[[1.3,.96,1.2],[3.1,.96,1.2],[3.1,.2,1.5],[3.38,.2,1.5]],QC.st,cut);
+    for(const x of[-.3,.3])qBodyX(F,[[x-.07,.84,1.02],[x+.07,.84,1.02]],QC.seat,cut);qYoke(F,3.38,4.7)}
+  else if(k==='gl'){qEnds(F,fl,cut,QC.st,3,1.25);qBodyX(F,[[-1.7,.84,1.25],[-1.25,1.45,1.92],[1.25,1.45,1.92],[1.7,.84,1.25]],QC.st,cut);qBodyY(F,[[-.08,.52,1.5],[.08,.52,1.5]],QC.st,cut);
+    qBodyY(F,[[.08,.52,.66],[.14,.52,.66]],QC.seat,false);qBodyY(F,[[1.8,.3,.78],[3.0,.3,.78],[3.0,.16,1.1],[3.25,.16,1.1]],QC.st,cut);qYoke(F,3.25,4.4)}
+  else if(k==='c'){qEnds(F,fl,cut,QC.st,3,1.25);qBodyX(F,[[-1.6,.84,1.25],[-1.3,1.45,1.8],[1.3,1.45,1.8],[1.6,.84,1.25]],QC.st,cut);qBodyY(F,[[1.65,0,1.32],[1.95,0,1.32]],QC.st,cut);
+    qBodyX(F,[[-.78,.84,1.02],[-.64,.84,1.02]],QC.seat,false);qBox(F,[-.5,1.2,0],[.06,.06,.9],QC.ss)}
+  else if(k==='b'){qEnds(F,fl,cut,QC.ss,3,1.3);qBodyX(F,[[-1.55,.84,1.3],[-1.25,1.42,1.78],[1.25,1.42,1.78],[1.55,.84,1.3]],QC.ss,cut);qBodyY(F,[[1.7,.22,.48],[2.3,.22,.48]],QC.ss,cut);
+    for(const x of[-1.12,1.0])qBodyX(F,[[x,.84,1.22],[x+.12,.84,1.22]],QC.ptfe,false);qBodyY(F,[[1.2,0,.18],[2.55,0,.18]],QC.mv,false)}
+  else {qBodyX(F,[[-.42,1.0,1.75],[.42,1.0,1.75]],QC.blue,cut);qBodyX(F,[[-.42,.92,1.0],[.42,.92,1.0]],QC.rub,cut);qBodyY(F,[[1.7,0,.36],[2.35,0,.36],[2.35,0,.72],[2.5,0,.72]],QC.blue,cut);
+    for(const s of[-1,1])qBodyX(F,s<0?[[-2.8,.84,1],[-1.05,.84,1],[-1.05,.84,2.05],[-.44,.84,2.05]]:[[.44,.84,2.05],[1.05,.84,2.05],[1.05,.84,1],[2.8,.84,1]],QC.st,cut);
+    qBodyY(F,[[-.95,0,.08],[2.6,0,.08]],QC.mv,false)}
+  return F}
+function q3Move(){const k=S.vk,o=VQ.o,F=[];
+  if(k==='g'){const y=2.05*o;qBox(F,[0,y,0],[.17,.86,.86],QC.chrome);qBodyY(F,[[y+.8,0,.12],[5.1,0,.12]],QC.mv,false);qWheel(F,5.0)}
+  else if(k==='gl'){const y=.14+.85*o;qBodyY(F,[[y,0,.6],[y+.2,0,.6],[y+.2,0,.3],[y+.32,0,.3]],QC.mv,false);qBodyY(F,[[y+.3,0,.11],[4.8,0,.11]],QC.mv,false);qWheel(F,4.7)}
+  else if(k==='c'){const a=72*Math.PI/180*o,H=[-.5,1.2,0],R=p=>rotZ(p,a,H),G=[];qLathe(G,[[-.62,0,.95],[-.44,0,.95],[-.44,0,.4],[-.36,0,.4]],[0,0,0],AX,AY,AZ,0,2*Math.PI,48,QC.mv);qBox(G,[-.42,.62,0],[.05,.6,.07],QC.ss);for(const f of G)F.push({p:f.p.map(R),c:f.c})}
+  else if(k==='b'){const ph=(1-o)*Math.PI/2,d=[Math.cos(ph),0,Math.sin(ph)],v=[-Math.sin(ph),0,Math.cos(ph)],Rb=1.32,rb=.78,tb=Math.sqrt(Rb*Rb-rb*rb),st=[];for(let i=0;i<=12;i++){const t=-tb+2*tb*i/12;st.push([t,rb,Math.sqrt(Rb*Rb-t*t)])}
+    qLathe(F,st,O0,d,AY,v,0,2*Math.PI,40,QC.chrome);const G=[];qBox(G,[1.7,2.6,0],[1.6,.07,.2],QC.mv);qBox(G,[3.0,2.6,0],[.32,.1,.24],QC.grip);for(const f of G)F.push({p:f.p.map(p=>rotY(p,ph)),c:f.c})}
+  else {const ph=o*Math.PI/2,d=[Math.cos(ph),0,Math.sin(ph)],v=[-Math.sin(ph),0,Math.cos(ph)];qLathe(F,[[-.07,0,.9],[.07,0,.9]],O0,d,AY,v,0,2*Math.PI,48,QC.chrome);qLathe(F,[[-.16,0,.2],[.16,0,.2]],O0,d,AY,v,0,2*Math.PI,16,QC.ss);
+    const G=[];qBox(G,[1.25,2.62,0],[1.2,.06,.16],QC.blue);qBox(G,[2.3,2.62,0],[.25,.09,.2],QC.grip);for(const f of G)F.push({p:f.p.map(p=>rotY(p,ph-Math.PI/2)),c:f.c})}
+  VQ.mv=F}
+function q3Build(){VQ.st=q3Static();q3Move();let mn=[1e9,1e9,1e9],mx=[-1e9,-1e9,-1e9];for(const f of VQ.st.concat(VQ.mv))for(const p of f.p)for(let i=0;i<3;i++){mn[i]=Math.min(mn[i],p[i]);mx[i]=Math.max(mx[i],p[i])}
+  VQ.c=[(mn[0]+mx[0])/2,(mn[1]+mx[1])/2,0];VQ.rad=Math.hypot(mx[0]-mn[0],mx[1]-mn[1])/2;VQ.dirty=true}
+function q3Draw(){const c=$('v3c'),x=c.getContext('2d'),w=c.width,h=c.height;if(!w||!h||!VQ.st)return;x.clearRect(0,0,w,h);
+  const yaw=VQ.yaw,pi=VQ.pitch,cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pi),sp=Math.sin(pi),f=Math.min(w,h*1.25)*.5/VQ.rad*VQ.zoom,D=VQ.rad*5,ox=w/2,oy=h*.5,C=VQ.c;
+  const g=x.createRadialGradient(ox,h*.9,0,ox,h*.9,w*.36);g.addColorStop(0,'rgba(0,0,0,.34)');g.addColorStop(1,'rgba(0,0,0,0)');x.save();x.translate(ox,h*.9);x.scale(1,.16);x.translate(-ox,-h*.9);x.fillStyle=g;x.beginPath();x.arc(ox,h*.9,w*.36,0,7);x.fill();x.restore();
+  const Lx=-.38,Ly=.56,Lz=.74,out=[];
+  for(const F of VQ.st.concat(VQ.mv)){const q=new Array(4);let zs=0;
+    for(let i=0;i<4;i++){const P=F.p[i],px=P[0]-C[0],py=P[1]-C[1],pz=P[2],X=px*cy+pz*sy,Z1=-px*sy+pz*cy,Y=py*cp-Z1*sp,Z=py*sp+Z1*cp;q[i]=[X,Y,Z];zs+=Z}
+    const ux=q[1][0]-q[0][0],uy=q[1][1]-q[0][1],uz=q[1][2]-q[0][2];let vx=q[3][0]-q[0][0],vy=q[3][1]-q[0][1],vz=q[3][2]-q[0][2];
+    let nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx;if(!Math.hypot(nx,ny,nz)){vx=q[2][0]-q[1][0];vy=q[2][1]-q[1][1];vz=q[2][2]-q[1][2];nx=uy*vz-uz*vy;ny=uz*vx-ux*vz;nz=ux*vy-uy*vx}
+    const l=Math.hypot(nx,ny,nz)||1;nx/=l;ny/=l;nz/=l;if(nz<0){nx=-nx;ny=-ny;nz=-nz}
+    const d=Math.max(0,nx*Lx+ny*Ly+nz*Lz),spec=Math.max(0,nz*.6+d*.4)**24*.5,k=F.k?.6+.4*d:.28+.74*d;
+    out.push([zs,q,F.c.map(v=>Math.round(Math.min(255,v*k+255*spec)))])}
+  out.sort((a,b)=>a[0]-b[0]);x.lineJoin='round';x.lineWidth=Math.max(.8,w/900);
+  for(const[,q,col]of out){x.beginPath();for(let i=0;i<4;i++){const s=D/(D-q[i][2]),X=ox+q[i][0]*f*s,Y=oy-q[i][1]*f*s;i?x.lineTo(X,Y):x.moveTo(X,Y)}x.closePath();const cs=`rgb(${col})`;x.fillStyle=cs;x.strokeStyle=cs;x.fill();x.stroke()}
+  VQ.dirty=false}
+function q3Size(){const c=$('v3c'),r=c.getBoundingClientRect(),k=Math.min(2,devicePixelRatio||1),w=Math.round(r.width*k),h=Math.round(r.height*k);if(w&&h&&(c.width!==w||c.height!==h)){c.width=w;c.height=h;VQ.dirty=true}}
+function q3Update(){const key=[S.vk,S.ve,VQ.cut].join();if(key!==VQ.key){VQ.key=key;VQ.o=VA.o;q3Build()}q3Size();VQ.dirty=true}
+(function(){const c=$('v3c'),pts=new Map();let p0=0,z0=1;const sep=()=>{const v=[...pts.values()];return Math.hypot(v[0][0]-v[1][0],v[0][1]-v[1][1])};
+  c.addEventListener('pointerdown',e=>{c.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);VQ.drag=true;if(pts.size===2){p0=sep();z0=VQ.zoom}vKick()});
+  c.addEventListener('pointermove',e=>{const o=pts.get(e.pointerId);if(!o)return;if(pts.size===1){VQ.yaw+=(e.clientX-o[0])*.011;VQ.pitch=clampN(VQ.pitch+(e.clientY-o[1])*.011,-1.4,1.4)}pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size===2&&p0)VQ.zoom=clampN(z0*sep()/p0,.6,3);VQ.dirty=true;VQ.idle=performance.now()});
+  const up=e=>{pts.delete(e.pointerId);if(!pts.size)VQ.drag=false;p0=0;VQ.idle=performance.now()};c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up);
+  c.addEventListener('wheel',e=>{if(!(e.ctrlKey||e.metaKey))return;e.preventDefault();VQ.zoom=clampN(VQ.zoom*Math.exp(-e.deltaY*.002),.6,3);VQ.dirty=true},{passive:false});
+  c.addEventListener('keydown',e=>{const k={ArrowLeft:[-.12,0],ArrowRight:[.12,0],ArrowUp:[0,-.1],ArrowDown:[0,.1]}[e.key];if(!k)return;e.preventDefault();VQ.yaw+=k[0];VQ.pitch=clampN(VQ.pitch+k[1],-1.4,1.4);VQ.idle=performance.now();VQ.dirty=true;vKick()});
+  $('v3Cut').onclick=e=>{VQ.cut=!VQ.cut;e.currentTarget.setAttribute('aria-pressed',VQ.cut);q3Update();vKick()};
+  $('v3Reset').onclick=()=>{Object.assign(VQ,{yaw:-.72,pitch:.34,zoom:1,idle:0});VQ.dirty=true;vKick()};
+  if('ResizeObserver' in window)new ResizeObserver(()=>{if(VA.vw==='3d'){q3Size();VQ.dirty=true;vKick()}}).observe(c)})();
+/* photos: studio shot, sectioned shot, and a clip of the sectioned valve working */
+let VPH={i:0,t:0};
+function vPhBuild(){const n=VFILE[S.vk],T=VTN[S.vk];
+  const sl=[{img:`img/v-${n}.webp`,cap:`${T} valve, studio photo`},{img:`img/vc-${n}.webp`,cap:`${T} valve cut in half: the parts inside`},{vid:`img/vv-${n}.mp4`,img:`img/vc-${n}.webp`,cap:`${T} valve opening and shutting`}];
+  $('vPhS').innerHTML=sl.map((s,i)=>`<figure class="vsl${i===VPH.i?' on':''}">${s.vid?`<video src="${s.vid}" poster="${s.img}" muted loop playsinline preload="none" aria-label="${esc(s.cap)}"></video>`:`<img src="${s.img}" alt="${esc(s.cap)}" loading="lazy" decoding="async">`}<figcaption>${esc(s.cap)}</figcaption></figure>`).join('');
+  $('vPhD').innerHTML=sl.map((s,i)=>`<button type="button" aria-label="${esc(s.cap)}" aria-pressed="${i===VPH.i}" data-i="${i}"></button>`).join('');vPhShow(VPH.i)}
+function vPhShow(i){const f=[...document.querySelectorAll('#vPhS .vsl')];if(!f.length)return;VPH.i=(i+f.length)%f.length;VPH.t=performance.now();
+  f.forEach((e,j)=>{e.classList.toggle('on',j===VPH.i);const v=e.querySelector('video');if(v){if(j===VPH.i&&VA.vw==='ph'&&VA.vis){v.preload='auto';v.play().catch(()=>{})}else v.pause()}});
+  document.querySelectorAll('#vPhD button').forEach((b,j)=>b.setAttribute('aria-pressed',j===VPH.i))}
+$('vPhD').addEventListener('click',e=>{const b=e.target.closest('button');if(b)vPhShow(+b.dataset.i)});
+$('vPhPrev').onclick=()=>vPhShow(VPH.i-1);$('vPhNext').onclick=()=>vPhShow(VPH.i+1);
 /* auto cycle, 8 s: open, close, hold shut, open */
 const vCyc=t=>{const u=t%8;VA.dir=u>=2&&u<3.6?-1:1;if(u<2)return 1;if(u<3.6)return 1-(.5-.5*Math.cos((u-2)/1.6*Math.PI));if(u<5.6)return 0;if(u<7.2)return .5-.5*Math.cos((u-5.6)/1.6*Math.PI);return 1};
-function vLoop(ts){VA.raf=0;const dt=VA.last?Math.min(.1,(ts-VA.last)/1000):0;VA.last=ts;if(VA.play){VA.t+=dt;VA.o=vCyc(VA.t)}vSet(VA.o,dt);if(VA.vis&&!document.hidden&&!RM.matches)VA.raf=requestAnimationFrame(vLoop)}
-function vKick(){if(!VA.raf&&VA.vis&&!document.hidden&&!RM.matches){VA.last=0;VA.raf=requestAnimationFrame(vLoop)}}
+function vLoop(ts){VA.raf=0;const dt=VA.last?Math.min(.1,(ts-VA.last)/1000):0;VA.last=ts;
+  if(VA.vw==='ph'){if(ts-VPH.t>6500&&!document.querySelector('#vPhS .vsl.on video'))vPhShow(VPH.i+1)}
+  else{if(VA.play){VA.t+=dt;VA.o=vCyc(VA.t)}vSet(VA.o,dt);
+    if(VA.vw==='3d'){if(!VQ.drag&&performance.now()-(VQ.idle||0)>6000&&!RM.matches){VQ.yaw+=dt*.25;VQ.dirty=true}if(VQ.dirty)q3Draw()}}
+  if(VA.vis&&!document.hidden)VA.raf=requestAnimationFrame(vLoop)}
+function vKick(){if(!VA.raf&&VA.vis&&!document.hidden){VA.last=0;VA.raf=requestAnimationFrame(vLoop)}}
+function vViews(){const v=VA.vw;$('vvSec').hidden=v!=='sec';$('vv3d').hidden=v!=='3d';$('vvPh').hidden=v!=='ph';$('vCtl').hidden=v==='ph';$('v3T').hidden=v!=='3d';$('vPhC').hidden=v!=='ph';
+  document.querySelectorAll('#vView button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
+  if(v==='3d')q3Update();if(v==='ph'){if($('vPhS').dataset.k!==S.vk){$('vPhS').dataset.k=S.vk;VPH.i=0;vPhBuild()}else vPhShow(VPH.i)}else document.querySelectorAll('#vPhS video').forEach(x=>x.pause());
+  if(RM.matches&&v!=='ph'){vSet(VA.o,0);if(v==='3d')q3Draw()}vKick()}
 function renderValve(){if(!$('secValve'))return;
-  const p=P[S.i],k=S.vk,c=S.vc,e=S.ve,j=vJob(p,k,c,e,S.vp,S.s,S.wp),L=U().L;
+  const p=P[S.i],k=S.vk,c=S.vc,e=S.ve,j=vJob(p,k,c,k==='f'?'RF':e,S.vp,S.s,S.wp);
   $('vNps').value=S.i;$('vPrev').disabled=S.i===0;$('vNext').disabled=S.i===P.length-1;
   document.querySelectorAll('#vType button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
   document.querySelectorAll('#vCls button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.c===c));
   document.querySelectorAll('#vEnd button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.e===e));
   document.querySelectorAll('#vPat button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===S.vp));
-  $('vPatW').hidden=k!=='b';
-  $('vH').textContent=`${VTN[k]} valve · NPS ${p[0]} (DN ${p[1]}) · Class ${c} · ${e==='RF'?'flanged RF':'butt-weld'}`;
-  $('vHow').textContent=VHOW[k];
+  $('vPatW').hidden=k!=='b';$('vEndW').hidden=k==='f';
+  $('vH').textContent=`${VTN[k]} valve`;$('vHs').textContent=`NPS ${p[0]} (DN ${p[1]}) · Class ${c} · ${k==='f'?'wafer, between flanges':e==='RF'?'flanged RF':'butt-weld ends'}`;
+  $('vHow').textContent=VHOW[k].replace(' Seen from above.','');
   const dash='–',tile=(id,lab,val,small)=>{$(id+'L').textContent=lab;$(id).innerHTML=val==null?dash:small?`${val}<span> ${small}</span>`:val};
   const lv=j.L!=null?(S.u==='mm'?[fx(j.L,0),'mm']:[fx(j.L/25.4,2),'in']):null;
-  tile('vL',e==='RF'?'Face to face':'End to end',lv&&lv[0],lv&&lv[1]);
-  if(e==='RF'){const b=j.bolt;
-    tile('vB','Bolts per flange',b&&`${b.n} × ${frac(b.d)}″`);tile('vS','Stud length',b&&`${frac(b.L)}″`,b&&`${fx(b.L*25.4,0)} mm`);
-    tile('vN','Spanner (A/F)',b&&`${frac(b.F)}″`,b&&`${fx(b.F*25.4,0)} mm`);tile('vK','Studs + nuts, 2 flanges',b&&(S.u==='mm'?fx(b.kg,b.kg<10?1:0):fx(b.kg*2.2046,b.kg<4.5?1:0)),b&&(S.u==='mm'?'kg':'lb'))}
-  else{const r=j.welds;
-    tile('vB','Butt welds','2',r&&`× Sch ${S.s}`);tile('vS','Time per weld',r&&txtMin(r.tot));tile('vN','Passes per weld',r&&String(r.passes.length));tile('vK','Weld metal, 2 welds',r&&massU(2*r.kg))}
-  tile('vT','Time to fit one valve',j.tot!=null?txtMin(j.tot):null);
+  tile('vL',e==='RF'||k==='f'?'Face to face':'End to end',lv&&lv[0],lv&&lv[1]);
+  tile('vT','Time to fit one',j.tot!=null?txtMin(j.tot):null);
+  const b=j.bolt,r=j.welds;
+  if(e==='RF'||k==='f'){tile('vB','Bolts per flange',b&&`${b.n} × ${frac(b.d)}″`);
+    tile('vS','Stud length',b&&`${frac(b.L)}″`,b&&`${fx(b.L*25.4,0)} mm`);tile('vN','Spanner (A/F)',b&&`${frac(b.F)}″`,b&&`${fx(b.F*25.4,0)} mm`);
+    tile('vK','Studs + nuts, 2 flanges',b&&(S.u==='mm'?fx(b.kg,b.kg<10?1:0):fx(b.kg*2.2046,b.kg<4.5?1:0)),b&&(S.u==='mm'?'kg':'lb'));$('vBH').textContent='Bolting, gasket and flange'}
+  else{tile('vB','Butt welds','2',r&&`× Sch ${S.s}`);tile('vS','Time per weld',r&&txtMin(r.tot));tile('vN','Passes per weld',r&&String(r.passes.length));tile('vK','Weld metal, 2 welds',r&&massU(2*r.kg));$('vBH').textContent='The two butt welds'}
   const notes=[];
-  if(k==='f')notes.push('Butterfly valves are wafer or lug bodies clamped between two flanges; their face-to-face (API 609) is set by the maker, so read it from the datasheet.');
+  if(k==='f')notes.push('Butterfly valves are wafer or lug bodies clamped between two flanges; their face-to-face (API 609) is set by the maker, so read it from the datasheet. The bolting is the flange bolting, with longer studs that pass the body.');
   else if(j.L==null)notes.push(e==='BW'&&(k==='b'||npsN(p[0])<2)?'Butt-weld ends: below NPS 2 valves are usually forged with socket-weld or threaded ends, and ball valve end-to-end varies by maker; read it from the datasheet.':`No ASME B16.10 value for this size and class in the app's tables.`);
-  if(e==='RF'&&!j.bolt)notes.push('No ASME B16.5 bolting for this size in the app (B16.5 covers NPS 1/2 to 24; above that, B16.47 Series A or B).');
-  if(e==='RF'&&j.bolt)notes.push(`Gasket per flange: spiral wound to ASME B16.20, NPS ${p[0]} Class ${c}, 4.5 mm, with inner and outer rings. ${k==='g'||k==='gl'||k==='c'?`The valve's own bonnet bolts are not counted.`:''}`);
-  if(j.tot!=null)notes.push(e==='RF'?`Time = handling ${txtMin(j.hand)} + 2 flange joints × ${txtMin(j.bolt.joint)} (line up, gasket, ${j.bolt.n} studs run up and torqued in passes).`:`Time = handling ${txtMin(j.hand)} + 2 butt welds × ${txtMin(j.welds.tot)} with ${PROCS[S.wp]} (set in the weld planner). Weld with the valve open or its trim out, so heat does not harm the seats.`);
+  if((e==='RF'||k==='f')&&!b)notes.push('No ASME B16.5 bolting for this size in the app (B16.5 covers NPS 1/2 to 24; above that, B16.47 Series A or B).');
+  if((e==='RF'||k==='f')&&b)notes.push(`Gasket per flange: spiral wound to ASME B16.20, NPS ${p[0]} Class ${c}, 4.5 mm, with inner and outer rings.${k!=='f'?' The valve’s own bonnet bolts are not counted.':''}`);
   $('vNote').innerHTML=notes.map(x=>`<li>${esc(x)}</li>`).join('');
+  $('vTime').textContent=j.tot==null?'No fitting time without a length or bolting for this size.':b&&(e==='RF'||k==='f')?`Handling ${txtMin(j.hand)} (grows with size) + 2 flange joints × ${txtMin(b.joint)}: line up, fit the gasket, run up ${b.n} studs and torque them in passes. Set the valve shut while bolting, so the gasket faces stay parallel.`:`Handling ${txtMin(j.hand)} + 2 butt welds × ${txtMin(r.tot)} with ${PROCS[S.wp]}, from the weld planner. Weld with the valve open or its trim out, so heat does not harm the seats.`;
   $('vAdd').disabled=j.tot==null;
-  /* flange face, to scale with its bolt circle */
-  const fs=$('vfl');if(e==='RF'&&j.bolt){const b=j.bolt,R=56,k2=R/(b.od/2),bc=b.bc/2*k2,hr=Math.max(2.2,(b.d+.125)/2*k2),ri=Math.min(R-8,p[2]/2*k2);
-    fs.innerHTML=`<circle cx="64" cy="64" r="${R}" fill="url(#vhat2)" stroke="#eaf2fc" stroke-width="1.2"/><circle cx="64" cy="64" r="${Math.min(R-3,ri+10)}" fill="none" stroke="#9fb4cc" stroke-dasharray="3 3"/><circle cx="64" cy="64" r="${ri}" fill="#071a31" stroke="#ffb020" stroke-width="1.5"/>${Array.from({length:b.n},(_,i)=>{const a=(i+.5)/b.n*2*Math.PI;return `<circle cx="${(64+bc*Math.cos(a)).toFixed(1)}" cy="${(64+bc*Math.sin(a)).toFixed(1)}" r="${hr.toFixed(1)}" fill="#071a31" stroke="#c9d3df"/>`}).join('')}`;
-    $('vflT').textContent=`Flange OD ${S.u==='mm'?fx(b.od*25.4,0)+' mm':frac(b.od)+'″'} · bolt circle ${S.u==='mm'?fx(b.bc*25.4,1)+' mm':frac(b.bc)+'″'}`;$('vflW').hidden=false}
+  const fs=$('vfl');if((e==='RF'||k==='f')&&b){const R=56,k2=R/(b.od/2),bc=b.bc/2*k2,hr=Math.max(2.2,(b.d+.125)/2*k2),ri=Math.min(R-8,p[2]/2*k2);
+    fs.innerHTML=`<defs><pattern id="vhat2" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#d6e3f2"/><line x1="0" y1="0" x2="0" y2="5" stroke="#9db4cf" stroke-width="1.6"/></pattern></defs><circle cx="64" cy="64" r="${R}" fill="url(#vhat2)" stroke="#eaf2fc" stroke-width="1.2"/><circle cx="64" cy="64" r="${Math.min(R-3,ri+10)}" fill="none" stroke="#9fb4cc" stroke-dasharray="3 3"/><circle cx="64" cy="64" r="${ri}" fill="#071a31" stroke="#ffb020" stroke-width="1.5"/>${Array.from({length:b.n},(_,i)=>{const a=(i+.5)/b.n*2*Math.PI;return `<circle cx="${(64+bc*Math.cos(a)).toFixed(1)}" cy="${(64+bc*Math.sin(a)).toFixed(1)}" r="${hr.toFixed(1)}" fill="#071a31" stroke="#c9d3df"/>`}).join('')}`;
+    $('vflT').textContent=`Flange OD ${S.u==='mm'?fx(b.od*25.4,0)+' mm':frac(b.od)+'″'} · bolt circle ${S.u==='mm'?fx(b.bc*25.4,1)+' mm':frac(b.bc)+'″'} · ${b.n} holes`;$('vflW').hidden=false}
   else $('vflW').hidden=true;
-  if($('vsvg').dataset.k!==k+e){$('vsvg').dataset.k=k+e;vBuild()}
-}
-document.querySelector('#vType').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.vk=b.dataset.k;renderValve();save();vKick()});
+  const sk=k+(k==='f'?'':e);if($('vsvg').dataset.k!==sk){$('vsvg').dataset.k=sk;vBuild()}
+  vViews()}
+document.querySelector('#vType').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.vk=b.dataset.k;renderValve();save()});
 document.querySelector('#vCls').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.vc=+b.dataset.c;renderValve();save()});
 document.querySelector('#vEnd').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.ve=b.dataset.e;renderValve();save()});
 document.querySelector('#vPat').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.vp=b.dataset.p;renderValve();save()});
+document.querySelector('#vView').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;VA.vw=b.dataset.v;S.vv=VA.vw;vViews();save()});
 $('vNps').innerHTML=P.map((p,i)=>`<option value="${i}">${nm(p)} · DN ${p[1]}</option>`).join('');
 $('vNps').onchange=e=>{S.i=+e.target.value;render()};
 $('vPrev').onclick=()=>{if(S.i>0){S.i--;render()}};$('vNext').onclick=()=>{if(S.i<P.length-1){S.i++;render()}};
 $('vPlay').onclick=()=>{VA.play=!VA.play;$('vPlay').textContent=VA.play?'Pause':'Play';$('vPlay').setAttribute('aria-pressed',!VA.play);if(VA.play)VA.t=VA.o>.5?0:4.2;vKick()};
-$('vOpen').oninput=e=>{VA.play=false;$('vPlay').textContent='Play';VA.o=e.target.value/100;vSet(VA.o,0);vKick()};
-$('vAdd').onclick=()=>{const n=Math.max(1,Math.min(9999,Math.round(+$('vQty').value)||1)),v={k:S.vk,c:S.vc,e:S.ve,pt:S.vp};
+$('vOpen').oninput=e=>{VA.play=false;$('vPlay').textContent='Play';$('vPlay').setAttribute('aria-pressed','true');VA.o=e.target.value/100;vSet(VA.o,0);if(VA.vw==='3d')q3Draw();vKick()};
+$('vAdd').onclick=()=>{const n=Math.max(1,Math.min(9999,Math.round(+$('vQty').value)||1)),v={k:S.vk,c:S.vc,e:S.vk==='f'?'RF':S.ve,pt:S.vp};
   const hit=JL.find(j=>j.v&&j.i===S.i&&j.v.k===v.k&&j.v.c===v.c&&j.v.e===v.e&&j.v.pt===v.pt&&(v.e==='RF'||(j.a===S.s&&j.wp===S.wp)));
   if(hit)hit.n=Math.min(9999,hit.n+n);else JL.push({i:S.i,a:S.s,b:S.s,wp:S.wp,n,v});renderJL();save();toast(hit?'Added to the valve already in the joint list':'Valve added to the joint list')};
-if('IntersectionObserver' in window)new IntersectionObserver(es=>{VA.vis=es[0].isIntersecting;vKick()},{threshold:.15}).observe($('vsvg'));else{VA.vis=true}
+if('IntersectionObserver' in window)new IntersectionObserver(es=>{VA.vis=es[0].isIntersecting;if(!VA.vis)document.querySelectorAll('#vPhS video').forEach(x=>x.pause());else if(VA.vw==='ph')vPhShow(VPH.i);vKick()},{threshold:.15}).observe($('vpic'));else VA.vis=true;
 document.addEventListener('visibilitychange',vKick);
 
 /* ---------- home: tiles, search, favourites, recent and site mode ---------- */
