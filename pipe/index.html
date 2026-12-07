@@ -362,6 +362,36 @@ footer .fb{display:flex;align-items:center;gap:8px;color:var(--ink);font:700 18p
 @media(max-width:900px){.vgrid{grid-template-columns:minmax(0,1fr)}.vtypes{display:flex;overflow-x:auto;scrollbar-width:none;padding:2px 2px 6px;scroll-snap-type:x mandatory}.vtypes::-webkit-scrollbar{display:none}.vtypes button{flex:0 0 150px;scroll-snap-align:start}}
 @media(max-width:600px){.vkey{grid-template-columns:repeat(2,minmax(0,1fr))}.vkey .tile:first-child{grid-column:1/-1}.vtab>div{grid-template-columns:minmax(0,1fr)}.vbar .btn{min-width:0}.vtypes button{flex-basis:132px}.vtypes b{font-size:16px}}
 @media(prefers-reduced-motion:reduce){.vsl{transition:none}}
+/* weld test game */
+.gm{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:18px;margin-top:18px;align-items:start}
+.gmstage{-webkit-user-select:none;user-select:none;background:radial-gradient(120% 100% at 30% 10%,#16416f 0%,#0d2b4f 52%,#081c35 100%);border:1px solid #1d4270;border-radius:12px;padding:10px;color:#e4eefa;box-shadow:0 22px 44px -28px rgb(8 28 53/.7)}
+.gmcw{border-radius:8px;overflow:hidden;background:#10161e}
+#gmc{display:block;width:100%;aspect-ratio:178/72;touch-action:none;cursor:crosshair}
+#gmc:focus-visible{outline:2px solid var(--heat);outline-offset:-2px}
+.gmmsg{margin:8px 2px 4px;min-height:2.6em;font-size:14px;line-height:1.35;color:#cfe0f3}
+.gmhud{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;font:600 12px/1.2 var(--fh)}
+.gmhud>div{background:rgb(255 255 255/.06);border:1px solid #23497a;border-radius:8px;padding:7px 9px;display:grid;gap:5px;align-content:start}
+.gmhud span{letter-spacing:.06em;text-transform:uppercase;color:#9fbbdb;font-size:11px}.gmhud b{font-size:14px;color:#fff}.gmhud b.big{font-size:18px}
+.gmbar{--lo:0%;--hi:0%;--v:0%;position:relative;height:8px;border-radius:4px;background:linear-gradient(90deg,#4a1d1d 0 var(--lo),#1f6b45 var(--lo) var(--hi),#4a1d1d var(--hi))}
+.gmbar i{position:absolute;top:-3px;left:var(--v);width:3px;height:14px;margin-left:-1.5px;border-radius:2px;background:#ffb020;box-shadow:0 0 6px #ffb020}
+.gmbar.ok i{background:#4ade80;box-shadow:0 0 6px #4ade80}
+.gmbar.ctr{background:linear-gradient(90deg,#4a1d1d 0 35%,#1f6b45 35% 65%,#4a1d1d 65%)}
+.gmbar.len{background:#1b3556}.gmbar.len i{left:0;width:var(--v);margin:0;top:0;height:8px;background:linear-gradient(90deg,#c7cdd4,#ffb020);box-shadow:none}
+.gmside{display:grid;gap:14px}
+.gmset,.gmres{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.gmcur{display:grid;gap:6px;font:600 13px var(--fh);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}.gmcur b{color:var(--ink);font-size:18px;letter-spacing:0;margin-left:6px}
+.gmcur input{width:100%;accent-color:var(--acc)}
+.gmspec{display:grid;gap:4px;margin:10px 0 0;font-size:13.5px}.gmspec div{display:flex;gap:8px}.gmspec dt{min-width:5.2em;color:var(--mute);font-weight:600}.gmspec dd{margin:0}
+.gmbtn{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.gmv{display:grid;gap:2px;border-radius:10px;padding:10px 14px;color:#fff}.gmv b{font:700 26px/1 var(--fh);letter-spacing:.08em}.gmv span{font-size:13.5px;opacity:.92}
+.gmv.pass{background:linear-gradient(135deg,#167a48,#22a361)}.gmv.fail{background:linear-gradient(135deg,#9d1f16,#d6402f)}
+.gmchk{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}
+.gmchk li{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.3}
+.gmchk i{flex:none;width:22px;height:22px;border-radius:50%;font:700 12px/22px var(--fh);text-align:center;font-style:normal;color:#fff;background:#22a361}.gmchk li.bad i{background:#d6402f}
+.gmchk b{display:block;font-weight:600}.gmchk small{display:block;color:var(--mute);font-size:12.5px}.gmchk em{display:block;font-style:normal;font-size:13px;color:light-dark(#9d1f16,#ff9d8f);margin-top:2px}
+.gmmac{margin-top:12px;border-radius:8px;overflow:hidden;border:1px solid var(--line)}.gmmac svg{display:block;width:100%;height:auto}.gmmac .gmt{font:600 8.5px var(--fh);fill:#1c2b40}
+@media(max-width:900px){.gm{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.gmhud{grid-template-columns:repeat(2,minmax(0,1fr))}#gmc{aspect-ratio:178/104}}
 /* site mode: bigger type and targets, strong contrast in sunlight */
 html.site{color-scheme:light;--bg:#ffffff;--bg2:#f1f4f8;--card:#ffffff;--ink:#000000;--mute:#1f2d3d;--line:#55657a;--soft:#eef2f7;--acc:#0038a8;--accInk:#00307f;--onAcc:#ffffff;--sel:#dbe6ff}
 html.site body{font-size:18px}
@@ -583,7 +613,8 @@ html.site .vals dd{white-space:normal;overflow-wrap:anywhere}
   <a href="#secTbl" data-go="secTbl"><i aria-hidden="true">05</i><span data-t="navTbl">Table</span></a>
   <a href="#secWater" data-go="secWater"><i aria-hidden="true">06</i><span>Water</span></a>
   <a href="#secValve" data-go="secValve"><i aria-hidden="true">07</i><span>Valves</span></a>
-  <a href="#secInfo" data-go="secInfo"><i aria-hidden="true">08</i><span>Info</span></a>
+  <a href="#secGame" data-go="secGame"><i aria-hidden="true">08</i><span>Weld test</span></a>
+  <a href="#secInfo" data-go="secInfo"><i aria-hidden="true">09</i><span>Info</span></a>
 </div></nav>
 
 <main>
@@ -592,7 +623,7 @@ html.site .vals dd{white-space:normal;overflow-wrap:anywhere}
     <div class="srch"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5l5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><input id="q" type="search" autocomplete="off" spellcheck="false" enterkeyhint="go" placeholder="Search 6, DN150, gate 300…" aria-label="Search sizes, valves and sections" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="qList"><ul id="qList" role="listbox" aria-label="Search results" hidden></ul></div>
     <button type="button" class="btn siteT" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Site mode</span></button>
   </div>
-  <nav class="hubg" aria-label="Sections"><a href="#secSize" data-go="secSize"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="16" cy="16" r="7" fill="none" stroke="var(--heat)" stroke-width="2.4"/></svg><b>Size and wall</b><small id="hS"></small></a><a href="#secVals" data-go="secVals"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 26V14M12 26V8M18 26V17M24 26V11" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><b>Values</b><small id="hV"></small></a><a href="#secPrs" data-go="secPrs"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 22a10 10 0 1 1 20 0" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16 22l6-8" stroke="var(--heat)" stroke-width="2.6" stroke-linecap="round"/><circle cx="16" cy="22" r="2.4" fill="currentColor"/></svg><b>Pressure</b><small id="hP"></small></a><a href="#weld" data-go="weld"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 20h9l3-6 3 6h9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M16 5v5" stroke="var(--heat)" stroke-width="2.6" stroke-linecap="round"/><circle cx="16" cy="14" r="2.6" fill="var(--heat)"/></svg><b>Welding</b><small id="hW"></small></a><a href="#secTbl" data-go="secTbl"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="6" width="24" height="20" rx="2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M4 12h24M4 19h24M12 6v20M20 6v20" stroke="currentColor" stroke-width="1.6"/><rect x="12" y="12" width="8" height="7" fill="var(--heat)"/></svg><b>Full table</b><small id="hT"></small></a><a href="#secWater" data-go="secWater"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4c5 7 8 11 8 15a8 8 0 0 1-16 0c0-4 3-8 8-15z" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 20a4 4 0 0 0 4 4" stroke="var(--heat)" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg><b>Water pipes</b><small id="hWa"></small></a><a href="#secValve" data-go="secValve"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 12v10M28 12v10M4 17h7M21 17h7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M11 11l10 12V11L11 23z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M16 17V6M11 5h10" stroke="var(--heat)" stroke-width="2.6" stroke-linecap="round"/></svg><b>Valves</b><small id="hVa"></small></a><a href="#secInfo" data-go="secInfo"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16 14v8" stroke="var(--heat)" stroke-width="3" stroke-linecap="round"/><circle cx="16" cy="10" r="1.8" fill="currentColor"/></svg><b>About</b><small id="hJ"></small></a></nav>
+  <nav class="hubg" aria-label="Sections"><a href="#secSize" data-go="secSize"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="16" cy="16" r="7" fill="none" stroke="var(--heat)" stroke-width="2.4"/></svg><b>Size and wall</b><small id="hS"></small></a><a href="#secVals" data-go="secVals"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 26V14M12 26V8M18 26V17M24 26V11" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><b>Values</b><small id="hV"></small></a><a href="#secPrs" data-go="secPrs"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 22a10 10 0 1 1 20 0" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16 22l6-8" stroke="var(--heat)" stroke-width="2.6" stroke-linecap="round"/><circle cx="16" cy="22" r="2.4" fill="currentColor"/></svg><b>Pressure</b><small id="hP"></small></a><a href="#weld" data-go="weld"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 20h9l3-6 3 6h9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M16 5v5" stroke="var(--heat)" stroke-width="2.6" stroke-linecap="round"/><circle cx="16" cy="14" r="2.6" fill="var(--heat)"/></svg><b>Welding</b><small id="hW"></small></a><a href="#secTbl" data-go="secTbl"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="6" width="24" height="20" rx="2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M4 12h24M4 19h24M12 6v20M20 6v20" stroke="currentColor" stroke-width="1.6"/><rect x="12" y="12" width="8" height="7" fill="var(--heat)"/></svg><b>Full table</b><small id="hT"></small></a><a href="#secWater" data-go="secWater"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4c5 7 8 11 8 15a8 8 0 0 1-16 0c0-4 3-8 8-15z" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 20a4 4 0 0 0 4 4" stroke="var(--heat)" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg><b>Water pipes</b><small id="hWa"></small></a><a href="#secValve" data-go="secValve"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 12v10M28 12v10M4 17h7M21 17h7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M11 11l10 12V11L11 23z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M16 17V6M11 5h10" stroke="var(--heat)" stroke-width="2.6" stroke-linecap="round"/></svg><b>Valves</b><small id="hVa"></small></a><a href="#secGame" data-go="secGame"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 22h26" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M6 22c2-3 4-3 6 0s4 3 6 0 4-3 6 0" fill="none" stroke="var(--heat)" stroke-width="2.4" stroke-linecap="round"/><path d="M22 4l-6 12" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="15.5" cy="17" r="2.6" fill="var(--heat)"/></svg><b>Weld test</b><small id="hG">Pass the inspector</small></a><a href="#secInfo" data-go="secInfo"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16 14v8" stroke="var(--heat)" stroke-width="3" stroke-linecap="round"/><circle cx="16" cy="10" r="1.8" fill="currentColor"/></svg><b>About</b><small id="hJ"></small></a></nav>
   <div class="hubl">
     <div><h3>★ Favourites</h3><div class="hcs" id="favL"></div></div>
     <div><h3>Recent</h3><div class="hcs" id="recL"></div></div>
@@ -1099,12 +1130,44 @@ html.site .vals dd{white-space:normal;overflow-wrap:anywhere}
     <details class="vd" id="vdS"><summary>Where the numbers come from</summary><div><p class="note" style="margin:0">Lengths: ASME B16.10 face-to-face (raised face) and end-to-end (butt-weld), steel valves. Bolting: ASME B16.5 stud count, size and length for a 1/16 in raised face; spanner size for heavy hex nuts (1.5 d + 1/8 in). Stud and nut weight is worked out from the size, plain steel, threads ignored. Fitting time is a planning figure: handling grows with size, each flange joint takes line-up and gasket time plus a time per stud for running up and torquing in passes; butt-weld valves use the weld planner. Valve weights differ by maker and trim, so read them from the datasheet. Photos and clips are studio renders made for the app, not a maker's product.</p></div></details>
   </div>
 </div></section>
-<section class="band alt" id="secInfo"><div class="wrap">
+<section class="band alt" id="secGame"><div class="wrap">
+  <div class="chips" aria-hidden="true"><span>Game</span><span>SMAW E7018</span><span>ASME B31.3 VT</span></div>
+  <h2>Weld test</h2>
+  <p class="note" style="margin:0">Lay the cap pass on a test coupon, then an inspector checks it. Set the current, strike the arc on the green START mark, and drag along the groove to the END line: keep on the joint and keep your speed in the green band.</p>
+  <div class="gm">
+    <div class="gmstage">
+      <div class="gmcw"><canvas id="gmc" tabindex="0" aria-label="Weld coupon. Press on the start mark and drag right along the groove to weld. With a keyboard, hold the right arrow to weld and use up and down to steer." aria-describedby="gmMsg"></canvas></div>
+      <p class="gmmsg" id="gmMsg" aria-live="polite"></p>
+      <div class="gmhud">
+        <div><span>Travel speed</span><div class="gmbar" id="gmSp"><i></i></div><b id="gmSv"></b></div>
+        <div><span>On the joint</span><div class="gmbar ctr" id="gmOf"><i></i></div><b id="gmOv"></b></div>
+        <div><span>Heat input</span><b id="gmHv" class="big"></b></div>
+        <div><span>Welded</span><div class="gmbar len" id="gmLb"><i></i></div><b id="gmLv"></b></div>
+      </div>
+    </div>
+    <div class="gmside">
+      <div class="gmset">
+        <label class="gmcur"><span>Current <b id="gmAv"></b></span><input type="range" id="gmA" min="80" max="170" step="5" value="120" aria-describedby="gmBand"></label>
+        <p class="note" id="gmBand" style="margin:6px 0 0"></p>
+        <dl class="gmspec"><div><dt>Rod</dt><dd>E7018, 3.2 mm, 24 V</dd></div><div><dt>Coupon</dt><dd>8 mm plate, 60° V, cap pass</dd></div><div><dt>Accept</dt><dd>B31.3, normal fluid service</dd></div></dl>
+        <div class="gmbtn"><button type="button" class="btn" id="gmNew">Start over</button><button type="button" class="btn" id="gmDemo">Watch a good weld</button><button type="button" class="btn pri" id="gmInspect" hidden>Inspect now</button></div>
+      </div>
+      <div class="gmres" id="gmRes" hidden>
+        <div class="gmv" id="gmV"></div>
+        <ol class="gmchk" id="gmChk"></ol>
+        <div class="gmmac" id="gmMac"></div>
+        <p class="note" id="gmSum" style="margin:8px 0 0"></p>
+      </div>
+    </div>
+  </div>
+  <p class="note">A training game, not a welder qualification. The bead model is simplified: width and height follow the current and your travel speed, undercut grows when it runs hot and fast or the arc pulls to one side. Limits from ASME B31.3 Table 341.3.2: undercut up to the lesser of 1 mm and Tw/4, cap reinforcement up to 3 mm for walls over 6 to 13 mm, no lack of fusion and no cracks. Porosity at a restart is rejected here, as most project specs do.</p>
+</div></section>
+<section class="band" id="secInfo"><div class="wrap">
   <h2>About Bore &amp; Wall</h2>
   <p class="note" style="margin:0">What the app is, where its numbers come from, what comes next, and the spaces kept for future app information.</p>
   <div class="info">
     <div class="panel">
-      <div class="idt"><svg width="52" height="52" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="#0b2440"/><circle cx="15" cy="15" r="8.5" fill="#ffb020"/><circle cx="15" cy="15" r="6" fill="#fff"/></svg><div><b>Bore &amp; Wall</b><small>Version <span id="appVer">1.7</span> · December 2026</small></div></div>
+      <div class="idt"><svg width="52" height="52" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="#0b2440"/><circle cx="15" cy="15" r="8.5" fill="#ffb020"/><circle cx="15" cy="15" r="6" fill="#fff"/></svg><div><b>Bore &amp; Wall</b><small>Version <span id="appVer">1.8</span> · December 2026</small></div></div>
       <div class="plat"><span>Web</span><span>Android</span><span>iOS</span><span>Works offline</span></div>
       <dl class="vals">
         <div><dt>Pipe data</dt><dd>ASME B36.10M / B36.19M</dd></div>
@@ -2424,6 +2487,151 @@ $('vAdd').onclick=()=>{const n=Math.max(1,Math.min(9999,Math.round(+$('vQty').va
 if('IntersectionObserver' in window)new IntersectionObserver(es=>{VA.vis=es[0].isIntersecting;if(!VA.vis)document.querySelectorAll('#vPhS video').forEach(x=>x.pause());else if(VA.vw==='ph')vPhShow(VPH.i);vKick()},{threshold:.15}).observe($('vpic'));else VA.vis=true;
 document.addEventListener('visibilitychange',vKick);
 
+/* ---------- weld test: lay a cap pass on a 150 mm coupon, then visual inspection to ASME B31.3 (normal fluid service) ---------- */
+/* Coupon: 8 mm plate, single V, 37.5° bevel, 1.6 mm land, 2.4 mm gap: the groove is 2.4 + 2 × 6.4 × tan 37.5° = 12.2 mm wide at the top.
+   SMAW E7018 3.2 mm at 24 V. Heat input = 60·V·I / (1000·S) kJ/mm. Bead width and height come from a simple deposit model (see gmBead). */
+const GM={L:150,G:12.2,TW:8,V:24,N:328,O:28,seg:[],tip:0,arc:false,demo:false,S:0,off:0,px:0,py:0,t:0,last:0,raf:0,vis:false,breaks:[],done:false,sparks:[],k:1,
+  I:clampN(+store.get('gmI',120)||120,80,170),best:store.get('gmBest',null)};
+const gmBead=(I,S)=>{S=Math.max(S,30);const w=14.5*Math.pow(I/120,.6)*Math.pow(150/S,.35),A=30*(I/120)*(150/S),h=1.5*A/w-1,u=Math.max(0,.06*(I-125))*Math.pow(S/150,1.2);
+  return{w,h,u,hi:60*GM.V*I/(1000*S)}};
+/* the speed band that passes at this current: reinforcement ≤ 3 mm, bead covers the groove with 0.5 mm each side, undercut ≤ 1 mm */
+function gmBand(I){let lo=null,hi=null;for(let S=40;S<=420;S+=2){const b=gmBead(I,S),ok=b.h<=3&&b.w>=GM.G+1&&b.u<=1&&I>=100;if(ok){if(lo==null)lo=S;hi=S}}return lo==null?null:[lo,hi]}
+function gmReset(){GM.seg=Array.from({length:GM.N},()=>null);GM.tip=0;GM.arc=false;GM.demo=false;GM.S=0;GM.off=0;GM.breaks=[];GM.done=false;GM.sparks=[];GM.started=false;
+  $('gmRes').hidden=true;$('gmInspect').hidden=true;gmMsg('Press and hold on the green START mark, then drag along the groove to the END line.');gmPlate();gmBeads();gmHud();gmKick()}
+const gmMsg=t=>{$('gmMsg').textContent=t};
+/* canvas layers: plate (static), tint and bead (grow as you weld), and the live frame on top */
+const gmC=$('gmc'),gmX=gmC.getContext('2d'),gmL={plate:document.createElement('canvas'),bead:document.createElement('canvas'),rip:document.createElement('canvas')};
+function gmSize(){const r=gmC.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1),w=Math.round(r.width*d),h=Math.round(r.height*d);if(!w||!h)return false;
+  if(gmC.width!==w||gmC.height!==h){gmC.width=w;gmC.height=h;for(const c of Object.values(gmL)){c.width=w;c.height=h}GM.k=w/178;gmPlate();gmBeads()}return true}
+const gX=x=>(x+14)*GM.k,gY=y=>gmC.height/2+y*GM.k;
+function gmPlate(){const c=gmL.plate.getContext('2d'),w=gmL.plate.width,h=gmL.plate.height,k=GM.k;if(!w)return;
+  c.fillStyle='#10161e';c.fillRect(0,0,w,h);
+  const top=gY(-60),bot=gY(60);
+  for(const[x0,x1,tab]of[[-14,0,1],[0,GM.L,0],[GM.L,164,1]]){const g=c.createLinearGradient(0,top,0,bot);g.addColorStop(0,tab?'#3b4048':'#5d6672');g.addColorStop(.5,tab?'#33383f':'#4f5762');g.addColorStop(1,tab?'#2b3036':'#434a54');
+    c.fillStyle=g;c.fillRect(gX(x0),top,(x1-x0)*k,bot-top);c.strokeStyle='rgba(0,0,0,.55)';c.lineWidth=Math.max(1,k*.3);c.strokeRect(gX(x0),top,(x1-x0)*k,bot-top)}
+  let s=7;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
+  for(let i=0;i<w*h/90;i++){const x=rnd()*w,y=top+rnd()*(bot-top),a=rnd()*.09;c.fillStyle=rnd()<.5?`rgba(255,255,255,${a})`:`rgba(10,20,40,${a*1.4})`;c.fillRect(x,y,1+rnd()*2*k/3,1)}
+  const gy=GM.G/2;c.fillStyle='#2a2e33';c.fillRect(gX(-14),gY(-gy),178*k,GM.G*k);
+  for(let x=-14;x<164;x+=1.1){c.strokeStyle=`rgba(${120+((x*37)%40)},${110+((x*53)%30)},100,.35)`;c.lineWidth=k*.35;c.beginPath();c.ellipse(gX(x),gY(0),k*1.1,k*(gy-1.4),0,-Math.PI/2,Math.PI/2);c.stroke()}
+  for(const sg of[-1,1]){const g=c.createLinearGradient(0,gY(sg*gy),0,gY(sg*(gy-1.4)));g.addColorStop(0,'#c9ced4');g.addColorStop(1,'#7d858e');c.fillStyle=g;c.fillRect(gX(-14),Math.min(gY(sg*gy),gY(sg*(gy-1.4))),178*k,1.4*k)}
+  c.font=`600 ${Math.max(10,3.4*k)}px "IBM Plex Sans Condensed",sans-serif`;c.textBaseline='middle';
+  c.fillStyle='#3ccf7a';c.beginPath();c.moveTo(gX(-11),gY(-gy-9));c.lineTo(gX(-4),gY(-gy-5.5));c.lineTo(gX(-11),gY(-gy-2));c.fill();c.fillText('START',gX(-11),gY(-gy-14));
+  c.strokeStyle='#ffb020';c.setLineDash([4*k/3,3*k/3]);c.lineWidth=Math.max(1,k*.35);c.beginPath();c.moveTo(gX(GM.L),gY(-30));c.lineTo(gX(GM.L),gY(30));c.stroke();c.setLineDash([]);
+  c.fillStyle='#ffb020';c.textAlign='right';c.fillText('END',gX(GM.L)-4,gY(-30)+2*k);c.textAlign='left';
+  c.fillStyle='rgba(220,230,240,.5)';for(let x=0;x<=GM.L;x+=10){c.fillRect(gX(x),gY(gy+8),Math.max(1,k*.25),(x%50?2:4)*k)}
+  c.fillText('mm',gX(GM.L)+3*k,gY(gy+10))}
+/* one ripple of bead per 0.5 mm */
+function gmRipple(i){const s=GM.seg[i];if(!s)return;const c=gmL.bead.getContext('2d'),k=GM.k,x=i*.5-14,X=gX(x),Y=gY(s.off),ry=s.w/2*k,rx=Math.max(1.4,(.7+s.S/320)*k);
+  const t=c.createRadialGradient(X,Y,ry*.8,X,Y,ry+3.2*k);t.addColorStop(0,'rgba(214,170,90,.35)');t.addColorStop(.45,'rgba(150,90,160,.22)');t.addColorStop(.75,'rgba(70,100,180,.16)');t.addColorStop(1,'rgba(70,100,180,0)');
+  c.globalCompositeOperation='destination-over';c.fillStyle=t;c.beginPath();c.ellipse(X,Y,rx+3*k,ry+3.2*k,0,0,7);c.fill();c.globalCompositeOperation='source-over';
+  const hi=Math.max(0,Math.min(1,(s.h-.4)/3));const g=c.createLinearGradient(0,Y-ry,0,Y+ry);g.addColorStop(0,'#5d646d');g.addColorStop(.32-.1*hi,'#c3c9d0');g.addColorStop(.5,`rgb(${232-30*hi},${236-30*hi},${240-24*hi})`);g.addColorStop(.7,'#a7afb8');g.addColorStop(1,'#4e555e');
+  c.fillStyle=g;c.beginPath();c.ellipse(X,Y,rx,ry,0,0,7);c.fill();
+  const st=Math.max(2,Math.round((.9+s.S/200)/.5));if(i%st===0){const c=gmL.rip.getContext('2d');c.strokeStyle=`rgba(255,255,255,${.28+.1*hi})`;c.lineWidth=Math.max(.6,k*.18);c.beginPath();c.ellipse(X-.35*k,Y,rx*1.1,ry*.9,0,-Math.PI/2,Math.PI/2);c.stroke();
+    c.strokeStyle=`rgba(28,32,38,${.5+.25*hi})`;c.lineWidth=Math.max(.7,k*.26);c.beginPath();c.ellipse(X,Y,rx*1.1,ry*.93,0,-Math.PI/2,Math.PI/2);c.stroke()}
+  if(s.u>.25){c.strokeStyle=`rgba(8,10,14,${Math.min(.9,.25+s.u*.6)})`;c.lineWidth=Math.max(1,s.u*k*.8);for(const sg of[-1,1]){if(s.us&&s.us!==sg)continue;c.beginPath();c.moveTo(X-rx,Y+sg*(ry+.5*k));c.lineTo(X+rx,Y+sg*(ry+.5*k));c.stroke()}}
+  if(s.por){let q=i*977;const r=()=>((q=(q*16807)%2147483647)/2147483647);for(let n=0;n<6;n++){c.fillStyle='rgba(15,18,22,.85)';c.beginPath();c.arc(X+(r()-.5)*4*k,Y+(r()-.5)*s.w*.6*k,(.25+r()*.45)*k,0,7);c.fill()}}
+  if(s.sp){let q=i*331;const r=()=>((q=(q*16807)%2147483647)/2147483647);c.fillStyle='rgba(150,155,160,.8)';for(let n=0;n<3;n++){c.beginPath();c.arc(X+(r()-.5)*8*k,Y+(r()<.5?-1:1)*(ry+(1+r()*6)*k),(.2+r()*.35)*k,0,7);c.fill()}}}
+function gmBeads(){const c=gmL.bead.getContext('2d');c.clearRect(0,0,gmL.bead.width,gmL.bead.height);gmL.rip.getContext('2d').clearRect(0,0,gmL.rip.width,gmL.rip.height);for(let i=0;i<GM.N;i++)gmRipple(i)}
+/* lay bead from the old tip to x with the travel speed, current and offset of the moment */
+function gmLay(x){const i0=Math.round((GM.tip+14)/.5),i1=Math.min(GM.N-1,Math.floor((x+14)/.5));const now=performance.now();
+  for(let i=Math.max(0,i0);i<=i1;i++){if(GM.seg[i]&&!GM.seg[i].re)continue;const b=gmBead(GM.I,GM.S),off=GM.off,u=b.u+Math.max(0,Math.abs(off)-1.5)*.45;
+    GM.seg[i]={S:GM.S,I:GM.I,off,w:b.w,h:b.h,u,us:Math.abs(off)>1.5&&b.u<.25?Math.sign(off):0,hi:b.hi,t:now,sp:GM.I>140&&Math.random()<.5,por:GM.seg[i]&&GM.seg[i].por};gmRipple(i)}
+  GM.tip=Math.max(GM.tip,Math.min(GM.L,x))}
+/* pointer: on touch the torch sits a little above the finger so you can see the arc */
+function gmPt(e){const r=gmC.getBoundingClientRect(),d=gmC.width/r.width,lift=e.pointerType==='touch'?34:0;return[(e.clientX-r.left)*d/GM.k-14,((e.clientY-r.top-lift)*d-gmC.height/2)/GM.k]}
+function gmStrike(x,y){if(GM.done)return;
+  if(!GM.started){if(x>2||Math.abs(y)>16){gmMsg('Strike the arc on the START mark, on the run-on tab at the left end of the groove.');return}GM.started=true;GM.tip=Math.max(-13,x)}
+  else{if(x<GM.tip-12||x>GM.tip+4){gmMsg(`Restart on the end of your bead, at ${fx(GM.tip,0)} mm. Starting a few millimetres back, on the bead, fuses the crater.`);return}
+    const back=x<=GM.tip-3;GM.breaks.push({x:GM.tip,ok:back});if(!back){const i=Math.min(GM.N-1,Math.round((GM.tip+14)/.5));for(let j=i;j<Math.min(GM.N,i+4);j++){if(GM.seg[j])GM.seg[j].por=1}GM.seg.forEach((s,j)=>{if(s&&s.por)gmRipple(j)})}}
+  GM.arc=true;GM.px=x;GM.py=y;GM.off=y;GM.S=0;GM.cx=x;GM.lt=performance.now();$('gmInspect').hidden=true;gmMsg('Arc on. Keep on the joint and keep a steady speed in the green band.');gmKick()}
+function gmBreak(why){if(!GM.arc)return;GM.arc=false;if(GM.tip>=GM.L-.5){gmFinish();return}
+  gmMsg(`${why||'Arc out'} at ${fx(GM.tip,0)} mm. Press on the end of the bead to restart, or inspect what you have.`);$('gmInspect').hidden=false;gmHud()}
+gmC.addEventListener('pointerdown',e=>{if(GM.demo)return;e.preventDefault();gmC.setPointerCapture(e.pointerId);const[x,y]=gmPt(e);gmStrike(x,y)});
+gmC.addEventListener('pointermove',e=>{if(!GM.arc||GM.demo)return;const[x,y]=gmPt(e);GM.px=x;GM.py=y});
+for(const ev of['pointerup','pointercancel'])gmC.addEventListener(ev,()=>{if(!GM.demo)gmBreak('Arc out')});
+/* keyboard: hold → to weld at an even 150 mm/min (Shift faster, Alt slower), ↑ ↓ steer */
+const gmKeys=new Set();
+gmC.addEventListener('keydown',e=>{if(!['ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;e.preventDefault();gmKeys.add(e.key);GM.km=e.shiftKey?'s':e.altKey?'a':'';
+  if(e.key==='ArrowRight'&&!GM.arc&&!GM.done){if(!GM.started)gmStrike(0,0);else gmStrike(GM.tip-4,GM.off);GM.px=GM.tip;GM.py=GM.off}gmKick()});
+gmC.addEventListener('keyup',e=>{gmKeys.delete(e.key);if(e.key==='ArrowRight'&&GM.arc&&!GM.demo)gmBreak('Arc out')});
+gmC.addEventListener('blur',()=>{gmKeys.clear();if(GM.arc&&!GM.demo)gmBreak('Arc out')});
+function gmStep(dt){if(!GM.arc)return;let tx=GM.px,ty=GM.py;
+  if(GM.demo){GM.dt=(GM.dt||0)+dt;tx=GM.tip+dt*16.7*(1+.06*Math.sin(GM.dt*5));ty=.35*Math.sin(GM.dt*2.3)}
+  else if(gmKeys.size){const v=gmKeys.has('ArrowRight')?16.7*(GM.km==='s'?1.6:GM.km==='a'?.6:1):0;tx=GM.tip+dt*v;ty=GM.off+(gmKeys.has('ArrowUp')?-6*dt:0)+(gmKeys.has('ArrowDown')?6*dt:0);GM.px=tx;GM.py=ty}
+  const x0=GM.cx??GM.tip,v=Math.max(0,(tx-x0)/Math.max(dt,1e-3))*9,a=1-Math.exp(-dt/.28);GM.S+= (v-GM.S)*a;GM.off+=(clampN(ty,-14,14)-GM.off)*(1-Math.exp(-dt/.14));GM.cx=tx;
+  if(Math.abs(GM.off)>9){gmBreak('The arc left the joint');return}
+  if(tx>GM.tip)gmLay(Math.min(tx,GM.L));
+  if(!RM.matches&&Math.random()<.9){const n=1+(GM.I>140?3:1);for(let i=0;i<n;i++)GM.sparks.push({x:GM.tip,y:GM.off,vx:(Math.random()-.3)*60,vy:(Math.random()-.6)*70,l:.25+Math.random()*.4})}
+  if(GM.tip>=GM.L-.25){GM.arc=false;gmFinish()}}
+function gmDraw(){if(!gmSize())return;const c=gmX,w=gmC.width,h=gmC.height,k=GM.k,now=performance.now();
+  c.drawImage(gmL.plate,0,0);c.drawImage(gmL.bead,0,0);c.drawImage(gmL.rip,0,0);
+  c.globalCompositeOperation='lighter';
+  for(let i=0;i<GM.N;i++){const s=GM.seg[i];if(!s)continue;const age=(now-s.t)/1000;if(age>2.2)continue;const a=Math.pow(1-age/2.2,1.6);
+    c.fillStyle=`rgba(255,${120+80*a|0},40,${.55*a})`;c.beginPath();c.ellipse(gX(i*.5-14),gY(s.off),Math.max(1.4,k*.9),s.w/2*k,0,0,7);c.fill()}
+  c.globalCompositeOperation='source-over';
+  if(GM.arc){const X=gX(GM.tip),Y=gY(GM.off);
+    const shade=c.createRadialGradient(X,Y,10*k,X,Y,Math.max(w,h));shade.addColorStop(0,'rgba(0,10,4,0)');shade.addColorStop(.25,'rgba(0,12,6,.42)');shade.addColorStop(1,'rgba(0,10,5,.72)');c.fillStyle=shade;c.fillRect(0,0,w,h);
+    c.globalCompositeOperation='lighter';const fl=.85+.15*Math.random(),g=c.createRadialGradient(X,Y,0,X,Y,16*k*fl);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.12,'rgba(210,235,255,.95)');g.addColorStop(.35,'rgba(255,170,60,.55)');g.addColorStop(1,'rgba(255,120,20,0)');
+    c.fillStyle=g;c.beginPath();c.arc(X,Y,16*k*fl,0,7);c.fill();c.globalCompositeOperation='source-over';
+    c.strokeStyle='#8a7350';c.lineWidth=3.2*k/3*2.4;c.lineCap='round';c.beginPath();c.moveTo(X+1.2*k,Y-2*k);c.lineTo(X+14*k,Y-30*k);c.stroke();c.strokeStyle='#3b3f45';c.lineWidth=1.2*k;c.beginPath();c.moveTo(X+14*k,Y-30*k);c.lineTo(X+20*k,Y-44*k);c.stroke()}
+  if(GM.sparks.length){c.globalCompositeOperation='lighter';for(const p of GM.sparks){c.strokeStyle=`rgba(255,${180+60*p.l|0},90,${Math.min(1,p.l*2)})`;c.lineWidth=Math.max(1,k*.3);c.beginPath();c.moveTo(gX(p.x),gY(p.y));c.lineTo(gX(p.x-p.vx*.02),gY(p.y-p.vy*.02));c.stroke()}c.globalCompositeOperation='source-over'}
+  if(GM.done&&GM.marks)for(const m of GM.marks){const X=gX(m.x),Y=gY(m.y);c.strokeStyle=m.bad?'#ff4d3d':'#3ccf7a';c.lineWidth=Math.max(1.5,k*.5);c.beginPath();c.arc(X,Y,Math.max(9,k*3.2),0,7);c.stroke();
+    c.fillStyle=m.bad?'#ff4d3d':'#3ccf7a';c.font=`700 ${Math.max(11,3.6*k)}px "IBM Plex Sans Condensed",sans-serif`;c.textAlign='center';c.fillText(m.n,X,Y-Math.max(13,k*4.4));c.textAlign='left'}}
+function gmHud(){const b=gmBand(GM.I),S=GM.arc?GM.S:0,bd=gmBead(GM.I,Math.max(S,30));
+  $('gmAv').textContent=`${GM.I} A`;const bar=$('gmSp'),mx=360;bar.style.setProperty('--lo',b?b[0]/mx*100+'%':'0%');bar.style.setProperty('--hi',b?b[1]/mx*100+'%':'0%');bar.style.setProperty('--v',Math.min(100,S/mx*100)+'%');
+  bar.classList.toggle('ok',!!(b&&S>=b[0]&&S<=b[1]));$('gmSv').textContent=GM.arc?`${fx(S,0)} mm/min`:b?`aim ${b[0]}–${b[1]}`:'no pass at this current';
+  const o=$('gmOf');o.style.setProperty('--v',(50+clampN(GM.off,-5,5)*10)+'%');o.classList.toggle('ok',Math.abs(GM.off)<=1.5);$('gmOv').textContent=GM.arc?`${GM.off>=0?'+':'−'}${fx(Math.abs(GM.off),1)} mm`:'±1.5 mm';
+  $('gmHv').textContent=GM.arc&&S>30?`${fx(bd.hi,2)} kJ/mm`:'–';$('gmLv').textContent=`${fx(Math.max(0,GM.tip),0)} / ${GM.L} mm`;$('gmLb').style.setProperty('--v',Math.max(0,GM.tip)/GM.L*100+'%');
+  $('gmBand').textContent=b?`At ${GM.I} A this coupon passes between ${b[0]} and ${b[1]} mm/min.`:`Below 100 A the E7018 rod runs too cold to fuse the groove walls: raise the current.`}
+/* inspection: measure every 0.5 mm, judge to B31.3 Table 341.3.2 where it gives a limit */
+function gmFinish(){GM.arc=false;GM.done=true;GM.sparks=[];$('gmInspect').hidden=true;const sg=GM.seg.slice(GM.O),gy=GM.G/2;
+  const got=sg.filter(Boolean),miss=sg.filter(s=>!s).length*.5,mx=(f,init=-1)=>{let m=init,i=-1;sg.forEach((s,j)=>{if(s&&f(s)>m){m=f(s);i=j}});return[m,i]};
+  const[hMax,hI]=mx(s=>s.h),[uMax,uI]=mx(s=>s.u),cov=s=>Math.min(s.w/2-s.off-(gy+.5),s.w/2+s.off-(gy+.5));
+  const ncov=sg.filter(s=>s&&cov(s)<0).length*.5,cI=sg.findIndex(s=>s&&cov(s)<0),cold=sg.filter(s=>s&&s.I<100).length*.5,lap=sg.filter(s=>s&&s.I<110&&s.S<110).length*.5,lapI=sg.findIndex(s=>s&&s.I<110&&s.S<110);
+  const por=GM.breaks.filter(b=>!b.ok),Ss=got.map(s=>s.S),avg=Ss.reduce((a,b)=>a+b,0)/(Ss.length||1),sd=Math.sqrt(Ss.reduce((a,b)=>a+(b-avg)**2,0)/(Ss.length||1)),hiA=got.reduce((a,s)=>a+s.hi,0)/(got.length||1);
+  const C=[];const add=(n,ok,t,m,lim,i,tip)=>C.push({n,ok,t,m,lim,i,tip});
+  add(1,miss<1,'Welded full length',`${fx(GM.L-miss,0)} of ${GM.L} mm`,'all of it',sg.findIndex(s=>!s),'Carry the bead to the END line; a gap is a missing weld.');
+  add(2,ncov<1&&cold<1,'No lack of fusion',ncov<1&&cold<1?'none seen':cold>=1?`cold over ${fx(cold,0)} mm`:`groove edge open over ${fx(ncov,0)} mm`,'none',cold>=1?sg.findIndex(s=>s&&s.I<100):cI,cold>=1?'Raise the current: under 100 A the rod does not melt the groove walls.':'The bead must cover both groove edges: slow down a little, raise the current, or stay on the centre line.');
+  add(3,uMax<=1,'Undercut',`${fx(Math.max(0,uMax),1)} mm deepest`,'≤ 1.0 mm (lesser of 1 mm and Tw/4)',uI,'Too hot or too fast, or the arc pulled to one side: lower the current, slow down, keep the rod on the centre line.');
+  add(4,hMax<=3,'Cap reinforcement',`${fx(hMax,1)} mm highest`,'≤ 3.0 mm for Tw over 6 to 13 mm',hI,'The bead piles up when you travel slowly: move a bit faster.');
+  add(5,lap<1,'No overlap (cold lap)',lap<1?'none seen':`over ${fx(lap,0)} mm`,'none',lapI,'Cold and slow: the metal rolls over the plate without fusing. Raise the current and move steadily.');
+  add(6,!por.length,'Restarts fused',GM.breaks.length?`${GM.breaks.length} restart${GM.breaks.length>1?'s':''}, ${por.length} with porosity`:'no restarts','start back on the bead',por.length?Math.round(por[0].x/.5):-1,'Restart 5 to 10 mm back on the bead and run forward over the crater.');
+  const rej=C.filter(c=>!c.ok),cos=[];if(sd>45)cos.push('Uneven ripples: your speed varied, so the bead changes width. Not a reject, but an inspector notices.');if(got.some(s=>s.sp))cos.push('Spatter from the high current: grind or brush it off before inspection.');
+  const score=Math.max(0,Math.round(100-rej.length*22-Math.min(20,sd/6)-(got.some(s=>s.sp)?4:0)-miss/3)),pass=!rej.length;
+  GM.marks=C.filter(c=>c.i>=0&&!c.ok).map(c=>({n:c.n,x:c.i*.5,y:sg[c.i]?sg[c.i].off:0,bad:1}));
+  if(pass&&(GM.best==null||score>GM.best)){GM.best=score;store.set('gmBest',score)}
+  const wi=rej.length?(rej[0].i>=0?rej[0].i:hI):hI,ws=sg[wi]||got[got.length>>1];
+  $('gmV').className='gmv '+(pass?'pass':'fail');$('gmV').innerHTML=`<b>${pass?'ACCEPT':'REJECT'}</b><span>${pass?'Visual inspection passed':'Visual inspection failed'} · score ${score}${GM.best!=null?` · best ${GM.best}`:''}</span>`;
+  $('gmChk').innerHTML=C.map(c=>`<li class="${c.ok?'ok':'bad'}"><i>${c.ok?'✓':c.n}</i><span><b>${esc(c.t)}</b><small>${esc(c.m)} · limit ${esc(c.lim)}</small>${c.ok?'':`<em>${esc(c.tip)}</em>`}</span></li>`).join('');
+  $('gmSum').textContent=`Average ${fx(avg,0)} mm/min at ${GM.I} A, ${GM.V} V: heat input ${fx(hiA,2)} kJ/mm.${cos.length?' '+cos.join(' '):''}`;
+  $('gmMac').innerHTML=gmMacro(ws,pass?'Macro section at mid-length':`Macro section at ${fx(wi*.5,0)} mm, where it failed`);
+  $('gmRes').hidden=false;gmMsg(pass?'Accepted. Try a higher score: an even speed gives even ripples.':'Rejected. The red circles on the coupon show where; read why on the right.');gmHud();gmKick()}
+/* macro etch drawn like the valve sheets: 8 mm plate, single V, root and fill passes, then your cap */
+function gmMacro(s,cap){if(!s)return'';const K=9,cx=150,T=8*K,gy=GM.G/2,y0=26,X=v=>cx+v*K,Y=v=>y0+v*K,w=s.w,h=s.h,off=s.off,u=Math.min(1.8,s.u),cv=v=>Math.max(-gy-3,Math.min(gy+3,v));
+  const l=cv(off-w/2),r=cv(off+w/2),bev=`M${X(-gy)} ${Y(0)} L${X(-1.2)} ${Y(6.4)} V${Y(8)} H${X(1.2)} V${Y(6.4)} L${X(gy)} ${Y(0)}`;
+  const plate=`M${X(-16)} ${Y(0)} H${X(-gy)} L${X(-1.2)} ${Y(6.4)} V${Y(8)} H${X(-16)} Z M${X(16)} ${Y(0)} H${X(gy)} L${X(1.2)} ${Y(6.4)} V${Y(8)} H${X(16)} Z`;
+  const fill=`M${X(-gy+.8)} ${Y(1)} Q${X(0)} ${Y(1.3)} ${X(gy-.8)} ${Y(1)} L${X(1.2)} ${Y(6.4)} V${Y(8.6)} Q${X(0)} ${Y(9.2)} ${X(-1.2)} ${Y(8.6)} V${Y(6.4)} Z`;
+  const capP=`M${X(l)} ${Y(0)} Q${X((l+r)/2)} ${Y(-Math.max(.2,h)*2+.0)} ${X(r)} ${Y(0)} L${X(Math.min(r,gy))} ${Y(.5)} Q${X(0)} ${Y(1.6)} ${X(Math.max(l,-gy))} ${Y(.5)} Z`;
+  const un=u>.15?[[-1,l],[1,r]].filter(([sg])=>!s.us||s.us===sg).map(([sg,x])=>`<path d="M${X(x)} ${Y(0)} l${sg*u*K*.8} 0 l${-sg*u*K*.4} ${u*K} Z" fill="#f7f9fc" stroke="#d12b1f" stroke-width="1"/>`).join(''):'';
+  const lof=[l>-gy-.5?`<path d="M${X(-gy)} ${Y(0)} L${X(-gy+.9)} ${Y(1.4)}" stroke="#d12b1f" stroke-width="2.4"/>`:'',r<gy+.5?`<path d="M${X(gy)} ${Y(0)} L${X(gy-.9)} ${Y(1.4)}" stroke="#d12b1f" stroke-width="2.4"/>`:''].join('');
+  return`<svg viewBox="0 0 300 120" role="img" aria-label="Macro section of the weld at the worst point: cap height ${fx(h,1)} mm, width ${fx(w,1)} mm."><defs><pattern id="gmh" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="4" fill="#e1e8f1"/><line x1="0" y1="0" x2="0" y2="4" stroke="#677a94" stroke-width=".6"/></pattern></defs>
+  <rect width="300" height="120" fill="#f7f9fc"/><path d="${plate}" fill="url(#gmh)" stroke="#1c2b40" stroke-width=".8"/><path d="${fill}" fill="#c9d2dc" stroke="#1c2b40" stroke-width=".6"/><path d="${bev}" fill="none" stroke="#8a6d2c" stroke-width=".6" stroke-dasharray="3 2"/>
+  <path d="${capP}" fill="#e9eef4" stroke="#1c2b40" stroke-width=".8"/>${un}${lof}
+  <path d="M${X(gy+4)} ${Y(0)}H${X(gy+8)}M${X(gy+4)} ${Y(-h)}H${X(gy+8)}" stroke="#1c2b40" stroke-width=".5"/><path d="M${X(gy+6.5)} ${Y(-h)}V${Y(0)}" stroke="#1c2b40" stroke-width=".6"/>
+  <text x="${X(gy+8.5)}" y="${Y(-h/2)+3}" class="gmt">h ${fx(h,1)}</text><text x="${X(-16)+2}" y="${Y(8)+14}" class="gmt">${esc(cap)}</text><text x="${X(16)-2}" y="${Y(8)+14}" class="gmt" text-anchor="end">w ${fx(w,1)} mm · 8 mm plate</text></svg>`}
+function gmDemo(){gmReset();GM.I=120;$('gmA').value=120;store.set('gmI',120);GM.demo=true;GM.started=true;GM.arc=true;GM.dt=0;GM.tip=-10;GM.cx=-10;GM.S=150;gmMsg('Watch: 120 A, about 150 mm/min, rod on the centre line.');gmHud();gmKick()}
+function gmLoop(ts){GM.raf=0;const dt=GM.last?Math.min(.05,(ts-GM.last)/1000):0;GM.last=ts;gmStep(dt);
+  GM.sparks=GM.sparks.filter(p=>(p.l-=dt)>0);for(const p of GM.sparks){p.x+=p.vx*dt*.25;p.y+=p.vy*dt*.25;p.vy+=120*dt*.25}
+  gmDraw();if(GM.arc)gmHud();const hot=GM.seg.some(s=>s&&performance.now()-s.t<2300);
+  if(GM.vis&&!document.hidden&&(GM.arc||GM.sparks.length||hot))GM.raf=requestAnimationFrame(gmLoop);else GM.last=0}
+function gmKick(){if(!GM.raf&&GM.vis&&!document.hidden)GM.raf=requestAnimationFrame(gmLoop);else if(!GM.vis)gmDraw()}
+$('gmA').value=GM.I;$('gmA').addEventListener('input',e=>{GM.I=+e.target.value;store.set('gmI',GM.I);gmHud()});
+$('gmNew').onclick=gmReset;$('gmDemo').onclick=gmDemo;$('gmInspect').onclick=()=>gmFinish();
+if('IntersectionObserver' in window)new IntersectionObserver(es=>{for(const e of es){GM.vis=e.isIntersecting;if(GM.vis){gmSize();gmDraw();gmKick()}else if(GM.arc&&!GM.demo)gmBreak('Arc out')}}).observe(gmC);else GM.vis=true;
+if('ResizeObserver' in window)new ResizeObserver(()=>{if(gmSize())gmDraw()}).observe(gmC);
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&GM.arc&&!GM.demo)gmBreak('Arc out');gmKick()});
+gmReset();
+
 /* ---------- home: tiles, search, favourites, recent and site mode ---------- */
 let FAV=store.get('fav',[]),REC=store.get('rec',[]);if(!Array.isArray(FAV))FAV=[];if(!Array.isArray(REC))REC=[];
 const okIS=x=>x&&P[x.i]&&P[x.i][4][x.s];FAV=FAV.filter(okIS);REC=REC.filter(okIS);
@@ -2434,7 +2642,7 @@ function renderHub(){
   const set=(id,v)=>{const e=$(id);if(e)e.textContent=v};
   set('hS',`NPS ${p[0]} · Sch ${S.s}`);set('hV',`${sig(d.w)} ${u.w}`);set('hP',pa.P>0?`${pu.n} ${pu.u}`:'–');set('hW',WR?`${txtMin(WR.tot)} per joint`:'');
   set('hT',`${P.length} sizes, every schedule`);set('hWa',{pe:'PE100',pp:'PP-R',pvc:'uPVC',grp:'GRP / RTRP'}[W.m]||'Water pipes');set('hVa',`${VTN[S.vk]} · Class ${S.vc}`);
-  set('hJ','Sources, privacy, version');
+  set('hJ','Sources, privacy, version');{const b=store.get('gmBest',null);set('hG',b!=null?`Best score ${b} · try to beat it`:'Lay a weld, pass the inspector')}
   $('favL').innerHTML=FAV.length?FAV.map((f,ix)=>`<span class="hc"><button type="button" class="hcb" data-i="${f.i}" data-s="${f.s}">${esc(chipL(f))}</button><button type="button" class="hcx" data-fx="${ix}" aria-label="Remove ${esc(chipL(f))} from favourites">×</button></span>`).join(''):`<p class="empty">Tap ☆ beside a size to keep it here.</p>`;
   $('recL').innerHTML=REC.length?REC.map(f=>`<span class="hc"><button type="button" class="hcb" data-i="${f.i}" data-s="${f.s}">${esc(chipL(f))}</button></span>`).join(''):`<p class="empty">Sizes you open appear here.</p>`;
   const fb=$('favB');fb.setAttribute('aria-pressed',isFav());fb.textContent=isFav()?'★':'☆';fb.setAttribute('aria-label',isFav()?'Remove this size and schedule from favourites':'Save this size and schedule to favourites')}
@@ -2446,8 +2654,8 @@ document.querySelectorAll('.hubg a').forEach(a=>a.onclick=e=>{e.preventDefault()
 /* search: sizes as 6, 6", 1-1/2, 1 1/2, 1.5, DN150; a schedule; valve words and classes; section words */
 const KW=[[/^(valves?|vlv)$/,{sec:'secValve'}],[/^gate$/,{sec:'secValve',vk:'g'}],[/^globe$/,{sec:'secValve',vk:'gl'}],[/^(check|nrv|non-return)$/,{sec:'secValve',vk:'c'}],[/^ball$/,{sec:'secValve',vk:'b'}],[/^(butterfly|bfv)$/,{sec:'secValve',vk:'f'}],
   [/^(weld|welding|welder|joint|joints|bevel)$/,{sec:'weld'}],[/^(pe|pe100|hdpe)$/,{sec:'secWater',wm:'pe'}],[/^(pp|ppr|pp-r)$/,{sec:'secWater',wm:'pp'}],[/^(pvc|upvc)$/,{sec:'secWater',wm:'pvc'}],[/^(grp|gre|rtrp|frp)$/,{sec:'secWater',wm:'grp'}],[/^water$/,{sec:'secWater'}],
-  [/^(table|grid|chart)$/,{sec:'secTbl'}],[/^(pressure|bar|psi|mawp|hydrotest)$/,{sec:'secPrs'}],[/^(values|weight|kg|mass|area)$/,{sec:'secVals'}],[/^(info|about|help)$/,{sec:'secInfo'}],[/^(flange|flanges|bolt|bolts|stud|studs)$/,{sec:'secValve',ve:'RF'}]];
-const SECN={secSize:'Size',secVals:'Values',secPrs:'Pressure',weld:'Welding',secTbl:'Table',secWater:'Water',secValve:'Valves',secInfo:'Info'};
+  [/^(table|grid|chart)$/,{sec:'secTbl'}],[/^(pressure|bar|psi|mawp|hydrotest)$/,{sec:'secPrs'}],[/^(values|weight|kg|mass|area)$/,{sec:'secVals'}],[/^(info|about|help)$/,{sec:'secInfo'}],[/^(game|test|play|trainer|practice|inspection|vt)$/,{sec:'secGame'}],[/^(flange|flanges|bolt|bolts|stud|studs)$/,{sec:'secValve',ve:'RF'}]];
+const SECN={secSize:'Size',secVals:'Values',secPrs:'Pressure',weld:'Welding',secTbl:'Table',secWater:'Water',secValve:'Valves',secGame:'Weld test',secInfo:'Info'};
 const DEC={'.125':'1/8','.25':'1/4','.375':'3/8','.5':'1/2','.75':'3/4'};
 function qParse(q){
   let s=' '+q.toLowerCase().replace(/[″”"]/g,' in ').replace(/(\d)\s*(inch|in)\b/g,'$1 ').replace(/\bnps\b/g,' ').replace(/[,;]+/g,' ')+' ';
