@@ -246,6 +246,51 @@ footer .fb{display:flex;align-items:center;gap:8px;color:var(--ink);font:700 18p
 .t10{opacity:0;animation:t10 9s infinite}.t40{opacity:0;animation:t40 9s infinite}.t160{animation:t160 9s infinite}
 .b1{animation:b1 9s infinite}.b2{animation:b2 9s infinite}.b3{animation:b3 9s infinite}.b4{animation:b4 9s infinite}
 @keyframes xs{0%,31%{background:rgb(255 176 32/.16);color:#eaf2fc}34%,100%{background:transparent;color:#a9c0dc}}
+/* weld process explainer: six steps on a 12 s loop */
+.x6{grid-template-columns:repeat(3,minmax(0,1fr))}
+.x6 li{animation:xs6 12s infinite}
+.x6 li:nth-child(2){animation-delay:-10s}.x6 li:nth-child(3){animation-delay:-8s}.x6 li:nth-child(4){animation-delay:-6s}.x6 li:nth-child(5){animation-delay:-4s}.x6 li:nth-child(6){animation-delay:-2s}
+@keyframes xs6{0%,15.5%{background:rgb(255 176 32/.16);color:#eaf2fc}17%,100%{background:transparent;color:#a9c0dc}}
+.wpf .pr{animation:pr 12s infinite}
+@keyframes pr{0%,17%{transform:translateX(26px)}24%,97%{transform:none}100%{transform:translateX(26px)}}
+.wpf .pbv{animation:pbv 12s infinite}
+@keyframes pbv{0%,3%{opacity:1}12%,98%{opacity:0}100%{opacity:1}}
+.wpf .ptk{opacity:0;animation:ptk 12s infinite}
+@keyframes ptk{0%,26%{opacity:0}28%,34%{opacity:1}38%,100%{opacity:0}}
+.wpf .pb1,.wpf .pb2,.wpf .pb3,.wpf .pb4,.wpf .pb5,.wpf .pb6,.wpf .pb7,.wpf .pok{opacity:0}
+.wpf .pb1{animation:pb1 12s infinite}@keyframes pb1{0%,36%{opacity:0}44%,97%{opacity:1}100%{opacity:0}}
+.wpf .pb2{animation:pb2 12s infinite}@keyframes pb2{0%,53%{opacity:0}59%,97%{opacity:1}100%{opacity:0}}
+.wpf .pb3{animation:pb3 12s infinite}@keyframes pb3{0%,68%{opacity:0}71%,97%{opacity:1}100%{opacity:0}}
+.wpf .pb4{animation:pb4 12s infinite}@keyframes pb4{0%,71.5%{opacity:0}74.5%,97%{opacity:1}100%{opacity:0}}
+.wpf .pb5{animation:pb5 12s infinite}@keyframes pb5{0%,75%{opacity:0}78%,97%{opacity:1}100%{opacity:0}}
+.wpf .pb6{animation:pb6 12s infinite}@keyframes pb6{0%,78.5%{opacity:0}81.5%,97%{opacity:1}100%{opacity:0}}
+.wpf .pb7{animation:pb7 12s infinite}@keyframes pb7{0%,85%{opacity:0}90%,97%{opacity:1}100%{opacity:0}}
+.wpf .pok{transform-box:fill-box;transform-origin:center;animation:pok 12s infinite}@keyframes pok{0%,91%{opacity:0;transform:scale(.5)}93.5%{opacity:1;transform:scale(1.15)}95%,97%{opacity:1;transform:none}100%{opacity:0}}
+.wpf .pg{opacity:0;animation:pg 12s infinite}@keyframes pg{0%,30%{opacity:0}34%,48%{opacity:1}53%,100%{opacity:0}}
+.wpf .pgd{animation:pgd 2s linear infinite}@keyframes pgd{from{transform:translateX(0)}to{transform:translateX(150px);opacity:0}}
+.wpf .pd1{animation:pd1 12s infinite}@keyframes pd1{0%,13%{opacity:1}16%,100%{opacity:0}}
+.wpf .pd2{opacity:0;animation:pd2 12s infinite}@keyframes pd2{0%,22%{opacity:0}25%,32%{opacity:1}34%,100%{opacity:0}}
+.wpf .ptc{opacity:0;animation:ptc 12s infinite}
+@keyframes ptc{0%,34%{opacity:0;transform:translate(0,0)}36%,48%{opacity:1;transform:translate(0,0)}52%,64%{opacity:1;transform:translate(0,-9px)}68%,71%{opacity:1;transform:translate(-11px,-20px)}72%,75%{opacity:1;transform:translate(11px,-20px)}76%,78%{opacity:1;transform:translate(-14px,-29px)}79%,82%{opacity:1;transform:translate(14px,-29px)}85%,90%{opacity:1;transform:translate(0,-40px)}92%,100%{opacity:0;transform:translate(0,-40px)}}
+.wpf .ptm{animation:ptm .9s ease-in-out infinite}@keyframes ptm{0%,100%{transform:translateX(-3px)}50%{transform:translateX(3px)}}
+.wpf .pfl{transform-box:fill-box;transform-origin:center;animation:pfl .18s steps(2) infinite}@keyframes pfl{from{transform:scale(.85)}to{transform:scale(1.12)}}
+.wpf [class^=pl]{opacity:0}
+.wpf .pl1{animation:pl1 12s infinite}@keyframes pl1{0%,15.5%{opacity:1}16.7%,100%{opacity:0}}
+.wpf .pl2{animation:pl2 12s infinite}@keyframes pl2{0%,16.6%{opacity:0}17.6%,32.2%{opacity:1}33.3%,100%{opacity:0}}
+.wpf .pl3{animation:pl3 12s infinite}@keyframes pl3{0%,33.2%{opacity:0}34.2%,48.9%{opacity:1}50%,100%{opacity:0}}
+.wpf .pl4{animation:pl4 12s infinite}@keyframes pl4{0%,49.9%{opacity:0}50.9%,65.6%{opacity:1}66.7%,100%{opacity:0}}
+.wpf .pl5{animation:pl5 12s infinite}@keyframes pl5{0%,66.6%{opacity:0}67.6%,82.2%{opacity:1}83.3%,100%{opacity:0}}
+.wpf .pl6{animation:pl6 12s infinite}@keyframes pl6{0%,83.2%{opacity:0}84.2%,98.8%{opacity:1}100%{opacity:0}}
+.wpf:not(.run) .pb1,.wpf:not(.run) .pb2,.wpf:not(.run) .pb3,.wpf:not(.run) .pb4,.wpf:not(.run) .pb5,.wpf:not(.run) .pb6,.wpf:not(.run) .pb7,.wpf:not(.run) .pl6,.wpf:not(.run) .pok{opacity:1}
+.wpf:not(.run) .pbv,.wpf:not(.run) .pd1{opacity:0}
+.ptab{display:grid;border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:14px}
+.ptab>div{display:grid;grid-template-columns:8.5em minmax(0,1fr) minmax(0,1fr);gap:4px 12px;padding:8px 12px;border-top:1px solid var(--line)}
+.ptab>div:first-child{border-top:0}
+.ptab .ph{background:var(--soft);font:700 12px var(--fh);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.ptab b{font:700 14px var(--fh)}
+@media(max-width:600px){.ptab>div{grid-template-columns:minmax(0,1fr)}.ptab .ph{display:none}.x6{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.wpf .pb1,.wpf .pb2,.wpf .pb3,.wpf .pb4,.wpf .pb5,.wpf .pb6,.wpf .pb7,.wpf .pl6,.wpf .pok{opacity:1}.wpf .pbv,.wpf .pd1,.wpf .pl1{opacity:0}}
+
 @keyframes e1{0%,31%{opacity:1}36%,96%{opacity:.35}100%{opacity:1}}
 @keyframes e2{0%,31%{opacity:.3}36%,64%{opacity:1}69%,100%{opacity:.3}}
 @keyframes in2{0%,31%{opacity:0}36%,96%{opacity:1}100%{opacity:0}}
@@ -535,6 +580,54 @@ footer .fb{display:flex;align-items:center;gap:8px;color:var(--ink);font:700 18p
       <div class="xpt"><p>To butt-weld two pipes, each end is bevelled to form a V-groove. If the walls differ by more than 1.6 mm, the thicker end is bored with a 1:4 taper so the bores line up. The groove is then filled pass by pass. The time per joint is the arc time of every pass divided by the operating factor, plus the prep.</p><div class="xpe"><b id="xeWeldH">Worked example</b><ol class="calc" id="xeWeld"></ol></div></div>
     </div>
   </details>
+  <details class="xp" id="xpProc" open>
+    <summary><span class="xpq" aria-hidden="true">?</span><span><b>How a pipe weld is made, step by step</b><small>Prepare, fit up, then root, hot, fill and cap passes, then inspect</small></span><span class="xpc" aria-hidden="true"></span></summary>
+    <div class="xpb">
+      <figure class="xpf wpf"><svg viewBox="0 0 320 180" role="img" aria-label="Animation of a pipe butt weld in section: both ends are bevelled, fitted up with a root gap and tacked, then the groove is filled with a root pass under purge gas, a hot pass, fill passes and a cap, and the joint is inspected.">
+<defs><pattern id="xh6" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#d6e3f2"/><line x1="0" y1="0" x2="0" y2="6" stroke="#9db4cf" stroke-width="2"/></pattern>
+<radialGradient id="xarc"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#bfe3ff"/><stop offset=".6" stop-color="#ffb347" stop-opacity=".7"/><stop offset="1" stop-color="#ff7a1a" stop-opacity="0"/></radialGradient></defs>
+<text x="20" y="140" style="font-size:12px;fill:#a9c0dc">inside the pipe</text>
+<g class="pg">
+<circle class="pgd" cx="40" cy="140" r="2.2" fill="#8db8ff"/><circle class="pgd" cx="100" cy="146" r="2.2" fill="#8db8ff" style="animation-delay:-.5s"/><circle class="pgd" cx="70" cy="134" r="2.2" fill="#8db8ff" style="animation-delay:-1s"/><circle class="pgd" cx="20" cy="144" r="2.2" fill="#8db8ff" style="animation-delay:-1.4s"/>
+<text x="226" y="146" style="font-size:12px;fill:#8db8ff">argon purge</text></g>
+<polygon points="20,70 121.8,70 152.5,110 152.5,120 20,120" fill="url(#xh6)" stroke="#eaf2fc" stroke-width="1.2"/>
+<g class="pr"><polygon points="198.2,70 300,70 300,120 167.5,120 167.5,110" fill="url(#xh6)" stroke="#eaf2fc" stroke-width="1.2"/>
+  <polygon class="pbv" points="167.5,70 198.2,70 167.5,110" fill="url(#xh6)" stroke="#ffb020" stroke-width="1.5" stroke-dasharray="3 2"/></g>
+<polygon class="pbv" points="121.8,70 152.5,70 152.5,110" fill="url(#xh6)" stroke="#ffb020" stroke-width="1.5" stroke-dasharray="3 2"/>
+<g class="ptk" fill="#8a3a12"><circle cx="160" cy="116" r="4"/></g>
+<path class="pb1" d="M152.5 120V110L147.9 104H172.1L167.5 110V120Q160 126 152.5 120Z" fill="#b4410f" stroke="#5a2207" stroke-width=".8"/>
+<polygon class="pb2" points="147.9,104 141.8,96 178.2,96 172.1,104" fill="#d0561a" stroke="#5a2207" stroke-width=".8"/>
+<polygon class="pb3" points="141.8,96 134.9,87 160,87 160,96" fill="#f08a24" stroke="#5a2207" stroke-width=".8"/>
+<polygon class="pb4" points="160,96 160,87 185.1,87 178.2,96" fill="#f08a24" stroke="#5a2207" stroke-width=".8"/>
+<polygon class="pb5" points="134.9,87 128,78 160,78 160,87" fill="#f08a24" stroke="#5a2207" stroke-width=".8"/>
+<polygon class="pb6" points="160,87 160,78 192,78 185.1,87" fill="#f08a24" stroke="#5a2207" stroke-width=".8"/>
+<path class="pb7" d="M128 78L121.8 70H118Q160 58 202 70H198.2L192 78Z" fill="#ffb347" stroke="#5a2207" stroke-width=".8"/>
+<g class="pd1" fill="none" stroke="#ffd27a" stroke-width="1.3"><path d="M152.5 110L152.5 80"/><path d="M152.5 86A24 24 0 0 0 137.8 91"/><text x="158" y="96" style="font-size:12px;fill:#ffd27a;stroke:none">37.5°</text><path d="M158 110h-10M158 120h-10" stroke-width="1"/><text x="114" y="136" style="font-size:12px;fill:#ffd27a;stroke:none">land 1.6</text></g>
+<g class="pd2" stroke="#ffd27a" fill="#ffd27a"><line x1="152.5" y1="122" x2="152.5" y2="134" stroke-width="1"/><line x1="167.5" y1="122" x2="167.5" y2="134" stroke-width="1"/><line x1="140" y1="130" x2="180" y2="130" stroke-width="1.2"/><path d="M152.5 130l-6-3v6zM167.5 130l6-3v6z" stroke="none"/><text x="186" y="134" style="font-size:12px;stroke:none">gap 2.4</text></g>
+<g class="ptc"><g class="ptm"><line x1="160" y1="112" x2="190" y2="66" stroke="#7f93ab" stroke-width="7" stroke-linecap="round"/><line x1="160" y1="112" x2="166" y2="103" stroke="#c9d3df" stroke-width="2.4"/><circle class="pfl" cx="160" cy="112" r="11" fill="url(#xarc)"/></g></g>
+<g class="pok"><circle cx="276" cy="34" r="15" fill="#1d7a46" stroke="#9fe0b0" stroke-width="1.5"/><path d="M269 34l5 5 9-10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g class="pl1"><text class="big" x="16" y="30">1 · Prepare</text><text x="16" y="48" style="fill:#a9c0dc">cut square, bevel, clean</text></g>
+<g class="pl2"><text class="big" x="16" y="30">2 · Fit up</text><text x="16" y="48" style="fill:#a9c0dc">root gap, line up, tack</text></g>
+<g class="pl3"><text class="big" x="16" y="30">3 · Root pass</text><text x="16" y="48" style="fill:#a9c0dc" id="xpR">full penetration, GTAW</text></g>
+<g class="pl4"><text class="big" x="16" y="30">4 · Hot pass</text><text x="16" y="48" style="fill:#a9c0dc">seals and backs up the root</text></g>
+<g class="pl5"><text class="big" x="16" y="30">5 · Fill passes</text><text x="16" y="48" style="fill:#a9c0dc" id="xpF">layer by layer, clean between</text></g>
+<g class="pl6"><text class="big" x="16" y="30">6 · Cap, inspect</text><text x="16" y="48" style="fill:#a9c0dc">cap, then VT and RT or UT</text></g>
+<text x="16" y="170" style="font-size:12px;fill:#a9c0dc">section through the wall · Sch A</text><text x="304" y="170" text-anchor="end" style="font-size:12px;fill:#a9c0dc">Sch B</text>
+</svg><ol class="xpst x6" aria-hidden="true"><li><b>Prepare</b>bevel 37.5°, clean</li><li><b>Fit up</b>gap, align, tack</li><li><b>Root</b>full penetration</li><li><b>Hot pass</b>backs up the root</li><li><b>Fill</b>layers, clean between</li><li><b>Cap · inspect</b>VT, RT or UT</li></ol></figure>
+      <div class="xpt">
+        <p><b>1 · Prepare.</b> Cut each end square and bevel it to 37.5° with a 1.6 mm land (ASME B16.25); walls over 22 mm get a compound bevel that turns to 10°. Trim the thicker wall 1:4 where the walls differ, and grind 25 mm each side back to clean metal.</p>
+        <p><b>2 · Fit up.</b> Set the root gap, line the bores up (keep the step inside as small as you can), and tack the joint at three or four points. Preheat if the WPS calls for it, and purge the bore with argon before welding stainless, duplex or chrome-moly roots.</p>
+        <p><b>3 to 6 · Weld.</b> The <b>root</b> must fuse right through the land and gap; most shops run it with TIG (GTAW). A <b>hot pass</b> seals it so the next heavy pass cannot burn through. <b>Fill</b> passes build the groove layer by layer, more beads per layer as the V opens; with stick or flux-cored wire, chip and brush the slag off each one and keep to the interpass temperature. The <b>cap</b> closes the groove with a small crown. Then the joint is inspected (visual, then radiography or ultrasonic for the share the code asks), stress-relieved where the WPS requires PWHT, and the line is pressure-tested.</p>
+        <div class="ptab" role="table" aria-label="Welding processes in this app">
+          <div role="row" class="ph"><span role="columnheader">Process</span><span role="columnheader">What it is</span><span role="columnheader">Used for</span></div>
+          <div role="row"><span role="cell"><b>GTAW · TIG</b></span><span role="cell">Tungsten arc, argon shield, filler rod fed by hand</span><span role="cell">Roots, thin walls, stainless; cleanest and slowest</span></div>
+          <div role="row"><span role="cell"><b>SMAW · stick</b></span><span role="cell">Coated electrode; the coating makes the shield and slag</span><span role="cell">Fill and cap on site, in wind, anywhere</span></div>
+          <div role="row"><span role="cell"><b>FCAW</b></span><span role="cell">Tubular wire with flux inside, fed by a machine</span><span role="cell">Fast fill and cap on thick walls</span></div>
+        </div>
+        <div class="xpe"><b id="xePrH">This joint</b><ol class="calc" id="xePr"></ol></div>
+      </div>
+    </div>
+  </details>
   <div class="wgrid">
     <div class="pic wpic">
       <div class="fig"><svg id="wsvg" role="img" aria-labelledby="wT"><title id="wT">Weld joint profile</title></svg></div>
@@ -822,7 +915,7 @@ footer .fb{display:flex;align-items:center;gap:8px;color:var(--ink);font:700 18p
   <p class="note" style="margin:0">What the app is, where its numbers come from, what comes next, and the spaces kept for future app information.</p>
   <div class="info">
     <div class="panel">
-      <div class="idt"><svg width="52" height="52" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="#0b2440"/><circle cx="15" cy="15" r="8.5" fill="#ffb020"/><circle cx="15" cy="15" r="6" fill="#fff"/></svg><div><b>Bore &amp; Wall</b><small>Version <span id="appVer">1.4.1</span> · December 2026</small></div></div>
+      <div class="idt"><svg width="52" height="52" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="#0b2440"/><circle cx="15" cy="15" r="8.5" fill="#ffb020"/><circle cx="15" cy="15" r="6" fill="#fff"/></svg><div><b>Bore &amp; Wall</b><small>Version <span id="appVer">1.5</span> · December 2026</small></div></div>
       <div class="plat"><span>Web</span><span>Android</span><span>iOS</span><span>Works offline</span></div>
       <dl class="vals">
         <div><dt>Pipe data</dt><dd>ASME B36.10M / B36.19M</dd></div>
@@ -1734,7 +1827,18 @@ function renderXP(){
     $('xeWeldH').textContent=`Worked example · NPS ${p[0]} Sch ${S.s} to Sch ${S.wb}`;
     $('xeWeld').innerHTML=li('Walls',`${wallU(r.tA)} and ${wallU(r.tB)}`)+(r.taper?li('Taper = 4 × difference',`4 × ${wallU(r.dt)} = ${lenU(r.tl)}`):li('Difference',`${wallU(r.dt)}, no taper`))
       +li('Passes',`${r.passes.length}: root${k('hot')?', hot':''}, ${k('fill')} fill, ${k('cap')} cap`)+li('Arc time ÷ operating factor',`${fx(r.arc,1)} min ÷ ${Math.round(r.of*100)}% = ${txtMin(r.arc/r.of)}`)+li('+ prep',txtMin(prep))+li('Time per joint',txtMin(r.tot),1);
-    $('x4a').textContent=`Sch ${r.tA<=r.tB?S.s:S.wb}`;$('x4b').textContent=`Sch ${r.tA<=r.tB?S.wb:S.s}`;$('x4T').textContent=txtMin(r.tot)}
+    $('x4a').textContent=`Sch ${r.tA<=r.tB?S.s:S.wb}`;$('x4b').textContent=`Sch ${r.tA<=r.tB?S.wb:S.s}`;$('x4T').textContent=txtMin(r.tot);
+    /* process explainer: the same joint, told as a welder's sequence */
+    const pr=PROC[S.wp]||PROC[0],RP=PR[pr[0]],FP=PR[pr[1]],SH=S.shop,rv=pr[0]==='G'?SH.vGr:pr[0]==='S'?SH.vS*.7:SH.vF,fv=pr[1]==='G'?SH.vG:pr[1]==='S'?SH.vS:SH.vF,C=Math.PI*(p[3]-r.t);
+    const lay=new Set(r.passes.filter(x=>x.k==='fill').map(x=>x.L)).size,nf=k('fill'),nc=k('cap'),pl=(n,w)=>`${n} ${w}${n===1?'':'s'}`,fillT=nf?`${pl(nf,'fill bead')} in ${pl(lay,'layer')}`:'no fill (thin wall)';
+    const MN=['carbon steel: no purge; preheat when thick or cold, as the WPS says','stainless: argon purge for the root, no preheat, keep interpass low (about 175 °C)','stainless: argon purge for the root, no preheat, keep interpass low (about 175 °C)','duplex: purge, controlled heat input, interpass about 150 °C, ferrite check','chrome-moly: purge and preheat (about 150 to 200 °C), then PWHT and hardness check'][S.m];
+    $('xpR').textContent=`full penetration, ${RP.n}`;$('xpF').textContent=nf?`${fillT}, ${FP.n}`:`layer by layer, ${FP.n}`;
+    $('xePrH').textContent=`This joint · NPS ${p[0]} Sch ${S.s} to Sch ${S.wb}, ${t('mat'+S.m)}`;
+    $('xePr').innerHTML=li('Process',PROCS[S.wp]+` (${RP.n} root${pr[0]!==pr[1]?`, ${FP.n} fill and cap`:''})`)+li('Groove',`37.5° bevel, ${lenU(r.land)} land, ${lenU(GAP)} gap, ${wallU(r.t)} deep`+(r.taper?`, ${lenU(r.tl)} taper`:''))
+      +li('Material',MN)+li('Root pass',`${RP.n} at ${fx(rv,0)} mm/min round ${lenU(C)} = ${fx(C/rv,1)} min of arc`)
+      +li('Then',`${k('hot')?'1 hot pass, ':''}${fillT}, ${pl(nc,'cap')}, ${FP.n} at ${fx(fv,0)} mm/min`)
+      +li('Weld metal',`${massU(r.kg)} in the joint, about ${massU(r.filler)} of filler bought`)
+      +li('After welding','visual check, RT or UT as the code asks, PWHT if the WPS requires, then the pressure test')+li('Time per joint',txtMin(r.tot),1)}
   $('xeTbl').innerHTML=li('Row',`NPS ${p[0]} (DN ${p[1]})`)+li('Column',`Sch ${S.s}`)+li('Cell, wall view',`${fmtT(g.T)} ${L}`,1);
 }
 /* each drawing plays from its first step when it scrolls into view, and rests on its last frame when out of view */
