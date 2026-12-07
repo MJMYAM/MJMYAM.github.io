@@ -7,5 +7,5 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const src = join(root, '..', 'pipe'), out = join(root, 'www');
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
-for (const f of ['index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'fonts', 'img']) cpSync(join(src, f), join(out, f), { recursive: true });
+for (const f of ['index.html', 'g3d.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'fonts', 'img', 'vendor']) cpSync(join(src, f), join(out, f), { recursive: true });
 console.log('Copied ../pipe to www/');

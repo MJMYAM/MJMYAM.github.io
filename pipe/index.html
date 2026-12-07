@@ -316,6 +316,7 @@ footer .fb{display:flex;align-items:center;gap:8px;color:var(--ink);font:700 18p
 #vParts li:hover,#vParts li.on{background:#fff1d1}#vParts li.on i{background:#ffd27a}#vParts li:focus-visible{outline:2px solid #2276cf;outline-offset:1px}
 #v3c{display:block;width:100%;aspect-ratio:360/236;touch-action:none;cursor:grab;border-radius:8px}
 #v3c:active{cursor:grabbing}
+#vv3d{position:relative}.g3c{position:absolute;display:block;pointer-events:none;border-radius:8px}
 .v3h{margin:2px 0 0;font-size:13px;color:#a9c0dc}
 .vphs{position:relative;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:#0b2a4a}
 .vsl{position:absolute;inset:0;margin:0;opacity:0;transition:opacity .7s}
@@ -1167,7 +1168,7 @@ html.site .vals dd{white-space:normal;overflow-wrap:anywhere}
   <p class="note" style="margin:0">What the app is, where its numbers come from, what comes next, and the spaces kept for future app information.</p>
   <div class="info">
     <div class="panel">
-      <div class="idt"><svg width="52" height="52" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="#0b2440"/><circle cx="15" cy="15" r="8.5" fill="#ffb020"/><circle cx="15" cy="15" r="6" fill="#fff"/></svg><div><b>Bore &amp; Wall</b><small>Version <span id="appVer">1.8</span> · December 2026</small></div></div>
+      <div class="idt"><svg width="52" height="52" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="#0b2440"/><circle cx="15" cy="15" r="8.5" fill="#ffb020"/><circle cx="15" cy="15" r="6" fill="#fff"/></svg><div><b>Bore &amp; Wall</b><small>Version <span id="appVer">1.9</span> · December 2026</small></div></div>
       <div class="plat"><span>Web</span><span>Android</span><span>iOS</span><span>Works offline</span></div>
       <dl class="vals">
         <div><dt>Pipe data</dt><dd>ASME B36.10M / B36.19M</dd></div>
@@ -1932,6 +1933,13 @@ for(const[id,k,lo,hi]of[['wTemp','T',0,95],['wMdp','mdp',.5,40],['wV','v',.1,5],
 /* The 3D model is drawn on a 2D canvas, no library: each part is a lathe of stations [x, inner r, outer r] in mm,
    built from the class on screen, so wall, bead and socket keep their true proportions. */
 let WP=null;
+/* WebGL models (g3d.js, three.js) take over once loaded: real materials, light, shadows and a hatched quarter cut.
+   The canvas below stays on top, empty, for pointer, keys and its label; if WebGL or the module fails, it draws as before. */
+const G3={st:0,m:null,v:null,w:null};
+function g3Load(){if(G3.st)return;G3.st=1;
+  import('./g3d.js').then(m=>{G3.m=m;G3.st=2;V3.key='';VQ.key='';if(W.vw==='3d')w3Update();if(VA.vw==='3d'){q3Update();vKick()}}).catch(e=>{G3.st=3;console.warn('3D: canvas fallback',e)})}
+function g3Get(k){if(G3.st!==2)return null;if(!G3[k]){try{G3[k]=k==='v'?G3.m.valveView($('v3c'),{rm:RM.matches}):G3.m.waterView($('w3c'))}catch(e){g3Off(e);return null}}return G3[k]}
+function g3Off(e){console.warn('3D: canvas fallback',e);G3.st=3;document.querySelectorAll('.g3c').forEach(c=>c.remove());V3.dirty=VQ.dirty=true}
 const V3={yaw:-.6,pitch:.36,zoom:1,cut:true,ty:0,tp:0,auto:!RM.matches,last:0,faces:null,rad:1,dirty:true,raf:0,seen:true,key:''};
 const C3={pe:[29,35,43],ps:[61,139,255],pp:[63,143,88],pvc:[141,153,166],grp:[201,178,122],gre:[184,150,90],gk:[24,26,30]};
 const clampN=(v,a,b)=>Math.min(b,Math.max(a,v));
@@ -1969,10 +1977,11 @@ function w3Build(){const m=w3Parts(),N=80,cut=V3.cut,a0=cut?Math.PI/2:0,n=cut?60
       for(const s of[st[0],st[st.length-1]])if(s[2]>s[1])F.push({p:[pt(s[0],s[1],a),pt(s[0],s[2],a),pt(s[0],s[2],b),pt(s[0],s[1],b)],c:p.c})}
     if(cut)for(const a of[a0,a0+n*da])for(let i=0;i<st.length-1;i++){const s=st[i],t=st[i+1];
       if(s[0]!==t[0])F.push({p:[pt(s[0],s[1],a),pt(t[0],t[1],a),pt(t[0],t[2],a),pt(s[0],s[2],a)],c:p.cut,k:1})}}
-  V3.faces=F;V3.rad=m.rad;V3.m=m;V3.dirty=true}
+  V3.faces=F;V3.rad=m.rad;V3.m=m;V3.dirty=true;const gw=g3Get('w');if(gw)try{gw.build(m,cut,W.m)}catch(e){g3Off(e)}}
 function w3Size(){const c=$('w3c'),r=c.getBoundingClientRect(),k=Math.min(2,devicePixelRatio||1),w=Math.round(r.width*k),h=Math.round(r.height*k);
   if(w&&h&&(c.width!==w||c.height!==h)){c.width=w;c.height=h;V3.dirty=true}}
 function w3Draw(){const c=$('w3c'),x=c.getContext('2d'),w=c.width,h=c.height;if(!w||!h||!V3.faces)return;
+  if(G3.st===2&&G3.w&&G3.w.ok){x.clearRect(0,0,w,h);try{G3.w.draw(V3)}catch(e){g3Off(e)}V3.dirty=false;return}
   x.clearRect(0,0,w,h);
   const yaw=V3.yaw+V3.ty,pi=clampN(V3.pitch+V3.tp,-1.45,1.45),cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pi),sp=Math.sin(pi);
   const f=Math.min(w,h*1.15)*.46/V3.rad*V3.zoom,D=V3.rad*4.5,ox=w/2,oy=h*.47;
@@ -1998,7 +2007,7 @@ function w3Loop(t){V3.raf=0;if(W.vw!=='3d'||!V3.seen||document.hidden)return;
   if(V3.dirty)w3Draw();
   if(V3.auto||V3.dirty||V3.tilt||V3.drag)V3.raf=requestAnimationFrame(w3Loop)}
 const w3Kick=()=>{V3.dirty=true;if(!V3.raf){V3.t=0;V3.raf=requestAnimationFrame(w3Loop)}};
-function w3Update(){const key=[W.m,W.gt,W.dn,W.pn,W.od,W.sdr,V3.cut].join();if(key!==V3.key){V3.key=key;w3Build()}
+function w3Update(){g3Load();const key=[W.m,W.gt,W.dn,W.pn,W.od,W.sdr,V3.cut].join();if(key!==V3.key){V3.key=key;w3Build()}
   const m=V3.m,nm={pe:'butt-fusion joint',pp:'socket-fusion joint',pvc:'solvent-cement socket',cpl:'double-bell coupling',adh:'taper adhesive joint'}[m.J];
   $('w3c').setAttribute('aria-label',`3D model, to scale, of ${$('wSt').textContent}: ${nm}${V3.cut?', a quarter cut away to show the wall':''}. Drag or use the arrow keys to turn it.`);
   $('w3H').textContent=(W.m==='grp'?'Wall indicative · ':'Wall to scale · ')+(matchMedia('(pointer:coarse)').matches?'drag to turn · pinch to zoom':'drag to turn · Ctrl + wheel to zoom');
@@ -2387,10 +2396,12 @@ function q3Move(){const k=S.vk,o=VQ.o,F=[];
     qLathe(F,st,O0,d,AY,v,0,2*Math.PI,40,QC.chrome);const G=[];qBox(G,[1.7,2.6,0],[1.6,.07,.2],QC.mv);qBox(G,[3.0,2.6,0],[.32,.1,.24],QC.grip);for(const f of G)F.push({p:f.p.map(p=>rotY(p,ph)),c:f.c})}
   else {const ph=o*Math.PI/2,d=[Math.cos(ph),0,Math.sin(ph)],v=[-Math.sin(ph),0,Math.cos(ph)];qLathe(F,[[-.07,0,.9],[.07,0,.9]],O0,d,AY,v,0,2*Math.PI,48,QC.chrome);qLathe(F,[[-.16,0,.2],[.16,0,.2]],O0,d,AY,v,0,2*Math.PI,16,QC.ss);
     const G=[];qBox(G,[1.25,2.62,0],[1.2,.06,.16],QC.blue);qBox(G,[2.3,2.62,0],[.25,.09,.2],QC.grip);for(const f of G)F.push({p:f.p.map(p=>rotY(p,ph-Math.PI/2)),c:f.c})}
-  VQ.mv=F}
+  VQ.mv=F;if(G3.st===2&&G3.v)G3.v.open(VQ.o)}
 function q3Build(){VQ.st=q3Static();q3Move();let mn=[1e9,1e9,1e9],mx=[-1e9,-1e9,-1e9];for(const f of VQ.st.concat(VQ.mv))for(const p of f.p)for(let i=0;i<3;i++){mn[i]=Math.min(mn[i],p[i]);mx[i]=Math.max(mx[i],p[i])}
-  VQ.c=[(mn[0]+mx[0])/2,(mn[1]+mx[1])/2,0];VQ.rad=Math.hypot(mx[0]-mn[0],mx[1]-mn[1])/2;VQ.dirty=true}
+  VQ.c=[(mn[0]+mx[0])/2,(mn[1]+mx[1])/2,0];VQ.rad=Math.hypot(mx[0]-mn[0],mx[1]-mn[1])/2;VQ.dirty=true;
+  const gv=g3Get('v');if(gv)try{gv.build({k:S.vk,fl:S.ve==='RF'&&S.vk!=='f',cut:VQ.cut,o:VQ.o})}catch(e){g3Off(e)}}
 function q3Draw(){const c=$('v3c'),x=c.getContext('2d'),w=c.width,h=c.height;if(!w||!h||!VQ.st)return;x.clearRect(0,0,w,h);
+  if(G3.st===2&&G3.v&&G3.v.ok){try{G3.v.draw(VQ);VQ.dirty=G3.v.anim}catch(e){g3Off(e)}return}
   const yaw=VQ.yaw,pi=VQ.pitch,cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pi),sp=Math.sin(pi),f=Math.min(w,h*1.25)*.5/VQ.rad*VQ.zoom,D=VQ.rad*5,ox=w/2,oy=h*.5,C=VQ.c;
   const g=x.createRadialGradient(ox,h*.9,0,ox,h*.9,w*.36);g.addColorStop(0,'rgba(0,0,0,.34)');g.addColorStop(1,'rgba(0,0,0,0)');x.save();x.translate(ox,h*.9);x.scale(1,.16);x.translate(-ox,-h*.9);x.fillStyle=g;x.beginPath();x.arc(ox,h*.9,w*.36,0,7);x.fill();x.restore();
   const Lx=-.38,Ly=.56,Lz=.74,out=[];
@@ -2405,7 +2416,7 @@ function q3Draw(){const c=$('v3c'),x=c.getContext('2d'),w=c.width,h=c.height;if(
   for(const[,q,col]of out){x.beginPath();for(let i=0;i<4;i++){const s=D/(D-q[i][2]),X=ox+q[i][0]*f*s,Y=oy-q[i][1]*f*s;i?x.lineTo(X,Y):x.moveTo(X,Y)}x.closePath();const cs=`rgb(${col})`;x.fillStyle=cs;x.strokeStyle=cs;x.fill();x.stroke()}
   VQ.dirty=false}
 function q3Size(){const c=$('v3c'),r=c.getBoundingClientRect(),k=Math.min(2,devicePixelRatio||1),w=Math.round(r.width*k),h=Math.round(r.height*k);if(w&&h&&(c.width!==w||c.height!==h)){c.width=w;c.height=h;VQ.dirty=true}}
-function q3Update(){const key=[S.vk,S.ve,VQ.cut].join();if(key!==VQ.key){VQ.key=key;VQ.o=VA.o;q3Build()}q3Size();VQ.dirty=true}
+function q3Update(){g3Load();const key=[S.vk,S.ve,VQ.cut].join();if(key!==VQ.key){VQ.key=key;VQ.o=VA.o;q3Build()}q3Size();VQ.dirty=true}
 (function(){const c=$('v3c'),pts=new Map();let p0=0,z0=1;const sep=()=>{const v=[...pts.values()];return Math.hypot(v[0][0]-v[1][0],v[0][1]-v[1][1])};
   c.addEventListener('pointerdown',e=>{c.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);VQ.drag=true;if(pts.size===2){p0=sep();z0=VQ.zoom}vKick()});
   c.addEventListener('pointermove',e=>{const o=pts.get(e.pointerId);if(!o)return;if(pts.size===1){VQ.yaw+=(e.clientX-o[0])*.011;VQ.pitch=clampN(VQ.pitch+(e.clientY-o[1])*.011,-1.4,1.4)}pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size===2&&p0)VQ.zoom=clampN(z0*sep()/p0,.6,3);VQ.dirty=true;VQ.idle=performance.now()});
