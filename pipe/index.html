@@ -246,6 +246,84 @@ footer .fb{display:flex;align-items:center;gap:8px;color:var(--ink);font:700 18p
 .t10{opacity:0;animation:t10 9s infinite}.t40{opacity:0;animation:t40 9s infinite}.t160{animation:t160 9s infinite}
 .b1{animation:b1 9s infinite}.b2{animation:b2 9s infinite}.b3{animation:b3 9s infinite}.b4{animation:b4 9s infinite}
 @keyframes xs{0%,31%{background:rgb(255 176 32/.16);color:#eaf2fc}34%,100%{background:transparent;color:#a9c0dc}}
+/* home: search, section tiles, favourites and recent */
+.hub{padding-block:clamp(16px,2.4vw,28px) 6px}
+.hubtop{display:flex;gap:10px;align-items:stretch}
+.srch{position:relative;flex:1;min-width:0;display:flex;align-items:center}
+.srch>svg{position:absolute;left:14px;color:var(--mute);pointer-events:none}
+.srch input{width:100%;font:500 17px var(--f);color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:12px;min-height:52px;padding:10px 14px 10px 46px;box-shadow:var(--sh)}
+.srch input:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 25%,transparent)}
+#qList{position:absolute;z-index:40;left:0;right:0;top:calc(100% + 6px);margin:0;padding:6px;list-style:none;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 40px -16px var(--shc)}
+#qList button{display:flex;justify-content:space-between;align-items:baseline;gap:12px;width:100%;text-align:left;font:600 16px var(--f);color:var(--ink);background:none;border:0;border-radius:8px;padding:11px 12px;min-height:46px;cursor:pointer}
+#qList small{font:500 13px var(--f);color:var(--mute);white-space:nowrap}
+#qList li[aria-selected=true] button,#qList button:hover{background:var(--sel)}
+#qList .none{padding:12px;color:var(--mute);font-size:14px}
+.hubtop .siteT{display:flex;align-items:center;gap:8px;border-radius:12px;min-height:52px;white-space:nowrap}
+.siteT[aria-pressed=true]{background:var(--heat);border-color:var(--heat);color:#1d1200}
+.hsite{display:grid;place-items:center;margin-left:auto}
+.hubg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.hubg a{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;column-gap:12px;align-items:center;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;min-height:72px;box-shadow:var(--sh)}
+.hubg a:hover{border-color:var(--acc)}
+.hubg .hi{grid-row:1/3;width:34px;height:34px;color:var(--accInk)}
+.hubg b{font:700 17px/1.2 var(--fh)}
+.hubg small{font-size:13px;color:var(--mute);line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-height:1.3em}
+.hubl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 24px;margin-top:14px}
+.hubl h3{font:700 13px var(--fh);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0 0 6px}
+.hcs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.hcs::-webkit-scrollbar{display:none}
+.hcs .empty{margin:0;font-size:14px;color:var(--mute)}
+.hc{flex:none;display:inline-flex;border:1px solid var(--line);border-radius:999px;background:var(--card);overflow:hidden}
+.hc button{font:600 14px var(--f);color:var(--ink);background:none;border:0;padding:8px 13px;min-height:40px;cursor:pointer;white-space:nowrap}
+.hc .hcx{padding:8px 11px 8px 4px;color:var(--mute)}
+.hc:hover{border-color:var(--acc)}
+.fav{font-size:22px;line-height:1}
+.fav[aria-pressed=true]{color:#c98500;border-color:var(--heat)}
+@media(max-width:900px){.hubg{grid-template-columns:repeat(2,minmax(0,1fr))}.hubl{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.hubtop .siteT span{display:none}.hubg a{min-height:64px;padding:11px 12px}.hubg .hi{width:28px;height:28px}.hubg b{font-size:16px}.hsite{display:none}}
+/* valves */
+.vgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px;margin-top:18px;align-items:start}
+.vpic{background:radial-gradient(120% 100% at 30% 10%,#16416f 0%,#0d2b4f 52%,#081c35 100%);border:1px solid #1d4270;border-radius:12px;color:#e4eefa;padding:12px;box-shadow:0 22px 44px -28px rgb(8 28 53/.7)}
+.vpic .seg{display:flex;flex-wrap:wrap;background:rgb(255 255 255/.06);border-color:#2a5283}
+.vpic .seg button{flex:1;color:#c3d4ea}
+.vpic .seg button[aria-pressed=true]{background:#ffb020;color:#1d1200}
+#vsvg{display:block;width:100%;height:auto;margin-top:8px}
+#vsvg text{font-family:var(--fh);font-weight:600}
+.vbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.vbar .btn{background:rgb(255 255 255/.08);border-color:#2a5283;color:#eaf2fc;min-width:5.5em}
+.vop{display:flex;align-items:center;gap:10px;flex:1;min-width:200px;font:600 14px var(--fh);color:#c3d4ea}
+.vop input{flex:1;accent-color:#ffb020;min-height:32px}
+.vop b{min-width:3.4em;text-align:right;color:#ffd27a}
+.vhow{margin:10px 2px 2px;font-size:15px;line-height:1.5;color:#d6e3f2}
+.vsegs{display:flex;flex-wrap:wrap;gap:10px 18px}
+.vsegs>div{display:grid;gap:4px}.vsegs>[hidden]{display:none}
+.vsegs .lab,.vq span{font:600 12px var(--fh);letter-spacing:.07em;text-transform:uppercase;color:var(--mute)}
+.vtiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+.vtiles .fig-n{font-size:clamp(19px,1.9vw,25px);white-space:normal}
+.vtiles .fig-n span{font-size:.55em;color:var(--mute);font-weight:600}
+.vfl{display:flex;gap:14px;align-items:center;background:#0b2440;border:1px solid #1d4270;border-radius:12px;padding:10px 14px;color:#d6e3f2}
+.vfl[hidden]{display:none}
+.vfl svg{width:112px;height:112px;flex:none}
+.vfl p{margin:0;font:600 15px var(--fh)}
+.vnote{margin:0;padding-left:18px;font-size:14px;color:var(--mute);display:grid;gap:4px}
+.vq{display:grid;gap:4px}.vq .inp{width:6em}
+.vtab{margin-top:22px}
+.vtab>div{grid-template-columns:7em minmax(0,1.4fr) minmax(0,1fr)}
+@media(max-width:900px){.vgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.vtiles{grid-template-columns:repeat(2,minmax(0,1fr))}.vtab>div{grid-template-columns:minmax(0,1fr)}}
+/* site mode: bigger type and targets, strong contrast in sunlight */
+html.site{color-scheme:light;--bg:#ffffff;--bg2:#f1f4f8;--card:#ffffff;--ink:#000000;--mute:#1f2d3d;--line:#55657a;--soft:#eef2f7;--acc:#0038a8;--accInk:#00307f;--onAcc:#ffffff;--sel:#dbe6ff}
+html.site body{font-size:18px}
+html.site .note,html.site .vnote,html.site .hcs .empty{font-size:16px;color:#1f2d3d}
+html.site .btn,html.site .seg button,html.site .sel,html.site .inp,html.site .hc button{font-size:17px;min-height:52px}
+html.site .step{width:52px;height:52px;font-size:24px}
+html.site .secnav a{font-size:15px;min-height:52px;color:#1f2d3d}
+html.site .tile small{font-size:14px;color:#1f2d3d}
+html.site .btn,html.site .sel,html.site .inp,html.site .step,html.site .tile,html.site .panel,html.site .hubg a{border-width:2px}
+html.site .sch{min-height:52px}
+html.site .hubg small{font-size:15px;color:#1f2d3d}
+html.site .xp summary small{color:#1f2d3d}
+html.site .vals dd{white-space:normal;overflow-wrap:anywhere}
+
 /* weld process explainer: six steps on a 12 s loop */
 .x6{grid-template-columns:repeat(3,minmax(0,1fr))}
 .x6 li{animation:xs6 12s infinite}
@@ -440,20 +518,34 @@ footer .fb{display:flex;align-items:center;gap:8px;color:var(--ink);font:700 18p
 <header class="top"><div class="wrap bar">
   <a class="brand" href="./"><svg width="34" height="34" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="#0b2440"/><circle cx="15" cy="15" r="8.5" fill="#ffb020"/><circle cx="15" cy="15" r="6" fill="#fff"/></svg><span><b>Bore &amp; Wall</b><small data-t="brandSub">Pipe schedules · weld planner</small></span></a>
   <div class="seg" role="group" aria-label="Units" data-ta="units"><button type="button" id="uMm" aria-pressed="true">mm</button><button type="button" id="uIn" aria-pressed="false" data-t="inch">inch</button></div>
+  <button type="button" class="step siteT hsite" aria-pressed="false" aria-label="Site mode: bigger text, strong contrast, screen stays on" title="Site mode"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
   <label class="matl" for="mat" data-t="material">Material</label>
   <select class="sel" id="mat"></select>
 </div></header>
 <nav class="secnav" aria-label="Sections" data-ta="navAria"><div class="wrap">
-  <a href="#secSize" data-go="secSize" class="on"><i aria-hidden="true">01</i><span data-t="navSize">Size</span></a>
+  <a href="#secHome" data-go="secHome" class="on"><i aria-hidden="true">⌂</i><span>Home</span></a>
+  <a href="#secSize" data-go="secSize"><i aria-hidden="true">01</i><span data-t="navSize">Size</span></a>
   <a href="#secVals" data-go="secVals"><i aria-hidden="true">02</i><span data-t="navVals">Values</span></a>
   <a href="#secPrs" data-go="secPrs"><i aria-hidden="true">03</i><span data-t="navPrs">Pressure</span></a>
   <a href="#weld" data-go="weld"><i aria-hidden="true">04</i><span data-t="navWeld">Welding</span></a>
   <a href="#secTbl" data-go="secTbl"><i aria-hidden="true">05</i><span data-t="navTbl">Table</span></a>
   <a href="#secWater" data-go="secWater"><i aria-hidden="true">06</i><span>Water</span></a>
-  <a href="#secInfo" data-go="secInfo"><i aria-hidden="true">07</i><span>Info</span></a>
+  <a href="#secValve" data-go="secValve"><i aria-hidden="true">07</i><span>Valves</span></a>
+  <a href="#secInfo" data-go="secInfo"><i aria-hidden="true">08</i><span>Info</span></a>
 </div></nav>
 
 <main>
+<section class="hub" id="secHome" aria-label="Home"><div class="wrap">
+  <div class="hubtop">
+    <div class="srch"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5l5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><input id="q" type="search" autocomplete="off" spellcheck="false" enterkeyhint="go" placeholder="Search 6, DN150, gate 300…" aria-label="Search sizes, valves and sections" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="qList"><ul id="qList" role="listbox" aria-label="Search results" hidden></ul></div>
+    <button type="button" class="btn siteT" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Site mode</span></button>
+  </div>
+  <nav class="hubg" aria-label="Sections"><a href="#secSize" data-go="secSize"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="16" cy="16" r="7" fill="none" stroke="var(--heat)" stroke-width="2.4"/></svg><b>Size and wall</b><small id="hS"></small></a><a href="#secVals" data-go="secVals"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 26V14M12 26V8M18 26V17M24 26V11" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><b>Values</b><small id="hV"></small></a><a href="#secPrs" data-go="secPrs"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 22a10 10 0 1 1 20 0" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16 22l6-8" stroke="var(--heat)" stroke-width="2.6" stroke-linecap="round"/><circle cx="16" cy="22" r="2.4" fill="currentColor"/></svg><b>Pressure</b><small id="hP"></small></a><a href="#weld" data-go="weld"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 20h9l3-6 3 6h9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M16 5v5" stroke="var(--heat)" stroke-width="2.6" stroke-linecap="round"/><circle cx="16" cy="14" r="2.6" fill="var(--heat)"/></svg><b>Welding</b><small id="hW"></small></a><a href="#secTbl" data-go="secTbl"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="6" width="24" height="20" rx="2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M4 12h24M4 19h24M12 6v20M20 6v20" stroke="currentColor" stroke-width="1.6"/><rect x="12" y="12" width="8" height="7" fill="var(--heat)"/></svg><b>Full table</b><small id="hT"></small></a><a href="#secWater" data-go="secWater"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4c5 7 8 11 8 15a8 8 0 0 1-16 0c0-4 3-8 8-15z" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 20a4 4 0 0 0 4 4" stroke="var(--heat)" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg><b>Water pipes</b><small id="hWa"></small></a><a href="#secValve" data-go="secValve"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 12v10M28 12v10M4 17h7M21 17h7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M11 11l10 12V11L11 23z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M16 17V6M11 5h10" stroke="var(--heat)" stroke-width="2.6" stroke-linecap="round"/></svg><b>Valves</b><small id="hVa"></small></a><a href="#secInfo" data-go="secInfo"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16 14v8" stroke="var(--heat)" stroke-width="3" stroke-linecap="round"/><circle cx="16" cy="10" r="1.8" fill="currentColor"/></svg><b>About</b><small id="hJ"></small></a></nav>
+  <div class="hubl">
+    <div><h3>★ Favourites</h3><div class="hcs" id="favL"></div></div>
+    <div><h3>Recent</h3><div class="hcs" id="recL"></div></div>
+  </div>
+</div></section>
 <section class="lead" id="secSize"><div class="wrap">
   <div class="intro">
     <div class="chips" aria-hidden="true"><span>ASME B36.10M</span><span>B36.19M</span><span>B31.3</span><span>B16.25</span></div>
@@ -471,6 +563,7 @@ footer .fb{display:flex;align-items:center;gap:8px;color:var(--ink);font:700 18p
         <button type="button" class="step" id="prev" aria-label="Smaller size" data-ta="prev">‹</button>
         <label><span data-t="nps">Nominal size</span><select class="sel" id="nps"></select></label>
         <button type="button" class="step" id="next" aria-label="Larger size" data-ta="next">›</button>
+        <button type="button" class="step fav" id="favB" aria-pressed="false" aria-label="Save this size and schedule to favourites">☆</button>
       </div>
       <div class="tiles big" aria-live="polite">
         <div class="tile"><small data-t="bOD">Outside diameter</small><div class="fig-n" id="bOD"></div></div>
@@ -910,12 +1003,46 @@ footer .fb{display:flex;align-items:center;gap:8px;color:var(--ink);font:700 18p
   <p class="note">Walls come from the SDR the same way the standard tables are built (ISO 4065 series, rounded up to 0.1 mm), so they match EN 12201-2, DIN 8077 and ISO 1452-2 for the sizes listed. Joining times follow the DVS 2207 pattern and are a guide only: always use the pipe maker's data sheet and your fusion machine's welding table. GRP and GRE walls are designed by each maker for the PN and SN ordered, so for GRP the app gives classes, hydraulics, surge and a soil-only deflection screen (modified Iowa formula, AWWA M45), not a wall thickness or a final buried-pipe design.</p>
 </div></section>
 
+<section class="band" id="secValve"><div class="wrap">
+  <div class="chips" aria-hidden="true"><span>ASME B16.10</span><span>B16.5</span><span>B16.20</span><span>B16.34</span></div>
+  <h2>Valves</h2>
+  <p class="note" style="margin:0">Pick a valve, class and end. Watch how it opens and shuts, read its length between flanges or weld ends, the flange bolting, and the time to fit it.</p>
+  <div class="vgrid">
+    <div class="vpic">
+      <div class="seg" role="group" aria-label="Valve type" id="vType"><button type="button" data-k="g" aria-pressed="false">Gate</button><button type="button" data-k="gl" aria-pressed="false">Globe</button><button type="button" data-k="c" aria-pressed="false">Check</button><button type="button" data-k="b" aria-pressed="false">Ball</button><button type="button" data-k="f" aria-pressed="false">Butterfly</button></div>
+      <svg id="vsvg" viewBox="0 0 320 176" role="img" aria-label="Animated valve section: the closing part moves between open and shut while flow passes or stops."></svg>
+      <div class="vbar"><button type="button" class="btn" id="vPlay" aria-pressed="false">Pause</button><label class="vop"><span>Open</span><input type="range" id="vOpen" min="0" max="100" value="100" aria-label="How far the valve is open"><b id="vPct">100 %</b></label></div>
+      <p class="vhow" id="vHow"></p>
+    </div>
+    <div class="side">
+      <h3 class="sub" id="vH"></h3>
+      <div class="pick">
+        <button type="button" class="step" id="vPrev" aria-label="Smaller size">‹</button>
+        <label><span>Nominal size</span><select class="sel" id="vNps"></select></label>
+        <button type="button" class="step" id="vNext" aria-label="Larger size">›</button>
+      </div>
+      <div class="vsegs">
+        <div><span class="lab">Class</span><div class="seg" role="group" aria-label="Pressure class" id="vCls"><button type="button" data-c="150" aria-pressed="false">150</button><button type="button" data-c="300" aria-pressed="false">300</button><button type="button" data-c="600" aria-pressed="false">600</button></div></div>
+        <div><span class="lab">Ends</span><div class="seg" role="group" aria-label="End connection" id="vEnd"><button type="button" data-e="RF" aria-pressed="false">Flanged RF</button><button type="button" data-e="BW" aria-pressed="false">Butt-weld</button></div></div>
+        <div id="vPatW" hidden><span class="lab">Pattern</span><div class="seg" role="group" aria-label="Ball valve pattern" id="vPat"><button type="button" data-p="L" aria-pressed="false">Long</button><button type="button" data-p="S" aria-pressed="false">Short</button></div></div>
+      </div>
+      <div class="tiles sm vtiles" aria-live="polite"><div class="tile hero"><small id="vLL"></small><div class="fig-n" id="vL"></div></div><div class="tile"><small id="vBL"></small><div class="fig-n" id="vB"></div></div><div class="tile"><small id="vSL"></small><div class="fig-n" id="vS"></div></div><div class="tile"><small id="vNL"></small><div class="fig-n" id="vN"></div></div><div class="tile"><small id="vKL"></small><div class="fig-n" id="vK"></div></div><div class="tile hero"><small id="vTL"></small><div class="fig-n" id="vT"></div></div></div>
+      <div class="vfl" id="vflW"><svg id="vfl" viewBox="0 0 128 128" role="img" aria-label="Flange face to scale with its bolt holes"><defs><pattern id="vhat2" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#d6e3f2"/><line x1="0" y1="0" x2="0" y2="5" stroke="#9db4cf" stroke-width="1.6"/></pattern></defs></svg><p id="vflT"></p></div>
+      <ul class="vnote" id="vNote"></ul>
+      <div class="addrow" style="margin-top:4px"><label class="vq"><span>Valves</span><input class="inp" id="vQty" type="number" min="1" max="9999" step="1" value="1"></label><button type="button" class="btn pri" id="vAdd">+ Add to joint list</button></div>
+    </div>
+  </div>
+  <div class="ptab vtab" role="table" aria-label="Valve types">
+    <div role="row" class="ph"><span role="columnheader">Valve</span><span role="columnheader">Use it for</span><span role="columnheader">Standards</span></div><div role="row"><span role="cell"><b>Gate</b></span><span role="cell">Isolation: fully open or shut; full bore, low loss</span><span role="cell">API 600 cast, API 602 forged</span></div><div role="row"><span role="cell"><b>Globe</b></span><span role="cell">Throttling and flow control; higher pressure drop</span><span role="cell">BS 1873, API 623</span></div><div role="row"><span role="cell"><b>Check</b></span><span role="cell">Stops backflow; pump discharge, no handwheel</span><span role="cell">BS 1868, API 594, API 6D</span></div><div role="row"><span role="cell"><b>Ball</b></span><span role="cell">Quarter turn, tight and quick shut-off; gas, pigging</span><span role="cell">API 608, API 6D</span></div><div role="row"><span role="cell"><b>Butterfly</b></span><span role="cell">Quarter turn, short and light; large water lines</span><span role="cell">API 609, MSS SP-67</span></div>
+  </div>
+  <p class="note">Lengths: ASME B16.10 face-to-face (raised face) and end-to-end (butt-weld), steel valves. Bolting: ASME B16.5 stud count, size and length for a 1/16 in raised face; spanner size for heavy hex nuts (1.5 d + 1/8 in). Stud and nut weight is worked out from the size, plain steel, threads ignored. Fitting time is a planning figure: handling grows with size, each flange joint takes line-up and gasket time plus a time per stud for running up and torquing in passes; butt-weld valves use the weld planner. Valve weights differ by maker and trim, so read them from the datasheet.</p>
+</div></section>
 <section class="band alt" id="secInfo"><div class="wrap">
   <h2>About Bore &amp; Wall</h2>
   <p class="note" style="margin:0">What the app is, where its numbers come from, what comes next, and the spaces kept for future app information.</p>
   <div class="info">
     <div class="panel">
-      <div class="idt"><svg width="52" height="52" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="#0b2440"/><circle cx="15" cy="15" r="8.5" fill="#ffb020"/><circle cx="15" cy="15" r="6" fill="#fff"/></svg><div><b>Bore &amp; Wall</b><small>Version <span id="appVer">1.5</span> · December 2026</small></div></div>
+      <div class="idt"><svg width="52" height="52" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="#0b2440"/><circle cx="15" cy="15" r="8.5" fill="#ffb020"/><circle cx="15" cy="15" r="6" fill="#fff"/></svg><div><b>Bore &amp; Wall</b><small>Version <span id="appVer">1.6</span> · December 2026</small></div></div>
       <div class="plat"><span>Web</span><span>Android</span><span>iOS</span><span>Works offline</span></div>
       <dl class="vals">
         <div><dt>Pipe data</dt><dd>ASME B36.10M / B36.19M</dd></div>
@@ -924,6 +1051,7 @@ footer .fb{display:flex;align-items:center;gap:8px;color:var(--ink);font:700 18p
         <div><dt>Sizes</dt><dd>NPS 1/8 to 48 · 15 schedules</dd></div>
         <div><dt>Water pipes</dt><dd>EN 12201 · DIN 8077 · ISO 1452</dd></div>
         <div><dt>GRP / RTRP</dt><dd>AWWA C950 · ISO 14692</dd></div>
+        <div><dt>Valves</dt><dd>ASME B16.10 · B16.5 · B16.20</dd></div>
         <div><dt>Units</dt><dd>mm or inch</dd></div>
       </dl>
     </div>
@@ -936,6 +1064,8 @@ footer .fb{display:flex;align-items:center;gap:8px;color:var(--ink);font:700 18p
         <li><b>Welding</b>: groove, passes and time per joint, with a joint list to copy or share</li>
         <li><b>Table</b>: every size and schedule in one grid</li>
         <li><b>Water</b>: PE100, PP-R, uPVC and GRP / RTRP pipe classes, flow, surge, joining and site handling</li>
+        <li><b>Valves</b>: gate, globe, check, ball and butterfly, animated; B16.10 lengths, B16.5 bolting and fitting time</li>
+        <li><b>Home</b>: search, favourites, recent sizes and a site mode for sunlight</li>
       </ul>
       <h3 style="margin-top:16px">Privacy</h3>
       <p>No account, no tracking, no cookies. Your settings and joint list stay on this device. A CSV leaves the device only when you share it.</p>
@@ -943,7 +1073,7 @@ footer .fb{display:flex;align-items:center;gap:8px;color:var(--ink);font:700 18p
     <div class="panel">
       <h3>Coming next</h3>
       <ul class="road">
-        <li>Flanges to ASME B16.5 <span class="tag">Planned</span></li>
+        <li>Flanges to ASME B16.5, full tables <span class="tag">Planned</span></li>
         <li>Elbows, tees and reducers, B16.9 <span class="tag">Planned</span></li>
         <li>Weld report as PDF <span class="tag">Planned</span></li>
         <li>Saved jobs with several joint lists <span class="tag">Planned</span></li>
@@ -1098,7 +1228,7 @@ tValues:'Values copied',tTable:'Table copied, paste into Excel',tWeld:'Weld esti
 const $=id=>document.getElementById(id);
 const store={get(k,d){try{const v=localStorage.getItem('bw_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('bw_'+k,JSON.stringify(v))}catch(e){}}};
 const t=(k,v={})=>{const x=I.en[k];if(x==null)return k;return typeof x==='function'?x(v):x.replace(/\{(\w+)\}/g,(m,n)=>v[n]!=null?v[n]:m)};
-const S={i:8,s:'STD',u:'mm',m:0,v:'t',f:'',wb:'XS',wp:0,wtap:'auto',pre:false,wn:1,ww:1,whs:8,of:35,ps:null,pe:1,pc:0,shop:null};
+const S={vk:'g',vc:150,ve:'RF',vp:'L',i:8,s:'STD',u:'mm',m:0,v:'t',f:'',wb:'XS',wp:0,wtap:'auto',pre:false,wn:1,ww:1,whs:8,of:35,ps:null,pe:1,pc:0,shop:null};
 Object.assign(S,store.get('s',{}));S.v='t';S.f='';
 const fromHash=()=>{const m=location.hash.match(/^#([\d_-]+)in-sch([0-9a-z]+)$/i);if(!m)return;const n=m[1].replace('_','/');const i=P.findIndex(p=>p[0]===n);if(i<0)return;S.i=i;const s=m[2].toUpperCase();if(P[i][4][s])S.s=s};
 fromHash();
@@ -1172,7 +1302,7 @@ const roSec=new ResizeObserver(drawSection);roSec.observe($('sec'));
 const SHOP0={bv0:4,bv1:.8,tp0:8,tp1:1.2,fu0:10,fu1:1,ph0:10,ph1:1,fn0:5,fn1:.3,vG:70,vGr:60,vS:140,vF:220};
 S.shop=Object.assign({},SHOP0,S.shop||{});
 let JL=store.get('jl',[]);if(!Array.isArray(JL))JL=[];
-const save=()=>{store.set('s',{i:S.i,s:S.s,u:S.u,m:S.m,wb:S.wb,wp:S.wp,wtap:S.wtap,pre:S.pre,wn:S.wn,ww:S.ww,whs:S.whs,of:S.of,ps:S.ps,pe:S.pe,pc:S.pc,shop:S.shop});store.set('jl',JL)};
+const save=()=>{store.set('s',{vk:S.vk,vc:S.vc,ve:S.ve,vp:S.vp,i:S.i,s:S.s,u:S.u,m:S.m,wb:S.wb,wp:S.wp,wtap:S.wtap,pre:S.pre,wn:S.wn,ww:S.ww,whs:S.whs,of:S.of,ps:S.ps,pe:S.pe,pc:S.pc,shop:S.shop});store.set('jl',JL)};
 function render(){
   const p=P[S.i],L=U().L;if(!p[4][S.s])S.s=pickSch(p,S.s);
   const d=derive(p,S.s),g=d.g,u=U();
@@ -1189,7 +1319,7 @@ function render(){
   const rows=[['v0',fmtOD(g.D),L],['v1',fmtT(g.T),L],['v2',fmtL(g.d),L],['v3',sig(d.w),u.w],['v4',sig(d.ww),u.w],['v5',sig(d.a),u.a],['v6',sig(d.vol),u.vol],['v7',fx(d.surf,3),u.surf],['v8',fx(d.isurf,3),u.surf],['v9',sig(d.ma),u.a],['v10',fmtT(d.tm),L],['v11',fx(d.dt,1),''],['v12',sig(d.I),u.I],['v13',sig(d.Z),u.Z],['v14',sig(d.r),u.r],[S.u==='mm'?'v15m':'v15i',sig(d.w*(S.u==='mm'?6:20)),S.u==='mm'?'kg':'lb']];
   $('vals').innerHTML=rows.map(r=>`<div><dt>${esc(t(r[0]))}</dt><dd>${r[2]?nu(r[1],r[2]):r[1]}</dd></div>`).join('');
   $('sNote').textContent=(S.i<=17?t('n40'):'')+(p[0]==='12'?t('n12'):'')+t('nW');
-  drawSection();renderPress();drawTable();renderWeld();renderJL();
+  drawSection();renderPress();drawTable();renderWeld();renderJL();renderValve();renderHub();noteRecent();
   save();
   const h='#'+p[0].replace('/','_')+'in-sch'+S.s.toLowerCase();if(location.hash!==h)history.replaceState(null,'',h);
 }
@@ -1398,16 +1528,18 @@ $('shop').insertAdjacentHTML('beforeend',SHOPF.map(k=>`<label><span data-t="sh${
 function fillShop(){for(const e of document.querySelectorAll('#shop [data-k]'))if(document.activeElement!==e)e.value=+(+S.shop[e.dataset.k]).toFixed(2)}
 
 /* ---------- joint list ---------- */
-function jlRows(){return JL.map((j,ix)=>{const p=P[j.i];if(!p||!p[4][j.a]||!p[4][j.b]||!PROC[j.wp])return null;const r=weld(p,j.a,j.b,j.wp);return{j,ix,p,r,h:r.tot*j.n/60,dia:r.N*j.n}}).filter(Boolean)}
+function jlRows(){return JL.map((j,ix)=>{const p=P[j.i];if(!p||!p[4][j.a]||!p[4][j.b]||!PROC[j.wp])return null;
+  if(j.v){const v=vJob(p,j.v.k,j.v.c,j.v.e,j.v.pt,j.a,j.wp);if(v.tot==null)return null;const dw=v.welds?2*v.welds.N:0;return{j,ix,p,r:{tot:v.tot,taper:false},h:v.tot*j.n/60,dia:dw*j.n,vl:`${VTN[j.v.k]}${j.v.k==='b'&&j.v.e==='RF'?(j.v.pt==='S'?' short':' long'):''} valve · Cl ${j.v.c} ${j.v.e}${j.v.e==='BW'?' · Sch '+j.a:''}`,vp:j.v.e==='RF'?'Bolted':PROCS[j.wp]}}
+  const r=weld(p,j.a,j.b,j.wp);return{j,ix,p,r,h:r.tot*j.n/60,dia:r.N*j.n}}).filter(Boolean)}
 function jlTable(sep){const q=v=>sep===','?`"${String(v).replace(/"/g,'""')}"`:String(v);
-  return [t('jlCsvH').split('|'),...jlRows().map(r=>[r.p[0],r.p[1],r.j.a,r.j.b,t('proc'+r.j.wp),r.r.taper?'1:4':'',r.j.n,Math.round(r.r.tot),+r.dia.toFixed(2),+r.h.toFixed(2)])].map(row=>row.map(q).join(sep)).join('\n')}
+  return [t('jlCsvH').split('|'),...jlRows().map(r=>r.vl?[r.p[0],r.p[1],r.vl,'',r.vp,'',r.j.n,Math.round(r.r.tot),+r.dia.toFixed(2),+r.h.toFixed(2)]:[r.p[0],r.p[1],r.j.a,r.j.b,t('proc'+r.j.wp),r.r.taper?'1:4':'',r.j.n,Math.round(r.r.tot),+r.dia.toFixed(2),+r.h.toFixed(2)])].map(row=>row.map(q).join(sep)).join('\n')}
 function renderJL(){
   const rows=jlRows(),box=$('jl');
   if(!rows.length){box.innerHTML=`<p class="empty">${esc(t('jlEmpty'))}</p>`;return}
   const th=rows.reduce((a,r)=>a+r.h,0),tn=rows.reduce((a,r)=>a+r.j.n,0),td=rows.reduce((a,r)=>a+r.dia,0),sh=th/(S.ww*S.whs);
   box.innerHTML=`<div class="row"><h3 class="sub">${esc(t('jlH'))}</h3><div class="row" style="gap:8px"><button type="button" class="btn" id="jlCopy">${esc(t('jlCopy'))}</button><button type="button" class="btn" id="jlCsv">${esc(t(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform()?'jlShare':'jlCsv'))}</button><button type="button" class="btn" id="jlClear">${esc(t('jlClear'))}</button></div></div>
   <div class="scroll" style="margin-top:10px"><table><caption>${esc(t('jlCap'))}</caption><thead><tr><th scope="col">${esc(t('thSize'))}</th><th scope="col">${esc(t('thSch'))}</th><th scope="col">${esc(t('thProc'))}</th><th scope="col">${esc(t('thN'))}</th><th scope="col">${esc(t('thPer'))}</th><th scope="col">${esc(t('thDia'))}</th><th scope="col">${esc(t('thHrs'))}</th><th scope="col"><span class="sr">${esc(t('thDel'))}</span></th></tr></thead><tbody>
-  ${rows.map(r=>`<tr><th scope="row">${nm(r.p)} · DN ${r.p[1]}</th><td>${esc(r.j.a)} → ${esc(r.j.b)}${r.r.taper?esc(t('jlTaper')):''}</td><td>${PROCS[r.j.wp]}</td><td><input class="inp nIn" type="number" min="1" max="9999" step="1" value="${r.j.n}" data-ix="${r.ix}" aria-label="${esc(t('jlNIn'))}"></td><td>${txtMin(r.r.tot)}</td><td>${fx(r.dia,r.dia%1?2:0)}</td><td>${fx(r.h,1)}</td><td><button type="button" class="x" data-del="${r.ix}" aria-label="${esc(t('jlDel'))}">×</button></td></tr>`).join('')}
+  ${rows.map(r=>`<tr><th scope="row">${nm(r.p)} · DN ${r.p[1]}</th><td>${r.vl?esc(r.vl):`${esc(r.j.a)} → ${esc(r.j.b)}${r.r.taper?esc(t('jlTaper')):''}`}</td><td>${r.vl?esc(r.vp):PROCS[r.j.wp]}</td><td><input class="inp nIn" type="number" min="1" max="9999" step="1" value="${r.j.n}" data-ix="${r.ix}" aria-label="${esc(t('jlNIn'))}"></td><td>${txtMin(r.r.tot)}</td><td>${fx(r.dia,r.dia%1?2:0)}</td><td>${fx(r.h,1)}</td><td><button type="button" class="x" data-del="${r.ix}" aria-label="${esc(t('jlDel'))}">×</button></td></tr>`).join('')}
   </tbody><tfoot><tr><td>${esc(t('jlTot'))}</td><td></td><td></td><td>${tn}</td><td></td><td>${fx(td,td%1?2:0)}</td><td>${fx(th,1)}</td><td></td></tr></tfoot></table></div>
   <p class="note">${esc(t('jlNote',{h:fx(th,1),s:fx(sh,1),hs:S.whs,w:S.ww,a:fx(th/td,2)}))}</p>`;
 }
@@ -1437,7 +1569,7 @@ $('pE').onchange=e=>{S.pe=+e.target.value;pChanged()};
 $('pC').oninput=e=>{const v=parseFloat(e.target.value);if(!(v>=0))return;S.pc=S.u==='mm'?v:v*25.4;pChanged()};
 $('shop').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;const v=parseFloat(e.target.value);if(!(v>=0))return;S.shop[k]=k[0]==='v'?Math.max(1,v):v;renderWeld();renderJL();save()});
 $('shopReset').onclick=()=>{S.shop=Object.assign({},SHOP0);S.of=35;renderWeld();renderJL();save();toast(t('tShop'))};
-$('wAdd').onclick=()=>{const hit=JL.find(j=>j.i===S.i&&j.a===S.s&&j.b===S.wb&&j.wp===S.wp);if(hit)hit.n=Math.min(9999,hit.n+S.wn);else JL.push({i:S.i,a:S.s,b:S.wb,n:S.wn,wp:S.wp});renderJL();save();toast(t(hit?'tJLadd':'tJLnew'))};
+$('wAdd').onclick=()=>{const hit=JL.find(j=>!j.v&&j.i===S.i&&j.a===S.s&&j.b===S.wb&&j.wp===S.wp);if(hit)hit.n=Math.min(9999,hit.n+S.wn);else JL.push({i:S.i,a:S.s,b:S.wb,n:S.wn,wp:S.wp});renderJL();save();toast(t(hit?'tJLadd':'tJLnew'))};
 $('jl').addEventListener('click',e=>{const el=e.target;
   if(el.dataset.del!=null){JL.splice(+el.dataset.del,1);renderJL();save();return}
   if(el.id==='jlCopy')copy(jlTable('\t'),t('tJL'));
@@ -1538,7 +1670,7 @@ function renderWater(){
   msg.push(`Closing a valve fast adds about ${wb(sg.dp)} bar (Joukowsky: ρ × a × v), so the line sees ${wb(tot)} bar.`+(tot>cap?` That is above ${PA!=null?`the ${fx(cap,1)} bar the class allows`:`its PN ${p.PN} rating at 20 °C`}: close valves slowly and ask the designer to check surge.`:''));
   if(PA!=null&&stp>1.5*PA)msg.push(`The ${fx(stp,1)} bar test pressure is more than 1.5 × the allowed pressure of this class. Pick a heavier class or agree the test pressure with the engineer.`);
   $('wMsgW').innerHTML=msg.map(x=>`<li>${esc(x)}</li>`).join('');
-  WP=p;drawWater(p);renderWaterXP(p,f);renderHandle(p);wViews();
+  WP=p;drawWater(p);renderWaterXP(p,f);renderHandle(p);wViews();if(typeof renderHub==='function'&&$('favL'))try{renderHub()}catch(e){}
 }
 function drawWater(p){const M=WM[W.m],cx=200,cy=158,R=108,r=R*p.d/p.od,PI=Math.PI;
   const circ=(rr)=>`M${cx-rr} ${cy}a${rr} ${rr} 0 1 0 ${2*rr} 0a${rr} ${rr} 0 1 0 ${-2*rr} 0z`;
@@ -1853,7 +1985,235 @@ if(window.parent!==window)addEventListener('message',e=>{if(e.source!==window.pa
 /* section nav: smooth scroll, highlight the section in view */
 const goSec=el=>{const nav=document.querySelector('.secnav');scrollTo({top:el.getBoundingClientRect().top+scrollY-(nav?nav.offsetHeight:0)+1,behavior:smooth()})};
 document.querySelectorAll('.secnav a').forEach(a=>a.onclick=e=>{e.preventDefault();goSec($(a.dataset.go))});
-if('IntersectionObserver' in window){const navIO=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){document.querySelectorAll('.secnav a').forEach(a=>a.classList.toggle('on',a.dataset.go===e.target.id));if(window.parent!==window)parent.postMessage({bw:'sec',id:e.target.id},'*')}},(()=>{const o={rootMargin:'-45% 0px -50% 0px'};try{new IntersectionObserver(()=>{},{root:document});o.root=document}catch(e){}return o})());['secSize','secVals','secPrs','weld','secTbl','secWater','secInfo'].forEach(id=>navIO.observe($(id)))}
+if('IntersectionObserver' in window){const navIO=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){document.querySelectorAll('.secnav a').forEach(a=>a.classList.toggle('on',a.dataset.go===e.target.id));if(window.parent!==window)parent.postMessage({bw:'sec',id:e.target.id},'*')}},(()=>{const o={rootMargin:'-45% 0px -50% 0px'};try{new IntersectionObserver(()=>{},{root:document});o.root=document}catch(e){}return o})());['secHome','secSize','secVals','secPrs','weld','secTbl','secWater','secValve','secInfo'].forEach(id=>navIO.observe($(id)))}
+
+/* ---------- valves: ASME B16.10 lengths (mm) and ASME B16.5 flange bolting (inch) ----------
+   Face-to-face, raised face: B16.10 tables as reprinted by Project Materials; Class 150 swing check from
+   2 in up and Class 150 gate butt-weld end-to-end from a B16.10 maker's catalogue (Milwaukee/Hammond, cast steel).
+   Butt-weld end-to-end equals face-to-face for Class 300 and 600 gate, globe and check, and for Class 150 globe and check.
+   Blank (null) = not given by those sources; the app says so instead of guessing. */
+const VN=['1/2','3/4','1','1-1/4','1-1/2','2','2-1/2','3','4','5','6','8','10','12','14','16','18','20','22','24'];
+const _=null;
+const VF={
+  g:{150:[108,117,127,140,165,178,190,203,229,254,267,292,330,356,381,406,432,457,_,508],
+     300:[140,152,165,178,190,216,241,282,305,381,403,419,457,502,762,838,914,991,1092,1143],
+     600:[165,190,216,229,241,292,330,356,432,508,559,660,787,838,889,991,1092,1194,1295,1397]},
+  gl:{150:[108,117,127,140,165,203,216,241,292,356,406,495,622,698,787,914,978,978,1067,1295],
+     300:[152,178,203,216,229,267,292,318,356,400,444,559,622,711,_,_,_,_,_,_],
+     600:[165,190,216,229,241,292,330,356,432,508,559,660,787,838,889,991,1092,1194,1295,1397]},
+  c:{150:[108,117,127,140,165,203,216,241,292,330,356,495,622,698,787,864,978,978,_,1295],
+     300:[_,_,216,229,241,267,292,318,356,400,444,533,622,711,838,864,978,1016,1118,1346],
+     600:[165,190,216,229,241,292,330,356,432,508,559,660,787,838,889,991,1092,1194,1295,1397]},
+  bL:{150:[108,117,127,140,165,178,190,203,229,_,394,457,533,610,686,762,864,914,_,1067],
+     300:[140,152,165,178,190,216,241,282,305,_,403,502,568,648,762,838,914,991,1092,1143],
+     600:[165,190,216,229,241,292,330,356,432,_,559,660,787,838,889,991,1092,1194,1295,1397]},
+  bS:{150:[108,117,127,140,165,178,190,203,229,_,267,292,330,356,381,406,_,_,_,_],
+     300:[140,152,165,178,190,216,241,282,305,_,403,419,457,502,572,610,660,711,_,813],600:[]}};
+const GBW150=[_,_,_,_,_,216,241,282,305,381,403,419,457,502,572,610,660,_,_,813];
+/* B16.5: bolts per flange, stud diameter (in), RF stud length (in), flange OD (in), bolt circle (in) */
+const BN=['1/2','3/4','1','1-1/4','1-1/2','2','2-1/2','3','3-1/2','4','5','6','8','10','12','14','16','18','20','24'];
+const BT={
+  150:{n:[4,4,4,4,4,4,4,4,8,8,8,8,8,12,12,12,16,16,20,20],d:[.5,.5,.5,.5,.5,.625,.625,.625,.625,.625,.75,.75,.75,.875,.875,1,1,1.125,1.125,1.25],
+    L:[2.25,2.5,2.5,2.75,2.75,3.25,3.5,3.5,3.5,3.5,3.75,4,4.25,4.5,4.75,5.25,5.25,5.75,6.25,6.75],
+    od:[3.5,3.875,4.25,4.625,5,6,7,7.5,8.5,9,10,11,13.5,16,19,21,23.5,25,27.5,32],bc:[2.375,2.75,3.125,3.5,3.875,4.75,5.5,6,7,7.5,8.5,9.5,11.75,14.25,17,18.75,21.25,22.75,25,29.5]},
+  300:{n:[4,4,4,4,4,8,8,8,8,8,8,12,12,16,16,20,20,24,24,24],d:[.5,.625,.625,.625,.75,.625,.75,.75,.75,.75,.75,.75,.875,1,1.125,1.125,1.25,1.25,1.25,1.5],
+    L:[2.5,3,3,3.25,3.5,3.5,4,4.25,4.25,4.5,4.75,4.75,5.5,6.25,6.75,7,7.5,7.75,8,9],
+    od:[3.75,4.625,4.875,5.25,6.125,6.5,7.5,8.25,9,10,11,12.5,15,17.5,20.5,23,25.5,28,30.5,36],bc:[2.625,3.25,3.5,3.875,4.5,5,5.875,6.625,7.25,7.875,9.25,10.625,13,15.25,17.75,20.25,22.5,24.75,27,32]},
+  600:{n:[4,4,4,4,4,8,8,8,8,8,8,12,12,16,20,20,20,20,24,24],d:[.5,.625,.625,.625,.75,.625,.75,.75,.875,.875,1,1,1.125,1.25,1.25,1.375,1.5,1.625,1.625,1.875],
+    L:[3,3.5,3.5,3.75,4.25,4.25,4.75,5,5.5,5.75,6.5,6.75,7.5,8.5,8.75,9.25,10,10.75,11.25,13],
+    od:[3.75,4.625,4.875,5.25,6.125,6.5,7.5,8.25,9,10.75,13,14,16.5,20,22,23.75,27,29.25,32,37],bc:[2.625,3.25,3.5,3.875,4.5,5,5.875,6.625,7.25,8.5,10.5,11.5,13.75,17,19.25,20.75,23.75,25.75,28.5,33]}};
+const VK=['g','gl','c','b','f'];
+const VTN={g:'Gate',gl:'Globe',c:'Swing check',b:'Ball',f:'Butterfly'};
+const VHOW={
+  g:'A wedge slides down across the bore. Fully open it leaves a straight, full-bore path with almost no pressure loss, so it is an on/off valve: never throttle with it half open, the flow wears the wedge and seats.',
+  gl:'Flow turns up through a horizontal seat and a disc closes onto it. The lift sets the flow smoothly, so a globe valve is the one to regulate or throttle with; the price is a higher pressure drop.',
+  c:'No handwheel: forward flow swings the disc open, and when flow stops or reverses, gravity and back-pressure close it on its seat. Fit it after pumps to stop backflow; mind the flow arrow on the body.',
+  b:'A quarter turn of the lever turns a ball with a hole through it. Lever along the pipe means open, across the pipe means shut. Quick, tight shut-off; full-port balls are pigable. Seen from above.',
+  f:'A disc on a stem turns a quarter turn in the bore. Short and light between two flanges, good for large water lines and rough throttling; the disc always sits in the flow. Seen from above.'};
+const VSTD={g:'API 600 (cast), API 602 (forged ≤ NPS 4)',gl:'BS 1873 / API 623',c:'API 594 (wafer), BS 1868 / API 6D (swing)',b:'API 608 / API 6D',f:'API 609 · MSS SP-67'};
+const VUSE={g:'Isolation, fully open or shut',gl:'Throttling and flow control',c:'Stops backflow, pump discharge',b:'Quick shut-off, gas, pigging',f:'Large lines, water, low pressure'};
+const VT0={hd0:10,hd1:3,fj0:10,fj1:1,b0:2,b1:6};
+const npsN=n=>{const m=n.match(/^(\d+)(?:-(\d+)\/(\d+))?$/);if(m)return +m[1]+(m[2]?m[2]/m[3]:0);const f=n.match(/^(\d+)\/(\d+)$/);return f?f[1]/f[2]:+n};
+const frac=x=>{const w=Math.floor(x+1e-9),r=Math.round((x-w)*16);if(!r)return `${w}`;let a=r,b=16;while(a%2===0){a/=2;b/=2}return w?`${w}-${a}/${b}`:`${a}/${b}`};
+if(!VK.includes(S.vk))S.vk='g';if(![150,300,600].includes(S.vc))S.vc=150;if(!['RF','BW'].includes(S.ve))S.ve='RF';if(!['L','S'].includes(S.vp))S.vp='L';
+/* one valve as data: length, bolting and the time to fit it */
+function vJob(p,k,c,e,pt,sch,wp){
+  const vi=VN.indexOf(p[0]),bi=BN.indexOf(p[0]),N=npsN(p[0]),out={k,c,e,N,L:null,bolt:null,welds:null};
+  if(k!=='f'&&vi>=0){
+    if(e==='RF')out.L=(k==='b'?VF[pt==='S'?'bS':'bL'][c][vi]:VF[k][c][vi])??null;
+    else if(N>=2&&k!=='b')out.L=(k==='g'&&c===150?GBW150[vi]:VF[k][c][vi])??null}
+  if(e==='RF'&&bi>=0){const b=BT[c],n=b.n[bi],d=b.d[bi],L=b.L[bi],dm=d*25.4,Lm=L*25.4,F=(1.5*d+.125)*25.4,stud=Math.PI/4*dm*dm*Lm*7.85e-6,nut=(Math.sqrt(3)/2*F*F-Math.PI/4*dm*dm)*dm*7.85e-6;
+    out.bolt={n,d,L,F:1.5*d+.125,od:b.od[bi],bc:b.bc[bi],kg:2*n*(stud+2*nut),joint:VT0.fj0+VT0.fj1*N+n*(VT0.b0+VT0.b1*d)}}
+  out.hand=VT0.hd0+VT0.hd1*N;
+  if(e==='BW'&&p[4][sch]){const r=weld(p,sch,sch,wp);out.welds=r;out.tot=out.hand+2*r.tot}
+  else if(out.bolt)out.tot=out.hand+2*out.bolt.joint;else out.tot=null;
+  return out}
+/* ---------- valve drawing: one part moves with the open fraction o (0 shut, 1 open) ---------- */
+const VA={o:1,play:true,t:0,last:0,raf:0,vis:false,ph:0,dots:[]};
+const STEEL='url(#vhat)';
+function vSvg(k){
+  const fl=S.ve==='RF'&&k!=='f';
+  const pipe=`<rect x="0" y="72" width="320" height="56" fill="url(#vhat)"/><rect x="0" y="80" width="320" height="40" fill="#071a31"/><rect id="vqL" x="0" y="80" width="160" height="40" fill="#2f86e0" opacity=".38"/><rect id="vqR" x="160" y="80" width="160" height="40" fill="#2f86e0" opacity=".38"/>`;
+  const ends=k==='f'?`<rect x="126" y="60" width="10" height="80" fill="url(#vhat)" stroke="#eaf2fc"/><rect x="184" y="60" width="10" height="80" fill="url(#vhat)" stroke="#eaf2fc"/>`
+    :fl?`<rect x="92" y="62" width="12" height="76" rx="2" fill="url(#vhat)" stroke="#eaf2fc"/><rect x="216" y="62" width="12" height="76" rx="2" fill="url(#vhat)" stroke="#eaf2fc"/><g fill="#9fb4cc"><rect x="86" y="66" width="24" height="5" rx="1"/><rect x="86" y="129" width="24" height="5" rx="1"/><rect x="210" y="66" width="24" height="5" rx="1"/><rect x="210" y="129" width="24" height="5" rx="1"/></g>`
+    :`<path d="M100 72l6 4-6 4zM100 120l6 4-6 4zM220 72l-6 4 6 4zM220 120l-6 4 6 4z" fill="#ffb347"/>`;
+  const hw=`<g id="vhw"><ellipse cx="160" cy="14" rx="30" ry="6" fill="none" stroke="#c9d3df" stroke-width="3"/><line id="vsp1" x1="130" y1="14" x2="190" y2="14" stroke="#c9d3df" stroke-width="2"/></g>`;
+  let body='',move='',path='',lab='Side section';
+  if(k==='g'){body=`<path d="M104 64h112v72H104z M136 64V22h48v42" fill="url(#vhat)" stroke="#eaf2fc" stroke-width="1.2"/><rect x="104" y="80" width="112" height="40" fill="#071a31"/><rect x="145" y="24" width="30" height="104" fill="#071a31"/><rect x="142" y="80" width="3" height="40" fill="#ffb020"/><rect x="175" y="80" width="3" height="40" fill="#ffb020"/><rect x="124" y="16" width="72" height="6" fill="url(#vhat)" stroke="#eaf2fc"/>`;
+    move=`<line id="vst" x1="160" y1="8" x2="160" y2="76" stroke="#c9d3df" stroke-width="4"/><polygon id="vm" points="146,76 174,76 172,124 148,124" fill="#d6e3f2" stroke="#5a7da3" stroke-width="1.5"/>${hw}`;
+    path='M0 100H320'}
+  else if(k==='gl'){body=`<ellipse cx="160" cy="100" rx="60" ry="44" fill="url(#vhat)" stroke="#eaf2fc" stroke-width="1.2"/><rect x="140" y="22" width="40" height="36" fill="url(#vhat)" stroke="#eaf2fc"/><ellipse cx="160" cy="100" rx="51" ry="36" fill="#071a31"/><rect x="100" y="80" width="12" height="40" fill="#071a31"/><rect x="208" y="80" width="12" height="40" fill="#071a31"/><rect x="155" y="40" width="10" height="26" fill="#071a31"/>
+      <path d="M118 70L146 100M174 100L202 130" stroke="#d6e3f2" stroke-width="7" stroke-linecap="round"/><rect x="142" y="99" width="8" height="4" fill="#ffb020"/><rect x="170" y="99" width="8" height="4" fill="#ffb020"/><rect x="126" y="16" width="68" height="6" fill="url(#vhat)" stroke="#eaf2fc"/>`;
+    move=`<line id="vst" x1="160" y1="8" x2="160" y2="92" stroke="#c9d3df" stroke-width="4"/><rect id="vm" x="143" y="91" width="34" height="9" rx="2" fill="#d6e3f2" stroke="#5a7da3" stroke-width="1.5"/>${hw}`;
+    path='M0 110L120 112Q148 118 160 102Q170 86 198 86L320 90'}
+  else if(k==='c'){body=`<path d="M104 64h112v72H104z" fill="url(#vhat)" stroke="#eaf2fc" stroke-width="1.2"/><rect x="132" y="50" width="70" height="14" rx="2" fill="url(#vhat)" stroke="#eaf2fc"/><rect x="104" y="80" width="112" height="40" fill="#071a31"/><path d="M146 62H204V128H150Z" fill="#071a31"/><rect x="143" y="78" width="4" height="44" fill="#ffb020"/>
+      <text id="vback" x="308" y="152" text-anchor="end" style="font-size:12px;fill:#ff9a7a" opacity="0">← back-flow shuts it</text>`;
+    move=`<g id="vm"><line x1="150" y1="66" x2="153" y2="100" stroke="#c9d3df" stroke-width="3"/><rect x="149" y="78" width="9" height="44" rx="3" fill="#d6e3f2" stroke="#5a7da3" stroke-width="1.5"/></g><circle cx="150" cy="66" r="4" fill="#c9d3df"/>`;
+    path='M0 100H320'}
+  else if(k==='b'){lab='Seen from above';body=`<rect x="104" y="60" width="112" height="80" rx="16" fill="url(#vhat)" stroke="#eaf2fc" stroke-width="1.2"/><clipPath id="vbc"><circle cx="160" cy="100" r="33"/></clipPath><circle cx="160" cy="100" r="34" fill="#d6e3f2" stroke="#5a7da3" stroke-width="1.5"/><path d="M124 84a40 40 0 0 1 0 32M196 84a40 40 0 0 0 0 32" stroke="#ffb020" stroke-width="4" fill="none"/><rect x="104" y="80" width="18" height="40" fill="#071a31"/><rect x="198" y="80" width="18" height="40" fill="#071a31"/>`;
+    move=`<g clip-path="url(#vbc)"><rect id="vm" x="120" y="81" width="80" height="38" fill="#071a31"/></g><circle cx="160" cy="100" r="6" fill="#9fb4cc"/><g id="vlev"><rect x="156" y="96" width="92" height="8" rx="4" fill="#ffb020" opacity=".92"/><circle cx="160" cy="100" r="7" fill="#c9d3df"/></g>`;
+    path='M0 100H320'}
+  else {lab='Seen from above';body=`<rect x="136" y="64" width="48" height="72" rx="4" fill="url(#vhat)" stroke="#eaf2fc" stroke-width="1.2"/><rect x="136" y="80" width="48" height="40" fill="#071a31"/>`;
+    move=`<g id="vm"><rect x="156.5" y="80" width="7" height="40" rx="3" fill="#d6e3f2" stroke="#5a7da3" stroke-width="1.5"/><line x1="160" y1="74" x2="160" y2="126" stroke="#9fb4cc" stroke-width="2"/></g><g id="vlev"><rect x="157" y="40" width="6" height="58" rx="3" fill="#ffb020" opacity=".92" transform="rotate(0 160 100)"/></g>`;
+    path='M0 100H320'}
+  return `<defs><pattern id="vhat" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#d6e3f2"/><line x1="0" y1="0" x2="0" y2="6" stroke="#9db4cf" stroke-width="2"/></pattern></defs>
+  ${pipe}${ends}${body}<path id="vfp" d="${path}" fill="none" stroke="none"/><g id="vdots"></g>${move}
+  <text x="12" y="170" style="font-size:12px;fill:#a9c0dc">${lab} · flow →</text><text id="vst8" x="308" y="170" text-anchor="end" style="font-size:12px;fill:#ffd27a"></text>`}
+function vBuild(){const s=$('vsvg');if(!s)return;s.innerHTML=vSvg(S.vk);const g=$('vdots');VA.dots=Array.from({length:14},(_,i)=>{const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('r','2.6');c.setAttribute('fill','#cfe6ff');g.appendChild(c);return{c,u:i/14}});VA.len=$('vfp').getTotalLength();vSet(VA.o,0)}
+function vSet(o,dt){const k=S.vk,m=$('vm');if(!m)return;
+  if(k==='g'){const y=-50*o;m.setAttribute('transform',`translate(0 ${y})`);$('vst').setAttribute('y2',76+y)}
+  else if(k==='gl'){const y=-26*o;m.setAttribute('transform',`translate(0 ${y})`);$('vst').setAttribute('y2',92+y)}
+  else if(k==='c')m.setAttribute('transform',`rotate(${-72*o} 150 66)`);
+  else if(k==='b'){m.setAttribute('transform',`rotate(${(1-o)*90} 160 100)`);$('vlev').setAttribute('transform',`rotate(${-(1-o)*90} 160 100)`)}
+  else {m.setAttribute('transform',`rotate(${90*o} 160 100)`);$('vlev').setAttribute('transform',`rotate(${90*o} 160 100)`)}
+  if($('vsp1')){VA.ph+=VA.pO!=null?(o-VA.pO)*9:0;const c=Math.cos(VA.ph)*30;$('vsp1').setAttribute('x1',160-c);$('vsp1').setAttribute('x2',160+c)}
+  VA.pO=o;
+  const fo=k==='c'?o:Math.min(1,o*1.6);$('vqR').setAttribute('opacity',(.08+.3*fo).toFixed(2));
+  const bk=$('vback');if(bk)bk.setAttribute('opacity',VA.play&&o<.95&&VA.dir<0?1:0);
+  const sp=.16*fo;VA.dots.forEach(d=>{d.u=(d.u+sp*dt)%1;const pt=$('vfp').getPointAtLength(d.u*VA.len);d.c.setAttribute('cx',pt.x.toFixed(1));d.c.setAttribute('cy',pt.y.toFixed(1));d.c.setAttribute('opacity',d.u<.5?.85:(.1+.75*fo).toFixed(2))});
+  $('vst8').textContent=o>.97?'open':o<.03?'shut':Math.round(o*100)+' % open';
+  $('vOpen').value=Math.round(o*100);$('vPct').textContent=Math.round(o*100)+' %'}
+/* auto cycle, 8 s: open, close, hold shut, open */
+const vCyc=t=>{const u=t%8;VA.dir=u>=2&&u<3.6?-1:1;if(u<2)return 1;if(u<3.6)return 1-(.5-.5*Math.cos((u-2)/1.6*Math.PI));if(u<5.6)return 0;if(u<7.2)return .5-.5*Math.cos((u-5.6)/1.6*Math.PI);return 1};
+function vLoop(ts){VA.raf=0;const dt=VA.last?Math.min(.1,(ts-VA.last)/1000):0;VA.last=ts;if(VA.play){VA.t+=dt;VA.o=vCyc(VA.t)}vSet(VA.o,dt);if(VA.vis&&!document.hidden&&!RM.matches)VA.raf=requestAnimationFrame(vLoop)}
+function vKick(){if(!VA.raf&&VA.vis&&!document.hidden&&!RM.matches){VA.last=0;VA.raf=requestAnimationFrame(vLoop)}}
+function renderValve(){if(!$('secValve'))return;
+  const p=P[S.i],k=S.vk,c=S.vc,e=S.ve,j=vJob(p,k,c,e,S.vp,S.s,S.wp),L=U().L;
+  $('vNps').value=S.i;$('vPrev').disabled=S.i===0;$('vNext').disabled=S.i===P.length-1;
+  document.querySelectorAll('#vType button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
+  document.querySelectorAll('#vCls button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.c===c));
+  document.querySelectorAll('#vEnd button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.e===e));
+  document.querySelectorAll('#vPat button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===S.vp));
+  $('vPatW').hidden=k!=='b';
+  $('vH').textContent=`${VTN[k]} valve · NPS ${p[0]} (DN ${p[1]}) · Class ${c} · ${e==='RF'?'flanged RF':'butt-weld'}`;
+  $('vHow').textContent=VHOW[k];
+  const dash='–',tile=(id,lab,val,small)=>{$(id+'L').textContent=lab;$(id).innerHTML=val==null?dash:small?`${val}<span> ${small}</span>`:val};
+  const lv=j.L!=null?(S.u==='mm'?[fx(j.L,0),'mm']:[fx(j.L/25.4,2),'in']):null;
+  tile('vL',e==='RF'?'Face to face':'End to end',lv&&lv[0],lv&&lv[1]);
+  if(e==='RF'){const b=j.bolt;
+    tile('vB','Bolts per flange',b&&`${b.n} × ${frac(b.d)}″`);tile('vS','Stud length',b&&`${frac(b.L)}″`,b&&`${fx(b.L*25.4,0)} mm`);
+    tile('vN','Spanner (A/F)',b&&`${frac(b.F)}″`,b&&`${fx(b.F*25.4,0)} mm`);tile('vK','Studs + nuts, 2 flanges',b&&(S.u==='mm'?fx(b.kg,b.kg<10?1:0):fx(b.kg*2.2046,b.kg<4.5?1:0)),b&&(S.u==='mm'?'kg':'lb'))}
+  else{const r=j.welds;
+    tile('vB','Butt welds','2',r&&`× Sch ${S.s}`);tile('vS','Time per weld',r&&txtMin(r.tot));tile('vN','Passes per weld',r&&String(r.passes.length));tile('vK','Weld metal, 2 welds',r&&massU(2*r.kg))}
+  tile('vT','Time to fit one valve',j.tot!=null?txtMin(j.tot):null);
+  const notes=[];
+  if(k==='f')notes.push('Butterfly valves are wafer or lug bodies clamped between two flanges; their face-to-face (API 609) is set by the maker, so read it from the datasheet.');
+  else if(j.L==null)notes.push(e==='BW'&&(k==='b'||npsN(p[0])<2)?'Butt-weld ends: below NPS 2 valves are usually forged with socket-weld or threaded ends, and ball valve end-to-end varies by maker; read it from the datasheet.':`No ASME B16.10 value for this size and class in the app's tables.`);
+  if(e==='RF'&&!j.bolt)notes.push('No ASME B16.5 bolting for this size in the app (B16.5 covers NPS 1/2 to 24; above that, B16.47 Series A or B).');
+  if(e==='RF'&&j.bolt)notes.push(`Gasket per flange: spiral wound to ASME B16.20, NPS ${p[0]} Class ${c}, 4.5 mm, with inner and outer rings. ${k==='g'||k==='gl'||k==='c'?`The valve's own bonnet bolts are not counted.`:''}`);
+  if(j.tot!=null)notes.push(e==='RF'?`Time = handling ${txtMin(j.hand)} + 2 flange joints × ${txtMin(j.bolt.joint)} (line up, gasket, ${j.bolt.n} studs run up and torqued in passes).`:`Time = handling ${txtMin(j.hand)} + 2 butt welds × ${txtMin(j.welds.tot)} with ${PROCS[S.wp]} (set in the weld planner). Weld with the valve open or its trim out, so heat does not harm the seats.`);
+  $('vNote').innerHTML=notes.map(x=>`<li>${esc(x)}</li>`).join('');
+  $('vAdd').disabled=j.tot==null;
+  /* flange face, to scale with its bolt circle */
+  const fs=$('vfl');if(e==='RF'&&j.bolt){const b=j.bolt,R=56,k2=R/(b.od/2),bc=b.bc/2*k2,hr=Math.max(2.2,(b.d+.125)/2*k2),ri=Math.min(R-8,p[2]/2*k2);
+    fs.innerHTML=`<circle cx="64" cy="64" r="${R}" fill="url(#vhat2)" stroke="#eaf2fc" stroke-width="1.2"/><circle cx="64" cy="64" r="${Math.min(R-3,ri+10)}" fill="none" stroke="#9fb4cc" stroke-dasharray="3 3"/><circle cx="64" cy="64" r="${ri}" fill="#071a31" stroke="#ffb020" stroke-width="1.5"/>${Array.from({length:b.n},(_,i)=>{const a=(i+.5)/b.n*2*Math.PI;return `<circle cx="${(64+bc*Math.cos(a)).toFixed(1)}" cy="${(64+bc*Math.sin(a)).toFixed(1)}" r="${hr.toFixed(1)}" fill="#071a31" stroke="#c9d3df"/>`}).join('')}`;
+    $('vflT').textContent=`Flange OD ${S.u==='mm'?fx(b.od*25.4,0)+' mm':frac(b.od)+'″'} · bolt circle ${S.u==='mm'?fx(b.bc*25.4,1)+' mm':frac(b.bc)+'″'}`;$('vflW').hidden=false}
+  else $('vflW').hidden=true;
+  if($('vsvg').dataset.k!==k+e){$('vsvg').dataset.k=k+e;vBuild()}
+}
+document.querySelector('#vType').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.vk=b.dataset.k;renderValve();save();vKick()});
+document.querySelector('#vCls').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.vc=+b.dataset.c;renderValve();save()});
+document.querySelector('#vEnd').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.ve=b.dataset.e;renderValve();save()});
+document.querySelector('#vPat').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.vp=b.dataset.p;renderValve();save()});
+$('vNps').innerHTML=P.map((p,i)=>`<option value="${i}">${nm(p)} · DN ${p[1]}</option>`).join('');
+$('vNps').onchange=e=>{S.i=+e.target.value;render()};
+$('vPrev').onclick=()=>{if(S.i>0){S.i--;render()}};$('vNext').onclick=()=>{if(S.i<P.length-1){S.i++;render()}};
+$('vPlay').onclick=()=>{VA.play=!VA.play;$('vPlay').textContent=VA.play?'Pause':'Play';$('vPlay').setAttribute('aria-pressed',!VA.play);if(VA.play)VA.t=VA.o>.5?0:4.2;vKick()};
+$('vOpen').oninput=e=>{VA.play=false;$('vPlay').textContent='Play';VA.o=e.target.value/100;vSet(VA.o,0);vKick()};
+$('vAdd').onclick=()=>{const n=Math.max(1,Math.min(9999,Math.round(+$('vQty').value)||1)),v={k:S.vk,c:S.vc,e:S.ve,pt:S.vp};
+  const hit=JL.find(j=>j.v&&j.i===S.i&&j.v.k===v.k&&j.v.c===v.c&&j.v.e===v.e&&j.v.pt===v.pt&&(v.e==='RF'||(j.a===S.s&&j.wp===S.wp)));
+  if(hit)hit.n=Math.min(9999,hit.n+n);else JL.push({i:S.i,a:S.s,b:S.s,wp:S.wp,n,v});renderJL();save();toast(hit?'Added to the valve already in the joint list':'Valve added to the joint list')};
+if('IntersectionObserver' in window)new IntersectionObserver(es=>{VA.vis=es[0].isIntersecting;vKick()},{threshold:.15}).observe($('vsvg'));else{VA.vis=true}
+document.addEventListener('visibilitychange',vKick);
+
+/* ---------- home: tiles, search, favourites, recent and site mode ---------- */
+let FAV=store.get('fav',[]),REC=store.get('rec',[]);if(!Array.isArray(FAV))FAV=[];if(!Array.isArray(REC))REC=[];
+const okIS=x=>x&&P[x.i]&&P[x.i][4][x.s];FAV=FAV.filter(okIS);REC=REC.filter(okIS);
+const isFav=()=>FAV.some(f=>f.i===S.i&&f.s===S.s);
+const chipL=x=>`${nm(P[x.i])} · Sch ${x.s}`;
+function renderHub(){
+  const p=P[S.i],d=derive(p,S.s),pa=pAllow(p,S.s),pu=presU(pa.P),u=U();
+  const set=(id,v)=>{const e=$(id);if(e)e.textContent=v};
+  set('hS',`NPS ${p[0]} · Sch ${S.s}`);set('hV',`${sig(d.w)} ${u.w}`);set('hP',pa.P>0?`${pu.n} ${pu.u}`:'–');set('hW',WR?`${txtMin(WR.tot)} per joint`:'');
+  set('hT',`${P.length} sizes, every schedule`);set('hWa',{pe:'PE100',pp:'PP-R',pvc:'uPVC',grp:'GRP / RTRP'}[W.m]||'Water pipes');set('hVa',`${VTN[S.vk]} · Class ${S.vc}`);
+  set('hJ','Sources, privacy, version');
+  $('favL').innerHTML=FAV.length?FAV.map((f,ix)=>`<span class="hc"><button type="button" class="hcb" data-i="${f.i}" data-s="${f.s}">${esc(chipL(f))}</button><button type="button" class="hcx" data-fx="${ix}" aria-label="Remove ${esc(chipL(f))} from favourites">×</button></span>`).join(''):`<p class="empty">Tap ☆ beside a size to keep it here.</p>`;
+  $('recL').innerHTML=REC.length?REC.map(f=>`<span class="hc"><button type="button" class="hcb" data-i="${f.i}" data-s="${f.s}">${esc(chipL(f))}</button></span>`).join(''):`<p class="empty">Sizes you open appear here.</p>`;
+  const fb=$('favB');fb.setAttribute('aria-pressed',isFav());fb.textContent=isFav()?'★':'☆';fb.setAttribute('aria-label',isFav()?'Remove this size and schedule from favourites':'Save this size and schedule to favourites')}
+let recT=0;function noteRecent(){clearTimeout(recT);recT=setTimeout(()=>{const x={i:S.i,s:S.s};REC=[x,...REC.filter(r=>!(r.i===x.i&&r.s===x.s))].slice(0,8);store.set('rec',REC);renderHub()},1200)}
+$('favB').onclick=()=>{if(isFav())FAV=FAV.filter(f=>!(f.i===S.i&&f.s===S.s));else FAV=[{i:S.i,s:S.s},...FAV].slice(0,24);store.set('fav',FAV);renderHub();toast(isFav()?'Saved to favourites':'Removed from favourites')};
+document.querySelector('.hubl').addEventListener('click',e=>{const x=e.target.closest('[data-fx]');if(x){FAV.splice(+x.dataset.fx,1);store.set('fav',FAV);renderHub();return}
+  const b=e.target.closest('.hcb');if(!b)return;S.i=+b.dataset.i;S.s=b.dataset.s;render();goSec($('secSize'))});
+document.querySelectorAll('.hubg a').forEach(a=>a.onclick=e=>{e.preventDefault();goSec($(a.dataset.go))});
+/* search: sizes as 6, 6", 1-1/2, 1 1/2, 1.5, DN150; a schedule; valve words and classes; section words */
+const KW=[[/^(valves?|vlv)$/,{sec:'secValve'}],[/^gate$/,{sec:'secValve',vk:'g'}],[/^globe$/,{sec:'secValve',vk:'gl'}],[/^(check|nrv|non-return)$/,{sec:'secValve',vk:'c'}],[/^ball$/,{sec:'secValve',vk:'b'}],[/^(butterfly|bfv)$/,{sec:'secValve',vk:'f'}],
+  [/^(weld|welding|welder|joint|joints|bevel)$/,{sec:'weld'}],[/^(pe|pe100|hdpe)$/,{sec:'secWater',wm:'pe'}],[/^(pp|ppr|pp-r)$/,{sec:'secWater',wm:'pp'}],[/^(pvc|upvc)$/,{sec:'secWater',wm:'pvc'}],[/^(grp|gre|rtrp|frp)$/,{sec:'secWater',wm:'grp'}],[/^water$/,{sec:'secWater'}],
+  [/^(table|grid|chart)$/,{sec:'secTbl'}],[/^(pressure|bar|psi|mawp|hydrotest)$/,{sec:'secPrs'}],[/^(values|weight|kg|mass|area)$/,{sec:'secVals'}],[/^(info|about|help)$/,{sec:'secInfo'}],[/^(flange|flanges|bolt|bolts|stud|studs)$/,{sec:'secValve',ve:'RF'}]];
+const SECN={secSize:'Size',secVals:'Values',secPrs:'Pressure',weld:'Welding',secTbl:'Table',secWater:'Water',secValve:'Valves',secInfo:'Info'};
+const DEC={'.125':'1/8','.25':'1/4','.375':'3/8','.5':'1/2','.75':'3/4'};
+function qParse(q){
+  let s=' '+q.toLowerCase().replace(/[″”"]/g,' in ').replace(/(\d)\s*(inch|in)\b/g,'$1 ').replace(/\bnps\b/g,' ').replace(/[,;]+/g,' ')+' ';
+  let cls=null,sch=null,i=-1,kw={};
+  s=s.replace(/(?:class|cl|#)\s*(150|300|600)\b|\b(150|300|600)\s*(?:#|lb|lbs)/g,(m,a,b)=>{cls=+(a||b);return ' '});
+  s=s.replace(/\bdn\s*(\d{1,4})\b/g,(m,a)=>{const k=P.findIndex(p=>p[1]===+a);if(k>=0)i=k;return ' '});
+  s=s.replace(/\b(?:sch(?:edule)?|s)\s*\.?\s*(\d{1,3}s?|std|xs|xxs)\b/g,(m,a)=>{const v=a.toUpperCase();if(SCH.includes(v))sch=v;return ' '});
+  const words=s.split(/\s+/).filter(Boolean),hasV=words.some(w=>KW.some(k=>k[0].test(w)&&k[1].sec==='secValve'));
+  for(const w of words){const hit=KW.find(k=>k[0].test(w));if(hit){Object.assign(kw,hit[1]);continue}
+    if(hasV&&/^(150|300|600)$/.test(w)&&!cls){cls=+w;continue}
+    const v=w.toUpperCase();if(['STD','XS','XXS'].includes(v)||(i>=0&&SCH.includes(v))){sch=v;continue}
+    if(i<0){let n=w;const m=w.match(/^(\d+)\.(\d+)$/);if(m)n=(m[1]!=='0'?m[1]+'-':'')+(DEC['.'+m[2]]||'x');n=n.replace(/^0-/,'');let k=P.findIndex(p=>p[0]===n);
+      if(k<0&&/^\d+$/.test(w)&&+w>48)k=P.findIndex(p=>p[1]===+w);if(k>=0){i=k;continue}}
+    if(i>=0&&!kw.sec&&/^(150|300|600)$/.test(w)){cls=+w;continue}}
+  /* "1 1/2" arrives as two words */
+  const mm=q.match(/(\d+)[\s-]+(\d)\/(\d)/);if(mm){const k=P.findIndex(p=>p[0]===`${mm[1]}-${mm[2]}/${mm[3]}`);if(k>=0)i=k}
+  if(cls&&!kw.sec)kw.sec='secValve';
+  const out=[];
+  if(i>=0){const p=P[i],sc=sch&&p[4][sch]?sch:null;
+    if(kw.sec==='secValve'){const vk=kw.vk||S.vk;out.push({l:`${VTN[vk]} valve · NPS ${p[0]} · Class ${cls||S.vc}`,d:'Valves',go(){S.i=i;if(sc)S.s=sc;S.vk=vk;if(cls)S.vc=cls;if(kw.ve)S.ve=kw.ve;render();goSec($('secValve'))}})}
+    if(kw.sec==='weld')out.push({l:`Weld NPS ${p[0]} · Sch ${sc||S.s} to Sch ${S.wb}`,d:'Welding',go(){S.i=i;if(sc)S.s=sc;render();goSec($('weld'))}});
+    out.push({l:`NPS ${p[0]} · DN ${p[1]}${sc?` · Sch ${sc}`:''}`,d:sch&&!sc?`Sch ${sch} is not made in this size`:'Size and wall',go(){S.i=i;if(sc)S.s=sc;render();goSec($('secSize'))}});
+    if(!kw.sec)out.push({l:`Values for NPS ${p[0]}${sc?` Sch ${sc}`:''}`,d:'Weights, areas, inertia',go(){S.i=i;if(sc)S.s=sc;render();goSec($('secVals'))}})}
+  else if(kw.sec){out.push({l:kw.vk?`${VTN[kw.vk]} valves${cls?` · Class ${cls}`:''}`:kw.wm?`${{pe:'PE100',pp:'PP-R',pvc:'uPVC',grp:'GRP / RTRP'}[kw.wm]} pipes`:SECN[kw.sec],d:'Go to section',go(){if(kw.vk)S.vk=kw.vk;if(cls)S.vc=cls;if(kw.ve)S.ve=kw.ve;if(kw.wm&&kw.wm!==W.m){W.m=kw.wm;W.sdr=0;renderWater()}render();goSec($(kw.sec))}})}
+  return out}
+let QR=[],QA=0;
+function qShow(){const q=$('q').value.trim(),L=$('qList');QR=q?qParse(q):[];QA=0;
+  if(!q){L.hidden=true;$('q').setAttribute('aria-expanded','false');return}
+  L.innerHTML=QR.length?QR.map((r,ix)=>`<li role="option" id="qo${ix}" aria-selected="${ix===0}"><button type="button" tabindex="-1" data-ix="${ix}"><b>${esc(r.l)}</b><small>${esc(r.d)}</small></button></li>`).join(''):`<li class="none">No match. Try 6, 1-1/2, DN150, 4 sch 80, gate 300 or PE.</li>`;
+  L.hidden=false;$('q').setAttribute('aria-expanded','true');$('q').setAttribute('aria-activedescendant',QR.length?'qo0':'')}
+function qGo(ix){const r=QR[ix];if(!r)return;$('q').value='';qShow();$('q').blur();r.go()}
+$('q').addEventListener('input',qShow);
+$('q').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();qGo(QA)}else if(e.key==='Escape'){$('q').value='';qShow()}
+  else if((e.key==='ArrowDown'||e.key==='ArrowUp')&&QR.length){e.preventDefault();QA=(QA+(e.key==='ArrowDown'?1:QR.length-1))%QR.length;document.querySelectorAll('#qList li').forEach((li,ix)=>li.setAttribute('aria-selected',ix===QA));$('q').setAttribute('aria-activedescendant','qo'+QA)}});
+$('qList').addEventListener('click',e=>{const b=e.target.closest('button');if(b)qGo(+b.dataset.ix)});
+document.addEventListener('click',e=>{if(!e.target.closest('.srch'))$('qList').hidden=true});
+/* site mode: larger type and targets, strong contrast for sunlight, keeps the screen on while open */
+let WL=null;const wake=async()=>{try{if(document.documentElement.classList.contains('site')&&'wakeLock' in navigator&&!document.hidden&&!WL){WL=await navigator.wakeLock.request('screen');WL.addEventListener('release',()=>{WL=null})}}catch(e){}};
+function setSite(on,quiet){document.documentElement.classList.toggle('site',on);document.querySelectorAll('.siteT').forEach(b=>b.setAttribute('aria-pressed',on));store.set('site',on);
+  if(on)wake();else if(WL){WL.release().catch(()=>{});WL=null}
+  if(!quiet)toast(on?'Site mode on: bigger text, strong contrast, screen stays on':'Site mode off');drawSection();if(typeof w3Kick==='function')w3Kick()}
+document.querySelectorAll('.siteT').forEach(b=>b.onclick=()=>setSite(!document.documentElement.classList.contains('site')));
+document.addEventListener('visibilitychange',wake);
+setSite(!!store.get('site',false),true);
 
 fillText();render();renderWater();
 try{if('serviceWorker' in navigator&&location.protocol==='https:'&&window.top===window.self&&!window.Capacitor)navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(()=>{})}catch(e){}
