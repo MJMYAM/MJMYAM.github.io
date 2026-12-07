@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bore &amp; Wall on every screen</title>
+<meta name="description" content="Bore & Wall running live on phones, foldables and a tablet at their true relative sizes, touring the app together.">
+<style>
+@font-face{font-family:Plex;src:url(fonts/ibm-plex-sans.woff2) format('woff2');font-weight:100 700;font-display:swap}
+@font-face{font-family:PlexC;src:url(fonts/ibm-plex-sans-condensed-600.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:PlexC;src:url(fonts/ibm-plex-sans-condensed-700.woff2) format('woff2');font-weight:700;font-display:swap}
+:root{--bg:#071a31;--ink:#eaf2fc;--mute:#a9c0dc;--acc:#ffb020;--line:rgb(234 242 252/.16);--f:Plex,system-ui,sans-serif;--fh:PlexC,Plex,system-ui,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--f)}
+body{background:radial-gradient(90% 70% at 50% 0%,#14406f 0%,#0b2a4c 45%,#071a31 100%) fixed;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(rgb(141 184 255/.06) 1px,transparent 1px),linear-gradient(90deg,rgb(141 184 255/.06) 1px,transparent 1px);background-size:32px 32px}
+a{color:#8db8ff}
+.top{position:relative;max-width:1600px;margin:0 auto;padding:28px 24px 8px;display:flex;flex-wrap:wrap;gap:14px 24px;align-items:flex-end;justify-content:space-between}
+.brand{display:flex;gap:12px;align-items:center}
+h1{font:700 clamp(26px,3.4vw,40px)/1.1 var(--fh);margin:0;letter-spacing:.01em}
+.lede{color:var(--mute);margin:8px 0 0;max-width:70ch}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.b{font:600 15px var(--f);color:var(--ink);background:rgb(8 28 53/.6);border:1px solid rgb(234 242 252/.3);border-radius:8px;min-height:40px;min-width:40px;padding:6px 14px;cursor:pointer}
+.b:hover{border-color:#ffd27a}.b:focus-visible{outline:2px solid #ffd27a;outline-offset:2px}
+.b[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#081c35}
+.seg{display:inline-flex;border:1px solid rgb(234 242 252/.3);border-radius:8px;padding:3px;background:rgb(8 28 53/.6)}
+.seg .b{border:0;background:none;min-height:34px;padding:4px 11px}
+.seg .b[aria-pressed=true]{background:var(--acc)}
+.scene{position:relative;max-width:1600px;margin:10px auto 0;padding:0 24px}
+.bar{display:flex;align-items:center;gap:14px;border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:rgb(8 28 53/.55)}
+.bar b{font:700 13px var(--fh);letter-spacing:.14em;color:#ffd27a;white-space:nowrap}
+.bar span{font:600 18px var(--fh);letter-spacing:.02em;flex:1;min-width:0}
+.dots{display:flex;gap:6px}.dots i{width:9px;height:9px;border-radius:50%;background:rgb(234 242 252/.25)}.dots i.on{background:#ffd27a}
+.prog{position:absolute;left:24px;right:24px;bottom:0;height:3px;border-radius:0 0 10px 10px;overflow:hidden}
+.prog i{display:block;height:100%;width:100%;background:#ffd27a;transform-origin:left;transform:scaleX(0)}
+.prog i.run{animation:prog var(--t,5s) linear forwards}
+@keyframes prog{to{transform:scaleX(1)}}
+.paused .prog i{animation-play-state:paused}
+.wall{max-width:1600px;margin:0 auto;padding:26px 24px 40px;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:34px 30px}
+.dev{margin:0;display:flex;flex-direction:column;align-items:center;gap:12px;opacity:0;animation:rise .9s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*.14s)}
+@keyframes rise{from{opacity:0;transform:translateY(40px) scale(.96)}to{opacity:1;transform:none}}
+.stage3{perspective:1800px}
+.tilt{transform-style:preserve-3d;animation:sway 9s ease-in-out infinite;animation-delay:calc(var(--i)*-1.3s)}
+@keyframes sway{0%,100%{transform:rotateY(-7deg) rotateX(3deg) translateY(0)}50%{transform:rotateY(7deg) rotateX(-1deg) translateY(-8px)}}
+.paused .tilt{animation-play-state:paused}
+.frame{position:relative;width:calc((var(--w) + 24px)*var(--s));height:calc((var(--h) + 24px)*var(--s));border-radius:calc(var(--r)*var(--s));background:#04070c;box-shadow:inset 0 0 0 calc(2px*var(--s) + 1px) #3a4f6c,0 30px 50px -24px rgb(0 0 0/.7)}
+.scr{position:absolute;left:calc(12px*var(--s));top:calc(12px*var(--s));width:calc(var(--w)*var(--s));height:calc(var(--h)*var(--s));border-radius:calc((var(--r) - 12px)*var(--s));overflow:hidden;background:#0e2240}
+.scr iframe{position:absolute;left:0;top:0;width:var(--w);height:var(--h);border:0;transform:scale(var(--s));transform-origin:0 0;background:#fff;pointer-events:auto}
+.cam{position:absolute;left:50%;top:calc(10px*var(--s));width:calc(18px*var(--s));height:calc(18px*var(--s));border-radius:50%;background:#000;transform:translateX(-50%);z-index:2;box-shadow:0 0 0 1px #111}
+.pill{width:calc(100px*var(--s));border-radius:99px}
+.glare{position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,rgb(255 255 255/0) 38%,rgb(255 255 255/.08) 48%,rgb(255 255 255/0) 58%);background-size:260% 100%;animation:gl 9s ease-in-out infinite;animation-delay:calc(var(--i)*-1.3s)}
+@keyframes gl{0%,100%{background-position:80% 0}50%{background-position:20% 0}}
+.floor{width:80%;height:16px;border-radius:50%;background:radial-gradient(closest-side,rgb(0 0 0/.45),rgb(0 0 0/0));margin-top:-4px}
+figcaption{text-align:center;font-size:14px;color:var(--mute);line-height:1.35}
+figcaption b{display:block;font:700 15px var(--fh);color:var(--ink);letter-spacing:.03em}
+figcaption em{font-style:normal;color:#ffd27a}
+/* foldable: the open device underneath, the top half (flap) turns about the hinge like a book */
+.fold{position:relative;width:calc((var(--w) + 24px)*var(--s));height:calc((var(--h) + 24px)*var(--s));transform-style:preserve-3d}
+.fold .base{position:absolute;inset:0;clip-path:inset(0 0 0 50%)}
+.fold .base .crease{position:absolute;top:0;bottom:0;left:50%;width:calc(16px*var(--s) + 4px);transform:translateX(-50%);z-index:3;pointer-events:none;background:linear-gradient(90deg,rgb(255 255 255/0),rgb(255 255 255/.06) 40%,rgb(0 0 0/.14) 50%,rgb(255 255 255/.06) 60%,rgb(255 255 255/0))}
+.flap{position:absolute;left:50%;top:0;width:50%;height:100%;transform-origin:0 50%;transform-style:preserve-3d;z-index:4}
+.ff{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:calc(var(--r)*var(--s))}
+.ff.front{background:#04070c;box-shadow:inset 0 0 0 calc(2px*var(--s) + 1px) #3a4f6c,0 26px 40px -22px rgb(0 0 0/.7)}
+.ff.back{transform:rotateY(180deg);background:linear-gradient(100deg,#0b1626,#13243b 55%,#0b1626);box-shadow:inset 0 0 0 calc(2px*var(--s) + 1px) #3a4f6c}
+.ff.front .scr{left:50%;top:50%;transform:translate(-50%,-50%);width:calc(var(--cw)*var(--s)*var(--k));height:calc(var(--ch)*var(--s)*var(--k));border-radius:calc(24px*var(--s))}
+.ff.front .scr iframe{width:var(--cw);height:var(--ch);transform:scale(calc(var(--s)*var(--k)))}
+.state{display:inline-block;margin-top:2px;font:600 12px var(--fh);letter-spacing:.12em;color:#081c35;background:#ffd27a;border-radius:4px;padding:1px 6px}
+.foot{max-width:1600px;margin:0 auto;padding:0 24px 34px;color:var(--mute);font-size:14px}
+@media(max-width:700px){.top{padding:20px 16px 6px}.scene{padding:0 16px}.prog{left:16px;right:16px}.wall{padding:20px 12px 30px;gap:24px 16px}.bar span{font-size:16px}.foot{padding:0 16px 28px}}
+@media(prefers-reduced-motion:reduce){.tilt,.glare{animation:none}.dev{animation:none;opacity:1}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div>
+    <div class="brand"><svg width="44" height="44" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="#0b2440"/><circle cx="15" cy="15" r="8.5" fill="#ffb020"/><circle cx="15" cy="15" r="6" fill="#fff"/></svg><h1>Bore &amp; Wall on every screen</h1></div>
+    <p class="lede">Eight screens at their true relative sizes, each running the live app. They tour the app together while the foldables fold and open. Tap any screen to use it.</p>
+  </div>
+  <div class="ctl">
+    <button type="button" class="b" id="prev" aria-label="Previous scene">‹</button>
+    <button type="button" class="b" id="play" aria-label="Pause the tour">❚❚ Pause</button>
+    <button type="button" class="b" id="next" aria-label="Next scene">›</button>
+    <div class="seg" role="group" aria-label="App theme" id="thm"><button type="button" class="b" data-t="mix" aria-pressed="true">Mixed</button><button type="button" class="b" data-t="light" aria-pressed="false">Light</button><button type="button" class="b" data-t="dark" aria-pressed="false">Dark</button></div>
+  </div>
+</header>
+<div class="scene" aria-live="polite"><div class="bar"><b id="sn">01 / 07</b><span id="st"></span><div class="dots" id="dots" aria-hidden="true"></div></div><div class="prog"><i id="pg"></i></div></div>
+<main class="wall" id="wall"></main>
+<p class="foot">Frames are generic drawings, not any maker’s device. Screen sizes are CSS pixels; the foldables use sizes worked out from Samsung’s published Galaxy Z Fold8 and Z Fold8 Ultra panels, so they are close but approximate. <a href="preview.html" id="lay">Open the 3D layout preview</a></p>
+<script>
+{
+const APP='index.html';
+const $=id=>document.getElementById(id),RM=matchMedia('(prefers-reduced-motion: reduce)');
+/* w × h: CSS screen size; r: corner radius; fold: cover screen size and open screen size */
+const DEV=[
+  {n:'Compact phone',w:360,h:780,r:46},
+  {n:'Standard phone',w:390,h:844,r:52,pill:1},
+  {n:'Large phone',w:430,h:932,r:56,pill:1},
+  {n:'Galaxy Z Fold8',fold:1,cw:472,ch:748,w:1116,h:842,r:30,open:[2,3,4]},
+  {n:'Galaxy Z Fold8 Ultra',fold:1,cw:412,ch:960,w:984,h:1092,r:30,open:[0,1,5,6]},
+  {n:'Tablet',w:744,h:1133,r:36}];
+const SC=[{id:'secSize',t:'Size, wall and bore: the pipe drawn to scale'},{id:'secPrs',t:'Allowable pressure from the sound wall'},{id:'weld',t:'Weld planner: passes, times and the joint list'},
+  {id:'secWater',wv:{v:'3d',m:'pe'},t:'Water pipes: 3D butt-fusion joint, turning'},{id:'secWater',wv:{v:'3d',m:'grp'},t:'Water pipes: 3D GRP coupling with its gaskets'},
+  {id:'secWater',wv:{v:'ph',m:'pp'},t:'Water pipes: studio photos and clips'},{id:'secInfo',t:'About the app, sources and what comes next'}];
+const T=5200,S={i:0,play:true,tm:0,thm:'mix',s:.4};
+const frames=[];
+/* one row at true relative size when it still reads (scale 0.25 or more), otherwise wrap at up to 0.4 */
+function scale(){const W=Math.min(1600,innerWidth)-48,row=DEV.reduce((t,d)=>t+d.w+24,0),one=(W-30*(DEV.length-1))/row;
+  return one>=.25?Math.min(.4,one):Math.max(.2,Math.min(.4,W/1180))}
+function frameHTML(w,h,src,cls){return`<div class="scr"><iframe src="${src}" title="Bore and Wall app, ${w} by ${h}" loading="eager" tabindex="0"></iframe></div>`}
+function build(){S.s=scale();const wall=$('wall');
+  wall.innerHTML=DEV.map((d,i)=>{const st=`--i:${i};--s:${S.s};--w:${d.w}px;--h:${d.h}px;--r:${d.r}px`;
+    if(!d.fold)return`<figure class="dev" style="${st}"><div class="stage3"><div class="tilt"><div class="frame"><div class="scr"><iframe src="${APP}" title="Bore and Wall app on a ${d.n.toLowerCase()}, ${d.w} by ${d.h}"></iframe></div><span class="cam${d.pill?' pill':''}"></span><span class="glare"></span></div></div></div><div class="floor"></div><figcaption><b>${d.n}</b>${d.w} × ${d.h}</figcaption></figure>`;
+    const half=(d.w+24)/2,k=Math.min((half-24)/d.cw,(d.h)/d.ch);
+    return`<figure class="dev" style="${st};--cw:${d.cw}px;--ch:${d.ch}px;--k:${k.toFixed(4)}"><div class="stage3"><div class="tilt"><div class="fold" data-f="${i}">
+      <div class="base"><div class="frame"><div class="scr"><iframe src="${APP}" title="Bore and Wall app on the ${d.n} inner screen, ${d.w} by ${d.h}"></iframe></div><span class="crease"></span><span class="glare"></span></div></div>
+      <div class="flap"><div class="ff front"><div class="scr"><iframe src="${APP}" title="Bore and Wall app on the ${d.n} cover screen, ${d.cw} by ${d.ch}"></iframe></div><span class="cam"></span></div><div class="ff back"></div></div>
+    </div></div></div><div class="floor"></div><figcaption><b>${d.n}</b><span class="fz">folded · cover ${d.cw} × ${d.ch}</span><br><span class="state">FOLDED</span></figcaption></figure>`}).join('');
+  frames.length=0;
+  wall.querySelectorAll('figure').forEach((f,i)=>{const d=DEV[i],ifs=[...f.querySelectorAll('iframe')];
+    ifs.forEach((fr,j)=>{fr.dataset.k=i+'-'+j;fr.addEventListener('load',()=>{theme(fr,i);send(fr,S.i)});frames.push(fr)});
+    if(d.fold){d.el=f;d.isOpen=null;setFold(d,d.open.includes(S.i),true)}});}
+function post(fr,m){try{fr.contentWindow.postMessage(m,'*')}catch(e){}}
+function theme(fr,i){const v=S.thm==='mix'?(i%2?'dark':'light'):S.thm;post(fr,{bw:'theme',v})}
+function send(fr,i){const s=SC[i];post(fr,{bw:'go',id:s.id});if(s.wv)setTimeout(()=>post(fr,{bw:'wv',v:s.wv.v,m:s.wv.m}),60);else post(fr,{bw:'wv',v:'sec'})}
+function setFold(d,open,now){if(d.isOpen===open)return;d.isOpen=open;const f=d.el,flap=f.querySelector('.flap'),base=f.querySelector('.base'),cap=f.querySelector('.fz'),stt=f.querySelector('.state');
+  cap.textContent=open?`open · inner ${d.w} × ${d.h}`:`folded · cover ${d.cw} × ${d.ch}`;stt.textContent=open?'OPEN':'FOLDED';
+  const A=open?['rotateY(0deg)','rotateY(-180deg)']:['rotateY(-180deg)','rotateY(0deg)'];
+  if(now||RM.matches||!flap.animate){flap.style.transform=A[1];flap.style.opacity=open?0:1;base.style.clipPath=open?'inset(0 0 0 0)':'inset(0 0 0 50%)';return}
+  flap.style.opacity=1;
+  const fa=flap.animate([{transform:A[0]},{transform:A[1]}],{duration:1500,easing:'cubic-bezier(.45,0,.25,1)',fill:'forwards'});
+  base.animate(open?[{clipPath:'inset(0 0 0 50%)'},{clipPath:'inset(0 0 0 50%)',offset:.5},{clipPath:'inset(0 0 0 0)',offset:.51},{clipPath:'inset(0 0 0 0)'}]:[{clipPath:'inset(0 0 0 0)'},{clipPath:'inset(0 0 0 0)',offset:.49},{clipPath:'inset(0 0 0 50%)',offset:.5},{clipPath:'inset(0 0 0 50%)'}],{duration:1500,fill:'forwards'});
+  fa.finished.then(()=>{flap.style.transform=A[1];fa.cancel();if(open)flap.animate([{opacity:1},{opacity:0}],{duration:350,fill:'forwards'}).finished.then(()=>flap.style.opacity=0)}).catch(()=>{});
+  base.style.clipPath=open?'inset(0 0 0 0)':'inset(0 0 0 50%)'}
+function show(i){S.i=(i+SC.length)%SC.length;$('sn').textContent=`${String(S.i+1).padStart(2,'0')} / ${String(SC.length).padStart(2,'0')}`;$('st').textContent=SC[S.i].t;
+  [...$('dots').children].forEach((d,k)=>d.classList.toggle('on',k===S.i));
+  frames.forEach(fr=>send(fr,S.i));DEV.forEach(d=>{if(d.fold)setFold(d,d.open.includes(S.i))});
+  const pg=$('pg');pg.classList.remove('run');void pg.offsetWidth;if(S.play){pg.style.setProperty('--t',T+'ms');pg.classList.add('run')}
+  clearTimeout(S.tm);if(S.play)S.tm=setTimeout(()=>show(S.i+1),T)}
+function play(on){S.play=on;document.body.classList.toggle('paused',!on);const b=$('play');b.textContent=on?'❚❚ Pause':'▶ Play';b.setAttribute('aria-label',on?'Pause the tour':'Play the tour');show(S.i)}
+$('dots').innerHTML=SC.map(()=>'<i></i>').join('');
+$('prev').onclick=()=>show(S.i-1);$('next').onclick=()=>show(S.i+1);$('play').onclick=()=>play(!S.play);
+$('thm').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.thm=b.dataset.t;document.querySelectorAll('#thm button').forEach(x=>x.setAttribute('aria-pressed',x===b));frames.forEach(fr=>theme(fr,+fr.dataset.k.split('-')[0]))};
+/* a tap inside a screen pauses the tour so the visitor can use that device */
+addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement&&document.activeElement.tagName==='IFRAME'&&S.play)play(false)},0));
+let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{const s=scale();if(Math.abs(s-S.s)>.01){S.s=s;document.querySelectorAll('.dev').forEach(f=>f.style.setProperty('--s',s))}},150)});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)clearTimeout(S.tm);else if(S.play)show(S.i)});
+build();if(RM.matches)S.play=false,document.body.classList.add('paused'),$('play').textContent='▶ Play';show(0);
+}
+</script>
+</body>
+</html>

@@ -1743,7 +1743,9 @@ function renderXP(){
 /* a parent page (the layout preview) may set the theme or jump to a section; nothing else is accepted */
 if(window.parent!==window)addEventListener('message',e=>{if(e.source!==window.parent)return;const m=e.data||{};
   if(m.bw==='theme'){if(m.v==='light'||m.v==='dark')document.documentElement.dataset.theme=m.v;else delete document.documentElement.dataset.theme}
-  else if(m.bw==='go'&&typeof m.id==='string'&&/^sec[A-Za-z]+$|^weld$/.test(m.id)&&$(m.id))goSec($(m.id))});
+  else if(m.bw==='go'&&typeof m.id==='string'&&/^sec[A-Za-z]+$|^weld$/.test(m.id)&&$(m.id))goSec($(m.id));
+  /* a showcase page can pick the water material and picture view; nothing is saved */
+  else if(m.bw==='wv'){if(['pe','pp','pvc','grp'].includes(m.m)&&m.m!==W.m){W.m=m.m;W.sdr=0}if(['sec','3d','ph'].includes(m.v))W.vw=m.v;renderWater()}});
 /* section nav: smooth scroll, highlight the section in view */
 const goSec=el=>{const nav=document.querySelector('.secnav');scrollTo({top:el.getBoundingClientRect().top+scrollY-(nav?nav.offsetHeight:0)+1,behavior:smooth()})};
 document.querySelectorAll('.secnav a').forEach(a=>a.onclick=e=>{e.preventDefault();goSec($(a.dataset.go))});
