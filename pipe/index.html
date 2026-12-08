@@ -7,6 +7,7 @@
 <meta name="description" content="Steel pipe sizes NPS 1/8 to 48 to ASME B36.10M and B36.19M: OD, wall, bore, weight, B31.3 pressure, an animated weld planner, and PE100, PP-R, uPVC and GRP water pipes with joining and handling.">
 <meta name="theme-color" content="#0b2440">
 <meta name="color-scheme" content="light dark">
+<script>try{var k=new URLSearchParams(location.search).get('skin')||JSON.parse(localStorage.getItem('bw_skin')||'"bp"');if(/^(dial|lens|iso|forge)$/.test(k))document.documentElement.dataset.skin=k}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -28,7 +29,8 @@
   --acc:light-dark(#1f5bd6,#6aa6ff);--accInk:light-dark(#1a4fbd,#9cc3ff);--onAcc:light-dark(#ffffff,#06101e);--sel:light-dark(#e3ecfe,#17396e);
   --heat:#ffb020;--shc:light-dark(rgb(13 27 46/.2),rgb(0 0 0/.55));--hl:light-dark(rgb(255 255 255/0),rgb(255 255 255/.06));
   --sh:inset 0 1px 0 var(--hl),0 1px 2px var(--shc),0 14px 30px -18px var(--shc);
-  --f:"IBM Plex Sans",system-ui,sans-serif;--fh:"IBM Plex Sans Condensed","IBM Plex Sans",sans-serif}
+  --f:"IBM Plex Sans",system-ui,sans-serif;--fh:"IBM Plex Sans Condensed","IBM Plex Sans",sans-serif;--fd:var(--fh);--fn:var(--fh);
+  --pnl:radial-gradient(120% 100% at 30% 10%,#16416f 0%,#0d2b4f 52%,#081c35 100%);--pnlB:#1d4270;--bo1:#0e2747;--bo2:#061325;--lbg:#0b2440}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -75,7 +77,7 @@ header.top{background:var(--card);padding-top:env(safe-area-inset-top,0px)}
 .chips span{font:600 12px var(--fh);letter-spacing:.08em;color:var(--accInk);border:1px solid color-mix(in srgb,var(--acc) 35%,var(--line));border-radius:4px;padding:2px 8px;background:var(--card)}
 .intro p{color:var(--mute);max-width:70ch}
 .main{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px;align-items:stretch}
-.pic{background:radial-gradient(120% 100% at 30% 10%,#16416f 0%,#0d2b4f 52%,#081c35 100%);border:1px solid #1d4270;border-radius:12px;position:relative;min-height:460px;overflow:hidden;color:#e4eefa;display:flex;flex-direction:column;box-shadow:0 22px 44px -28px rgb(8 28 53/.7)}
+.pic{background:var(--pnl);border:1px solid var(--pnlB);border-radius:12px;position:relative;min-height:460px;overflow:hidden;color:#e4eefa;display:flex;flex-direction:column;box-shadow:0 22px 44px -28px rgb(8 28 53/.7)}
 .pic::after{content:"";position:absolute;inset:8px;border:1px solid rgb(234 242 252/.14);border-radius:6px;pointer-events:none}
 .pic .fig{position:relative;flex:1;min-height:360px}
 .pic .fig svg{position:absolute;inset:0;width:100%;height:100%}
@@ -214,7 +216,7 @@ footer .fb{display:flex;align-items:center;gap:8px;color:var(--ink);font:700 18p
 .xpc{flex:none;margin-left:auto;width:10px;height:10px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:translateY(-3px) rotate(45deg);transition:transform .2s}
 .xp[open] .xpc{transform:translateY(2px) rotate(-135deg)}
 .xpb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:18px 26px;padding:16px;border-top:1px solid var(--line)}
-.xpf{margin:0;border-radius:10px;overflow:hidden;background:radial-gradient(120% 100% at 30% 10%,#16416f 0%,#0d2b4f 52%,#081c35 100%);border:1px solid #1d4270;align-self:start}
+.xpf{margin:0;border-radius:10px;overflow:hidden;background:var(--pnl);border:1px solid var(--pnlB);align-self:start}
 .xpf svg{display:block;width:100%;height:auto}
 .xpf:not(.run) *{animation:none!important}
 .xpf text{font:600 13px var(--fh);fill:#eaf2fc;letter-spacing:.02em}
@@ -289,7 +291,7 @@ footer .fb{display:flex;align-items:center;gap:8px;color:var(--ink);font:700 18p
 .vtypes button:hover{border-color:var(--acc)}
 .vtypes button[aria-pressed=true]{border-color:var(--heat);box-shadow:0 0 0 3px color-mix(in srgb,var(--heat) 40%,transparent),var(--sh)}
 .vgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;margin-top:18px;align-items:start}
-.vpic{background:radial-gradient(120% 100% at 30% 10%,#16416f 0%,#0d2b4f 52%,#081c35 100%);border:1px solid #1d4270;border-radius:12px;color:#e4eefa;padding:12px;box-shadow:0 22px 44px -28px rgb(8 28 53/.7);display:grid;gap:10px}
+.vpic{background:var(--pnl);border:1px solid var(--pnlB);border-radius:12px;color:#e4eefa;padding:12px;box-shadow:0 22px 44px -28px rgb(8 28 53/.7);display:grid;gap:10px}
 .vtop{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .vtop b{font:700 18px var(--fh)}
 .vpic .seg{background:rgb(255 255 255/.06);border-color:#2a5283}
@@ -362,7 +364,7 @@ footer .fb{display:flex;align-items:center;gap:8px;color:var(--ink);font:700 18p
 @media(max-width:600px){.cutg{grid-template-columns:minmax(0,1fr)}.dtab>div{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}.dtab>div>span:nth-child(3){grid-column:1/-1;color:var(--mute);font-size:13px;margin-top:-2px}}
 /* weld test game */
 .gm{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:18px;margin-top:18px;align-items:start}
-.gmstage{-webkit-user-select:none;user-select:none;background:radial-gradient(120% 100% at 30% 10%,#16416f 0%,#0d2b4f 52%,#081c35 100%);border:1px solid #1d4270;border-radius:12px;padding:10px;color:#e4eefa;box-shadow:0 22px 44px -28px rgb(8 28 53/.7)}
+.gmstage{-webkit-user-select:none;user-select:none;background:var(--pnl);border:1px solid var(--pnlB);border-radius:12px;padding:10px;color:#e4eefa;box-shadow:0 22px 44px -28px rgb(8 28 53/.7)}
 .gmcw{border-radius:8px;overflow:hidden;background:#10161e}
 #gmc{display:block;width:100%;aspect-ratio:178/72;touch-action:none;cursor:crosshair}
 #gmc:focus-visible{outline:2px solid var(--heat);outline-offset:-2px}
@@ -390,6 +392,78 @@ footer .fb{display:flex;align-items:center;gap:8px;color:var(--ink);font:700 18p
 .gmmac{margin-top:12px;border-radius:8px;overflow:hidden;border:1px solid var(--line)}.gmmac svg{display:block;width:100%;height:auto}.gmmac .gmt{font:600 8.5px var(--fh);fill:#1c2b40}
 @media(max-width:900px){.gm{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.gmhud{grid-template-columns:repeat(2,minmax(0,1fr))}#gmc{aspect-ratio:178/104}}
+@font-face{font-family:'Anton';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/anton.woff2) format('woff2')}@font-face{font-family:'Archivo';font-style:normal;font-weight:400 900;font-stretch:62% 125%;font-display:swap;src:url(fonts/archivo.woff2) format('woff2')}@font-face{font-family:'Big Shoulders Stencil Display';font-style:normal;font-weight:800;font-display:swap;src:url(fonts/bigshoulders-stencil.woff2) format('woff2')}@font-face{font-family:'Chakra Petch';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/chakra-petch-500.woff2) format('woff2')}@font-face{font-family:'Chakra Petch';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/chakra-petch-700.woff2) format('woff2')}@font-face{font-family:'DM Mono';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/dm-mono-400.woff2) format('woff2')}@font-face{font-family:'DM Mono';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/dm-mono-500.woff2) format('woff2')}@font-face{font-family:'Fraunces';font-style:italic;font-weight:400;font-display:swap;src:url(fonts/fraunces-italic.woff2) format('woff2')}@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/inter-tight.woff2) format('woff2')}@font-face{font-family:'Inter Tight';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/inter-tight.woff2) format('woff2')}@font-face{font-family:'Inter Tight';font-style:normal;font-weight:800;font-display:swap;src:url(fonts/inter-tight.woff2) format('woff2')}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/jetbrains-mono.woff2) format('woff2')}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/jetbrains-mono.woff2) format('woff2')}@font-face{font-family:'Oxanium';font-style:normal;font-weight:300;font-display:swap;src:url(fonts/oxanium.woff2) format('woff2')}@font-face{font-family:'Oxanium';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/oxanium.woff2) format('woff2')}@font-face{font-family:'Oxanium';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/oxanium.woff2) format('woff2')}@font-face{font-family:'Share Tech Mono';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/share-tech-mono.woff2) format('woff2')}
+/* ---------- themes: Blueprint (default), Dial, Lens, Isoline, Forge ---------- */
+h1,h2,.brand b,.sub{font-family:var(--fd)}
+.fig-n,.hubg small b{font-family:var(--fn)}
+.skins{margin-top:14px}
+.skins h3{font:700 13px var(--fh);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0 0 6px}
+.skl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.skl button{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;align-items:center;text-align:left;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:52px;cursor:pointer}
+.skl button:hover{border-color:var(--acc)}
+.skl button[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.skl i{grid-row:1/3;width:30px;height:30px;border-radius:8px;border:1px solid rgb(127 127 127/.4)}
+.skl b{font:700 14px/1.1 var(--fh)}.skl small{font-size:12px;color:var(--mute);line-height:1.2}
+@media(max-width:700px){.skl{grid-template-columns:repeat(2,minmax(0,1fr))}.skl button:first-child{grid-column:1/-1}}
+
+/* D · Dial: a welding set's front panel. Brushed metal, amber LCD digits, one signal orange */
+:root[data-skin=dial]{color-scheme:dark;--bg:#1A1D21;--bg2:#202428;--card:#262A2F;--ink:#EDEFF2;--mute:#A9B0B8;--line:#454A51;--soft:#2C3036;--bar:#5A6068;--grid:rgb(255 255 255/.03);
+  --acc:#FF6A2B;--accInk:#FF9466;--onAcc:#1A0A02;--sel:#3B2A20;--heat:#FFB000;--shc:rgb(0 0 0/.6);--hl:rgb(255 255 255/.08);
+  --f:"Chakra Petch",system-ui,sans-serif;--fh:"Chakra Petch",system-ui,sans-serif;--fd:"Big Shoulders Stencil Display","Chakra Petch",sans-serif;--fn:"Share Tech Mono",ui-monospace,monospace;
+  --pnl:#0E0B05;--pnlB:#3B3F45;--bo1:#1F2226;--bo2:#0B0C0E;--lbg:#0E0B05}
+[data-skin=dial] body{background-color:#2A2E33;background-image:repeating-linear-gradient(90deg,rgb(255 255 255/.035) 0 1px,rgb(0 0 0/.05) 1px 3px)}
+[data-skin=dial] header.top,[data-skin=dial] .secnav{background:#1F2226}
+[data-skin=dial] h1,[data-skin=dial] h2,[data-skin=dial] .brand b{font-weight:800;text-transform:uppercase;letter-spacing:.02em}
+[data-skin=dial] h1{font-size:clamp(44px,6vw,72px);line-height:.92}
+[data-skin=dial] .fig-n{color:#FFB000;font-weight:400;text-shadow:0 0 10px rgb(255 176 0/.55)}
+[data-skin=dial] .fig-n span{color:#C9A35A;text-shadow:none}
+[data-skin=dial] .tile{background:#0E0B05;border-color:#3B3F45;box-shadow:inset 0 2px 10px #000}
+[data-skin=dial] .tile small{color:#A9B0B8}
+[data-skin=dial] .hubg a,[data-skin=dial] .btn,[data-skin=dial] .step,[data-skin=dial] .sch{background:linear-gradient(#2E3237,#23272C);box-shadow:inset 0 1px 0 rgb(255 255 255/.08),0 2px 0 #0B0C0E}
+[data-skin=dial] .pic,[data-skin=dial] .vpic,[data-skin=dial] .xpf,[data-skin=dial] .gmstage{box-shadow:inset 0 2px 14px #000}
+[data-skin=dial] [aria-pressed=true]:not(.siteT){box-shadow:inset 0 2px 6px rgb(0 0 0/.5),0 0 12px rgb(255 106 43/.35)}
+
+/* E · Lens: seen through the welding helmet. Green glass, light at the centre */
+:root[data-skin=lens]{color-scheme:dark;--bg:#020604;--bg2:#06140C;--card:#0A1F13;--ink:#DFFFEA;--mute:#8FB9A0;--line:#1C3C29;--soft:#0E2819;--bar:#2E5A40;--grid:rgb(125 255 178/.05);
+  --acc:#7DFFB2;--accInk:#7DFFB2;--onAcc:#020604;--sel:#123A24;--heat:#FFD27A;--shc:rgb(0 0 0/.7);--hl:rgb(125 255 178/.06);
+  --f:"Oxanium",system-ui,sans-serif;--fh:"Oxanium",system-ui,sans-serif;--fd:"Oxanium",system-ui,sans-serif;--fn:"JetBrains Mono",ui-monospace,monospace;
+  --pnl:radial-gradient(circle at 50% 45%,#173A26 0,#06140C 50%,#020604 85%);--pnlB:#2E5A40;--bo1:#0F2A1A;--bo2:#020604;--lbg:#06140C}
+[data-skin=lens] body{background:radial-gradient(140% 90% at 50% 0%,#0F2A1A 0,#06140C 40%,#020604 80%) fixed}
+[data-skin=lens] header.top,[data-skin=lens] .secnav{background:rgb(4 14 8/.92)}
+[data-skin=lens] h1,[data-skin=lens] h2{font-weight:300;letter-spacing:.01em}
+[data-skin=lens] h1{font-size:clamp(36px,5vw,58px)}
+[data-skin=lens] .fig-n{color:#F4FFF8;font-weight:700;text-shadow:0 0 14px rgb(125 255 178/.45)}
+[data-skin=lens] .hubg a,[data-skin=lens] .tile,[data-skin=lens] .card{box-shadow:inset 0 0 0 1px rgb(125 255 178/.06),0 0 24px -12px rgb(125 255 178/.35)}
+[data-skin=lens] .lead{background-image:radial-gradient(60% 80% at 70% 40%,rgb(125 255 178/.08),transparent 70%)}
+
+/* F · Isoline: the app is an isometric pipe drawing. Iso paper, ink lines, one blue, yellow highlight */
+:root[data-skin=iso]{color-scheme:light;--bg:#F6F7F9;--bg2:#EEF0F3;--card:#FFFFFF;--ink:#1B1F24;--mute:#4D5560;--line:#1B1F24;--soft:#E8EBEF;--bar:#B9C0CA;--grid:rgb(27 31 36/.07);
+  --acc:#1747FF;--accInk:#1747FF;--onAcc:#FFFFFF;--sel:#FFF6CC;--heat:#FFD43B;--shc:rgb(27 31 36/.18);--hl:rgb(255 255 255/0);--sh:4px 4px 0 #1B1F24;
+  --f:"Archivo",system-ui,sans-serif;--fh:"Archivo",system-ui,sans-serif;--fd:"Archivo",system-ui,sans-serif;--fn:"DM Mono",ui-monospace,monospace;
+  --pnl:repeating-linear-gradient(30deg,rgb(255 255 255/.07) 0 1px,transparent 1px 24px),repeating-linear-gradient(150deg,rgb(255 255 255/.07) 0 1px,transparent 1px 24px),#1B1F24;--pnlB:#1B1F24;--bo1:#2B3038;--bo2:#111418;--lbg:#1B1F24}
+[data-skin=iso] body{background-color:#F6F7F9;background-image:repeating-linear-gradient(30deg,#E2E5EA 0 1px,transparent 1px 24px),repeating-linear-gradient(150deg,#E2E5EA 0 1px,transparent 1px 24px)}
+[data-skin=iso] .lead,[data-skin=iso] .band{background-image:none;background-color:transparent}
+[data-skin=iso] h1,[data-skin=iso] h2,[data-skin=iso] .brand b{font-weight:900;font-stretch:125%;letter-spacing:-.01em}
+[data-skin=iso] .hubg a,[data-skin=iso] .tile,[data-skin=iso] .btn,[data-skin=iso] .step,[data-skin=iso] .sel,[data-skin=iso] .inp,[data-skin=iso] .xp,[data-skin=iso] .skl button{border-width:2px;border-radius:4px}
+[data-skin=iso] .hubg a,[data-skin=iso] .tile{box-shadow:4px 4px 0 #1B1F24}
+[data-skin=iso] [aria-pressed=true]:not(.siteT):not(.skb){background:#FFD43B;border-color:#1B1F24;color:#1B1F24}
+[data-skin=iso] .fig-n{font-weight:500;letter-spacing:-.02em}
+[data-skin=iso] .hubg .hi{color:#1747FF}
+[data-skin=iso] header.top{border-bottom:2px solid #1B1F24}
+
+/* G · Forge: editorial. Graphite, one molten orange, type set like a magazine cover */
+:root[data-skin=forge]{color-scheme:dark;--bg:#121314;--bg2:#0C0D0E;--card:#1A1B1D;--ink:#F2EFEA;--mute:#A8A49E;--line:#3A3B3E;--soft:#26272A;--bar:#55575C;--grid:rgb(242 239 234/.03);
+  --acc:#FF6A2B;--accInk:#FF9466;--onAcc:#1A0A02;--sel:#2E1C12;--heat:#FFB000;--shc:rgb(0 0 0/.6);--hl:rgb(255 255 255/.04);
+  --f:"Inter Tight",system-ui,sans-serif;--fh:"Inter Tight",system-ui,sans-serif;--fd:"Anton","Inter Tight",sans-serif;--fn:"Inter Tight",system-ui,sans-serif;
+  --pnl:radial-gradient(110% 90% at 30% 15%,#2A2B2E 0,#121314 60%,#0C0D0E 100%);--pnlB:#3A3B3E;--bo1:#26272A;--bo2:#0C0D0E;--lbg:#121314}
+[data-skin=forge] h1,[data-skin=forge] h2,[data-skin=forge] .brand b{font-weight:400;text-transform:uppercase;letter-spacing:.01em}
+[data-skin=forge] h1{font-size:clamp(48px,7vw,92px);line-height:.92}
+[data-skin=forge] h2{font-size:clamp(28px,3.4vw,44px);line-height:1}
+[data-skin=forge] .intro p,[data-skin=forge] .xp summary small,[data-skin=forge] .sub+p{font-family:"Fraunces",Georgia,serif;font-style:italic;font-size:1.06em}
+[data-skin=forge] .fig-n{font-weight:800;letter-spacing:-.03em}
+[data-skin=forge] .hubg a,[data-skin=forge] .tile,[data-skin=forge] .btn,[data-skin=forge] .step,[data-skin=forge] .xp,[data-skin=forge] .skl button{border-radius:2px;box-shadow:none}
+[data-skin=forge] .tile.hero .fig-n{color:#FF6A2B}
+[data-skin=forge] .lead{background-image:none}
 /* site mode: bigger type and targets, strong contrast in sunlight */
 html.site{color-scheme:light;--bg:#ffffff;--bg2:#f1f4f8;--card:#ffffff;--ink:#000000;--mute:#1f2d3d;--line:#55657a;--soft:#eef2f7;--acc:#0038a8;--accInk:#00307f;--onAcc:#ffffff;--sel:#dbe6ff}
 html.site body{font-size:18px}
@@ -627,6 +701,7 @@ html.site .vals dd{white-space:normal;overflow-wrap:anywhere}
     <div><h3>★ Favourites</h3><div class="hcs" id="favL"></div></div>
     <div><h3>Recent</h3><div class="hcs" id="recL"></div></div>
   </div>
+  <div class="skins" role="group" aria-labelledby="skH"><h3 id="skH">Theme</h3><div class="skl" id="skL"></div></div>
 </div></section>
 <section class="lead" id="secSize"><div class="wrap">
   <div class="intro">
@@ -1230,7 +1305,7 @@ html.site .vals dd{white-space:normal;overflow-wrap:anywhere}
   <p class="note" style="margin:0">What the app is, where its numbers come from, what comes next, and the spaces kept for future app information.</p>
   <div class="info">
     <div class="panel">
-      <div class="idt"><svg width="52" height="52" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="#0b2440"/><circle cx="15" cy="15" r="8.5" fill="#ffb020"/><circle cx="15" cy="15" r="6" fill="#fff"/></svg><div><b>Bore &amp; Wall</b><small>Version <span id="appVer">2.0</span> · December 2026</small></div></div>
+      <div class="idt"><svg width="52" height="52" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="#0b2440"/><circle cx="15" cy="15" r="8.5" fill="#ffb020"/><circle cx="15" cy="15" r="6" fill="#fff"/></svg><div><b>Bore &amp; Wall</b><small>Version <span id="appVer">2.1</span> · December 2026</small></div></div>
       <div class="plat"><span>Web</span><span>Android</span><span>iOS</span><span>Works offline</span></div>
       <dl class="vals">
         <div><dt>Pipe data</dt><dd>ASME B36.10M / B36.19M</dd></div>
@@ -1471,7 +1546,7 @@ function drawSection(){
   const ang=-Math.PI/4,lx=cx+Math.cos(ang)*(R+r)/2,ly=cy+Math.sin(ang)*(R+r)/2,tx=Math.min(W-16,cx+R+14);
   svg.innerHTML=`<title id="secT">${esc(t('secT',{n:p[0],s:S.s,d:(fmtOD(g.D)+' '+L),w:(fmtT(g.T)+' '+L),b:(fmtL(g.d)+' '+L)}))}</title>
   <defs><pattern id="hat" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#d6e3f2"/><line x1="0" y1="0" x2="0" y2="7" stroke="#9db4cf" stroke-width="2"/></pattern>
-  <radialGradient id="bore" cx=".42" cy=".38" r=".7"><stop offset="0" stop-color="#0e2747"/><stop offset="1" stop-color="#061325"/></radialGradient></defs>
+  <radialGradient id="bore" cx=".42" cy=".38" r=".7"><stop offset="0" style="stop-color:var(--bo1)"/><stop offset="1" style="stop-color:var(--bo2)"/></radialGradient></defs>
   <g stroke="#eaf2fc" stroke-opacity=".07" stroke-width="1">${Array.from({length:Math.ceil(W/24)},(_,i)=>`<line x1="${i*24}" y1="0" x2="${i*24}" y2="${H}"/>`).join('')}${Array.from({length:Math.ceil(H/24)},(_,i)=>`<line x1="0" y1="${i*24}" x2="${W}" y2="${i*24}"/>`).join('')}</g>
   <ellipse cx="${cx}" cy="${cy+R+16}" rx="${R*.9}" ry="7" fill="#000" opacity=".25"/>
   <circle cx="${cx}" cy="${cy}" r="${R}" fill="url(#hat)"/>
@@ -1481,7 +1556,7 @@ function drawSection(){
   <g stroke="#5f84ad" stroke-dasharray="10 4 2 4"><line x1="${cx-R-14}" y1="${cy}" x2="${cx+R+14}" y2="${cy}"/><line x1="${cx}" y1="${cy-R-14}" x2="${cx}" y2="${cy+R+14}"/></g>
   <g stroke="#eaf2fc" stroke-width="1.2" fill="#eaf2fc"><line x1="${cx-R}" y1="${cy+R+34}" x2="${cx+R}" y2="${cy+R+34}"/><line x1="${cx-R}" y1="${cy+R+4}" x2="${cx-R}" y2="${cy+R+40}"/><line x1="${cx+R}" y1="${cy+R+4}" x2="${cx+R}" y2="${cy+R+40}"/>
   <path d="M${cx-R} ${cy+R+34}l9 -4v8z M${cx+R} ${cy+R+34}l-9 -4v8z" stroke="none"/></g>
-  <rect id="odR" x="${cx-58}" y="${cy+R+24}" width="116" height="20" rx="4" fill="#0b2440"/>${lab(cx,cy+R+39,t('svOD')+' '+(fmtOD(g.D)+' '+L),'middle','id="odT"')}
+  <rect id="odR" x="${cx-58}" y="${cy+R+24}" width="116" height="20" rx="4" style="fill:var(--lbg)"/>${lab(cx,cy+R+39,t('svOD')+' '+(fmtOD(g.D)+' '+L),'middle','id="odT"')}
   ${r>34?`<g stroke="#ffb020" stroke-width="1.4" fill="#ffb020"><line x1="${cx-r+2}" y1="${cy-18}" x2="${cx+r-2}" y2="${cy-18}"/><path d="M${cx-r+2} ${cy-18}l8 -3.5v7z M${cx+r-2} ${cy-18}l-8 -3.5v7z" stroke="none"/></g>${lab(cx,cy-26,t('svID')+' '+(fmtL(g.d)))}`:''}
   <line x1="${lx}" y1="${ly}" x2="${tx-4}" y2="${cy-R-12}" stroke="#ffb020" stroke-width="1.4"/><circle cx="${lx}" cy="${ly}" r="3" fill="#ffb020"/>
   ${lab(tx,cy-R-18,t('svWall')+' '+(fmtT(g.T)+' '+L),'end')}`;
@@ -1667,7 +1742,7 @@ function drawWeld(){
     if(ts>te){const xe=xl+sg*4*(ts-te)*k;if(sg*(xe-far)>=0){pts.push(f(far)+','+f(ey(lo)+Math.abs(far-xl)/4));return pts.join(' ')}pts.push(f(xe)+','+f(top+ts*k))}
     pts.push(f(far)+','+f(top+ts*k));return pts.join(' ')};
   const sA=-1,thickA=r.tA>=r.tB,tsT=Math.max(r.tA,r.tB),sgT=thickA?sA:-sA,taperMid=ex(r.t-r.tmin,sgT)+sgT*2*(tsT-r.tmin)*k;
-  const lab=(x,y,s,c='#eaf2fc')=>svgText(x,y,s,'middle',c,'style="paint-order:stroke;stroke:#0b2440;stroke-width:4px"');
+  const lab=(x,y,s,c='#eaf2fc')=>svgText(x,y,s,'middle',c,'style="paint-order:stroke;stroke:var(--lbg);stroke-width:4px"');
   /* beads: each pass is a slice of the groove between heights h0..h1 and width fractions j0..j1 */
   const pt=(h,j)=>{const a=ex(h,-1),b=ex(h,1);return [a+(b-a)*j,ey(h)]};
   const hs=(h0,h1)=>[h0,...[r.land,19].filter(x=>x>h0+1e-6&&x<h1-1e-6),h1];
@@ -2205,6 +2280,7 @@ function renderXP(){
 {const xo=store.get('xp',{});document.querySelectorAll('details.xp').forEach(x=>{if(xo[x.id]===false)x.open=false;x.addEventListener('toggle',()=>{xo[x.id]=x.open;store.set('xp',xo)})})}
 /* a parent page (the layout preview) may set the theme or jump to a section; nothing else is accepted */
 if(window.parent!==window)addEventListener('message',e=>{if(e.source!==window.parent)return;const m=e.data||{};
+  if(m.bw==='skin')setSkin(m.v,true);
   if(m.bw==='theme'){if(m.v==='light'||m.v==='dark')document.documentElement.dataset.theme=m.v;else delete document.documentElement.dataset.theme}
   else if(m.bw==='go'&&typeof m.id==='string'&&/^sec[A-Za-z]+$|^weld$/.test(m.id)&&$(m.id))goSec($(m.id));
   /* a showcase page can pick the water material and picture view; nothing is saved */
@@ -2851,6 +2927,14 @@ $('qList').addEventListener('click',e=>{const b=e.target.closest('button');if(b)
 document.addEventListener('click',e=>{if(!e.target.closest('.srch'))$('qList').hidden=true});
 /* site mode: larger type and targets, strong contrast for sunlight, keeps the screen on while open */
 let WL=null;const wake=async()=>{try{if(document.documentElement.classList.contains('site')&&'wakeLock' in navigator&&!document.hidden&&!WL){WL=await navigator.wakeLock.request('screen');WL.addEventListener('release',()=>{WL=null})}}catch(e){}};
+/* themes */
+const SKINS=[['bp','Blueprint','Drafting blue, the default','#0b2440','#ffb020','#0b2440'],['dial','Dial','Machine panel, amber digits','#262A2F','#FFB000','#1A1D21'],['lens','Lens','Through the helmet glass','#06140C','#7DFFB2','#020604'],['iso','Isoline','Isometric drawing paper','#F6F7F9','#1747FF','#F6F7F9'],['forge','Forge','Graphite, editorial','#121314','#FF6A2B','#121314']];
+function setSkin(k,quiet){if(!SKINS.some(x=>x[0]===k))k='bp';const r=document.documentElement;if(k==='bp')delete r.dataset.skin;else r.dataset.skin=k;
+  document.querySelectorAll('#skL button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
+  const tc=document.querySelector('meta[name=theme-color]');if(tc)tc.content=SKINS.find(x=>x[0]===k)[5];if(!quiet){store.set('skin',k);toast(`Theme: ${SKINS.find(x=>x[0]===k)[1]}`)}}
+$('skL').innerHTML=SKINS.map(([k,n,d,a,b])=>`<button type="button" class="skb" data-k="${k}" aria-pressed="false"><i style="background:linear-gradient(135deg,${a} 55%,${b} 55%)" aria-hidden="true"></i><b>${n}</b><small>${d}</small></button>`).join('');
+$('skL').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setSkin(b.dataset.k)});
+setSkin(document.documentElement.dataset.skin||'bp',true);
 function setSite(on,quiet){document.documentElement.classList.toggle('site',on);document.querySelectorAll('.siteT').forEach(b=>b.setAttribute('aria-pressed',on));store.set('site',on);
   if(on)wake();else if(WL){WL.release().catch(()=>{});WL=null}
   if(!quiet)toast(on?'Site mode on: bigger text, strong contrast, screen stays on':'Site mode off');drawSection();if(typeof w3Kick==='function')w3Kick()}

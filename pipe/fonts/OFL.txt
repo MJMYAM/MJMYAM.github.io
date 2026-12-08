@@ -91,3 +91,9 @@ INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
 DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
+
+---
+Theme fonts (same licence, SIL Open Font License 1.1, from Google Fonts, Latin subset):
+Big Shoulders Stencil Display (Patric King), Chakra Petch (Cadson Demak), Share Tech Mono (Carrois Apostrophe),
+Oxanium (Severin Meyer), JetBrains Mono (JetBrains), Archivo (Omnibus-Type), DM Mono (Colophon Foundry),
+Anton (Vernon Adams), Fraunces (Undercase Type), Inter Tight (Rasmus Andersson).
