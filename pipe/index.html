@@ -1458,7 +1458,7 @@ html.site .vals dd{white-space:normal;overflow-wrap:anywhere}
   <p class="note" style="margin:0">What the app is, where its numbers come from, what comes next, and the spaces kept for future app information.</p>
   <div class="info">
     <div class="panel">
-      <div class="idt"><svg width="52" height="52" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="#0b2440"/><circle cx="15" cy="15" r="8.5" fill="#ffb020"/><circle cx="15" cy="15" r="6" fill="#fff"/></svg><div><b>Bore &amp; Wall</b><small>Version <span id="appVer">2.3</span> · December 2026</small></div></div>
+      <div class="idt"><svg width="52" height="52" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="#0b2440"/><circle cx="15" cy="15" r="8.5" fill="#ffb020"/><circle cx="15" cy="15" r="6" fill="#fff"/></svg><div><b>Bore &amp; Wall</b><small>Version <span id="appVer">2.4</span> · December 2026</small></div></div>
       <div class="plat"><span>Web</span><span>Android</span><span>iOS</span><span>Works offline</span></div>
       <dl class="vals">
         <div><dt>Pipe data</dt><dd>ASME B36.10M / B36.19M</dd></div>
@@ -1566,6 +1566,7 @@ const P=[
 ['46',1150,46,1168,{STD:.375,XS:.500}],
 ['48',1200,48,1219,{STD:.375,XS:.500}]];
 /* density kg/m³, B31.3 Table A-1 allowable stress at up to 38 °C (MPa) for a typical pipe spec; names are in the dictionary (mat0..mat4) */
+const MATW=[['pe','PE100 · HDPE'],['pp','PP-R'],['pvc','uPVC · PVC-U'],['grp','GRP · RTRP']];
 const MAT=[[7850,138,'A106 Gr B'],[7930,115,'A312 TP304L'],[7980,115,'A312 TP316L'],[7800,207,'A790 S31803'],[7860,138,'A335 P11 / P22']];
 
 /* ---------- words ---------- */
@@ -1607,7 +1608,7 @@ stFill:v=>`Fill + cap, ${v.n} pass${v.n>1?'es':''} (${v.p})`,stFinal:'Final clea
 brkH:'Time per joint, step by step',msgH:'What to watch',
 lgRoot:'Root',lgHot:'Hot pass',lgFill:'Fill',lgCap:'Cap',
 pRoot:'Root pass',pHot:'Hot pass',pFill:'Fill pass {i} of {n}',pCap:'Cap pass {i} of {n}',
-aTime:'Pass {i} of {n} · arc time {a} of {b} min',aDone:'Weld complete · {n} passes',aDoneT:'Arc time {b} min ÷ {of}% operating factor = {w} welding',
+aTime:'Pass {i} of {n} · arc time {a} of {b} h',aDone:'Weld complete · {n} passes',aDoneT:'Arc time {b} h ÷ {of}% operating factor = {w} welding',
 aPlay:'Play the welding animation',aPause:'Pause the welding animation',aReplay:'Replay the welding animation',
 svTaper:'1:4 taper · {l}',svMis:'Inside mismatch {d}',
 mSame:'Same wall ({w}): a standard butt weld, no transition needed.',
@@ -1626,7 +1627,7 @@ jlCap:'Each line keeps its own process; prep and speeds use the current shop num
 thSize:'Size',thSch:'Schedules',thProc:'Process',thN:'Joints',thPer:'Per joint',thDia:'Inch-dia',thHrs:'Welder-hours',thDel:'Remove',
 jlTaper:' · taper',jlTot:'Total',jlEmpty:'The joint list is empty. Set up a joint above and press “Add to joint list”.',
 jlNote:v=>`${v.h} welder-hours, about ${v.s} shifts of ${v.hs} h with ${v.w} welder${v.w>1?'s':''}. Average ${v.a} h per inch-dia.`,
-jlNIn:'Number of joints',jlDel:'Remove this line',jlCsvH:'NPS|DN|Sch A|Sch B|Process|Taper|Joints|Minutes per joint|Inch-dia|Welder-hours',
+jlNIn:'Number of joints',jlDel:'Remove this line',jlCsvH:'NPS|DN|Sch A|Sch B|Process|Taper|Joints|Hours per joint|Inch-dia|Welder-hours',
 cwHead:'Weld estimate: NPS {n} (DN {dn}) Sch {a} to Sch {b}, {p}',cwTot:'Total per joint: {t} ({d} h per inch-dia)',cwAll:'{n} joint(s): {h} welder-hours',cwEnd:'Estimate only: excludes NDT, PWHT and waiting time.',
 asm:'Assumptions and method',asmP:"These numbers drive the estimate. Change them to match your shop's records; they are saved on this device.",
 wOF:'Operating factor, %',shopReset:'Reset to the default numbers',
@@ -1689,7 +1690,7 @@ function fillText(){
   document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=t(e.dataset.t)});
   document.querySelectorAll('[data-tp]').forEach(e=>{e.placeholder=t(e.dataset.tp)});
   document.querySelectorAll('[data-ta]').forEach(e=>{e.setAttribute('aria-label',t(e.dataset.ta))});
-  $('mat').innerHTML=MAT.map((m,i)=>`<option value="${i}">${esc(t('mat'+i))}</option>`).join('');
+  $('mat').innerHTML=`<optgroup label="Steel pipe · ASME B36.10M / B36.19M">${MAT.map((m,i)=>`<option value="${i}">${esc(t('mat'+i))}</option>`).join('')}</optgroup><optgroup label="Water pipe · plastic and GRP">${MATW.map(([k,n])=>`<option value="w:${k}">${esc(n)}</option>`).join('')}</optgroup>`;
   $('wP').innerHTML=PROC.map((x,i)=>`<option value="${i}">${esc(t('proc'+i))}</option>`).join('');
 }
 
@@ -1730,7 +1731,7 @@ const save=()=>{store.set('s',{i:S.i,s:S.s,u:S.u,m:S.m,wb:S.wb,wp:S.wp,wtap:S.wt
 function render(){
   const p=P[S.i],L=U().L;if(!p[4][S.s])S.s=pickSch(p,S.s);
   const d=derive(p,S.s),g=d.g,u=U();
-  $('nps').value=S.i;$('mat').value=S.m;$('prev').disabled=S.i===0;$('next').disabled=S.i===P.length-1;
+  $('nps').value=S.i;syncMat();$('prev').disabled=S.i===0;$('next').disabled=S.i===P.length-1;
   $('uMm').setAttribute('aria-pressed',S.u==='mm');$('uIn').setAttribute('aria-pressed',S.u==='in');
   $('stencil').textContent=`NPS ${p[0]}  DN ${p[1]}  SCH ${S.s}`;
   $('bOD').innerHTML=nu(fmtOD(g.D),L);$('bT').innerHTML=nu(fmtT(g.T),L);$('bID').innerHTML=nu(fmtL(g.d),L);
@@ -1847,7 +1848,9 @@ function weld(p,sA,sB,wp=S.wp){
     [nHot?'stRootHot':'stRoot',arcRoot/of,1,{p:R.n}],['stFill',arcFill/of,1,{n:nFill+nCap,p:F.n}],['stFinal',SH.fn0+SH.fn1*N,0]];
   return{tA,tB,tmin,tmax,dt,taper,t,land,N,steps,tot:steps.reduce((a,x)=>a+x[1],0),kg,filler,passes,arc:arcRoot+arcFill,of,tl:taper?dt*4:0,top}}
 let WR=null;
-const fmtMin=m=>{m=Math.max(1,Math.round(m));return m<60?nu(m,t('uMin')):`${nu(Math.floor(m/60),t('uH'))} ${nu(String(m%60).padStart(2,'0'),t('uMin'))}`};
+/* every welding time is shown in hours (decimal hours, as estimates and man-hour sheets use); the model itself runs in minutes */
+const hrsN=m=>{const h=Math.max(.01,m/60);return fx(h,h<10?2:h<100?1:0)};
+const fmtMin=m=>nu(hrsN(m),t('uH'));
 const txtMin=m=>fmtMin(m).replace(/<\/?span>/g,'');
 const stepL=x=>t(x[0],x[3]||{});
 const lenU=v=>(S.u==='mm'?fx(v,v>=100?0:v>=10?1:2)+' mm':fx(v/25.4,3)+' in');
@@ -1864,7 +1867,7 @@ function renderWeld(){
   $('wH').textContent=t('wH',{n:p[0],a:S.s,b:S.wb});
   $('wTot').innerHTML=fmtMin(r.tot);$('wDia').innerHTML=nu(fx(r.tot/60/r.N,2),t('uH'));
   const hrs=r.tot*S.wn/60,shifts=hrs/(S.ww*S.whs);
-  $('wAllL').textContent=t('wAllL',{n:S.wn});$('wAll').innerHTML=nu(fx(hrs,hrs<10?1:0),t('uH'));
+  $('wAllL').textContent=t('wAllL',{n:S.wn});$('wAll').innerHTML=nu(fx(hrs,hrs<100?2:1),t('uH'));
   $('wCmp').textContent=t('wCmp',{s:fx(shifts,shifts<10?1:0),sv:shifts,h:S.whs,w:S.ww,a:S.s,b:S.wb,ta:txtMin(a.tot),tb:txtMin(b.tot),km:massU(r.kg),f:massU(r.filler)});
   const mx=Math.max(...r.steps.map(x=>x[1]));
   $('wBrk').innerHTML=r.steps.filter(x=>x[1]>0).map(x=>`<div class="${x[2]?'arc':''}"><span>${esc(stepL(x))}</span><i style="width:${(x[1]/mx*100).toFixed(1)}%"></i><em>${txtMin(x[1])}</em></div>`).join('');
@@ -1953,12 +1956,12 @@ function animApply(){
     const ang=fr*2*Math.PI-Math.PI/2;
     tr.setAttribute('stroke-dasharray',`${(fr*100).toFixed(2)} 100`);rs.style.display='';rs.setAttribute('transform',`translate(${(32+26*Math.cos(ang)).toFixed(2)} ${(32+26*Math.sin(ang)).toFixed(2)}) scale(${fl.toFixed(2)})`);
     $('aPass').textContent=passName(ps[i]);
-    $('aTime').textContent=t('aTime',{i:i+1,n,a:fx(arc,1),b:fx(r.arc,1)});
+    $('aTime').textContent=t('aTime',{i:i+1,n,a:hrsN(arc),b:hrsN(r.arc)});
     $('aBar').style.width=(AN.el/AN.tot*100).toFixed(1)+'%';
   }else{
     if(spk)spk.style.display='none';rs.style.display='none';tr.setAttribute('stroke-dasharray','100 0');
     $('aPass').textContent=t('aDone',{n});
-    $('aTime').textContent=t('aDoneT',{b:fx(r.arc,r.arc<10?1:0),of:S.of,w:txtMin(r.arc/r.of)});
+    $('aTime').textContent=t('aDoneT',{b:hrsN(r.arc),of:S.of,w:txtMin(r.arc/r.of)});
     $('aBar').style.width='100%';
   }
 }
@@ -1978,15 +1981,15 @@ function jlRows(){return JL.map((j,ix)=>{const p=P[j.i];if(!p||!p[4][j.a]||!p[4]
   if(j.v)return null;
   const r=weld(p,j.a,j.b,j.wp);return{j,ix,p,r,h:r.tot*j.n/60,dia:r.N*j.n}}).filter(Boolean)}
 function jlTable(sep){const q=v=>sep===','?`"${String(v).replace(/"/g,'""')}"`:String(v);
-  return [t('jlCsvH').split('|'),...jlRows().map(r=>r.vl?[r.p[0],r.p[1],r.vl,'',r.vp,'',r.j.n,Math.round(r.r.tot),+r.dia.toFixed(2),+r.h.toFixed(2)]:[r.p[0],r.p[1],r.j.a,r.j.b,t('proc'+r.j.wp),r.r.taper?'1:4':'',r.j.n,Math.round(r.r.tot),+r.dia.toFixed(2),+r.h.toFixed(2)])].map(row=>row.map(q).join(sep)).join('\n')}
+  return [t('jlCsvH').split('|'),...jlRows().map(r=>r.vl?[r.p[0],r.p[1],r.vl,'',r.vp,'',r.j.n,+(r.r.tot/60).toFixed(2),+r.dia.toFixed(2),+r.h.toFixed(2)]:[r.p[0],r.p[1],r.j.a,r.j.b,t('proc'+r.j.wp),r.r.taper?'1:4':'',r.j.n,+(r.r.tot/60).toFixed(2),+r.dia.toFixed(2),+r.h.toFixed(2)])].map(row=>row.map(q).join(sep)).join('\n')}
 function renderJL(){
   const rows=jlRows(),box=$('jl');
   if(!rows.length){box.innerHTML=`<p class="empty">${esc(t('jlEmpty'))}</p>`;return}
   const th=rows.reduce((a,r)=>a+r.h,0),tn=rows.reduce((a,r)=>a+r.j.n,0),td=rows.reduce((a,r)=>a+r.dia,0),sh=th/(S.ww*S.whs);
   box.innerHTML=`<div class="row"><h3 class="sub">${esc(t('jlH'))}</h3><div class="row" style="gap:8px"><button type="button" class="btn" id="jlCopy">${esc(t('jlCopy'))}</button><button type="button" class="btn" id="jlCsv">${esc(t(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform()?'jlShare':'jlCsv'))}</button><button type="button" class="btn" id="jlClear">${esc(t('jlClear'))}</button></div></div>
   <div class="scroll" style="margin-top:10px"><table><caption>${esc(t('jlCap'))}</caption><thead><tr><th scope="col">${esc(t('thSize'))}</th><th scope="col">${esc(t('thSch'))}</th><th scope="col">${esc(t('thProc'))}</th><th scope="col">${esc(t('thN'))}</th><th scope="col">${esc(t('thPer'))}</th><th scope="col">${esc(t('thDia'))}</th><th scope="col">${esc(t('thHrs'))}</th><th scope="col"><span class="sr">${esc(t('thDel'))}</span></th></tr></thead><tbody>
-  ${rows.map(r=>`<tr><th scope="row">${nm(r.p)} · DN ${r.p[1]}</th><td>${r.vl?esc(r.vl):`${esc(r.j.a)} → ${esc(r.j.b)}${r.r.taper?esc(t('jlTaper')):''}`}</td><td>${r.vl?esc(r.vp):PROCS[r.j.wp]}</td><td><input class="inp nIn" type="number" min="1" max="9999" step="1" value="${r.j.n}" data-ix="${r.ix}" aria-label="${esc(t('jlNIn'))}"></td><td>${txtMin(r.r.tot)}</td><td>${fx(r.dia,r.dia%1?2:0)}</td><td>${fx(r.h,1)}</td><td><button type="button" class="x" data-del="${r.ix}" aria-label="${esc(t('jlDel'))}">×</button></td></tr>`).join('')}
-  </tbody><tfoot><tr><td>${esc(t('jlTot'))}</td><td></td><td></td><td>${tn}</td><td></td><td>${fx(td,td%1?2:0)}</td><td>${fx(th,1)}</td><td></td></tr></tfoot></table></div>
+  ${rows.map(r=>`<tr><th scope="row">${nm(r.p)} · DN ${r.p[1]}</th><td>${r.vl?esc(r.vl):`${esc(r.j.a)} → ${esc(r.j.b)}${r.r.taper?esc(t('jlTaper')):''}`}</td><td>${r.vl?esc(r.vp):PROCS[r.j.wp]}</td><td><input class="inp nIn" type="number" min="1" max="9999" step="1" value="${r.j.n}" data-ix="${r.ix}" aria-label="${esc(t('jlNIn'))}"></td><td>${txtMin(r.r.tot)}</td><td>${fx(r.dia,r.dia%1?2:0)}</td><td>${fx(r.h,2)}</td><td><button type="button" class="x" data-del="${r.ix}" aria-label="${esc(t('jlDel'))}">×</button></td></tr>`).join('')}
+  </tbody><tfoot><tr><td>${esc(t('jlTot'))}</td><td></td><td></td><td>${tn}</td><td></td><td>${fx(td,td%1?2:0)}</td><td>${fx(th,2)}</td><td></td></tr></tfoot></table></div>
   <p class="note">${esc(t('jlNote',{h:fx(th,1),s:fx(sh,1),hs:S.whs,w:S.ww,a:fx(th/td,2)}))}</p>`;
 }
 async function download(name,text,type){
@@ -2002,13 +2005,18 @@ function toast(m){const e=$('toast');e.textContent=m;e.classList.add('show');cle
 async function copy(txt,msg){try{await navigator.clipboard.writeText(txt);toast(msg)}catch(e){const a=document.createElement('textarea');a.value=txt;document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}a.remove();toast(ok?msg:t('tBlocked'))}}
 $('copyOne').onclick=()=>{const p=P[S.i];copy(`NPS ${p[0]} (DN ${p[1]}) Sch ${S.s}, ${t('mat'+S.m)}\n`+[...document.querySelectorAll('#vals div')].map(d=>d.querySelector('dt').textContent+': '+d.querySelector('dd').textContent).join('\n')+'\n'+t('src'),t('tValues'))};
 $('copyAll').onclick=()=>{const tb=$('tbl');copy([...tb.rows].map(r=>[...r.cells].map(c=>c.firstChild?c.firstChild.textContent:'').join('\t')).join('\n'),t('tTable'))};
-$('copyW').onclick=()=>{const p=P[S.i],r=WR;copy(t('cwHead',{n:p[0],dn:p[1],a:S.s,b:S.wb,p:t('proc'+S.wp)})+'\n'+r.steps.filter(x=>x[1]>0).map(x=>`${stepL(x)}: ${txtMin(x[1])}`).join('\n')+'\n'+t('cwTot',{t:txtMin(r.tot),d:fx(r.tot/60/r.N,2)})+'\n'+t('cwAll',{n:S.wn,h:fx(r.tot*S.wn/60,1)})+'\n'+[...document.querySelectorAll('#wMsg li')].map(l=>'- '+l.textContent).join('\n')+'\n'+t('cwEnd'),t('tWeld'))};
+$('copyW').onclick=()=>{const p=P[S.i],r=WR;copy(t('cwHead',{n:p[0],dn:p[1],a:S.s,b:S.wb,p:t('proc'+S.wp)})+'\n'+r.steps.filter(x=>x[1]>0).map(x=>`${stepL(x)}: ${txtMin(x[1])}`).join('\n')+'\n'+t('cwTot',{t:txtMin(r.tot),d:fx(r.tot/60/r.N,2)})+'\n'+t('cwAll',{n:S.wn,h:fx(r.tot*S.wn/60,2)})+'\n'+[...document.querySelectorAll('#wMsg li')].map(l=>'- '+l.textContent).join('\n')+'\n'+t('cwEnd'),t('tWeld'))};
 
 /* ---------- events ---------- */
 $('nps').onchange=e=>{S.i=+e.target.value;render()};
 $('prev').onclick=()=>{if(S.i>0){S.i--;render()}};
 $('next').onclick=()=>{if(S.i<P.length-1){S.i++;render()}};
-$('mat').onchange=e=>{S.m=+e.target.value;S.ps=null;render()};
+/* the material box holds both families. A steel grade sets S.m and drives every steel section; a water-pipe material
+   never touches S.m (no schedules, no B31.3 stress): it sets the water section's material W.m and opens that section */
+$('mat').onchange=e=>{const v=e.target.value;
+  MATH={t:Date.now()+2500,s:v.startsWith('w:')?'secWater':'secSize'};
+  if(v.startsWith('w:')){const m=v.slice(2);if(W.m!==m){W.m=m;W.sdr=0;wSave()}renderWater();if(curSec()!=='secWater')goSec($('secWater'));toast(`Water pipe: ${MATW.find(x=>x[0]===m)[1]}`)}
+  else{S.m=+v;S.ps=null;render();if(curSec()==='secWater')goSec($('secSize'))}};
 const pChanged=()=>{renderPress();drawTable();renderWeld();renderJL();save()};
 $('pS').oninput=e=>{const v=parseFloat(e.target.value);if(!(v>0))return;S.ps=S.u==='mm'?v:v*6.89476;pChanged()};
 $('pE').onchange=e=>{S.pe=+e.target.value;pChanged()};
@@ -2418,7 +2426,7 @@ function renderXP(){
   if(r){const k=q=>r.passes.filter(x=>x.k===q).length,prep=r.tot-r.arc/r.of;
     $('xeWeldH').textContent=`Worked example · NPS ${p[0]} Sch ${S.s} to Sch ${S.wb}`;
     $('xeWeld').innerHTML=li('Walls',`${wallU(r.tA)} and ${wallU(r.tB)}`)+(r.taper?li('Taper = 4 × difference',`4 × ${wallU(r.dt)} = ${lenU(r.tl)}`):li('Difference',`${wallU(r.dt)}, no taper`))
-      +li('Passes',`${r.passes.length}: root${k('hot')?', hot':''}, ${k('fill')} fill, ${k('cap')} cap`)+li('Arc time ÷ operating factor',`${fx(r.arc,1)} min ÷ ${Math.round(r.of*100)}% = ${txtMin(r.arc/r.of)}`)+li('+ prep',txtMin(prep))+li('Time per joint',txtMin(r.tot),1);
+      +li('Passes',`${r.passes.length}: root${k('hot')?', hot':''}, ${k('fill')} fill, ${k('cap')} cap`)+li('Arc time ÷ operating factor',`${hrsN(r.arc)} h ÷ ${Math.round(r.of*100)}% = ${txtMin(r.arc/r.of)}`)+li('+ prep',txtMin(prep))+li('Time per joint',txtMin(r.tot),1);
     $('x4a').textContent=`Sch ${r.tA<=r.tB?S.s:S.wb}`;$('x4b').textContent=`Sch ${r.tA<=r.tB?S.wb:S.s}`;$('x4T').textContent=txtMin(r.tot);
     /* process explainer: the same joint, told as a welder's sequence */
     const pr=PROC[S.wp]||PROC[0],RP=PR[pr[0]],FP=PR[pr[1]],SH=S.shop,rv=pr[0]==='G'?SH.vGr:pr[0]==='S'?SH.vS*.7:SH.vF,fv=pr[1]==='G'?SH.vG:pr[1]==='S'?SH.vS:SH.vF,C=Math.PI*(p[3]-r.t);
@@ -2446,7 +2454,7 @@ if(window.parent!==window)addEventListener('message',e=>{if(e.source!==window.pa
 /* section nav: smooth scroll, highlight the section in view */
 const goSec=el=>{if(!el)return;if(document.documentElement.classList.contains('paged')){const sc=el.closest('main>section');if(sc)showSec(sc.id,el);return}const nav=document.querySelector('.secnav');scrollTo({top:el.getBoundingClientRect().top+scrollY-(nav?nav.offsetHeight:0)+1,behavior:smooth()})};
 document.querySelectorAll('.secnav a').forEach(a=>a.onclick=e=>{e.preventDefault();goSec($(a.dataset.go))});
-if('IntersectionObserver' in window){const navIO=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){document.querySelectorAll('.secnav a').forEach(a=>a.classList.toggle('on',a.dataset.go===e.target.id));if(window.parent!==window)parent.postMessage({bw:'sec',id:e.target.id},'*')}},(()=>{const o={rootMargin:'-45% 0px -50% 0px'};try{new IntersectionObserver(()=>{},{root:document});o.root=document}catch(e){}return o})());document.querySelectorAll('.secnav a').forEach(a=>{const el=$(a.dataset.go);if(el)navIO.observe(el)})}
+if('IntersectionObserver' in window){const navIO=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){document.querySelectorAll('.secnav a').forEach(a=>a.classList.toggle('on',a.dataset.go===e.target.id));if(typeof syncMat==='function')syncMat();if(window.parent!==window)parent.postMessage({bw:'sec',id:e.target.id},'*')}},(()=>{const o={rootMargin:'-45% 0px -50% 0px'};try{new IntersectionObserver(()=>{},{root:document});o.root=document}catch(e){}return o})());document.querySelectorAll('.secnav a').forEach(a=>{const el=$(a.dataset.go);if(el)navIO.observe(el)})}
 
 /* ---------- weld test: lay a cap pass on a 150 mm coupon, then visual inspection to ASME B31.3 (normal fluid service) ---------- */
 /* Coupon: 8 mm plate, single V, 37.5° bevel, 1.6 mm land, 2.4 mm gap: the groove is 2.4 + 2 × 6.4 × tan 37.5° = 12.2 mm wide at the top.
@@ -3122,7 +3130,12 @@ function placeCtl(){
   else if(LAY==='cmd'){$('lChipSlot').append(LN.seg,LN.matl,LN.mat);$('dPrefs').append(LN.prefs)}
   else{$('dU').append(LN.seg);$('dM').append(LN.matl,LN.mat);$('dPrefs').append(LN.prefs)}
   if(LAY==='cmd')$('lSrch').append(LN.srch);else LN.hubtop.prepend(LN.srch)}
-function layUpd(){const p=P[S.i];$('lCtxT').textContent=`NPS ${p[0]} · Sch ${S.s} · ${t('mat'+S.m)} · ${S.u==='mm'?'mm':'inch'}`;
+function curSec(){if(document.documentElement.classList.contains('paged'))return CUR;const a=document.querySelector('.secnav a.on');return a?a.dataset.go:'secHome'}
+/* while the page scrolls to the section just chosen, hold the box on that choice */
+let MATH={t:0,s:''};
+function syncMat(){const sec=Date.now()<MATH.t?MATH.s:curSec(),v=sec==='secWater'?'w:'+W.m:String(S.m);if($('mat').value!==v)$('mat').value=v}
+function layUpd(){const p=P[S.i],wn=(MATW.find(x=>x[0]===W.m)||MATW[0])[1];
+  $('lCtxT').textContent=CUR==='secWater'?(W.m==='grp'?`${wn} · DN ${W.dn} · PN ${W.pn} · SN ${W.sn}`:`${wn} · OD ${W.od} mm · SDR ${W.sdr}`):`NPS ${p[0]} · Sch ${S.s} · ${t('mat'+S.m)} · ${S.u==='mm'?'mm':'inch'}`;
   document.querySelectorAll('.lrail [data-go] small,.lmore [data-go] small').forEach(e=>{e.textContent=secSum(e.parentNode.dataset.go)});
   if(LAY==='flow')flowBar()}
 function flowBar(){const i=FLOW.indexOf(CUR),pv=i>0?FLOW[i-1]:i===0||CUR!=='secHome'?'secHome':null,nx=i<0?FLOW[0]:i<FLOW.length-1?FLOW[i+1]:'secHome';
@@ -3136,7 +3149,7 @@ function mark(){const m=SEC[CUR];$('lTitle').textContent=m[0];$('lKick').textCon
   const st=document.querySelector('.lsteps [aria-current=step]');if(st&&st.scrollIntoView)st.scrollIntoView({block:'nearest',inline:'center'});
   layUpd()}
 function showSec(id,el){if(!SEC[id])id='secHome';const sc=$(id);CUR=id;SEEN.add(id);store.set('lsec',id);document.documentElement.dataset.sec=id;
-  document.querySelectorAll('main>section').forEach(x=>x.classList.toggle('cur',x===sc));mark();
+  document.querySelectorAll('main>section').forEach(x=>x.classList.toggle('cur',x===sc));mark();syncMat();
   if(el&&el!==sc)scrollTo({top:el.getBoundingClientRect().top+scrollY-$('lhead').offsetHeight-8});else scrollTo(0,0);
   if(window.parent!==window)parent.postMessage({bw:'sec',id},'*')}
 function setLay(k,quiet){if(!LAYS.some(x=>x[0]===k))k='classic';const r=document.documentElement;closeD();LAY=k;
@@ -3158,6 +3171,7 @@ mainEl.addEventListener('touchstart',e=>{SW=null;if(LAY!=='flow'||e.touches.leng
 mainEl.addEventListener('touchend',e=>{if(!SW)return;const t1=e.changedTouches[0],dx=t1.clientX-SW.x,dy=t1.clientY-SW.y,dt=Date.now()-SW.t;SW=null;
   if(Math.abs(dx)>90&&Math.abs(dy)<50&&dt<700){const b=$(dx<0?'lfNext':'lfPrev');if(!b.disabled&&b.dataset.go)goSec($(b.dataset.go))}},{passive:true});
 setLay(document.documentElement.dataset.lay||'classic',true);
+{const rw0=renderWater;renderWater=function(){const r=rw0.apply(this,arguments);syncMat();layUpd();return r}}
 function setSite(on,quiet){document.documentElement.classList.toggle('site',on);document.querySelectorAll('.siteT').forEach(b=>b.setAttribute('aria-pressed',on));store.set('site',on);
   if(on)wake();else if(WL){WL.release().catch(()=>{});WL=null}
   if(!quiet)toast(on?'Site mode on: bigger text, strong contrast, screen stays on':'Site mode off');drawSection();if(typeof w3Kick==='function')w3Kick()}

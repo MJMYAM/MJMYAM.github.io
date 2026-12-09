@@ -1,6 +1,6 @@
 {
   "name": "bore-and-wall-app",
-  "version": "2.3.0",
+  "version": "2.4.0",
   "private": true,
   "description": "Android and iOS app for Bore & Wall (pipe sizes, B31.3 pressure, weld planner, water and GRP pipes), built with Capacitor from ../pipe",
   "scripts": {
