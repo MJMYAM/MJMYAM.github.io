@@ -7,7 +7,8 @@
 <meta name="description" content="Steel pipe sizes NPS 1/8 to 48 to ASME B36.10M and B36.19M: OD, wall, bore, weight, B31.3 pressure, an animated weld planner, and PE100, PP-R, uPVC and GRP water pipes with joining and handling.">
 <meta name="theme-color" content="#0b2440">
 <meta name="color-scheme" content="light dark">
-<script>try{var k=new URLSearchParams(location.search).get('skin')||JSON.parse(localStorage.getItem('bw_skin')||'"bp"');if(/^(dial|lens|iso|forge)$/.test(k))document.documentElement.dataset.skin=k}catch(e){}</script>
+<script>try{var k=new URLSearchParams(location.search).get('skin')||JSON.parse(localStorage.getItem('bw_skin')||'"bp"');if(/^(dial|lens|iso|forge)$/.test(k))document.documentElement.dataset.skin=k}catch(e){}
+try{var l=new URLSearchParams(location.search).get('lay')||(window.top===window.self?JSON.parse(localStorage.getItem('bw_lay')||'"classic"'):'classic');if(/^(dock|rail|cmd|flow)$/.test(l)){document.documentElement.dataset.lay=l;document.documentElement.classList.add('paged')}}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -464,6 +465,119 @@ h1,h2,.brand b,.sub{font-family:var(--fd)}
 [data-skin=forge] .hubg a,[data-skin=forge] .tile,[data-skin=forge] .btn,[data-skin=forge] .step,[data-skin=forge] .xp,[data-skin=forge] .skl button{border-radius:2px;box-shadow:none}
 [data-skin=forge] .tile.hero .fig-n{color:#FF6A2B}
 [data-skin=forge] .lead{background-image:none}
+/* layouts: Scroll is the long page; Dock, Workbench, Command and Job flow show one section at a time */
+.lhead,.lrail,.ldock,.lflow,.lsrch,.lchips,.lcrumb,.lsteps{display:none}
+.lays{margin-top:14px}.lays h3{font:700 13px var(--fh);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0 0 6px}
+.lyl i{display:grid;place-items:center;background:var(--soft);color:var(--accInk)}.lyl i svg{width:24px;height:24px}
+.paged header.top,.paged .secnav{display:none}
+.paged main>section:not(.cur){display:none}
+.paged main>section.cur{min-height:62vh}
+.paged .lhead{display:block;position:sticky;top:0;z-index:35;background:color-mix(in srgb,var(--card) 92%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(10px);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.lh1{display:flex;align-items:center;gap:10px;min-height:60px}
+.lib{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;padding:0}
+.lib:hover,.lctx:hover,.lcb:hover{border-color:var(--acc)}
+.lmk{flex:none;display:grid;border-radius:50%}
+.lt{flex:1;min-width:0;display:grid}
+.lt small{font:600 11px/1.2 var(--fh);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.lt b{font:700 21px/1.15 var(--fd);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lctx{flex:0 1 auto;min-width:0;max-width:48%;display:flex;align-items:center;gap:8px;font:600 14px var(--fn);color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:0 14px;min-height:42px;cursor:pointer}
+.lctx::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--heat)}
+.lctx span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+[data-sec=secHome] #lBack{display:none}
+@media(max-width:620px){.lh1{flex-wrap:wrap;column-gap:8px;row-gap:0;padding-block:6px 8px;min-height:0}.lctx{order:9;flex:1 1 100%;max-width:none;min-height:36px;margin-top:6px;font-size:13.5px}.lt b{font-size:19px}}
+[data-lay=cmd] .dset .drow{display:none}
+.lsheet{border:0;padding:0;background:var(--card);color:var(--ink);width:min(580px,100vw);max-width:100vw;max-height:88vh;border-radius:20px;box-shadow:0 30px 60px -20px rgb(0 0 0/.5)}
+.lsheet[open]{display:flex;flex-direction:column}
+.lsheet::backdrop{background:rgb(4 12 24/.55)}
+.lsh{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px 8px}
+.lsh h2{margin:0;font-size:22px}
+.lsb{overflow-y:auto;padding:4px 16px 20px;display:grid;gap:16px}
+.dset{display:grid;gap:12px}
+.drow{display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap}
+.drow>span:first-child,.dset .matl{font:700 13px var(--fh);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.dset .matl{position:static;width:auto;height:auto;overflow:visible;clip:auto;margin:0}
+.dset .sel{flex:1;min-width:12em}
+.dset .siteT{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px}
+.lsheet .lays,.lsheet .skins{margin-top:0}
+.lsheet .skl{grid-template-columns:repeat(2,minmax(0,1fr))}
+.lmore{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.lmore button{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:10px;align-items:center;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:64px;color:var(--ink);font:inherit;cursor:pointer}
+.lmore svg{grid-row:1/3;width:30px;height:30px;color:var(--accInk)}
+.lmore b{font:700 16px/1.2 var(--fh)}
+.lmore small{font-size:12.5px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lmore button:hover{border-color:var(--acc)}
+.lmore button[aria-current=page]{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+@media(max-width:700px){.lsheet{margin:auto 0 0;width:100vw;border-radius:20px 20px 0 0;padding-bottom:env(safe-area-inset-bottom,0px)}}
+/* Dock: one screen at a time, five tabs and More at the thumb */
+[data-lay=dock] body{padding-bottom:calc(80px + env(safe-area-inset-bottom,0px))}
+[data-lay=dock] .ldock{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;position:fixed;left:0;right:0;bottom:0;z-index:36;background:color-mix(in srgb,var(--card) 94%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px);border-top:1px solid var(--line);padding:6px max(6px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-left,0px))}
+.ldock button{display:grid;justify-items:center;align-content:center;gap:3px;background:none;border:0;color:var(--mute);font:600 11.5px/1.1 var(--fh);letter-spacing:.03em;padding:6px 2px;min-height:58px;border-radius:14px;cursor:pointer;min-width:0}
+.ldock button span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ldock svg{width:26px;height:26px}
+.ldock small{display:none}
+.ldock button:hover{color:var(--ink)}
+.ldock button[aria-current=page]{color:var(--ink);background:var(--sel)}
+.ldock button[aria-current=page] svg{color:var(--accInk)}
+@media(min-width:900px){[data-lay=dock] .ldock{left:50%;right:auto;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));width:min(660px,92vw);padding:6px;border:1px solid var(--line);border-radius:22px;box-shadow:0 18px 40px -16px var(--shc)}}
+/* Workbench: a rail of tools on the left, the work in front */
+[data-lay=rail] body{padding-left:calc(70px + env(safe-area-inset-left,0px))}
+[data-lay=rail] .lrail{display:flex;flex-direction:column;gap:6px;position:fixed;top:0;bottom:0;left:0;z-index:36;width:calc(70px + env(safe-area-inset-left,0px));background:var(--card);border-right:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top,0px)) 5px calc(10px + env(safe-area-inset-bottom,0px)) calc(5px + env(safe-area-inset-left,0px))}
+[data-lay=rail] .lmk,[data-lay=rail] #lBack{display:none}
+.lrl{flex:1;min-height:0;display:flex;flex-direction:column;gap:2px;overflow-y:auto;scrollbar-width:none}
+.lrl::-webkit-scrollbar{display:none}
+.lrail button{display:grid;justify-items:center;gap:3px;background:none;border:0;border-radius:12px;color:var(--mute);font:600 10.5px/1.1 var(--fh);padding:7px 2px;min-height:56px;cursor:pointer;text-align:center;flex:none}
+.lrail button svg{width:24px;height:24px}
+.lrail button small{display:none}
+.lrail button:hover{color:var(--ink);background:var(--soft)}
+.lrail button[aria-current=page]{background:var(--acc);color:var(--onAcc)}
+.lrail .lrmk{align-self:center;display:grid;margin-bottom:4px}
+.lrail .lrg{border-top:1px solid var(--line);border-radius:0 0 12px 12px;padding-top:9px}
+@media(min-width:1000px){[data-lay=rail] body{padding-left:calc(232px + env(safe-area-inset-left,0px))}[data-lay=rail] .lrail{width:calc(232px + env(safe-area-inset-left,0px));padding-inline:10px}
+  .lrail button{grid-template-columns:28px minmax(0,1fr);justify-items:start;align-items:center;column-gap:12px;font-size:15.5px;text-align:left;padding:8px 12px;min-height:50px}
+  .lrail button svg{grid-row:1/3;width:28px;height:28px}.lrail button small{display:block;grid-column:2;font:500 12px/1.2 var(--f);opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  .lrail .lrmk{align-self:flex-start;padding-left:12px}}
+/* Command: one search bar at the top, settings as chips under it */
+[data-lay=cmd] .lt,[data-lay=cmd] .lctx,[data-lay=cmd] #lBack{display:none}
+[data-lay=cmd] .lsrch{display:block;flex:1;min-width:0}
+.lsrch .srch input{min-height:46px;font-size:16px}
+[data-lay=cmd] .lchips{display:flex;gap:8px;align-items:center;overflow-x:auto;padding-bottom:10px;scrollbar-width:none}
+.lchips::-webkit-scrollbar{display:none}
+#lChipSlot{display:contents}
+.lchips .seg,.lchips .sel,.lchips .chip{flex:none}
+.lchips .sel{min-height:40px;max-width:16em;font-size:15px;border-radius:999px;padding-left:14px}
+.lchips .matl{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.chip{display:flex;align-items:center;gap:6px;font:600 14px var(--f);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:0 14px;min-height:40px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--acc);color:var(--onAcc);border-color:var(--acc)}
+[data-lay=cmd] .lcrumb{display:flex;align-items:center;gap:8px;padding-bottom:10px}
+[data-lay=cmd][data-sec=secHome] .lcrumb{display:none}
+.lcrumb b{flex:1;min-width:0;font:700 19px/1.2 var(--fd);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lcb{flex:none;display:flex;align-items:center;gap:4px;font:600 14px var(--f);color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:0 12px;min-height:40px;cursor:pointer}
+.lcb:disabled{opacity:.4;cursor:default}
+[data-lay=cmd] #secHome .hubtop{display:none}
+[data-lay=cmd] #secHome .hubg{margin-top:4px}
+/* Job flow: the steps in the order a job runs, Back and Next at the thumb, swipe between them */
+[data-lay=flow] body{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
+[data-lay=flow] .lsteps{display:flex;gap:4px;list-style:none;margin:0 auto;padding-bottom:8px;overflow-x:auto;scrollbar-width:none}
+.lsteps::-webkit-scrollbar{display:none}
+.lsteps li{flex:1 0 auto}
+.lsteps button{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;background:none;border:0;border-bottom:3px solid var(--line);color:var(--mute);font:600 13.5px var(--fh);padding:6px 6px 7px;min-height:42px;cursor:pointer;white-space:nowrap}
+.lsteps i{font-style:normal;flex:none;display:grid;place-items:center;width:23px;height:23px;border-radius:50%;border:1.5px solid currentColor;font:700 12px var(--fn)}
+.lsteps .done{color:var(--ink);border-bottom-color:var(--acc)}
+.lsteps .done i{background:var(--acc);color:var(--onAcc);border-color:var(--acc)}
+.lsteps [aria-current=step]{color:var(--ink);border-bottom-color:var(--heat)}
+.lsteps [aria-current=step] i{background:var(--heat);color:#0b2440;border-color:var(--heat)}
+@media(max-width:760px){.lsteps button span{display:none}.lsteps [aria-current=step] span{display:inline}}
+[data-lay=flow] .lflow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:36;background:color-mix(in srgb,var(--card) 94%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px);border-top:1px solid var(--line);padding:8px max(12px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}
+.lflow button{display:grid;align-content:center;text-align:left;gap:1px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 14px;min-height:60px;cursor:pointer;min-width:0;font:inherit}
+.lflow button:disabled{color:var(--mute);background:var(--soft);border-style:dashed;cursor:default}.lflow button:disabled b,.lflow button:disabled em{visibility:hidden}
+.lflow small{font:600 11px var(--fh);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.lflow b{font:700 17px/1.15 var(--fd);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lflow em{font:500 12px/1.2 var(--f);font-style:normal;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lflow #lfNext{text-align:right;background:var(--acc);color:var(--onAcc);border-color:var(--acc)}
+.lflow #lfNext small,.lflow #lfNext em{color:inherit;opacity:.85}
+@media(min-width:900px){[data-lay=flow] .lflow{left:50%;right:auto;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));width:min(760px,92vw);padding:8px;border:1px solid var(--line);border-radius:22px;box-shadow:0 18px 40px -16px var(--shc)}}
+[data-lay=dock] .toast,[data-lay=flow] .toast{bottom:calc(100px + env(safe-area-inset-bottom,0px))}
+@media print{.lhead,.lrail,.ldock,.lflow{display:none!important}.paged body{padding:0!important}}
 /* site mode: bigger type and targets, strong contrast in sunlight */
 html.site{color-scheme:light;--bg:#ffffff;--bg2:#f1f4f8;--card:#ffffff;--ink:#000000;--mute:#1f2d3d;--line:#55657a;--soft:#eef2f7;--acc:#0038a8;--accInk:#00307f;--onAcc:#ffffff;--sel:#dbe6ff}
 html.site body{font-size:18px}
@@ -689,6 +803,20 @@ html.site .vals dd{white-space:normal;overflow-wrap:anywhere}
   <a href="#secGame" data-go="secGame"><i aria-hidden="true">09</i><span>Weld test</span></a>
   <a href="#secInfo" data-go="secInfo"><i aria-hidden="true">10</i><span>Info</span></a>
 </div></nav>
+<header class="lhead" id="lhead">
+  <div class="wrap lh1">
+    <button type="button" class="lib" id="lBack" aria-label="Home"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <a class="lmk" href="#secHome" data-go="secHome" aria-label="Bore &amp; Wall, home"><svg width="34" height="34" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="#0b2440"/><circle cx="15" cy="15" r="8.5" fill="#ffb020"/><circle cx="15" cy="15" r="6" fill="#fff"/></svg></a>
+    <div class="lt"><small id="lKick">Bore &amp; Wall</small><b id="lTitle">Home</b></div>
+    <div class="lsrch" id="lSrch"></div>
+    <button type="button" class="lctx" id="lCtx" aria-haspopup="dialog" title="Units and material"><span id="lCtxT"></span></button>
+    <button type="button" class="lib lgear" aria-label="Settings, layout and theme" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  </div>
+  <div class="wrap lchips"><span id="lChipSlot"></span><button type="button" class="chip siteT" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Site mode</span></button></div>
+  <div class="wrap lcrumb"><button type="button" class="lcb" data-go="secHome"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>All tools</span></button><b id="lCrT"></b><button type="button" class="lcb" id="lPrev" aria-label="Previous section"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="lcb" id="lNext" aria-label="Next section"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+  <ol class="wrap lsteps" id="lSteps" aria-label="Job steps"></ol>
+</header>
+<nav class="lrail" id="lrail" aria-label="Sections"><a class="lrmk" href="#secHome" data-go="secHome" aria-label="Bore &amp; Wall, home"><svg width="34" height="34" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="#0b2440"/><circle cx="15" cy="15" r="8.5" fill="#ffb020"/><circle cx="15" cy="15" r="6" fill="#fff"/></svg></a><div class="lrl" id="lrL"></div><button type="button" class="lrg lgear" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Settings</span></button></nav>
 
 <main>
 <section class="hub" id="secHome" aria-label="Home"><div class="wrap">
@@ -701,7 +829,7 @@ html.site .vals dd{white-space:normal;overflow-wrap:anywhere}
     <div><h3>★ Favourites</h3><div class="hcs" id="favL"></div></div>
     <div><h3>Recent</h3><div class="hcs" id="recL"></div></div>
   </div>
-  <div class="skins" role="group" aria-labelledby="skH"><h3 id="skH">Theme</h3><div class="skl" id="skL"></div></div>
+  <div class="prefs" id="prefs"><div class="lays" role="group" aria-labelledby="lyH"><h3 id="lyH">Layout</h3><div class="skl lyl" id="lyL"></div></div><div class="skins" role="group" aria-labelledby="skH"><h3 id="skH">Theme</h3><div class="skl" id="skL"></div></div></div>
 </div></section>
 <section class="lead" id="secSize"><div class="wrap">
   <div class="intro">
@@ -1305,7 +1433,7 @@ html.site .vals dd{white-space:normal;overflow-wrap:anywhere}
   <p class="note" style="margin:0">What the app is, where its numbers come from, what comes next, and the spaces kept for future app information.</p>
   <div class="info">
     <div class="panel">
-      <div class="idt"><svg width="52" height="52" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="#0b2440"/><circle cx="15" cy="15" r="8.5" fill="#ffb020"/><circle cx="15" cy="15" r="6" fill="#fff"/></svg><div><b>Bore &amp; Wall</b><small>Version <span id="appVer">2.1</span> · December 2026</small></div></div>
+      <div class="idt"><svg width="52" height="52" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="#0b2440"/><circle cx="15" cy="15" r="8.5" fill="#ffb020"/><circle cx="15" cy="15" r="6" fill="#fff"/></svg><div><b>Bore &amp; Wall</b><small>Version <span id="appVer">2.2</span> · December 2026</small></div></div>
       <div class="plat"><span>Web</span><span>Android</span><span>iOS</span><span>Works offline</span></div>
       <dl class="vals">
         <div><dt>Pipe data</dt><dd>ASME B36.10M / B36.19M</dd></div>
@@ -1364,6 +1492,11 @@ html.site .vals dd{white-space:normal;overflow-wrap:anywhere}
   <p data-t="foot1">Bore &amp; Wall is an independent reference.</p>
   <p data-t="foot2">Runs entirely in your browser.</p>
 </div></footer>
+<nav class="ldock" id="ldock" aria-label="Sections"></nav>
+<div class="lflow" id="lflow"><button type="button" id="lfPrev"><small>Back</small><b></b><em></em></button><button type="button" id="lfNext"><small>Next</small><b></b><em></em></button></div>
+<dialog class="lsheet" id="setD" aria-labelledby="setH"><div class="lsh"><h2 id="setH">Settings</h2><button type="button" class="lib" data-close aria-label="Close"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div>
+  <div class="lsb"><div class="dset"><div class="drow"><span>Units</span><span id="dU"></span></div><div class="drow" id="dM"></div><button type="button" class="btn siteT" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Site mode: bigger text, screen stays on</span></button></div><div id="dPrefs"></div></div></dialog>
+<dialog class="lsheet" id="moreD" aria-labelledby="moreH"><div class="lsh"><h2 id="moreH">All sections</h2><button type="button" class="lib" data-close aria-label="Close"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div><div class="lsb"><div class="lmore" id="moreL"></div></div></dialog>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -1586,7 +1719,7 @@ function render(){
   $('vals').innerHTML=rows.map(r=>`<div><dt>${esc(t(r[0]))}</dt><dd>${r[2]?nu(r[1],r[2]):r[1]}</dd></div>`).join('');
   $('sNote').textContent=(S.i<=17?t('n40'):'')+(p[0]==='12'?t('n12'):'')+t('nW');
   drawSection();renderPress();drawTable();renderWeld();renderFit();renderFlg();renderJL();renderHub();noteRecent();
-  save();
+  save();if(typeof layUpd==='function')layUpd();
   const h='#'+p[0].replace('/','_')+'in-sch'+S.s.toLowerCase();if(location.hash!==h)history.replaceState(null,'',h);
 }
 
@@ -1873,7 +2006,7 @@ $('schs').onclick=e=>{const b=e.target.closest('.sch');if(b){S.s=b.dataset.s;ren
 document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{S.v=b.dataset.v;document.querySelectorAll('[data-v]').forEach(x=>x.setAttribute('aria-pressed',x===b));drawTable()});
 $('flt').oninput=e=>{S.f=e.target.value;drawTable()};
 const smooth=()=>RM.matches?'auto':'smooth';
-const pickRow=tr=>{if(!tr||!tr.dataset.i)return;S.i=+tr.dataset.i;render();$('pic').scrollIntoView({behavior:smooth(),block:'nearest'})};
+const pickRow=tr=>{if(!tr||!tr.dataset.i)return;S.i=+tr.dataset.i;render();if(document.documentElement.classList.contains('paged'))goSec($('pic'));else $('pic').scrollIntoView({behavior:smooth(),block:'nearest'})};
 $('tbl').onclick=e=>pickRow(e.target.closest('tr'));
 $('tbl').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pickRow(e.target.closest('tr'))}};
 $('wA').onchange=e=>{S.s=e.target.value;render()};
@@ -2286,7 +2419,7 @@ if(window.parent!==window)addEventListener('message',e=>{if(e.source!==window.pa
   /* a showcase page can pick the water material and picture view; nothing is saved */
   else if(m.bw==='wv'){if(['pe','pp','pvc','grp'].includes(m.m)&&m.m!==W.m){W.m=m.m;W.sdr=0}if(['sec','3d','ph'].includes(m.v))W.vw=m.v;renderWater()}});
 /* section nav: smooth scroll, highlight the section in view */
-const goSec=el=>{const nav=document.querySelector('.secnav');scrollTo({top:el.getBoundingClientRect().top+scrollY-(nav?nav.offsetHeight:0)+1,behavior:smooth()})};
+const goSec=el=>{if(!el)return;if(document.documentElement.classList.contains('paged')){const sc=el.closest('main>section');if(sc)showSec(sc.id,el);return}const nav=document.querySelector('.secnav');scrollTo({top:el.getBoundingClientRect().top+scrollY-(nav?nav.offsetHeight:0)+1,behavior:smooth()})};
 document.querySelectorAll('.secnav a').forEach(a=>a.onclick=e=>{e.preventDefault();goSec($(a.dataset.go))});
 if('IntersectionObserver' in window){const navIO=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){document.querySelectorAll('.secnav a').forEach(a=>a.classList.toggle('on',a.dataset.go===e.target.id));if(window.parent!==window)parent.postMessage({bw:'sec',id:e.target.id},'*')}},(()=>{const o={rootMargin:'-45% 0px -50% 0px'};try{new IntersectionObserver(()=>{},{root:document});o.root=document}catch(e){}return o})());document.querySelectorAll('.secnav a').forEach(a=>{const el=$(a.dataset.go);if(el)navIO.observe(el)})}
 
@@ -2935,6 +3068,71 @@ function setSkin(k,quiet){if(!SKINS.some(x=>x[0]===k))k='bp';const r=document.do
 $('skL').innerHTML=SKINS.map(([k,n,d,a,b])=>`<button type="button" class="skb" data-k="${k}" aria-pressed="false"><i style="background:linear-gradient(135deg,${a} 55%,${b} 55%)" aria-hidden="true"></i><b>${n}</b><small>${d}</small></button>`).join('');
 $('skL').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setSkin(b.dataset.k)});
 setSkin(document.documentElement.dataset.skin||'bp',true);
+/* layouts */
+const LAYS=[['classic','Scroll','The long page, as before'],['dock','Dock','One screen, tabs at your thumb'],['rail','Workbench','Tools down the side'],['cmd','Command','Search first, settings as chips'],['flow','Job flow','Steps in the order you work']];
+const LTH={classic:'<rect x="3" y="3" width="20" height="3" rx="1"/><rect x="3" y="8" width="20" height="4" rx="1" opacity=".5"/><rect x="3" y="14" width="20" height="4" rx="1" opacity=".5"/><rect x="3" y="20" width="20" height="3" rx="1" opacity=".5"/>',
+  dock:'<rect x="5" y="2" width="16" height="22" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="8" y="5" width="10" height="10" rx="1" opacity=".5"/><rect x="7.5" y="18" width="11" height="3" rx="1.2"/>',
+  rail:'<rect x="2" y="3" width="5" height="20" rx="1.5"/><rect x="9" y="3" width="15" height="4" rx="1" opacity=".5"/><rect x="9" y="9" width="15" height="14" rx="1" opacity=".5"/>',
+  cmd:'<rect x="2" y="3" width="22" height="5" rx="2.5"/><rect x="2" y="10" width="6" height="3" rx="1.5" opacity=".7"/><rect x="10" y="10" width="6" height="3" rx="1.5" opacity=".7"/><rect x="2" y="15" width="22" height="8" rx="1" opacity=".5"/>',
+  flow:'<circle cx="4" cy="5" r="2.5"/><circle cx="13" cy="5" r="2.5"/><circle cx="22" cy="5" r="2.5" opacity=".5"/><rect x="4" y="4.3" width="18" height="1.4" opacity=".6"/><rect x="2" y="10" width="22" height="8" rx="1" opacity=".5"/><rect x="13" y="20" width="11" height="4" rx="1.5"/>'};
+/* [title, kicker, short name] in page order */
+const SEC={secHome:['Home','Bore & Wall','Home'],secSize:['Size and wall','Pipe','Size'],secVals:['Values','Pipe','Values'],secPrs:['Pressure','Design','Pressure'],weld:['Welding','Join','Welding'],secTbl:['Full table','Pipe','Table'],secWater:['Water pipes','Plastics','Water'],secFit:['Fittings','ASME B16.9','Fittings'],secFlg:['Flanges','ASME B16.5','Flanges'],secGame:['Weld test','Practice','Weld test'],secInfo:['About','Bore & Wall','About']};
+const SIDS=Object.keys(SEC),FLOW=['secSize','secVals','secPrs','secFit','secFlg','weld','secTbl'],DOCK=['secHome','secSize','secPrs','secFit','secFlg'];
+const HOMEI='<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 15L16 5l11 10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 13v13h16V13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><rect x="13" y="18" width="6" height="8" fill="var(--heat)"/></svg>';
+const MOREI='<svg viewBox="0 0 32 32" aria-hidden="true"><g fill="currentColor"><rect x="5" y="5" width="9" height="9" rx="2"/><rect x="18" y="5" width="9" height="9" rx="2"/><rect x="5" y="18" width="9" height="9" rx="2"/></g><rect x="18" y="18" width="9" height="9" rx="2" fill="var(--heat)"/></svg>';
+const secI=id=>id==='secHome'?HOMEI:(document.querySelector(`.hubg a[data-go="${id}"] svg`)||{outerHTML:''}).outerHTML;
+const secSum=id=>{const e=document.querySelector(`.hubg a[data-go="${id}"] small`);return e?e.textContent:''};
+let LAY='classic',CUR=SEC[store.get('lsec','secHome')]?store.get('lsec','secHome'):'secHome';const SEEN=new Set();
+const LN={seg:document.querySelector('header.top .seg'),hsite:document.querySelector('header.top .hsite'),matl:document.querySelector('header.top .matl'),mat:$('mat'),srch:document.querySelector('#secHome .srch'),hubtop:document.querySelector('#secHome .hubtop'),hub:document.querySelector('#secHome .wrap'),prefs:$('prefs')};
+const navB=(id,cls)=>`<button type="button" data-go="${id}"${cls?` class="${cls}"`:''}>${secI(id)}<span>${esc(SEC[id][2])}</span><small></small></button>`;
+$('ldock').innerHTML=DOCK.map(id=>navB(id)).join('')+`<button type="button" id="dMore" aria-haspopup="dialog">${MOREI}<span>More</span></button>`;
+$('lrL').innerHTML=SIDS.map(id=>navB(id)).join('');
+$('moreL').innerHTML=SIDS.map(id=>`<button type="button" data-go="${id}">${secI(id)}<b>${esc(SEC[id][0])}</b><small></small></button>`).join('');
+$('lSteps').innerHTML=FLOW.map((id,i)=>`<li><button type="button" data-go="${id}"><i>${i+1}</i><span>${esc(SEC[id][2])}</span></button></li>`).join('');
+$('lyL').innerHTML=LAYS.map(([k,n,d])=>`<button type="button" data-k="${k}" aria-pressed="false"><i aria-hidden="true"><svg viewBox="0 0 26 26" fill="currentColor">${LTH[k]}</svg></i><b>${n}</b><small>${d}</small></button>`).join('');
+function closeD(){document.querySelectorAll('dialog.lsheet[open]').forEach(d=>d.close())}
+function openD(id){const d=$(id);closeD();if(d.showModal)d.showModal();else d.setAttribute('open','')}
+function placeCtl(){
+  if(LAY==='classic'){LN.hsite.before(LN.seg);LN.hsite.after(LN.matl,LN.mat);LN.hub.append(LN.prefs)}
+  else if(LAY==='cmd'){$('lChipSlot').append(LN.seg,LN.matl,LN.mat);$('dPrefs').append(LN.prefs)}
+  else{$('dU').append(LN.seg);$('dM').append(LN.matl,LN.mat);$('dPrefs').append(LN.prefs)}
+  if(LAY==='cmd')$('lSrch').append(LN.srch);else LN.hubtop.prepend(LN.srch)}
+function layUpd(){const p=P[S.i];$('lCtxT').textContent=`NPS ${p[0]} · Sch ${S.s} · ${t('mat'+S.m)} · ${S.u==='mm'?'mm':'inch'}`;
+  document.querySelectorAll('.lrail [data-go] small,.lmore [data-go] small').forEach(e=>{e.textContent=secSum(e.parentNode.dataset.go)});
+  if(LAY==='flow')flowBar()}
+function flowBar(){const i=FLOW.indexOf(CUR),pv=i>0?FLOW[i-1]:i===0||CUR!=='secHome'?'secHome':null,nx=i<0?FLOW[0]:i<FLOW.length-1?FLOW[i+1]:'secHome';
+  const fill=(b,id,lab)=>{b.disabled=!id;b.dataset.go=id||'';b.querySelector('small').textContent=lab;b.querySelector('b').textContent=id?SEC[id][0]:'';b.querySelector('em').textContent=id&&id!=='secHome'?secSum(id):''};
+  fill($('lfPrev'),pv,'Back');fill($('lfNext'),nx,i<0?(CUR==='secHome'?'Start':'Steps'):i===FLOW.length-1?'Done':`Next · ${i+2} of ${FLOW.length}`)}
+function mark(){const m=SEC[CUR];$('lTitle').textContent=m[0];$('lKick').textContent=CUR==='secHome'?m[1]:FLOW.includes(CUR)&&LAY==='flow'?`Step ${FLOW.indexOf(CUR)+1} of ${FLOW.length} · ${m[1]}`:m[1];$('lCrT').textContent=m[0];
+  document.querySelectorAll('.ldock [data-go],.lrail [data-go],.lmore [data-go]').forEach(b=>b.setAttribute('aria-current',b.dataset.go===CUR?'page':'false'));
+  $('dMore').setAttribute('aria-current',DOCK.includes(CUR)?'false':'page');
+  document.querySelectorAll('.lsteps [data-go]').forEach(b=>{const id=b.dataset.go;b.setAttribute('aria-current',id===CUR?'step':'false');b.classList.toggle('done',SEEN.has(id)&&id!==CUR)});
+  const i=SIDS.indexOf(CUR);$('lPrev').disabled=i<=1;$('lPrev').dataset.go=SIDS[i-1]||'';$('lNext').disabled=i>=SIDS.length-1;$('lNext').dataset.go=SIDS[i+1]||'';
+  const st=document.querySelector('.lsteps [aria-current=step]');if(st&&st.scrollIntoView)st.scrollIntoView({block:'nearest',inline:'center'});
+  layUpd()}
+function showSec(id,el){if(!SEC[id])id='secHome';const sc=$(id);CUR=id;SEEN.add(id);store.set('lsec',id);document.documentElement.dataset.sec=id;
+  document.querySelectorAll('main>section').forEach(x=>x.classList.toggle('cur',x===sc));mark();
+  if(el&&el!==sc)scrollTo({top:el.getBoundingClientRect().top+scrollY-$('lhead').offsetHeight-8});else scrollTo(0,0);
+  if(window.parent!==window)parent.postMessage({bw:'sec',id},'*')}
+function setLay(k,quiet){if(!LAYS.some(x=>x[0]===k))k='classic';const r=document.documentElement;closeD();LAY=k;
+  if(k==='classic'){delete r.dataset.lay;delete r.dataset.sec;r.classList.remove('paged');document.querySelectorAll('main>section').forEach(x=>x.classList.remove('cur'))}else{r.dataset.lay=k;r.classList.add('paged')}
+  placeCtl();document.querySelectorAll('#lyL button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
+  if(k==='classic'){if(!quiet)goSec($(CUR))}else showSec(CUR);
+  if(!quiet){store.set('lay',k);toast(`Layout: ${LAYS.find(x=>x[0]===k)[1]}`)}
+  dispatchEvent(new Event('resize'))}
+$('lyL').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setLay(b.dataset.k)});
+document.addEventListener('click',e=>{const b=e.target.closest('.lhead [data-go],.lrail [data-go],.ldock [data-go],.lmore [data-go],.lflow [data-go]');
+  if(b){e.preventDefault();if(b.disabled||!b.dataset.go)return;closeD();goSec($(b.dataset.go));return}
+  if(e.target.closest('.lgear,#lCtx'))openD('setD');else if(e.target.closest('#dMore'))openD('moreD');else if(e.target.closest('#lBack'))goSec($('secHome'));
+  else if(e.target.closest('[data-close]'))closeD()});
+document.querySelectorAll('dialog.lsheet').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
+/* job flow: a sideways swipe on the page moves one step, unless it starts on a drawing, a field or something that scrolls sideways */
+let SW=null;const mainEl=document.querySelector('main');
+const swOk=el=>{if(el.closest('canvas,input,select,textarea,table,svg,.pic,.xpf,[data-noswipe]'))return false;for(let n=el;n&&n!==mainEl;n=n.parentElement){if(n.scrollWidth>n.clientWidth+2&&/(auto|scroll)/.test(getComputedStyle(n).overflowX))return false}return true};
+mainEl.addEventListener('touchstart',e=>{SW=null;if(LAY!=='flow'||e.touches.length!==1||!swOk(e.target))return;const t0=e.touches[0];SW={x:t0.clientX,y:t0.clientY,t:Date.now()}},{passive:true});
+mainEl.addEventListener('touchend',e=>{if(!SW)return;const t1=e.changedTouches[0],dx=t1.clientX-SW.x,dy=t1.clientY-SW.y,dt=Date.now()-SW.t;SW=null;
+  if(Math.abs(dx)>90&&Math.abs(dy)<50&&dt<700){const b=$(dx<0?'lfNext':'lfPrev');if(!b.disabled&&b.dataset.go)goSec($(b.dataset.go))}},{passive:true});
+setLay(document.documentElement.dataset.lay||'classic',true);
 function setSite(on,quiet){document.documentElement.classList.toggle('site',on);document.querySelectorAll('.siteT').forEach(b=>b.setAttribute('aria-pressed',on));store.set('site',on);
   if(on)wake();else if(WL){WL.release().catch(()=>{});WL=null}
   if(!quiet)toast(on?'Site mode on: bigger text, strong contrast, screen stays on':'Site mode off');drawSection();if(typeof w3Kick==='function')w3Kick()}
