@@ -13,6 +13,10 @@ try{var l=new URLSearchParams(location.search).get('lay')||(window.top===window.
 <link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
+/* Blueprint type: Sofia Sans and Sofia Sans Condensed (Lettersoup), Martian Mono at 87.5% width (Evil Martians); SIL OFL 1.1, latin subset */
+@font-face{font-family:'Sofia Sans';font-style:normal;font-weight:300 900;font-display:swap;src:url(fonts/sofia-sans.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Sofia Sans Condensed';font-style:normal;font-weight:400 900;font-display:swap;src:url(fonts/sofia-sans-condensed.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Martian Mono';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/martian-mono-87.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 /* IBM Plex, SIL Open Font License 1.1 (fonts/OFL.txt); latin subset, served from this folder */
 @font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:400 600;font-display:swap;src:url(fonts/ibm-plex-sans.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 @font-face{font-family:'IBM Plex Sans Condensed';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/ibm-plex-sans-condensed-500.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
@@ -30,7 +34,7 @@ try{var l=new URLSearchParams(location.search).get('lay')||(window.top===window.
   --acc:light-dark(#1f5bd6,#6aa6ff);--accInk:light-dark(#1a4fbd,#9cc3ff);--onAcc:light-dark(#ffffff,#06101e);--sel:light-dark(#e3ecfe,#17396e);
   --heat:#ffb020;--shc:light-dark(rgb(13 27 46/.2),rgb(0 0 0/.55));--hl:light-dark(rgb(255 255 255/0),rgb(255 255 255/.06));
   --sh:inset 0 1px 0 var(--hl),0 1px 2px var(--shc),0 14px 30px -18px var(--shc);
-  --f:"IBM Plex Sans",system-ui,sans-serif;--fh:"IBM Plex Sans Condensed","IBM Plex Sans",sans-serif;--fd:var(--fh);--fn:var(--fh);
+  --f:"Sofia Sans",system-ui,sans-serif;--fh:"Sofia Sans Condensed","Sofia Sans",sans-serif;--fd:var(--fh);--fn:"Martian Mono",ui-monospace,monospace;
   --pnl:radial-gradient(120% 100% at 30% 10%,#16416f 0%,#0d2b4f 52%,#081c35 100%);--pnlB:#1d4270;--bo1:#0e2747;--bo2:#061325;--lbg:#0b2440}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
@@ -465,6 +469,26 @@ h1,h2,.brand b,.sub{font-family:var(--fd)}
 [data-skin=forge] .hubg a,[data-skin=forge] .tile,[data-skin=forge] .btn,[data-skin=forge] .step,[data-skin=forge] .xp,[data-skin=forge] .skl button{border-radius:2px;box-shadow:none}
 [data-skin=forge] .tile.hero .fig-n{color:#FF6A2B}
 [data-skin=forge] .lead{background-image:none}
+/* Blueprint identity (the default theme only): drafting-office type and shapes.
+   Headings in Sofia Sans Condensed, every figure in Martian Mono, labels set like a drawing's title block;
+   square corners, hairline rules instead of soft shadows, corner ticks on the figure tiles */
+:root:not([data-skin]){--sh:none;--r:3px}
+:root:not([data-skin]) h1,:root:not([data-skin]) h2{font-weight:800;letter-spacing:-.012em}
+:root:not([data-skin]) h1{line-height:1}
+:root:not([data-skin]) .fig-n{font-weight:600;letter-spacing:-.02em}
+:root:not([data-skin]) :is(.sch em,.vals dd,.brk em,table td,.calc,.ptt td,.ainfo span,.dtab b,.hstep b,.lflow em,#qList small){font-family:var(--fn);font-weight:500;font-size:.9em;letter-spacing:-.01em}
+:root:not([data-skin]) :is(.tile small,.hubl h3,.skins h3,.lays h3,.lt small,.lflow small,.drow>span:first-child,.dset .matl,.secnav a,.ldock button,.lrail button>span){font-family:var(--fn);font-weight:500;letter-spacing:.04em;text-transform:uppercase}
+:root:not([data-skin]) .secnav a{font-size:12px}
+:root:not([data-skin]) .ldock button,:root:not([data-skin]) .lrail button>span{font-size:9.5px}
+:root:not([data-skin]) .lt b,:root:not([data-skin]) .lflow b,:root:not([data-skin]) .lcrumb b{font-weight:800;letter-spacing:-.01em}
+:root:not([data-skin]) #sec text,:root:not([data-skin]) #wsvg text,:root:not([data-skin]) .dsh text,:root:not([data-skin]) #vsvg text{font-family:var(--fn);font-weight:500;letter-spacing:-.03em}
+:root:not([data-skin]) :is(.tile,.hubg a,.xp,.btn,.step,.sel,.inp,.sch,.seg,.seg button,.skl button,.skl i,.lmore button,.lib,.lflow button,.panel,.card,.pic,.pic::after,.srch input,#qList,#qList button,.lsheet,.hstep,.toast,.tag,.chip,.lctx,.lcb,.hubtop .siteT,.empty,.scroll,.xpf,.xpe,.xpst li,.hc,.vtypes button,.vpic,.vd,.dshw,.p3c,.ptrw,.gmstage,.gmcw,.gmhud>div,.gmset,.gmres,.gmv,.gmmac,.jl .x){border-radius:var(--r)}
+:root:not([data-skin]) .xpq{border-radius:2px;font-family:var(--fn)}
+@media(max-width:700px){:root:not([data-skin]) .lsheet{border-radius:6px 6px 0 0}}
+:root:not([data-skin]) .ldock button,:root:not([data-skin]) .lrail button{border-radius:2px}
+:root:not([data-skin]) .tile,:root:not([data-skin]) .hubg a{background-image:linear-gradient(var(--acc),var(--acc)),linear-gradient(var(--acc),var(--acc)),linear-gradient(var(--bar),var(--bar)),linear-gradient(var(--bar),var(--bar));background-size:12px 2px,2px 12px,8px 1px,1px 8px;background-position:0 0,0 0,100% 100%,100% 100%;background-repeat:no-repeat}
+:root:not([data-skin]) .hubg a:hover{border-color:var(--ink)}
+:root:not([data-skin]) .lctx{font-weight:500;font-size:12.5px;letter-spacing:-.01em}
 /* layouts: Scroll is the long page; Dock, Workbench, Command and Job flow show one section at a time */
 .lhead,.lrail,.ldock,.lflow,.lsrch,.lchips,.lcrumb,.lsteps{display:none}
 .lays{margin-top:14px}.lays h3{font:700 13px var(--fh);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0 0 6px}
@@ -670,6 +694,7 @@ html.site .vals dd{white-space:normal;overflow-wrap:anywhere}
 .plat span{font:600 13px var(--fh);border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--soft)}
 .info .vals{grid-template-columns:minmax(0,1fr);margin-top:8px}
 .info .vals div{padding:8px 2px}
+.info .vals dd{white-space:normal;text-align:right;min-width:0;overflow-wrap:anywhere}
 .info ul{margin:0;padding-left:18px;display:grid;gap:6px;font-size:15px}
 .info p{font-size:15px}
 .road{list-style:none;padding:0!important}
@@ -1433,7 +1458,7 @@ html.site .vals dd{white-space:normal;overflow-wrap:anywhere}
   <p class="note" style="margin:0">What the app is, where its numbers come from, what comes next, and the spaces kept for future app information.</p>
   <div class="info">
     <div class="panel">
-      <div class="idt"><svg width="52" height="52" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="#0b2440"/><circle cx="15" cy="15" r="8.5" fill="#ffb020"/><circle cx="15" cy="15" r="6" fill="#fff"/></svg><div><b>Bore &amp; Wall</b><small>Version <span id="appVer">2.2</span> · December 2026</small></div></div>
+      <div class="idt"><svg width="52" height="52" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="#0b2440"/><circle cx="15" cy="15" r="8.5" fill="#ffb020"/><circle cx="15" cy="15" r="6" fill="#fff"/></svg><div><b>Bore &amp; Wall</b><small>Version <span id="appVer">2.3</span> · December 2026</small></div></div>
       <div class="plat"><span>Web</span><span>Android</span><span>iOS</span><span>Works offline</span></div>
       <dl class="vals">
         <div><dt>Pipe data</dt><dd>ASME B36.10M / B36.19M</dd></div>

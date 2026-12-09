@@ -1,5 +1,5 @@
 /* Bore & Wall offline cache: page network-first, own files (fonts included) cache-first. Bump V on each release. */
-const V='bw-20',CORE=['./','index.html','g3d.js','vendor/three-bw.js','manifest.webmanifest','icon-192.png','icon-512.png','fonts/ibm-plex-sans.woff2','fonts/ibm-plex-sans-condensed-500.woff2','fonts/ibm-plex-sans-condensed-600.woff2','fonts/ibm-plex-sans-condensed-700.woff2','img/pe.webp','img/pp.webp','img/pvc.webp','img/grp.webp','img/pe-butt.webp','img/pp-socket.webp','img/pvc-solvent.webp','img/gre-adhesive.webp'];
+const V='bw-21',CORE=['./','index.html','g3d.js','vendor/three-bw.js','manifest.webmanifest','icon-192.png','icon-512.png','fonts/sofia-sans.woff2','fonts/sofia-sans-condensed.woff2','fonts/martian-mono-87.woff2','img/pe.webp','img/pp.webp','img/pvc.webp','img/grp.webp','img/pe-butt.webp','img/pp-socket.webp','img/pvc-solvent.webp','img/gre-adhesive.webp'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('bw-')&&k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{

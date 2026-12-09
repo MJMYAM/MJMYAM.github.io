@@ -97,3 +97,7 @@ Theme fonts (same licence, SIL Open Font License 1.1, from Google Fonts, Latin s
 Big Shoulders Stencil Display (Patric King), Chakra Petch (Cadson Demak), Share Tech Mono (Carrois Apostrophe),
 Oxanium (Severin Meyer), JetBrains Mono (JetBrains), Archivo (Omnibus-Type), DM Mono (Colophon Foundry),
 Anton (Vernon Adams), Fraunces (Undercase Type), Inter Tight (Rasmus Andersson).
+
+Blueprint fonts (same licence, SIL Open Font License 1.1, Latin subset): Sofia Sans and Sofia Sans Condensed
+(The Sofia Sans Project Authors, Lettersoup), Martian Mono (The Martian Mono Project Authors, Evil Martians),
+instanced at 87.5% width. IBM Plex files are kept for older cached pages.
