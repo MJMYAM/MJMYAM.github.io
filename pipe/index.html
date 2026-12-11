@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#0b2440">
 <meta name="color-scheme" content="light dark">
 <script>try{var k=new URLSearchParams(location.search).get('skin')||JSON.parse(localStorage.getItem('bw_skin')||'"bp"');if(/^(dial|lens|iso|forge)$/.test(k))document.documentElement.dataset.skin=k}catch(e){}
-try{var l=new URLSearchParams(location.search).get('lay')||(window.top===window.self?JSON.parse(localStorage.getItem('bw_lay')||'"classic"'):'classic');if(/^(dock|rail|cmd|flow)$/.test(l)){document.documentElement.dataset.lay=l;document.documentElement.classList.add('paged')}}catch(e){}</script>
+try{var l=new URLSearchParams(location.search).get('lay')||(window.top===window.self?JSON.parse(localStorage.getItem('bw_lay')||'"classic"'):'classic');if(/^(dock|rail|cmd|flow|ops)$/.test(l)){document.documentElement.dataset.lay=l;document.documentElement.classList.add('paged')}}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -404,6 +404,8 @@ h1,h2,.brand b,.sub{font-family:var(--fd)}
 .skins{margin-top:14px}
 .skins h3{font:700 13px var(--fh);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0 0 6px}
 .skl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.lyl{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:700px){.lyl{grid-template-columns:repeat(2,minmax(0,1fr))}.lyl button:first-child{grid-column:auto}}
 .skl button{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;align-items:center;text-align:left;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:52px;cursor:pointer}
 .skl button:hover{border-color:var(--acc)}
 .skl button[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
@@ -602,6 +604,138 @@ h1,h2,.brand b,.sub{font-family:var(--fd)}
 @media(min-width:900px){[data-lay=flow] .lflow{left:50%;right:auto;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));width:min(760px,92vw);padding:8px;border:1px solid var(--line);border-radius:22px;box-shadow:0 18px 40px -16px var(--shc)}}
 [data-lay=dock] .toast,[data-lay=flow] .toast{bottom:calc(100px + env(safe-area-inset-bottom,0px))}
 @media print{.lhead,.lrail,.ldock,.lflow{display:none!important}.paged body{padding:0!important}}
+/* Control room: the home screen becomes a live operations board; every section is a station around a dial */
+.ops{display:none}
+:root[data-lay=ops]{color-scheme:dark}
+[data-lay=ops][data-sec=secHome] body{background:#0b0d10}
+[data-lay=ops][data-sec=secHome] .lhead{display:none}
+[data-lay=ops] #secHome{background:#0b0d10;padding-block:calc(10px + env(safe-area-inset-top,0px)) 18px}
+[data-lay=ops] #secHome .wrap>:not(.ops){display:none}
+[data-lay=ops] .ops{display:block}
+.ops{--o-pn:#15181d;--o-pn2:#1b1f26;--o-ln:#2a2f38;--o-ink:#e8ecf1;--o-mu:#8a94a2;--o-dim:#3a414c;--oa:#4f8cff;position:relative;color:var(--o-ink);font-family:var(--f);overflow-x:clip}
+.ops ::selection{background:var(--oa);color:#0b0d10}
+.oh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.obrand{display:flex;align-items:center;gap:10px;margin-right:auto;min-width:0}
+.obrand>span{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--o-pn2);border:1px solid var(--o-ln);box-shadow:0 0 24px -8px var(--oa)}
+.obrand b{display:block;font:800 20px/1 var(--fh);letter-spacing:-.01em}
+.obrand small{display:block;font:500 11px/1.3 var(--fn);color:var(--o-mu);letter-spacing:.08em;text-transform:uppercase;margin-top:3px}
+.omode{display:flex;align-items:center;gap:7px;font:600 11.5px var(--fn);letter-spacing:.08em;text-transform:uppercase;color:var(--oa);border:1px solid color-mix(in srgb,var(--oa) 60%,transparent);background:color-mix(in srgb,var(--oa) 10%,transparent);border-radius:6px;padding:7px 10px;white-space:nowrap}
+.omode::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--oa);box-shadow:0 0 8px var(--oa);animation:oblink 1.6s ease-in-out infinite}
+.ops .lib{background:var(--o-pn2);border-color:var(--o-ln);color:var(--o-ink)}
+.ocnt{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1 1 100%;order:5}
+.ocnt::-webkit-scrollbar{display:none}
+.ocnt div{flex:1 0 auto;min-width:74px;border:1px solid color-mix(in srgb,var(--oa) 45%,var(--o-ln));background:var(--o-pn);border-radius:8px;padding:6px 10px 7px}
+.ocnt small{display:block;font:500 9.5px var(--fn);letter-spacing:.1em;text-transform:uppercase;color:var(--o-mu)}
+.ocnt b{display:block;font:600 19px/1.15 var(--fn);letter-spacing:-.02em;white-space:nowrap}
+.ocnt b i{font:500 11px var(--fn);font-style:normal;color:var(--o-mu);margin-left:3px}
+@media(min-width:1000px){.ocnt{flex:0 1 auto;order:0}.oh{flex-wrap:nowrap}}
+.osr{margin-bottom:14px}
+.osr .srch input{background:var(--o-pn);border-color:var(--o-ln);color:var(--o-ink);min-height:48px;box-shadow:none}
+.osr #qList{background:var(--o-pn2);border-color:var(--o-ln)}
+.og{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,1.2fr) minmax(0,1fr);gap:16px;align-items:start;position:relative;z-index:1}
+.ocol{display:grid;gap:14px}
+.ocen{display:grid;gap:12px;justify-items:center}
+.ocen .ocol{grid-template-columns:minmax(0,1fr) minmax(0,1fr);width:100%}
+.opn{background:var(--o-pn);border:1px solid var(--o-ln);border-radius:12px;padding:12px 14px;box-shadow:inset 0 1px 0 rgb(255 255 255/.04)}
+.opn h3,.opn>header{display:flex;justify-content:space-between;align-items:center;gap:8px;font:600 11px var(--fn);letter-spacing:.1em;text-transform:uppercase;color:var(--o-mu);margin:0 0 10px}
+.opn h3 em{font-style:normal;color:var(--oa)}
+/* station */
+.ost{--sc:#4f8cff;display:grid;gap:6px;text-align:left;font:inherit;color:var(--o-ink);background:var(--o-pn);border:1px solid var(--o-ln);border-radius:12px;padding:11px 12px 12px;cursor:pointer;position:relative;min-width:0;transition:border-color .2s,box-shadow .2s,transform .15s}
+.ost:hover{border-color:var(--sc);transform:translateY(-1px)}
+.ost.seen{border-color:color-mix(in srgb,var(--sc) 55%,var(--o-ln))}
+.ost.now{border-color:var(--sc);box-shadow:0 0 0 1px var(--sc),0 0 28px -10px var(--sc)}
+.ostt{display:flex;align-items:center;gap:7px;min-width:0}
+.ostt svg{width:20px;height:20px;flex:none;color:var(--sc)}
+.ostt em{font:600 11px var(--fn);font-style:normal;letter-spacing:.1em;text-transform:uppercase;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.osts{font:600 9.5px var(--fn);letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--o-dim);color:var(--o-mu);border-radius:4px;padding:2px 6px;white-space:nowrap}
+.ost.seen .osts{border-color:var(--sc);color:var(--sc)}
+.ost.now .osts{background:var(--sc);border-color:var(--sc);color:#0b0d10}
+.ospk{display:block;width:100%;height:34px}
+.ospk rect{fill:var(--o-dim)}.ospk rect.h{fill:var(--sc)}
+.ost:not(.seen) .ospk rect.h{fill:color-mix(in srgb,var(--sc) 70%,#fff 0%)}
+.ostv{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.ostv small{font:500 9.5px var(--fn);letter-spacing:.08em;text-transform:uppercase;color:var(--o-mu);white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.ostv b{font:600 20px/1.1 var(--fn);letter-spacing:-.02em;white-space:nowrap;flex:none}
+.ostd{font:500 12px/1.3 var(--f);color:var(--o-mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* dial */
+.odial{position:relative;width:min(100%,340px);aspect-ratio:1}
+.odial::before{content:"";position:absolute;inset:3.5%;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 290deg,color-mix(in srgb,var(--oa) 38%,transparent) 360deg);-webkit-mask:radial-gradient(circle,transparent 0 41%,#000 41.5% 100%);mask:radial-gradient(circle,transparent 0 41%,#000 41.5% 100%);animation:osweep 7s linear infinite}
+.odial svg.oring{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.oseg{fill:rgb(255 255 255/.035);stroke:var(--o-ln);stroke-width:1}
+.oseg.seen{fill:color-mix(in srgb,var(--sc) 16%,transparent)}
+.oseg.now{fill:url(#oGrad);stroke:var(--oa)}
+.otk{stroke:var(--o-dim);stroke-width:1.2}.otk.b{stroke:var(--o-mu)}
+.oprog{fill:none;stroke:var(--oa);stroke-width:4;stroke-linecap:round;transition:stroke-dasharray .6s}
+.odb{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;left:var(--x);top:var(--y);display:grid;place-items:center;border-radius:50%;border:0;background:transparent;color:var(--o-mu);cursor:pointer;padding:0}
+.odb svg{width:24px;height:24px}
+.odb:hover,.odb.seen{color:var(--o-ink)}
+.odb.now{color:#0b0d10}
+.odb:focus-visible{outline:2px solid var(--oa)}
+.ohub{position:absolute;inset:31%;border-radius:50%;display:grid;place-items:center;align-content:center;gap:4px;background:radial-gradient(circle at 50% 35%,#232831,#14171c 70%);border:1px solid var(--o-ln);box-shadow:0 0 0 6px #0f1216,0 0 40px -6px var(--oa);text-align:center;cursor:pointer;color:var(--o-ink);font:inherit;padding:0}
+.ohub svg{width:46%;height:auto;filter:drop-shadow(0 0 10px color-mix(in srgb,var(--oa) 60%,transparent))}
+.ohub b{font:600 10px var(--fn);letter-spacing:.1em;text-transform:uppercase;color:var(--o-mu)}
+.otag{font:500 12px var(--fn);color:var(--o-ink);background:var(--o-pn2);border:1px solid var(--o-ln);border-radius:999px;padding:6px 14px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.otag i{font-style:normal;color:var(--oa)}
+/* job card and stages */
+.ojob dl{margin:0;display:grid;gap:7px}
+.ojob dl div{display:flex;justify-content:space-between;gap:10px;font-size:13.5px}
+.ojob dt{color:var(--o-mu)}.ojob dd{margin:0;font:500 13px var(--fn);text-align:right}
+.orule{display:flex;gap:8px;align-items:baseline;font-size:12.5px;color:var(--o-ink);margin-top:8px;line-height:1.35}
+.orule b{flex:none;font:600 9.5px var(--fn);letter-spacing:.08em;color:#ff6b8f;border:1px solid #ff6b8f;border-radius:4px;padding:1px 5px;background:rgb(255 107 143/.08)}
+.ostg ol{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.ostg button{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;text-align:left;font:inherit;color:var(--o-mu);background:transparent;border:1px solid transparent;border-radius:9px;padding:6px 8px;cursor:pointer}
+.ostg button:hover{border-color:var(--o-ln);color:var(--o-ink)}
+.ostg i{font:600 11px var(--fn);font-style:normal;display:grid;place-items:center;width:22px;height:22px;border-radius:6px;border:1px solid var(--o-dim)}
+.ostg b{font:600 14px/1.2 var(--fh);color:inherit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ostg em{font:500 11.5px var(--fn);font-style:normal;white-space:nowrap}
+.ostg .done{color:var(--o-ink)}.ostg .done i{background:var(--sc);border-color:var(--sc);color:#0b0d10}
+.ostg .now{color:var(--o-ink);background:color-mix(in srgb,var(--sc) 14%,transparent);border-color:var(--sc)}
+.ostg .now i{border-color:var(--sc);color:var(--sc)}
+/* exec log and summary */
+.obot{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;margin-top:16px;position:relative;z-index:1}
+.oexec .ocmd{display:flex;align-items:center;gap:8px;font:500 13px var(--fn);background:#0d0f12;border:1px solid var(--o-ln);border-radius:8px;padding:8px 10px;margin-bottom:10px;white-space:nowrap;overflow:hidden}
+.oexec .ocmd::after{content:"";width:8px;height:15px;background:var(--oa);animation:oblink 1s steps(2) infinite}
+.olog{list-style:none;margin:0;padding:0;display:grid;gap:4px;font:500 12.5px/1.35 var(--fn)}
+.olog li{display:grid;grid-template-columns:5.2em minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:2px 4px;border-radius:5px}
+.olog li b{font-weight:600;color:var(--k,#ffb020);letter-spacing:.04em}
+.olog li span{color:var(--o-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.olog li time{color:var(--o-mu);font-size:11px}
+.olog li:first-child{background:color-mix(in srgb,var(--oa) 12%,transparent)}
+.olog li:first-child span{animation:otype .7s steps(28) both}
+.osum{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;align-items:center}
+.osum .orng{grid-row:1/3;position:relative;width:86px;height:86px}
+.orng svg{width:100%;height:100%;transform:rotate(-90deg)}
+.orng b{position:absolute;inset:0;display:grid;place-items:center;align-content:center;font:600 18px/1 var(--fn)}
+.orng b small{font:500 9px var(--fn);letter-spacing:.1em;color:var(--o-mu);margin-top:3px}
+.okpi small{display:block;font:500 9.5px var(--fn);letter-spacing:.1em;text-transform:uppercase;color:var(--o-mu)}
+.okpi b{display:block;font:600 40px/1 var(--fn);letter-spacing:-.04em}
+.okpi b i{font:500 14px var(--fn);font-style:normal;color:var(--o-mu);margin-left:4px}
+.owave{display:block;width:120px;height:12px;margin-top:4px}
+.omini{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0 2px}
+.omini div{border:1px solid var(--o-ln);border-radius:8px;padding:6px 9px;background:var(--o-pn2);min-width:0}
+.omini small{display:block;font:500 9px var(--fn);letter-spacing:.1em;text-transform:uppercase;color:var(--o-mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.omini b{display:block;font:600 15px/1.25 var(--fn);white-space:nowrap}
+.omini b i{font:500 10px var(--fn);font-style:normal;color:var(--o-mu);margin-left:3px}
+.oact{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.oact button{flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:6px;font:600 13px var(--f);color:var(--o-ink);background:var(--o-pn2);border:1px solid var(--o-ln);border-radius:9px;min-height:44px;padding:0 12px;cursor:pointer;white-space:nowrap}
+.oact button.pri{background:var(--oa);border-color:var(--oa);color:#0b0d10}
+.oact button:hover{border-color:var(--oa)}
+.owires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:visible}
+.owires path{fill:none;stroke:var(--o-ln);stroke-width:1.2}
+.owires path.seen{stroke:var(--sc);stroke-dasharray:4 5;animation:oflow 1.2s linear infinite;opacity:.8}
+.owires circle{fill:var(--o-mu)}
+.owires circle.seen{fill:var(--sc)}
+@keyframes osweep{to{transform:rotate(360deg)}}
+@keyframes oblink{50%{opacity:.25}}
+@keyframes oflow{to{stroke-dashoffset:-18}}
+@keyframes otype{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes orise{from{opacity:0;transform:translateY(8px)}}
+[data-lay=ops] .ops .opn,[data-lay=ops] .ops .ost{animation:orise .5s both}
+.ops .ocol>:nth-child(2){animation-delay:.08s!important}.ops .ocol>:nth-child(3){animation-delay:.16s!important}
+@media(max-width:999px){.og{grid-template-columns:minmax(0,1fr)}.ocen{order:-1}.ocol{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ocol>.opn{grid-column:1/-1}.obot{grid-template-columns:minmax(0,1fr)}.owires{display:none}}
+@media(max-width:520px){.omode{max-width:140px;padding:7px 8px}.omode span{min-width:0;overflow:hidden;text-overflow:ellipsis}.omode::before{flex:none}.obrand small{letter-spacing:.04em}}
+@media(max-width:420px){.ost{padding:10px}.ostv b{font-size:17px}.ostd{font-size:11.5px}.ocnt b{font-size:17px}}
+@media(prefers-reduced-motion:reduce){.odial::before,.omode::before,.oexec .ocmd::after,.owires path.seen,.olog li:first-child span,[data-lay=ops] .ops .opn,[data-lay=ops] .ops .ost{animation:none}}
 /* site mode: bigger type and targets, strong contrast in sunlight */
 html.site{color-scheme:light;--bg:#ffffff;--bg2:#f1f4f8;--card:#ffffff;--ink:#000000;--mute:#1f2d3d;--line:#55657a;--soft:#eef2f7;--acc:#0038a8;--accInk:#00307f;--onAcc:#ffffff;--sel:#dbe6ff}
 html.site body{font-size:18px}
@@ -786,7 +920,7 @@ html.site .vals dd{white-space:normal;overflow-wrap:anywhere}
 #xjP{display:grid;gap:10px}
 .hstep b{white-space:nowrap}
 .tile .fig-n small{font:500 13px var(--f);color:var(--mute);display:block;white-space:normal;margin:2px 0 0;text-transform:none;letter-spacing:0}
-@media(max-width:600px){.wmats{grid-template-columns:minmax(0,1fr)}.wmat{min-height:56px;padding:10px 12px}.wcls .sch{grid-template-columns:5em minmax(0,1fr) 8.6em;font-size:14px}.wtiles{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.wtiles .hero{grid-column:1/-1;order:-1}}
+@media(max-width:600px){.wmats{grid-template-columns:minmax(0,1fr)}.wmat{min-height:56px;padding:10px 12px}.wcls .sch{grid-template-columns:5em minmax(0,1fr) 8.6em;font-size:14px}.wcls .sch em{white-space:normal;line-height:1.2;font-size:13px}.wtiles{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.wtiles .hero{grid-column:1/-1;order:-1}}
 @media(max-width:1000px){.info{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.info>:first-child{grid-column:1/-1}.slots{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 @media(max-width:900px){.main,.wgrid,.pgrid,.wlow,.xpb{grid-template-columns:minmax(0,1fr)}.pic{min-height:400px}.pic .fig{min-height:340px}}
 /* foldables and dual screens held open across a hinge: two equal columns, one each side, with the hinge kept clear */
@@ -845,6 +979,7 @@ html.site .vals dd{white-space:normal;overflow-wrap:anywhere}
 
 <main>
 <section class="hub" id="secHome" aria-label="Home"><div class="wrap">
+  <div class="ops" id="ops" aria-label="Control room"></div>
   <div class="hubtop">
     <div class="srch"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5l5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><input id="q" type="search" autocomplete="off" spellcheck="false" enterkeyhint="go" placeholder="Search 6, DN150, WN 300, elbow…" aria-label="Search sizes, fittings, flanges and sections" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="qList"><ul id="qList" role="listbox" aria-label="Search results" hidden></ul></div>
     <button type="button" class="btn siteT" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Site mode</span></button>
@@ -1458,7 +1593,7 @@ html.site .vals dd{white-space:normal;overflow-wrap:anywhere}
   <p class="note" style="margin:0">What the app is, where its numbers come from, what comes next, and the spaces kept for future app information.</p>
   <div class="info">
     <div class="panel">
-      <div class="idt"><svg width="52" height="52" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="#0b2440"/><circle cx="15" cy="15" r="8.5" fill="#ffb020"/><circle cx="15" cy="15" r="6" fill="#fff"/></svg><div><b>Bore &amp; Wall</b><small>Version <span id="appVer">2.4</span> · December 2026</small></div></div>
+      <div class="idt"><svg width="52" height="52" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="#0b2440"/><circle cx="15" cy="15" r="8.5" fill="#ffb020"/><circle cx="15" cy="15" r="6" fill="#fff"/></svg><div><b>Bore &amp; Wall</b><small>Version <span id="appVer">2.5</span> · December 2026</small></div></div>
       <div class="plat"><span>Web</span><span>Android</span><span>iOS</span><span>Works offline</span></div>
       <dl class="vals">
         <div><dt>Pipe data</dt><dd>ASME B36.10M / B36.19M</dd></div>
@@ -3102,11 +3237,12 @@ $('skL').innerHTML=SKINS.map(([k,n,d,a,b])=>`<button type="button" class="skb" d
 $('skL').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setSkin(b.dataset.k)});
 setSkin(document.documentElement.dataset.skin||'bp',true);
 /* layouts */
-const LAYS=[['classic','Scroll','The long page, as before'],['dock','Dock','One screen, tabs at your thumb'],['rail','Workbench','Tools down the side'],['cmd','Command','Search first, settings as chips'],['flow','Job flow','Steps in the order you work']];
+const LAYS=[['classic','Scroll','The long page, as before'],['dock','Dock','One screen, tabs at your thumb'],['rail','Workbench','Tools down the side'],['cmd','Command','Search first, settings as chips'],['flow','Job flow','Steps in the order you work'],['ops','Control room','A live board: dial, stations, log']];
 const LTH={classic:'<rect x="3" y="3" width="20" height="3" rx="1"/><rect x="3" y="8" width="20" height="4" rx="1" opacity=".5"/><rect x="3" y="14" width="20" height="4" rx="1" opacity=".5"/><rect x="3" y="20" width="20" height="3" rx="1" opacity=".5"/>',
   dock:'<rect x="5" y="2" width="16" height="22" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="8" y="5" width="10" height="10" rx="1" opacity=".5"/><rect x="7.5" y="18" width="11" height="3" rx="1.2"/>',
   rail:'<rect x="2" y="3" width="5" height="20" rx="1.5"/><rect x="9" y="3" width="15" height="4" rx="1" opacity=".5"/><rect x="9" y="9" width="15" height="14" rx="1" opacity=".5"/>',
   cmd:'<rect x="2" y="3" width="22" height="5" rx="2.5"/><rect x="2" y="10" width="6" height="3" rx="1.5" opacity=".7"/><rect x="10" y="10" width="6" height="3" rx="1.5" opacity=".7"/><rect x="2" y="15" width="22" height="8" rx="1" opacity=".5"/>',
+  ops:'<circle cx="13" cy="13" r="6" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="13" cy="13" r="2"/><rect x="1" y="2" width="6" height="5" rx="1" opacity=".55"/><rect x="19" y="2" width="6" height="5" rx="1" opacity=".55"/><rect x="1" y="19" width="6" height="5" rx="1" opacity=".55"/><rect x="19" y="19" width="6" height="5" rx="1" opacity=".55"/>',
   flow:'<circle cx="4" cy="5" r="2.5"/><circle cx="13" cy="5" r="2.5"/><circle cx="22" cy="5" r="2.5" opacity=".5"/><rect x="4" y="4.3" width="18" height="1.4" opacity=".6"/><rect x="2" y="10" width="22" height="8" rx="1" opacity=".5"/><rect x="13" y="20" width="11" height="4" rx="1.5"/>'};
 /* [title, kicker, short name] in page order */
 const SEC={secHome:['Home','Bore & Wall','Home'],secSize:['Size and wall','Pipe','Size'],secVals:['Values','Pipe','Values'],secPrs:['Pressure','Design','Pressure'],weld:['Welding','Join','Welding'],secTbl:['Full table','Pipe','Table'],secWater:['Water pipes','Plastics','Water'],secFit:['Fittings','ASME B16.9','Fittings'],secFlg:['Flanges','ASME B16.5','Flanges'],secGame:['Weld test','Practice','Weld test'],secInfo:['About','Bore & Wall','About']};
@@ -3129,7 +3265,7 @@ function placeCtl(){
   if(LAY==='classic'){LN.hsite.before(LN.seg);LN.hsite.after(LN.matl,LN.mat);LN.hub.append(LN.prefs)}
   else if(LAY==='cmd'){$('lChipSlot').append(LN.seg,LN.matl,LN.mat);$('dPrefs').append(LN.prefs)}
   else{$('dU').append(LN.seg);$('dM').append(LN.matl,LN.mat);$('dPrefs').append(LN.prefs)}
-  if(LAY==='cmd')$('lSrch').append(LN.srch);else LN.hubtop.prepend(LN.srch)}
+  if(LAY==='cmd')$('lSrch').append(LN.srch);else if(LAY==='ops'&&$('oSrch'))$('oSrch').append(LN.srch);else LN.hubtop.prepend(LN.srch)}
 function curSec(){if(document.documentElement.classList.contains('paged'))return CUR;const a=document.querySelector('.secnav a.on');return a?a.dataset.go:'secHome'}
 /* while the page scrolls to the section just chosen, hold the box on that choice */
 let MATH={t:0,s:''};
@@ -3137,7 +3273,7 @@ function syncMat(){const sec=Date.now()<MATH.t?MATH.s:curSec(),v=sec==='secWater
 function layUpd(){const p=P[S.i],wn=(MATW.find(x=>x[0]===W.m)||MATW[0])[1];
   $('lCtxT').textContent=CUR==='secWater'?(W.m==='grp'?`${wn} · DN ${W.dn} · PN ${W.pn} · SN ${W.sn}`:`${wn} · OD ${W.od} mm · SDR ${W.sdr}`):`NPS ${p[0]} · Sch ${S.s} · ${t('mat'+S.m)} · ${S.u==='mm'?'mm':'inch'}`;
   document.querySelectorAll('.lrail [data-go] small,.lmore [data-go] small').forEach(e=>{e.textContent=secSum(e.parentNode.dataset.go)});
-  if(LAY==='flow')flowBar()}
+  if(LAY==='flow')flowBar();opsUpd()}
 function flowBar(){const i=FLOW.indexOf(CUR),pv=i>0?FLOW[i-1]:i===0||CUR!=='secHome'?'secHome':null,nx=i<0?FLOW[0]:i<FLOW.length-1?FLOW[i+1]:'secHome';
   const fill=(b,id,lab)=>{b.disabled=!id;b.dataset.go=id||'';b.querySelector('small').textContent=lab;b.querySelector('b').textContent=id?SEC[id][0]:'';b.querySelector('em').textContent=id&&id!=='secHome'?secSum(id):''};
   fill($('lfPrev'),pv,'Back');fill($('lfNext'),nx,i<0?(CUR==='secHome'?'Start':'Steps'):i===FLOW.length-1?'Done':`Next · ${i+2} of ${FLOW.length}`)}
@@ -3148,14 +3284,98 @@ function mark(){const m=SEC[CUR];$('lTitle').textContent=m[0];$('lKick').textCon
   const i=SIDS.indexOf(CUR);$('lPrev').disabled=i<=1;$('lPrev').dataset.go=SIDS[i-1]||'';$('lNext').disabled=i>=SIDS.length-1;$('lNext').dataset.go=SIDS[i+1]||'';
   const st=document.querySelector('.lsteps [aria-current=step]');if(st&&st.scrollIntoView)st.scrollIntoView({block:'nearest',inline:'center'});
   layUpd()}
-function showSec(id,el){if(!SEC[id])id='secHome';const sc=$(id);CUR=id;SEEN.add(id);store.set('lsec',id);document.documentElement.dataset.sec=id;
+function showSec(id,el){if(LAY==='ops'&&id==='secHome')requestAnimationFrame(()=>opsDraw());if(!SEC[id])id='secHome';const sc=$(id);if(id!==CUR&&id!=='secHome')opsLog('OPEN',SEC[id][0],id);CUR=id;SEEN.add(id);if(id!=='secHome')OPS.last=id;store.set('lsec',id);document.documentElement.dataset.sec=id;
   document.querySelectorAll('main>section').forEach(x=>x.classList.toggle('cur',x===sc));mark();syncMat();
   if(el&&el!==sc)scrollTo({top:el.getBoundingClientRect().top+scrollY-$('lhead').offsetHeight-8});else scrollTo(0,0);
   if(window.parent!==window)parent.postMessage({bw:'sec',id},'*')}
+/* ---------- control room: a live board for the home screen ---------- */
+const OPS={last:SEC[CUR]&&CUR!=='secHome'?CUR:'secSize',log:[],snap:null,raf:0,built:false};
+const OSC={secSize:'#4f8cff',secVals:'#4f8cff',secTbl:'#4f8cff',secPrs:'#36c9e6',weld:'#ffb020',secFit:'#ff5c9a',secFlg:'#c77dff',secWater:'#36d39a',secGame:'#ffb020',secInfo:'#8a94a2',secHome:'#4f8cff'};
+const ODIAL=['secSize','secVals','secPrs','weld','secFit','secFlg','secWater','secTbl'];
+const OST=['secSize','secPrs','weld','secFit','secFlg','secWater'];
+const LOGO='<svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="#0b2440"/><circle cx="15" cy="15" r="8.5" fill="#ffb020"/><circle cx="15" cy="15" r="6" fill="#fff"/></svg>';
+const okClock=()=>{const d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+function opsLog(k,v,id){OPS.log.unshift({k,v,t:okClock(),c:OSC[id]||'#ffb020'});OPS.log.length=Math.min(OPS.log.length,8)}
+function bars(vals,hi){const v=vals.map(x=>x>0?x:0),n=v.length;if(!n)return'';const mx=Math.max(...v)||1,gap=n>14?1:2,w=(120-(n-1)*gap)/n;
+  return `<svg class="ospk" viewBox="0 0 120 34" preserveAspectRatio="none" aria-hidden="true">${v.map((x,i)=>{const h=Math.max(2,x/mx*32);return `<rect x="${(i*(w+gap)).toFixed(2)}" y="${(34-h).toFixed(2)}" width="${w.toFixed(2)}" height="${h.toFixed(2)}" rx="1"${hi(i)?' class="h"':''}/>`}).join('')}</svg>`}
+function opsData(){const p=P[S.i],L=U().L,g=geo(p,S.s),list=SCH.filter(s=>p[4][s]),pa=pAllow(p,S.s),pu=presU(pa.P);
+  const fr=fRow(p[0]),gr=gRate(GS.g,GS.c,GS.T),G=PT&&PT.g[GS.g],ps=G&&G.p[String(GS.c)]?G.p[String(GS.c)].filter(x=>x!=null).slice(0,12):[];
+  const ti=G?G.T.findIndex(x=>x>=GS.T):0,wl=W.m==='grp'?[]:wList(),wq=W.m==='grp'?null:wPipe(W.m,W.od,W.sdr),nb=P.slice(Math.max(0,S.i-4),S.i+5),wn=(MATW.find(x=>x[0]===W.m)||MATW[0])[1];
+  return{p,g,L,pa,pu,
+    secSize:{n:'Size',k:'Wall',v:`${fmtT(g.T)} ${L}`,b:bars(list.map(s=>p[4][s]),i=>list[i]===S.s)},
+    secPrs:{n:'Pressure',k:'Allowable',v:pa.P>0?`${pu.n} ${pu.u}`:'–',b:bars(list.map(s=>pAllow(p,s).P),i=>list[i]===S.s)},
+    weld:{n:'Welding',k:'Per joint',v:WR?`${hrsN(WR.tot)} h`:'–',b:WR?bars(WR.steps.filter(x=>x[1]>0).map(x=>x[1]),i=>!!WR.steps.filter(x=>x[1]>0)[i][2]):''},
+    secFit:{n:'Fittings',k:'LR elbow A',v:fr&&fr.A!=null?lenU(fr.A):'–',b:bars(nb.map(q=>{const r=fRow(q[0]);return r&&r.A||0}),i=>nb[i]===p)},
+    secFlg:{n:'Flanges',k:`Cl ${GS.c} · ${GS.T} °C`,v:gr&&gr.p!=null?(S.u==='mm'?`${fx(gr.p,1)} bar`:`${fx(gr.p*14.5038,0)} psi`):'–',b:bars(ps,i=>i===Math.max(0,ti))},
+    secWater:{n:'Water',k:W.m==='grp'?`DN ${W.dn}`:`OD ${W.od} · SDR ${W.sdr}`,v:W.m==='grp'?`PN ${W.pn}`:wq?`PN ${wq.PN}`:'–',b:bars(wl.map(x=>x.PN),i=>wl[i].sdr===W.sdr),m:wn}}}
+function opsSnap(){const p=P[S.i];return{sz:`NPS ${p[0]} · DN ${p[1]} · Sch ${S.s}`,m:t('mat'+S.m),u:S.u==='mm'?'mm and bar':'inch and psi',w:`Sch ${S.s} → Sch ${S.wb} · ${PROCS[S.wp]}`,f:`${GS.t} NPS ${GS.n} · Class ${GS.c} · ${GS.f}`,fi:FS.k,wa:`${(MATW.find(x=>x[0]===W.m)||MATW[0])[1]} · ${W.m==='grp'?'DN '+W.dn:'OD '+W.od+' SDR '+W.sdr}`}}
+function opsDiff(){const n=opsSnap(),o=OPS.snap;OPS.snap=n;
+  if(!o){opsLog('BOOT','control room online','secHome');opsLog('LOAD',n.sz,'secSize');opsLog('MAT',n.m,'secSize');return}
+  if(n.m!==o.m)opsLog('MAT',n.m,'secSize');if(n.u!==o.u)opsLog('UNITS',n.u,'secSize');
+  if(n.sz!==o.sz){opsLog('SET',n.sz,'secSize');const d=opsData();opsLog('CALC',`allowable ${d.pa.P>0?d.pu.n+' '+d.pu.u:'–'} · wall ${fmtT(d.g.T)} ${d.L}`,'secPrs')}
+  if(n.w!==o.w)opsLog('WELD',n.w,'weld');if(n.f!==o.f)opsLog('FLANGE',n.f,'secFlg');if(n.fi!==o.fi)opsLog('FITTING',(FT.find(f=>f.k===FS.k)||{n:FS.k}).n,'secFit');if(n.wa!==o.wa)opsLog('WATER',n.wa,'secWater')}
+function opsUpd(){opsDiff();if(LAY!=='ops'||OPS.raf)return;OPS.raf=requestAnimationFrame(()=>{OPS.raf=0;opsDraw()})}
+function opsBuild(){const R=150,C=160,seg=(i,n)=>{const a0=(i/n)*2*Math.PI+.025,a1=((i+1)/n)*2*Math.PI-.025,r0=104,r1=150,pt=(r,a)=>`${(C+r*Math.sin(a)).toFixed(2)} ${(C-r*Math.cos(a)).toFixed(2)}`;
+    return `M${pt(r1,a0)}A${r1} ${r1} 0 0 1 ${pt(r1,a1)}L${pt(r0,a1)}A${r0} ${r0} 0 0 0 ${pt(r0,a0)}Z`};
+  let tk='';for(let k=0;k<96;k++){const a=k/96*2*Math.PI,r0=k%12?156:153,r1=160;tk+=`<line class="otk${k%12?'':' b'}" x1="${(C+r0*Math.sin(a)).toFixed(1)}" y1="${(C-r0*Math.cos(a)).toFixed(1)}" x2="${(C+r1*Math.sin(a)).toFixed(1)}" y2="${(C-r1*Math.cos(a)).toFixed(1)}"/>`}
+  const n=ODIAL.length,btn=ODIAL.map((id,i)=>{const a=(i+.5)/n*2*Math.PI,x=50+127/320*100*Math.sin(a),y=50-127/320*100*Math.cos(a);return `<button type="button" class="odb" data-go="${id}" style="--x:${x.toFixed(2)}%;--y:${y.toFixed(2)}%;--sc:${OSC[id]}" aria-label="${esc(SEC[id][0])}">${secI(id)}</button>`}).join('');
+  const st=id=>`<button type="button" class="ost" data-go="${id}" id="os-${id}" style="--sc:${OSC[id]}"></button>`;
+  $('ops').innerHTML=`<header class="oh"><div class="obrand"><span>${LOGO.replace('<svg','<svg width="28" height="28"')}</span><div><b>Bore &amp; Wall</b><small>control room</small></div></div><span class="omode" id="oMode"></span><button type="button" class="lib lgear" aria-label="Settings, layout and theme" aria-haspopup="dialog">${document.querySelector('.lhead .lgear').innerHTML}</button><div class="ocnt" id="oCnt"></div></header>
+  <div class="osr" id="oSrch"></div>
+  <div class="og" id="oG">
+    <div class="ocol">${st('secSize')}${st('secPrs')}<section class="opn ojob" aria-labelledby="oJobH"><h3 id="oJobH">Job card <em id="oJobM"></em></h3><dl id="oJob"></dl><div id="oRules"></div></section></div>
+    <div class="ocen"><div class="odial" id="oDial"><svg class="oring" viewBox="0 0 320 320" aria-hidden="true"><defs><linearGradient id="oGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--oa)" stop-opacity=".95"/><stop offset="1" stop-color="var(--oa)" stop-opacity=".45"/></linearGradient></defs>${tk}${ODIAL.map((id,i)=>`<path class="oseg" data-s="${id}" style="--sc:${OSC[id]}" d="${seg(i,n)}"/>`).join('')}<circle cx="160" cy="160" r="94" fill="none" stroke="#252a32" stroke-width="4"/><circle class="oprog" id="oProg" cx="160" cy="160" r="94" transform="rotate(-90 160 160)" stroke-dasharray="0 600"/></svg>${btn}<button type="button" class="ohub" id="oHub">${LOGO}<b id="oHubT"></b></button></div><div class="otag" id="oTag"></div><div class="ocol">${st('weld')}${st('secWater')}</div></div>
+    <div class="ocol"><section class="opn ostg" aria-labelledby="oStgH"><h3 id="oStgH">Job stages <em id="oStgN"></em></h3><ol id="oStg"></ol></section>${st('secFit')}${st('secFlg')}</div>
+  </div>
+  <div class="obot"><section class="opn oexec" aria-labelledby="oExH"><h3 id="oExH">Exec <em id="oExT">live</em></h3><div class="ocmd" id="oCmd"></div><ol class="olog" id="oLog" aria-live="polite"></ol></section>
+    <section class="opn osum" aria-label="Job summary"><div class="orng"><svg viewBox="0 0 86 86" aria-hidden="true"><circle cx="43" cy="43" r="36" fill="none" stroke="#252a32" stroke-width="7"/><circle id="oRing" cx="43" cy="43" r="36" fill="none" stroke="var(--oa)" stroke-width="7" stroke-linecap="round" stroke-dasharray="0 227"/></svg><b><span id="oRingT"></span><small>steps</small></b></div>
+      <div class="okpi"><small id="oKpiL">Weld · hours per joint</small><b id="oKpi"></b><svg class="owave" viewBox="0 0 120 12" aria-hidden="true"><path d="M0 6q5-6 10 0t10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0" fill="none" stroke="var(--oa)" stroke-width="1.6"/></svg></div>
+      <div class="omini" id="oMini"></div><div class="oact"><button type="button" class="pri" id="oNext"></button><button type="button" id="oCopy">Copy job sheet</button></div></section></div>
+  <svg class="owires" id="oWires" aria-hidden="true"></svg>`;
+  $('ops').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b&&b.dataset.go){e.preventDefault();goSec($(b.dataset.go));return}
+    if(e.target.closest('#oHub'))goSec($(OPS.last));else if(e.target.closest('#oCopy'))opsCopy()});
+  if('ResizeObserver' in window)new ResizeObserver(()=>{if(LAY==='ops')opsWires()}).observe($('ops'));
+  OPS.built=true;placeCtl()}
+function opsDraw(){if(!OPS.built)opsBuild();const d=opsData(),ac=OSC[OPS.last]||'#4f8cff',p=d.p;$('ops').style.setProperty('--oa',ac);
+  const done=FLOW.filter(id=>SEEN.has(id)).length,nextId=FLOW.find(id=>!SEEN.has(id));
+  $('oMode').innerHTML=`<span>${esc(SEC[OPS.last][0])}</span>`;
+  $('oCnt').innerHTML=[['NPS',p[0],''],['DN',p[1],''],['Sch',S.s,''],['OD',fmtOD(d.g.D),d.L],['Wall',fmtT(d.g.T),d.L],['Allow',d.pa.P>0?d.pu.n:'–',d.pa.P>0?d.pu.u:''],['Step',`${done}/${FLOW.length}`,'']].map(([k,v,u])=>`<div><small>${k}</small><b>${esc(String(v))}${u?`<i>${u}</i>`:''}</b></div>`).join('');
+  for(const id of OST){const x=d[id],e=$('os-'+id),st=id===OPS.last?'now':SEEN.has(id)?'seen':'';e.className='ost'+(st?' '+st:'');
+    e.innerHTML=`<span class="ostt">${secI(id)}<em>${esc(x.n)}</em><span class="osts">${st==='now'?'Live':st==='seen'?'Done':'Ready'}</span></span>${x.b||'<span class="ospk"></span>'}<span class="ostv"><small>${esc(x.k)}</small><b>${esc(x.v)}</b></span><span class="ostd">${esc(x.m||secSum(id))}</span>`}
+  document.querySelectorAll('#oDial .oseg').forEach(g=>{const id=g.dataset.s;g.setAttribute('class','oseg'+(id===OPS.last?' now':SEEN.has(id)?' seen':''))});
+  document.querySelectorAll('#oDial .odb').forEach(b=>{const id=b.dataset.go;b.className='odb'+(id===OPS.last?' now':SEEN.has(id)?' seen':'')});
+  const L=2*Math.PI*94;$('oProg').setAttribute('stroke-dasharray',`${(done/FLOW.length*L).toFixed(1)} ${L.toFixed(1)}`);
+  $('oHubT').textContent=SEC[OPS.last][2];$('oTag').innerHTML=`NPS ${esc(p[0])} · Sch ${esc(S.s)} <i>›</i> ${esc(SEC[OPS.last][0])} <i>›</i> ${esc(secSum(OPS.last)||'')}`;
+  $('oJobM').textContent=okClock();
+  $('oJob').innerHTML=[['Pipe',`NPS ${p[0]} · DN ${p[1]} · Sch ${S.s}`],['Material',t('mat'+S.m)],['Units',S.u==='mm'?'mm · bar':'inch · psi'],['Weld',`Sch ${S.s} → ${S.wb} · ${PROCS[S.wp]}`],['Flange',`${GS.t} · Class ${GS.c} · ${GS.f}`]].map(([a,b])=>`<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('');
+  const rules=[];if(WR&&WR.taper)rules.push(`Walls differ ${wallU(WR.dt)}: bore the thicker end with a 1:4 taper, ${lenU(WR.tl)} long`);else if(WR)rules.push(WR.dt>0?`Walls differ ${wallU(WR.dt)}: within 1.6 mm, no taper`:'Equal walls: no taper');
+  if(d.secFlg.v!=='–')rules.push(`Class ${GS.c} carries ${d.secFlg.v} at ${GS.T} °C, not ${GS.c} bar`);
+  $('oRules').innerHTML=rules.map(r=>`<p class="orule"><b>RULE</b><span>${esc(r)}</span></p>`).join('');
+  $('oStgN').textContent=`${done}/${FLOW.length}`;
+  $('oStg').innerHTML=FLOW.map((id,i)=>{const c=id===OPS.last?'now':SEEN.has(id)?'done':'',v=d[id]?d[id].v:id==='secVals'?secSum(id):id==='secTbl'?`${P.length} sizes`:'';return `<li><button type="button" data-go="${id}" class="${c}" style="--sc:${OSC[id]}"><i>${c==='done'?'✓':i+1}</i><b>${esc(SEC[id][0])}</b><em>${esc(v)}</em></button></li>`}).join('');
+  const last=OPS.log[0];$('oCmd').textContent=last?`› ${last.k.toLowerCase()} · ${last.v}`:'› ready';
+  $('oLog').innerHTML=OPS.log.slice(0,7).map(l=>`<li style="--k:${l.c}"><b>${esc(l.k)}</b><span>${esc(l.v)}</span><time>${l.t}</time></li>`).join('');
+  const C2=2*Math.PI*36;$('oRing').setAttribute('stroke-dasharray',`${(done/FLOW.length*C2).toFixed(1)} ${C2.toFixed(1)}`);$('oRingT').textContent=`${done}/${FLOW.length}`;
+  $('oKpi').innerHTML=WR?`${hrsN(WR.tot)}<i>h</i>`:'–';
+  $('oMini').innerHTML=WR?[['Welding',hrsN(WR.arc/WR.of),'h'],['Prep + fit',hrsN(WR.tot-WR.arc/WR.of),'h'],['Passes',WR.passes.length,'']].map(([k,v,u])=>`<div><small>${k}</small><b>${v}${u?`<i>${u}</i>`:''}</b></div>`).join(''):'';
+  const nb=$('oNext');nb.dataset.go=nextId||'secSize';nb.textContent=nextId?`Next: ${SEC[nextId][0]} ›`:'All steps done · start again ›';
+  opsWires()}
+function opsWires(){const svg=$('oWires');if(!svg||innerWidth<1000){if(svg)svg.innerHTML='';return}const B=$('ops').getBoundingClientRect(),D=$('oDial').getBoundingClientRect(),cx=D.left+D.width/2-B.left,cy=D.top+D.height/2-B.top,r=D.width/2*.97;let h='';
+  for(const id of OST){const e=$('os-'+id);if(!e)continue;const R=e.getBoundingClientRect(),ex=R.left+R.width/2-B.left,ey=R.top+R.height/2-B.top;let sx,sy;
+    if(R.right<D.left){sx=R.right-B.left;sy=ey}else if(R.left>D.right){sx=R.left-B.left;sy=ey}else{sx=ex;sy=R.top-B.top}
+    const a=Math.atan2(sy-cy,sx-cx),tx=cx+r*Math.cos(a),ty=cy+r*Math.sin(a),mx=(sx+tx)/2,c=SEEN.has(id)||id===OPS.last?' class="seen"':'';
+    h+=`<path${c} style="--sc:${OSC[id]}" d="M${sx.toFixed(1)} ${sy.toFixed(1)}C${mx.toFixed(1)} ${sy.toFixed(1)} ${mx.toFixed(1)} ${ty.toFixed(1)} ${tx.toFixed(1)} ${ty.toFixed(1)}"/><circle${c} style="--sc:${OSC[id]}" cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="2.6"/>`}
+  svg.setAttribute('viewBox',`0 0 ${B.width.toFixed(0)} ${B.height.toFixed(0)}`);svg.innerHTML=h}
+function opsCopy(){const d=opsData(),p=d.p;copy([`Bore & Wall · job sheet · ${new Date().toISOString().slice(0,10)}`,
+  `Pipe: NPS ${p[0]} (DN ${p[1]}) Sch ${S.s}, ${t('mat'+S.m)}: OD ${fmtOD(d.g.D)} ${d.L}, wall ${fmtT(d.g.T)} ${d.L}, bore ${fmtL(d.g.d)} ${d.L}`,
+  `Pressure: ${secSum('secPrs')} allowable`,`Welding: Sch ${S.s} to Sch ${S.wb}, ${PROCS[S.wp]}: ${WR?hrsN(WR.tot)+' h per joint, '+fx(WR.tot/60/WR.N,2)+' h per inch-dia':'–'}`,
+  `Fittings: ${secSum('secFit')}`,`Flanges: ${secSum('secFlg')}; rating ${d.secFlg.v} at ${GS.T} °C (group ${GS.g})`,`Water: ${d.secWater.m}, ${d.secWater.k}, ${d.secWater.v}`,'Estimate only: check against the current standards and your project piping class.'].join('\n'),'Job sheet copied')}
+addEventListener('resize',()=>{if(LAY==='ops')opsWires()});
 function setLay(k,quiet){if(!LAYS.some(x=>x[0]===k))k='classic';const r=document.documentElement;closeD();LAY=k;
   if(k==='classic'){delete r.dataset.lay;delete r.dataset.sec;r.classList.remove('paged');document.querySelectorAll('main>section').forEach(x=>x.classList.remove('cur'))}else{r.dataset.lay=k;r.classList.add('paged')}
   placeCtl();document.querySelectorAll('#lyL button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
   if(k==='classic'){if(!quiet)goSec($(CUR))}else showSec(CUR);
+  if(k==='ops')opsDraw();
   if(!quiet){store.set('lay',k);toast(`Layout: ${LAYS.find(x=>x[0]===k)[1]}`)}
   dispatchEvent(new Event('resize'))}
 $('lyL').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setLay(b.dataset.k)});
@@ -3172,6 +3392,8 @@ mainEl.addEventListener('touchend',e=>{if(!SW)return;const t1=e.changedTouches[0
   if(Math.abs(dx)>90&&Math.abs(dy)<50&&dt<700){const b=$(dx<0?'lfNext':'lfPrev');if(!b.disabled&&b.dataset.go)goSec($(b.dataset.go))}},{passive:true});
 setLay(document.documentElement.dataset.lay||'classic',true);
 {const rw0=renderWater;renderWater=function(){const r=rw0.apply(this,arguments);syncMat();layUpd();return r}}
+{const f0=renderFit;renderFit=function(){const r=f0.apply(this,arguments);if(typeof opsUpd==='function')opsUpd();return r}}
+{const g0=renderFlg;renderFlg=function(){const r=g0.apply(this,arguments);if(typeof opsUpd==='function')opsUpd();return r}}
 function setSite(on,quiet){document.documentElement.classList.toggle('site',on);document.querySelectorAll('.siteT').forEach(b=>b.setAttribute('aria-pressed',on));store.set('site',on);
   if(on)wake();else if(WL){WL.release().catch(()=>{});WL=null}
   if(!quiet)toast(on?'Site mode on: bigger text, strong contrast, screen stays on':'Site mode off');drawSection();if(typeof w3Kick==='function')w3Kick()}
