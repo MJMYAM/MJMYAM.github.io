@@ -2,7 +2,7 @@
 
 A one-page reference for steel pipe dimensions to **ASME B36.10M** (welded and seamless wrought steel pipe) and **ASME B36.19M** (stainless steel pipe, S schedules), NPS 1/8 to 48.
 
-Live (after this branch is merged to `main`): `https://mjmyam.github.io/pipe/`
+Live: `https://mjmyam.github.io/pipetica/` (the old `/pipe/` address redirects here)
 
 It was written from scratch as an independent alternative to the pipe page at piperef.net. It uses its own code and design. The analysis of that page is in [`PIPEREF-ANALYSIS.md`](PIPEREF-ANALYSIS.md).
 
@@ -53,11 +53,11 @@ It was written from scratch as an independent alternative to the pipe page at pi
   - The weld planner shows the joint's rating, which the thinner wall sets.
 - **Joint list.** Add each weld of a job (size, schedules, process, count) and see per-joint time, inch-dia and welder-hours, with totals. You can edit counts, remove lines, copy the list for Excel or download a CSV.
 - **Your shop's numbers.** Travel speeds and prep minutes (a fixed part plus a part per inch) can be edited under "Assumptions and method". They are saved on the device, and a reset button restores the defaults.
-- **Works offline and installs as an app** (manifest, icons and the `sw.js` service worker, scoped to `/pipe/`). This needs https, so it works on GitHub Pages.
+- **Works offline and installs as an app** (manifest, icons and the `sw.js` service worker, scoped to `/pipetica/`). This needs https, so it works on GitHub Pages.
 - **Native Android and iPhone apps** built from this page with Capacitor: see [`../mobile`](../mobile/README.md). The page detects the app and uses the phone's share sheet for the CSV.
 - Safe-area padding for phones with notches or rounded corners.
 - **Copy these values** puts a plain-text summary of the selected pipe on the clipboard.
-- **Shareable links:** the address keeps the selection, for example `/pipe/#6in-sch40` or `/pipe/#1-1_2in-schxs`.
+- **Shareable links:** the address keeps the selection, for example `/pipetica/#6in-sch40` or `/pipetica/#1-1_2in-schxs`.
 - Remembers your last size, schedule, units, material, pressure inputs, weld settings, shop numbers, and joint list on this device (localStorage keys `bw_s` and `bw_jl`).
 - Keyboard: ← / → step through sizes, Tab reaches every control, table rows open with Enter.
 - A sticky section bar (Size, Values, Pressure, Welding, Table, Water, Fittings, Flanges, Suppliers, Weld test, Info) jumps to each part and highlights the one in view.

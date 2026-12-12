@@ -1,10 +1,10 @@
-# Bore & Wall for Android and iPhone
+# Pipetica for Android and iPhone
 
-The same tool as [`../pipe`](../pipe) (pipe sizes and schedules, B31.3 allowable pressure, weld time planner with the pass-by-pass animation, joint list), packaged as a native app with [Capacitor](https://capacitorjs.com) 9. It works fully offline: the page, fonts and icons are inside the app.
+The same tool as [`../pipetica`](../pipetica) (pipe sizes and schedules, B31.3 allowable pressure, weld time planner with the pass-by-pass animation, joint list), packaged as a native app with [Capacitor](https://capacitorjs.com) 9. It works fully offline: the page, fonts and icons are inside the app.
 
-- App ID: `io.github.mjmyam.borewall`, name "Bore & Wall", version 1.0
+- App ID: `io.github.mjmyam.borewall` (kept from the Bore & Wall days so updates install over it), name "Pipetica"
 - In the app, "Share CSV" saves the joint list and opens the phone's share sheet (mail, WhatsApp, Drive, Files…).
-- `pipe/` is the only source. `npm run sync` copies it into the Android and iOS projects; never edit `www/` or `android/app/src/main/assets/public`.
+- `pipetica/` is the only source. `npm run sync` copies it into the Android and iOS projects; never edit `www/` or `android/app/src/main/assets/public`.
 
 ## Setup
 
@@ -13,7 +13,7 @@ Needs Node 24+. Android needs JDK 21 and the Android SDK (platform 37); iOS need
 ```sh
 cd mobile
 npm ci
-npm run sync            # copy ../pipe into the apps
+npm run sync            # copy ../pipetica into the apps
 ```
 
 ## Android
@@ -53,4 +53,4 @@ Sources are in `assets/` (blueprint ring icon, navy splash). After changing them
 
 ## Automatic builds
 
-`.github/workflows/mobile.yml` builds the Android debug APK and an iOS simulator build on GitHub whenever `pipe/` or `mobile/` changes. Download them from the run's Artifacts.
+`.github/workflows/mobile.yml` builds the Android debug APK and an iOS simulator build on GitHub whenever `pipetica/` or `mobile/` changes. Download them from the run's Artifacts.

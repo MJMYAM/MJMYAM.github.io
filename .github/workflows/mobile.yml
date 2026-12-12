@@ -1,4 +1,4 @@
-# Builds the Bore & Wall mobile apps from mobile/ (Capacitor) whenever pipe/ or mobile/ changes,
+# Builds the Pipetica mobile apps from mobile/ (Capacitor) whenever pipetica/ or mobile/ changes,
 # or on demand from the Actions tab. Download the results from the run's "Artifacts".
 #  - android-debug-apk: install on any Android phone (allow "install unknown apps")
 #  - ios-simulator-app: proves the iOS project compiles; a phone build needs your Apple signing (see mobile/README.md)
@@ -6,7 +6,7 @@ name: Mobile apps
 on:
   workflow_dispatch:
   push:
-    paths: ['pipe/**', 'mobile/**', '.github/workflows/mobile.yml']
+    paths: ['pipetica/**', 'mobile/**', '.github/workflows/mobile.yml']
 jobs:
   android:
     runs-on: ubuntu-latest
