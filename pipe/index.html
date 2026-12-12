@@ -948,7 +948,8 @@ html.site .vals dd{white-space:normal;overflow-wrap:anywhere}
 .pkn{font:700 clamp(24px,3vw,32px)/1.1 var(--fh);margin:0}
 p.pkn{font:600 17px/1.4 var(--f)}
 .pks{margin:0;font-size:16px}.pks b{font:700 18px var(--fh)}
-.pkfl{width:100%;height:auto;display:block}
+.pkfl{width:100%;height:auto;display:block}.pkfl .pkod{font:600 10px var(--fn);fill:var(--mute)}.pkc .pkfl{max-width:420px;margin:2px 0 8px}
+.pkcc{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute)}.pkcc span{display:inline-flex;align-items:center;gap:6px}.pkcc b{color:var(--ink);font-weight:600}.pkcc i{width:16px;height:16px;border-radius:4px;border:1px solid var(--line);flex:none}.pkcc small{font-size:12px}.pkab{font:700 13px var(--fn);color:var(--ink)}
 .pkfl .pkw{fill:var(--bar)}.pkfl .pkb{fill:var(--soft)}
 .pkfd{stroke:var(--acc);stroke-width:4;stroke-linecap:round;stroke-dasharray:14 16;fill:none;animation:pkf 1s linear infinite}
 .pkfd.s{stroke-width:2.5;opacity:.55}
@@ -1746,7 +1747,7 @@ p.pkn{font:600 17px/1.4 var(--f)}
   <p class="note" style="margin:0">What the app is, where its numbers come from, what comes next, and the spaces kept for future app information.</p>
   <div class="info">
     <div class="panel">
-      <div class="idt"><svg width="52" height="52" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="#0b2440"/><circle cx="15" cy="15" r="8.5" fill="#ffb020"/><circle cx="15" cy="15" r="6" fill="#fff"/></svg><div><b>Bore &amp; Wall</b><small>Version <span id="appVer">3.1</span> · December 2026</small></div></div>
+      <div class="idt"><svg width="52" height="52" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="#0b2440"/><circle cx="15" cy="15" r="8.5" fill="#ffb020"/><circle cx="15" cy="15" r="6" fill="#fff"/></svg><div><b>Bore &amp; Wall</b><small>Version <span id="appVer">3.2</span> · December 2026</small></div></div>
       <div class="plat"><span>Web</span><span>Android</span><span>iOS</span><span>Works offline</span></div>
       <dl class="vals">
         <div><dt>Pipe data</dt><dd>ASME B36.10M / B36.19M</dd></div>
@@ -3493,15 +3494,26 @@ function gmViews(on,focus,ref){$('gmView').hidden=!on;const w=W3G.st.v;if(w&&w.b
 /* water: viscosity from the Vogel fit (mPa·s), density from the Thiesen formula (kg/m³) */
 const wMu=T=>Math.exp(-3.7188+578.919/(T+273.15-137.546));
 const wRho=T=>1000*(1-(T+288.9414)/(508929.2*(T+68.12963))*(T-3.9863)**2);
+/* pipe identification colours: BS 1710 base colours, BS 4800 references; hex values are screen approximations */
+const CCL={blue:['Blue','20 D 45','#2b5f91'],green:['Green','12 D 45','#3e6e48'],red:['Red','04 E 53','#c8202c'],sgrey:['Silver grey','10 A 03','#b5b8b1'],brown:['Brown','06 C 39','#8a5a32'],ochre:['Yellow ochre','08 C 35','#c8a04a'],lblue:['Light blue','20 E 51','#5aa6d6'],black:['Black','00 E 53','#222222'],white:['White','00 E 55','#f4f4f0'],crimson:['Crimson','04 D 45','#9b2335'],pink:['Pink','04 C 33','#e7a1a8'],emerald:['Emerald green','14 E 53','#0f8a4a']};
 const PKM={
-  water:{n:'Fresh water (potable, irrigation, process)',k:'l',rho:T=>wRho(T),mu:T=>wMu(T),vmax:2,vmin:.5,T:30,mats:['pe','pvc','grp','gre','cs'],code:'313',ca:1.5,wl:1},
-  sea:{n:'Seawater or brine',k:'l',rho:T=>wRho(T)+27,mu:T=>1.08*wMu(T),vmax:2,vmin:.5,T:30,mats:['pe','gre','grp','pvc','cs'],code:'313',ca:3,wl:1},
-  sew:{n:'Sewage, pumped (pressure main)',k:'l',rho:T=>wRho(T)+3,mu:T=>wMu(T),vmax:2,vmin:.6,T:30,mats:['pe','grp','pvc'],code:'313',ca:3,wl:1},
-  fire:{n:'Firewater',k:'l',rho:T=>wRho(T),mu:T=>wMu(T),vmax:3,T:30,mats:['pe','gre','grp','pvc','cs'],code:'313',ca:1.5,wl:1},
-  pw:{n:'Produced water (oilfield)',k:'l',rho:T=>wRho(T)+60,mu:T=>1.1*wMu(T),vmax:2.5,T:50,mats:['gre','pe','cs'],code:'314',ca:3},
-  crude:{n:'Crude oil',k:'l',rho:()=>870,mu:()=>10,vmax:2.5,vmin:.9,T:45,mats:['cs','gre'],code:'314',ca:3},
-  prod:{n:'Refined products (diesel, jet, gasoline)',k:'l',rho:()=>820,mu:()=>2.5,vmax:2.5,vmin:.9,T:40,mats:['cs'],code:'314',ca:1.5},
-  gas:{n:'Natural gas',k:'g',sg:.65,mu:()=>.012,vmax:20,T:40,mats:['cs','peg'],code:'318',ca:0}};
+  water:{n:'Fresh water (potable, irrigation, process)',g:'Water',k:'l',rho:T=>wRho(T),mu:T=>wMu(T),vmax:2,vmin:.5,T:30,mats:['pe','pvc','grp','gre','cs'],code:'313',ca:1.5,wl:1,cc:['blue',[],'FRW']},
+  sea:{n:'Seawater or brine',g:'Water',k:'l',rho:T=>wRho(T)+27,mu:T=>1.08*wMu(T),vmax:2,vmin:.5,T:30,mats:['pe','gre','grp','pvc','cs'],code:'313',ca:3,wl:1,cc:['green',[],'SEA WATER']},
+  sew:{n:'Sewage, pumped (pressure main)',g:'Water',k:'l',rho:T=>wRho(T)+3,mu:T=>wMu(T),vmax:2,vmin:.6,T:30,mats:['pe','grp','pvc'],code:'313',ca:3,wl:1,cc:['green',['crimson'],'WASTE WATER']},
+  fire:{n:'Firewater',g:'Water',k:'l',rho:T=>wRho(T),mu:T=>wMu(T),vmax:3,T:30,mats:['pe','gre','grp','pvc','cs'],code:'313',ca:1.5,cc:['red',[],'FFW']},
+  pw:{n:'Produced water (oilfield)',g:'Water',k:'l',rho:T=>wRho(T)+60,mu:T=>1.1*wMu(T),vmax:2.5,T:50,mats:['gre','pe','cs'],code:'314',ca:3,cc:['green',['brown'],'PDW']},
+  crude:{n:'Crude oil, wet',g:'Oil',k:'l',rho:()=>870,mu:()=>10,vmax:2.5,vmin:.9,T:45,mats:['cs','gre'],code:'314',ca:3,cc:['brown',['blue'],'CRW']},
+  crudeD:{n:'Crude oil, dry (export)',g:'Oil',k:'l',rho:()=>860,mu:()=>9,vmax:2.5,vmin:.9,T:45,mats:['cs','gre'],code:'314',ca:3,cc:['brown',['black'],'CRD']},
+  prod:{n:'Diesel and refined products',g:'Oil',k:'l',rho:()=>820,mu:()=>2.5,vmax:2.5,vmin:.9,T:40,mats:['cs'],code:'314',ca:1.5,cc:['brown',['white'],'DSL']},
+  gas:{n:'Natural gas, high pressure',g:'Gas',k:'g',sg:.65,mu:()=>.012,vmax:20,T:40,mats:['cs','peg'],code:'318',ca:0,ng:1,cc:['ochre',['pink'],'HP Gas'],d:{qu:'mmscfd',Q:50,P:70}},
+  lpg:{n:'Natural gas, low pressure',g:'Gas',k:'g',sg:.65,mu:()=>.012,vmax:20,T:40,mats:['peg','cs'],code:'318',ca:0,ng:1,cc:['ochre',['emerald'],'LP Gas'],d:{qu:'sm3h',Q:5000,P:4}},
+  fg:{n:'Fuel gas',g:'Gas',k:'g',sg:.65,mu:()=>.012,vmax:20,T:40,mats:['cs','peg'],code:'318',ca:0,ng:1,cc:['ochre',['lblue'],'FG'],d:{qu:'sm3h',Q:10000,P:10}},
+  steam:{n:'Steam',g:'Steam and air',k:'g',u:'s',st:1,sg:18.015/28.964,mu:()=>.015,vmax:30,T:200,mats:['cs'],code:'313',ca:1.5,cc:['sgrey',['red'],'STEAM'],d:{qu:'th',Q:10,P:10,L:.5},
+    Z:(Pb,TK)=>1-10.09e-6*Math.exp(1418/TK)*Pb*1e5/(8.31446*TK)},
+  air:{n:'Compressed air (plant air)',g:'Steam and air',k:'g',sg:1,mu:()=>.0185,vmax:10,T:40,mats:['cs'],code:'313',ca:1.5,cc:['lblue',['white'],'PA'],d:{qu:'sm3h',Q:1000,P:7,L:.3},Z:()=>1}};
+const tSat=Pbar=>100*((Pbar+1.01325)/1.01325)**.25;
+/* A106 Gr B allowable stress, ASME B31.3 Table A-1, MPa */
+const sCS=T=>{const t=[[38,137.9],[204,137.9],[260,130.3],[316,119.3],[343,117.2],[371,113.8]];if(T<=204)return 137.9;for(let i=1;i<t.length;i++)if(T<=t[i][0]){const[a,b]=[t[i-1],t[i]];return a[1]+(b[1]-a[1])*(T-a[0])/(b[0]-a[0])}return 113.8};
 const PKMAT={
   pe:{n:'PE100 (HDPE)',eps:.007,q:'HDPE',why:'No corrosion inside or out, butt-fused joints that do not leak, and it bends with the trench. The usual buried water and sewer pipe up to about OD 630 and PN 16.'},
   pvc:{n:'uPVC (PVC-U)',eps:.007,q:'uPVC',why:'The cheapest pipe for small buried water and sewer lines, with push-fit joints. Brittle under impact and weakened by sun unless it is covered.'},
@@ -3509,7 +3521,7 @@ const PKMAT={
   gre:{n:'GRE (glass-fibre epoxy, RTRP)',eps:.01,q:'GRE',why:'Corrosion-free and rated to 90 °C. The oilfield standard for produced water, seawater injection, firewater and crude flowlines. Adhesive or threaded joints.'},
   cs:{n:'Carbon steel',eps:.045,q:'API 5L',why:'Takes the highest pressures and temperatures and is fully welded. Needs an outside coating and cathodic protection, and for water an internal lining or a corrosion allowance.'},
   peg:{n:'PE100 gas pipe',eps:.007,q:'HDPE',why:'The standard pipe for buried gas distribution up to 10 bar (ISO 4437): no corrosion, fused joints, no cathodic protection.'}};
-const PKQU={l:[['m3h','m³/h',1/3600],['ls','L/s',1/1000],['bpd','bbl/day',.158987/86400],['gpm','US gpm',6.30902e-5]],g:[['mmscfd','MMSCFD',28316.85/86400],['sm3h','Sm³/h',1/3600],['sm3d','Sm³/day',1/86400]]};
+const PKQU={s:[['th','t/h',1000/3600],['kgh','kg/h',1/3600]],l:[['m3h','m³/h',1/3600],['ls','L/s',1/1000],['bpd','bbl/day',.158987/86400],['gpm','US gpm',6.30902e-5]],g:[['mmscfd','MMSCFD',28316.85/86400],['sm3h','Sm³/h',1/3600],['sm3d','Sm³/day',1/86400]]};
 const PKC=[['1 Div 2 · F 0.72',.72],['2 · F 0.60',.6],['3 · F 0.50',.5],['4 · F 0.40',.4]];
 const PK=Object.assign({m:'water',P:10,pu:'bar',T:30,Q:500,qu:'m3h',L:5,E:'',g:3,c:0,R:'',V:'',S:''},store.get('pk',{}));
 if(!PKM[PK.m])PK.m='water';
@@ -3538,28 +3550,28 @@ function pkSizes(k,M,Pb,T){
   const code=M.code,ca=M.ca,g=API5L[PK.g]||API5L[3],F=PKC[PK.c]?PKC[PK.c][1]:.72;
   if(code==='314'&&T>120)return{bad:'Above 120 °C, outside ASME B31.4'};
   if(code==='318'&&!B8Tok(T))return{bad:'Above 232 °C, outside ASME B31.8'};
-  if(code==='313'&&T>200)return{bad:'Above 200 °C: check the allowable stress for your steel'};
+  if(code==='313'&&T>371)return{bad:'Above 371 °C: carbon steel nears its creep range, use an alloy steel'};
   const out=[];
   P.forEach((p,i)=>{if(i<3)return;const D=p[3],sch=Object.keys(p[4]).filter(s=>!/^\d+S$/.test(s)).sort((a,b)=>p[4][a]-p[4][b]);
     for(const s of sch){const T0=mmT(p[4][s]);let Pa;
-      if(code==='313'){const t=T0*.875-ca;if(t<=0)continue;Pa=2*138*t/(D-.8*t)}
+      if(code==='313'){const t=T0*.875-ca;if(t<=0)continue;Pa=2*sCS(T)*t/(D-.8*t)}
       else if(code==='314'){const t=T0-ca;if(t<=0)continue;Pa=2*.72*g[2]*t/D}
       else Pa=2*g[2]*T0/D*F*b8T(T);
       if(Pa*10>=Pb){const sl=/^\d/.test(s)?`Sch ${s}`:s;out.push({k,i,s,od:D,D:D-2*T0,t:T0,kg:Math.PI*(D-T0)*T0*.00785,lab:`NPS ${p[0]} · DN ${p[1]}`,cls:`${sl} · ${fx(T0,2)} mm wall`,rate:Pa*10,
         open(){Object.assign(S,{i,s,pk:code,pg:PK.g,plc:PK.c===0?1:PK.c+1,pc:code==='318'?0:ca,pT:T,m:0,ps:null,pe:1,pe2:1});save();render();goSec($('secPrs'))}});break}}});
   return out.length?out:{bad:'No schedule up to NPS 48 holds this pressure'}}
-function pkCalc(){const M=PKM[PK.m],T=+PK.T,P=+PK.P*PU[PK.pu][0],Lkm=Math.max(+PK.L||0,0),L=Lkm||1;
-  const qu=(PKQU[M.k].find(u=>u[0]===PK.qu)||PKQU[M.k][0]),Q=(+PK.Q||0)*qu[2];
-  const gas=M.k==='g',sg=gas?(+PK.S>0?+PK.S:M.sg):0,TK=T+273.15,Mw=28.964*sg,R=8314.46;
+function pkCalc(){const M=PKM[PK.m],P=+PK.P*PU[PK.pu][0],Ts=M.st?tSat(P):null,T=M.st?Math.max(+PK.T,Ts):+PK.T,Lkm=Math.max(+PK.L||0,0),L=Lkm||1;
+  const UQ=PKQU[M.u||M.k],qu=(UQ.find(u=>u[0]===PK.qu)||UQ[0]),Q=(+PK.Q||0)*qu[2];
+  const gas=M.k==='g',sg=gas?(M.ng&&+PK.S>0?+PK.S:M.sg):0,TK=T+273.15,Mw=28.964*sg,R=8314.46,zf=M.Z||((p,t)=>gasZ(p,t,sg));
   const rho=gas?0:(+PK.R>0?+PK.R:M.rho(T)),mu=(gas?M.mu(T):(+PK.V>0?+PK.V:M.mu(T)))/1000;
   const Pend=PK.E!==''&&+PK.E>=0?+PK.E*PU[PK.pu][0]:gas?.7*P:Math.min(1,P*.5);
-  const rhoStd=101325*Mw/(R*288.15),mdot=gas?Q*rhoStd:Q*rho;
+  const rhoStd=101325*Mw/(R*288.15),mdot=M.st?Q:gas?Q*rhoStd:Q*rho;
   const vmax=M.vmax;
   function hyd(c){const D=c.D/1000,A=Math.PI*D*D/4;
     if(!gas){const v=Q/A,Re=rho*v*D/mu,f=fSJ(Re,PKMAT[c.k].eps/1000,D),dpk=f*(1000/D)*rho*v*v/2/1e5;return{v,Re,f,dpk,P2:P-dpk*L}}
-    const G=mdot/A,Re=G*D/mu,f=fSJ(Re,PKMAT[c.k].eps/1000,D),P1=(P+1.01325)*1e5;let Z=gasZ(P+1.01325,TK,sg),P2a=P1;
-    for(let n=0;n<4;n++){const r=P1*P1-f*(L*1000/D)*G*G*Z*R*TK/Mw;if(r<=0){P2a=0;break}P2a=Math.sqrt(r);Z=gasZ((P1+P2a)/2e5,TK,sg)}
-    const r2=P2a>0?P2a*Mw/(gasZ(P2a/1e5,TK,sg)*R*TK):0,v=r2>0?G/r2:Infinity,ve=r2>0?122/Math.sqrt(r2):0;
+    const G=mdot/A,Re=G*D/mu,f=fSJ(Re,PKMAT[c.k].eps/1000,D),P1=(P+1.01325)*1e5;let Z=zf(P+1.01325,TK),P2a=P1;
+    for(let n=0;n<4;n++){const r=P1*P1-f*(L*1000/D)*G*G*Z*R*TK/Mw;if(r<=0){P2a=0;break}P2a=Math.sqrt(r);Z=zf((P1+P2a)/2e5,TK)}
+    const r2=P2a>0?P2a*Mw/(zf(P2a/1e5,TK)*R*TK):0,v=r2>0?G/r2:Infinity,ve=r2>0?122/Math.sqrt(r2):0;
     return{v,Re,f,dpk:(P1-P2a)/1e5/L,P2:P2a/1e5-1.01325,ve,rho2:r2,Z}}
   const ok=(c,h)=>h.v<=vmax&&(!gas||h.v<=h.ve)&&(!Lkm||h.P2>=Pend);
   const res=[],bad=[];
@@ -3569,18 +3581,18 @@ function pkCalc(){const M=PKM[PK.m],T=+PK.T,P=+PK.P*PU[PK.pu][0],Lkm=Math.max(+P
     let sc=ix;if(M.wl&&k==='pe'&&pick.od>630)sc+=2.5;if(M.wl&&k==='pvc'&&pick.od>400)sc+=2;if(k==='peg'&&pick.od<=315&&P<=10)sc-=1.5;
     res.push(Object.assign(pick,{sc}))});
   res.sort((a,b)=>a.sc-b.sc);
-  return{M,P,T,Q,qu,Lkm,L,rho,mu:mu*1000,Pend,res,bad,gas,sg,vmax,mdot}}
+  return{M,P,T,Ts,Q,qu,Lkm,L,rho,mu:mu*1000,Pend,res,bad,gas,sg,vmax,mdot,rhoStd}}
 function pkInit(){if(!$('secPick'))return;
-  $('pkM').innerHTML=Object.entries(PKM).map(([k,m])=>`<option value="${k}">${esc(m.n)}</option>`).join('');
+  $('pkM').innerHTML=[...new Set(Object.values(PKM).map(m=>m.g))].map(g=>`<optgroup label="${g}">${Object.entries(PKM).filter(([,m])=>m.g===g).map(([k,m])=>`<option value="${k}">${esc(m.n)}</option>`).join('')}</optgroup>`).join('');
   $('pkG').innerHTML=API5L.map((g,i)=>`<option value="${i}">API 5L ${g[0]} (${g[1]}) · SMYS ${g[2]} MPa</option>`).join('');
   $('pkC').innerHTML=PKC.map((c,i)=>`<option value="${i}">Class ${c[0]}</option>`).join('');
   const fill=()=>{const M=PKM[PK.m];$('pkM').value=PK.m;$('pkPu').value=PK.pu;$('pkG').value=PK.g;$('pkC').value=PK.c;
-    $('pkQu').innerHTML=PKQU[M.k].map(u=>`<option value="${u[0]}">${u[1]}</option>`).join('');if(!PKQU[M.k].some(u=>u[0]===PK.qu))PK.qu=PKQU[M.k][0][0];$('pkQu').value=PK.qu;
+    const UQ=PKQU[M.u||M.k];$('pkQu').innerHTML=UQ.map(u=>`<option value="${u[0]}">${u[1]}</option>`).join('');if(!UQ.some(u=>u[0]===PK.qu))PK.qu=UQ[0][0];$('pkQu').value=PK.qu;
     for(const[id,k]of[['pkP','P'],['pkT','T'],['pkQ','Q'],['pkL','L'],['pkE','E'],['pkR','R'],['pkV','V'],['pkS','S']])if(document.activeElement!==$(id))$(id).value=PK[k];
-    $('pkQL').textContent=M.k==='g'?'Gas flow (standard)':'Flow';
-    document.querySelectorAll('#secPick .pkgas').forEach(e=>e.hidden=M.k!=='g');document.querySelectorAll('#secPick .pkliq').forEach(e=>e.hidden=M.k==='g')};
+    $('pkQL').textContent=M.st?'Steam flow':M.k==='g'?(M.ng?'Gas flow (standard)':'Air flow (standard)'):'Flow';
+    document.querySelectorAll('#secPick .pkgas').forEach(e=>e.hidden=!M.ng);document.querySelectorAll('#secPick .pkliq').forEach(e=>e.hidden=M.k==='g')};
   const go=()=>{fill();pkRender();pkSave()};
-  $('pkM').onchange=e=>{const M=PKM[e.target.value];PK.m=e.target.value;PK.T=M.T;PK.R='';PK.V='';PK.E='';if(M.k==='g'){PK.qu='mmscfd';PK.Q=50;PK.P=70}else if(!PKQU.l.some(u=>u[0]===PK.qu)){PK.qu='m3h';PK.Q=500;PK.P=10}go()};
+  $('pkM').onchange=e=>{const M=PKM[e.target.value];PK.m=e.target.value;PK.T=M.T;PK.R='';PK.V='';PK.E='';if(M.d)Object.assign(PK,M.d);else if(!PKQU.l.some(u=>u[0]===PK.qu)){PK.qu='m3h';PK.Q=500;PK.P=10}go()};
   $('pkPu').onchange=e=>{const f=PU[PK.pu][0]/PU[e.target.value][0];PK.P=+(PK.P*f).toPrecision(4);if(PK.E!=='')PK.E=+(PK.E*f).toPrecision(4);PK.pu=e.target.value;go()};
   $('pkQu').onchange=e=>{PK.qu=e.target.value;go()};$('pkG').onchange=e=>{PK.g=+e.target.value;go()};$('pkC').onchange=e=>{PK.c=+e.target.value;go()};
   for(const[id,k]of[['pkP','P'],['pkT','T'],['pkQ','Q'],['pkL','L'],['pkE','E'],['pkR','R'],['pkV','V'],['pkS','S']])$(id).addEventListener('input',e=>{const v=e.target.value.trim();if(v!==''&&!isFinite(+v))return;if(v===''){if(!'ERVS'.includes(k))return;PK[k]=''}else PK[k]=+v;pkRender();pkSave()});
@@ -3589,25 +3601,45 @@ function pkInit(){if(!$('secPick'))return;
 let PKR=null;
 function pkClick(e){const b=e.target.closest('button[data-a]');if(!b||!PKR)return;const r=PKR.res[+b.dataset.i];if(!r)return;
   if(b.dataset.a==='open')r.open();else{Object.assign(SPQ,{q:PKMAT[r.k].q,r:'',c:'',t:'',v:'',o:-1});$('supQ').value=SPQ.q;renderSup();goSec($('secSup'))}}
+/* the picked pipe to scale: cross-section and a side view, outside painted to the colour code, inside cut open to show the medium */
+const PKMC={cs:'#7d8792',pe:'#24272b',peg:'#2b2d30',pvc:'#9aa1a8',grp:'#c9b27a',gre:'#b8955a'};
+const pkInk=h=>{const n=parseInt(h.slice(1),16),l=.2126*(n>>16&255)+.7152*(n>>8&255)+.0722*(n&255);return l>150?'#111':'#fff'};
+function pkDraw(r,M){const [bk,bands,ab]=M.cc,base=CCL[bk][2],ink=pkInk(base),mat=PKMC[r.k]||'#888',od=r.od||100;
+  const H=Math.round(12+68*(Math.sqrt(Math.min(od,2500))-Math.sqrt(20))/(50-Math.sqrt(20))),cy=Math.round(H/2)+16,y0=cy-H/2,vh=H+36,tw=Math.max(1.4,Math.min(H*.3,r.t?r.t/od*H:H*.04)),bh=H-2*tw;
+  const painted=r.k==='cs',x0=110,xc=182,x1=336,bw=Math.max(8,Math.min(22,H*.45));
+  let ext=painted?`<rect x="${x0}" y="${y0}" width="${xc-x0}" height="${H}" fill="${base}"/>`:`<rect x="${x0}" y="${y0}" width="${xc-x0}" height="${H}" fill="${mat}"/>`;
+  const bx=x0+(xc-x0)/2,strip=[...(painted?[]:[bk]),...bands,...(painted?[]:[bk])];
+  if(!painted&&!bands.length)strip.splice(0,strip.length,bk);
+  const sw=bw*.55,tot=strip.length*sw;strip.forEach((c,i)=>ext+=`<rect x="${(bx-tot/2+i*sw).toFixed(1)}" y="${y0}" width="${sw.toFixed(1)}" height="${H}" fill="${CCL[c][2]}" stroke="rgb(0 0 0/.25)" stroke-width=".5"/>`);
+  if(H>=26)ext+=`<path d="M${x0+6} ${cy}h14m-5 -4l5 4l-5 4" stroke="${painted?ink:'#fff'}" stroke-width="2" fill="none"/>`;
+  const sp=Math.max(.4,Math.min(4,3/Math.max(r.v,.05))),fw=Math.max(1.2,Math.min(4,bh*.18)),fi=pkInk(base);
+  const fl=`<path d="M${xc+4} ${cy}H${x1-4}" class="pkfd" style="stroke:${fi};stroke-width:${fw.toFixed(1)};animation-duration:${sp.toFixed(2)}s"/>`+(bh>20?`<path d="M${xc+4} ${(cy-bh/4).toFixed(1)}H${x1-4}M${xc+4} ${(cy+bh/4).toFixed(1)}H${x1-4}" class="pkfd s" style="stroke:${fi};stroke-width:${(fw*.6).toFixed(1)};animation-duration:${(sp*1.25).toFixed(2)}s"/>`:'');
+  const cut=`<rect x="${xc}" y="${y0}" width="${x1-xc}" height="${tw.toFixed(1)}" fill="${mat}"/><rect x="${xc}" y="${(cy+bh/2).toFixed(1)}" width="${x1-xc}" height="${tw.toFixed(1)}" fill="${mat}"/><rect x="${xc}" y="${(cy-bh/2).toFixed(1)}" width="${x1-xc}" height="${bh.toFixed(1)}" fill="${base}" fill-opacity="${M.k==='g'?.6:.92}"/>${fl}<ellipse cx="${xc}" cy="${cy}" rx="${Math.max(2,H*.12).toFixed(1)}" ry="${H/2}" fill="${mat}"/><ellipse cx="${xc}" cy="${cy}" rx="${Math.max(1,(H*.12)*bh/H).toFixed(1)}" ry="${(bh/2).toFixed(1)}" fill="${base}"/>`;
+  const R=H/2,sec=`<circle cx="52" cy="${cy}" r="${R}" fill="${mat}"/><circle cx="52" cy="${cy}" r="${(R-tw).toFixed(1)}" fill="${base}" fill-opacity="${M.k==='g'?.6:.92}"/>`;
+  const lab=`<text x="52" y="${cy+R+13}" text-anchor="middle" class="pkod">OD ${fx(od,od%1?1:0)} mm</text>${H>=30&&painted?`<text x="${bx}" y="${y0-5}" text-anchor="middle" class="pkod">${esc(ab)}</text>`:''}`;
+  return `<svg class="pkfl" viewBox="0 0 340 ${vh}" role="img" aria-label="${esc(r.lab)} drawn to scale, carrying ${esc(M.n.toLowerCase())}, colour coded ${CCL[bk][0].toLowerCase()}${bands.length?' with a '+bands.map(c=>CCL[c][0].toLowerCase()).join(' and ')+' band':''}">${sec}${ext}${cut}${lab}</svg>`}
+function pkCC(M){const [bk,bands,ab]=M.cc,sw=c=>`<i style="background:${CCL[c][2]}"></i>`;
+  return `<div class="pkcc"><span>${sw(bk)}<b>Base</b> ${CCL[bk][0]} <small>BS 4800 ${CCL[bk][1]}</small></span>${bands.map(c=>`<span>${sw(c)}<b>Band</b> ${CCL[c][0]} <small>BS 4800 ${CCL[c][1]}</small></span>`).join('')}<span><b>Stencil</b> <bdi class="pkab">${esc(ab)} →</bdi></span></div>`}
 function pkRender(){if(!$('secPick'))return;if(!(+PK.Q>0)||!(+PK.P>0)){PKR=null;$('pkBest').innerHTML=`<p class="pkn">Enter a pressure and a flow above zero.</p>`;$('pkList').innerHTML=$('pkBad').innerHTML=$('pkHowB').innerHTML='';return}const C=PKR=pkCalc(),M=C.M;
   const Ltxt=C.Lkm?`${fx(C.Lkm,C.Lkm%1?1:0)} km`:'per km';
   const row=(a,b)=>`<div><dt>${a}</dt><dd>${b}</dd></div>`;
   const vel=r=>{const lo=M.vmin||0,w=Math.min(100,r.v/(M.vmax*1.25)*100);return `<div class="pkv" title="Velocity against the limit"><i style="width:${w}%" class="${r.v<lo?'lo':''}"></i><b style="left:${80}%"></b></div>`};
   const figs=r=>`<dl class="pkd">${row('Bore',`${fx(r.D,1)} mm`)}${row('Velocity',`${fx(r.v,2)} m/s`)}${row('Pressure loss',`${pkF(r.dpk,r.dpk<1?2:1)}/km`)}${C.Lkm?row('Left at the end',pkF(Math.max(r.P2,0),1)):''}${r.kg?row('Weight',`${fx(r.kg,r.kg<10?2:1)} kg/m`):''}${row(r.k==='cs'?'Holds up to':'Rated',r.k==='cs'?pkF(r.rate,0):(r.cls.split('·')[1]||r.cls).trim())}</dl>`;
-  const flow=r=>{const d=Math.max(.35,Math.min(4,3/Math.max(r.v,.05)));return `<svg class="pkfl" viewBox="0 0 300 70" aria-hidden="true"><rect x="4" y="12" width="292" height="46" rx="8" class="pkw"/><rect x="4" y="${12+Math.max(3,Math.min(10,(r.t||6)/r.od*46*4))}" width="292" height="${46-2*Math.max(3,Math.min(10,(r.t||6)/r.od*46*4))}" class="pkb"/><path d="M8 35H292" class="pkfd" style="animation-duration:${fx(d,2)}s"/><path d="M8 26H292M8 44H292" class="pkfd s" style="animation-duration:${fx(d*1.25,2)}s"/></svg>`};
+  const flow=r=>pkDraw(r,M),cc=pkCC(M);
   if(!C.res.length){$('pkBest').innerHTML=`<p class="pkn">No pipe in this app fits: ${C.Q>0?'see why below. Try a lower pressure, a shorter length or splitting the flow over two lines.':'enter a flow above zero.'}</p>`;$('pkList').innerHTML=''}
   else{const b=C.res[0],why=PKMAT[b.k].why;
-    $('pkBest').innerHTML=`<small class="pkt">Best pick for ${esc(M.n.toLowerCase())}</small><h3 class="pkn">${esc(PKMAT[b.k].n)}</h3><p class="pks"><b>${esc(b.lab)}</b> · ${esc(b.cls)}</p>${flow(b)}${figs(b)}${vel(b)}<p class="pkw2">${esc(why)}</p>
+    $('pkBest').innerHTML=`<small class="pkt">Best pick for ${esc(M.n.toLowerCase())}</small><h3 class="pkn">${esc(PKMAT[b.k].n)}</h3><p class="pks"><b>${esc(b.lab)}</b> · ${esc(b.cls)}</p>${flow(b)}${cc}${figs(b)}${vel(b)}<p class="pkw2">${esc(why)}</p>
       <div class="pkbt"><button type="button" class="btn pri" data-a="open" data-i="0">${b.k==='cs'?'Open in Pressure':'Open in Water pipes'}</button><button type="button" class="btn" data-a="sup" data-i="0">Who sells ${esc(PKMAT[b.k].q)} pipe</button></div>`;
-    $('pkList').innerHTML=C.res.length>1?C.res.slice(1).map((r,j)=>`<article class="pkc"><div class="pkct"><b>${esc(PKMAT[r.k].n)}</b><span>${esc(r.lab)} · ${esc(r.cls)}</span></div>${figs(r)}<p>${esc(PKMAT[r.k].why)}</p><div class="pkbt"><button type="button" class="btn" data-a="open" data-i="${j+1}">${r.k==='cs'?'Open in Pressure':'Open in Water pipes'}</button><button type="button" class="btn" data-a="sup" data-i="${j+1}">Who sells it</button></div></article>`).join(''):'<p class="note" style="margin:0">Only one material fits this job.</p>'}
+    $('pkList').innerHTML=C.res.length>1?C.res.slice(1).map((r,j)=>`<article class="pkc"><div class="pkct"><b>${esc(PKMAT[r.k].n)}</b><span>${esc(r.lab)} · ${esc(r.cls)}</span></div>${flow(r)}${figs(r)}<p>${esc(PKMAT[r.k].why)}</p><div class="pkbt"><button type="button" class="btn" data-a="open" data-i="${j+1}">${r.k==='cs'?'Open in Pressure':'Open in Water pipes'}</button><button type="button" class="btn" data-a="sup" data-i="${j+1}">Who sells it</button></div></article>`).join(''):'<p class="note" style="margin:0">Only one material fits this job.</p>'}
   $('pkBad').innerHTML=C.bad.length?`<h3 class="pkh">Ruled out</h3><ul class="pkx2">${C.bad.map(x=>`<li><b>${esc(PKMAT[x.k].n)}</b><span>${esc(x.why)}</span></li>`).join('')}</ul>`:'';
-  const qs=C.gas?`${fx(C.Q*86400/28316.85,2)} MMSCFD = ${fx(C.mdot,2)} kg/s (gas SG ${fx(C.sg,2)}, standard 15 °C and 1.013 bar)`:`${fx(C.Q*3600,1)} m³/h = ${fx(C.Q*1000,2)} L/s`;
+  const qs=M.st?`${fx(C.mdot*3.6,2)} t/h = ${fx(C.mdot,3)} kg/s of steam`:C.gas&&!M.ng?`${fx(C.Q*3600,0)} Sm³/h = ${fx(C.mdot,3)} kg/s of air (standard 15 °C and 1.013 bar)`:C.gas?`${fx(C.Q*86400/28316.85,2)} MMSCFD = ${fx(C.mdot,2)} kg/s (gas SG ${fx(C.sg,2)}, standard 15 °C and 1.013 bar)`:`${fx(C.Q*3600,1)} m³/h = ${fx(C.Q*1000,2)} L/s`;
   $('pkHowB').innerHTML=`<ul class="pkhow">
     <li><b>Flow</b> ${qs}.</li>
-    <li><b>Fluid</b> ${C.gas?`natural gas, μ ${fx(C.mu,3)} mPa·s; density and Z from the pressure along the line (Standing pseudo-critical point, Papay Z).`:`density ${fx(C.rho,0)} kg/m³, viscosity ${fx(C.mu,C.mu<1?3:2)} mPa·s at ${fx(C.T,0)} °C${M.wl||PK.m==='pw'?' (water from the Vogel and Thiesen fits)':' (typical values: set your own under More)'}.`}</li>
-    <li><b>Wall or class</b> the lightest that holds ${pkF(C.P,1)} at ${fx(C.T,0)} °C. Steel: ${M.code==='313'?`ASME B31.3 eq. 3a, A106 Gr B (S 138 MPa), 12.5% mill tolerance, ${M.ca} mm corrosion allowance`:M.code==='314'?`ASME B31.4, API 5L ${API5L[PK.g][0]}, 0.72 × SMYS, ${M.ca} mm corrosion allowance`:`ASME B31.8, API 5L ${API5L[PK.g][0]}, location class ${PKC[PK.c][0]}, temperature factor T`}. PE100 and uPVC: PN from the SDR (EN 12201, ISO 1452) derated for temperature${C.gas?'; PE gas: MOP = 20 × MRS / (2 × (SDR − 1)), ISO 4437':''}. GRP and GRE: the lowest PN class at or above the pressure, bore taken as DN.</li>
+    <li><b>Fluid</b> ${M.st?`steam at ${fx(C.T,0)} °C (it boils at ${fx(C.Ts,0)} °C at this pressure${+PK.T<C.Ts?', so the temperature was raised to saturation':''}), μ ${fx(C.mu,3)} mPa·s; density from the pressure along the line with a second-virial Z (a fit to water's B, within about 5% of the steam tables up to 40 bar).`:C.gas&&!M.ng?`air as an ideal gas (Z = 1), μ ${fx(C.mu,4)} mPa·s.`:C.gas?`natural gas, μ ${fx(C.mu,3)} mPa·s; density and Z from the pressure along the line (Standing pseudo-critical point, Papay Z).`:`density ${fx(C.rho,0)} kg/m³, viscosity ${fx(C.mu,C.mu<1?3:2)} mPa·s at ${fx(C.T,0)} °C${M.wl||PK.m==='pw'?' (water from the Vogel and Thiesen fits)':' (typical values: set your own under More)'}.`}</li>
+    <li><b>Wall or class</b> the lightest that holds ${pkF(C.P,1)} at ${fx(C.T,0)} °C. Steel: ${M.code==='313'?`ASME B31.3 eq. 3a, A106 Gr B (S ${fx(sCS(C.T),1)} MPa at ${fx(C.T,0)} °C, Table A-1), 12.5% mill tolerance, ${M.ca} mm corrosion allowance`:M.code==='314'?`ASME B31.4, API 5L ${API5L[PK.g][0]}, 0.72 × SMYS, ${M.ca} mm corrosion allowance`:`ASME B31.8, API 5L ${API5L[PK.g][0]}, location class ${PKC[PK.c][0]}, temperature factor T`}. PE100 and uPVC: PN from the SDR (EN 12201, ISO 1452) derated for temperature${C.gas?'; PE gas: MOP = 20 × MRS / (2 × (SDR − 1)), ISO 4437':''}. GRP and GRE: the lowest PN class at or above the pressure, bore taken as DN.</li>
     <li><b>Size</b> the smallest that keeps the velocity at or under ${C.vmax} m/s${C.gas?' and under the API RP 14E erosional velocity 122/√ρ':''}${C.Lkm?` and leaves at least ${pkF(C.Pend,1)} at the end of ${fx(C.Lkm,1)} km${PK.E===''?' (auto: '+(C.gas?'70% of the inlet pressure':'1 bar')+')':''}`:''}.</li>
     <li><b>Friction</b> Darcy–Weisbach with the Swamee–Jain friction factor (64/Re below Re 2300); roughness: steel 0.045 mm, PE and uPVC 0.007 mm, GRP 0.02 mm, GRE 0.01 mm.${C.gas?' Gas: isothermal flow, P₁² − P₂² = f·L/D·G²·Z·R·T/M.':''}</li>
+    <li><b>Colour code</b> base colour and indication band to BS 1710, BS 4800 colour references; the stencil is the accepted abbreviation and the arrow shows the flow. Steel is painted in the base colour all over with the band on top; pipe that is not painted (PE, uPVC, GRP, GRE) gets bands only. On screen the colours are close, not exact: order paint by the BS 4800 number. The drawing is to scale: it grows with the outside diameter (square-root scale, so DN 15 and DN 2500 both fit), and the wall is drawn to its true share of the diameter.</li>
     <li><b>Order</b> what usually suits ${esc(M.n.toLowerCase())} first${M.wl?'; PE drops behind GRP above OD 630 and uPVC above OD 400, where they get thick and costly':''}${C.gas?'; PE first for distribution up to OD 315 and 10 bar':''}.</li></ul>`}
 pkInit();
 /* search: sizes as 6, 6", 1-1/2, 1 1/2, 1.5, DN150; a schedule; fitting and flange words and classes; section words */
