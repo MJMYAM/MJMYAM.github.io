@@ -10,6 +10,7 @@ Cross-cutting checks I ran myself:
     - International Oilfield Services, Masila: 5CT-0695, 7-1-0512 and 12F-0063, Canceled 2012-09-24; 12F-0060, Withdrawn 2006-04-20.
   - None of these are pipe, flange or valve monogram licences (5CT is OCTG threading and 12F is tanks).
   - **Conclusion: no company in Sudan or Yemen holds an active API licence (5L, 6D, 600, 6A, Q1).**
+  - I also searched by company name. WSAM, Saria, Kurd, Zemauss, Bajrawia, Sudapet, Hababi, Nashwan, Xytiq, Ishbilia and Synchro each returned 0 records. The only hit was Batusan (Turkey), NASHWAN's valve principal, with API 6D-0995 Active.
   - The filter itself works: a test query on "Sultanate of Oman" returned active licensees.
   - A name search for "Giad" returned only "Giad Hamdo Pipes/Jeddah Facility" (Saudi Arabia), API 5L-0460, Canceled 2005. This is a Saudi company and is not linked to Sudan's Giad.
   - Source: [API Composite List](https://mycerts.api.org/Search/CompositeSearch), queried 12 Dec 2026.
@@ -145,6 +146,7 @@ Cross-cutting checks I ran myself:
   - **Official site [nashwanoil.com](https://www.nashwanoil.com):** phone 00971-4-2216226 and a Dubai office only. It supplies "equipment, tools, and industrial materials" for oilfield, gas, petrochemical, construction and maintenance work.
   - **Brands on its site:** ESAB, INTERPIPE, ULMA (piping), 3M, MSA, Deltaplus, Ryobi, Unior, Shell and others. The site presents these as "top selling brands", and the nature of each relationship is not stated.
   - **Client logos (company's own claim; no contracts published):** OMV, Nexen, Hunt Oil, **SAFER** and Calvalley Petroleum. PetroMasila and Yemen LNG are not shown.
+  - **API status:** NASHWAN holds no API licence of its own (name search returned 0 records). Its principal **Batusan Makina Sanayi ve Ticaret A.S.** (Kocaeli, Turkey) holds **API 6D-0995, status Active** — [API Composite List API, name search "Batu"](https://mycerts.api.org/api/Search?companyName=Batu&pageNdx=1&pageSize=20), queried 12 Dec 2026.
   - **Caveats:** OFAC, UK and EU hits on "Nashwan" are unrelated individuals, so the company is not listed. The Sana'a branch sits in Houthi-controlled territory.
 - **Y5. Hussein Ahmed Al-Hababi & Brother ("Hussein Alhababi Group") — Stockist / importer (steel pipe, valves, water meters)**
   - SteelOrbis profile: a pipe distributor founded 1990 that imports steel pipes from international mills. It also sells valves, water meters and fittings ("fangs" in the source). It claims projects for Yemeni public-sector bodies, "international certificates", and resellers "in all governorates". No city is given. Website: hababipipe.com — [SteelOrbis](https://www.steelorbis.com/steel-companies/company/husseinalhababigroup/)
