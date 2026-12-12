@@ -1,6 +1,6 @@
 {
-  "name": "Bore & Wall pipe schedules",
-  "short_name": "Bore & Wall",
+  "name": "Pipetica pipe schedules",
+  "short_name": "Pipetica",
   "description": "Steel pipe sizes and schedules to ASME B36.10M / B36.19M, B31.3 pressure rating and weld time planner.",
   "id": "./",
   "start_url": "./",

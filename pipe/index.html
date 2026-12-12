@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Bore &amp; Wall pipe schedules</title>
+<title>Pipetica pipe schedules</title>
 <meta name="description" content="Steel pipe sizes NPS 1/8 to 48 to ASME B36.10M and B36.19M: OD, wall, bore, weight, B31.3 pressure, an animated weld planner, and PE100, PP-R, uPVC and GRP water pipes with joining and handling.">
 <meta name="theme-color" content="#0b2440">
 <meta name="color-scheme" content="light dark">
@@ -1025,12 +1025,26 @@ p.pkn{font:600 17px/1.4 var(--f)}
 .spct b{color:var(--mute);font-weight:600}
 .spe{grid-column:1/-1;color:var(--mute);padding:24px 0;text-align:center}
 @media(max-width:600px){.spd dl{grid-template-columns:1fr;gap:0}.spd dt{margin-top:8px}.spct{grid-template-columns:1fr;gap:0 8px}.spct b{margin-top:6px}}
+/* abbreviations: dotted underline, tap for the meaning */
+abbr.gl{text-decoration:none;border-bottom:1.5px dotted color-mix(in srgb,currentColor 60%,transparent);cursor:help;border-radius:2px}
+abbr.gl:hover,abbr.gl:focus-visible{border-bottom-style:solid;background:color-mix(in srgb,var(--acc) 14%,transparent);outline:none}
+.glpop{position:fixed;z-index:90;max-height:72vh;overflow:auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 24px 48px -16px rgb(0 0 0/.45);padding:14px 16px 12px;font:15px/1.5 var(--f)}
+.glpop[hidden]{display:none}
+.glc .glk{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.glc .glk b{font:700 22px var(--fh);color:var(--accInk)}.glc .glk small{color:var(--mute);font-size:13px}
+.glc .gln{font-weight:700;margin:2px 0 6px}.glc p{margin:0 0 8px}
+.glc .gla{font-family:"Noto Naskh Arabic","Noto Sans Arabic","Segoe UI",Tahoma,system-ui,sans-serif;font-size:16px;line-height:1.75;background:var(--soft);border-radius:10px;padding:8px 10px}
+.glc .glx{font:600 13px var(--fn);color:var(--mute);border-left:3px solid var(--heat);padding-left:8px}
+.glb{position:sticky;bottom:-12px;background:var(--card);padding:8px 0 4px;display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:4px}
+.glL{display:grid;gap:10px}.glL .glc{border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.glq{width:100%;min-height:44px;font:16px var(--f);padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.glh{margin:6px 2px 0;font-size:14px;color:var(--mute)}.glh button{font:inherit;color:var(--accInk);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
+@media print{abbr.gl{border:0}.glpop{display:none}}
 </style>
 </head>
 <body>
-<noscript><p style="padding:16px;font-weight:600">Bore &amp; Wall needs JavaScript to draw sections and work out values.</p></noscript>
+<noscript><p style="padding:16px;font-weight:600">Pipetica needs JavaScript to draw sections and work out values.</p></noscript>
 <header class="top"><div class="wrap bar">
-  <a class="brand" href="./"><svg width="34" height="34" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="#0b2440"/><circle cx="15" cy="15" r="8.5" fill="#ffb020"/><circle cx="15" cy="15" r="6" fill="#fff"/></svg><span><b>Bore &amp; Wall</b><small data-t="brandSub">Pipe schedules · weld planner</small></span></a>
+  <a class="brand" href="./"><svg width="34" height="34" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="230" fill="#0b1f3a"/><g transform="translate(242.5,162.0) scale(3.500)"><g fill="#f6f1e7"><path d="M-10,0 H46 V182 Q46,195 60,200 H-14 Q0,195 0,182 V10 Q0,3 -10,0 Z"/><path d="M40,0 H104 A64,64 0 0 1 104,128 H40 Z"/></g><circle cx="104" cy="64" r="27" fill="#0b1f3a"/><circle cx="104" cy="64" r="46" fill="none" stroke="#c9a24a" stroke-width="7"/></g></svg><span><b>Pipetica</b><small data-t="brandSub">Pipe schedules · weld planner</small></span></a>
   <div class="seg" role="group" aria-label="Units" data-ta="units"><button type="button" id="uMm" aria-pressed="true">mm</button><button type="button" id="uIn" aria-pressed="false" data-t="inch">inch</button></div>
   <button type="button" class="step siteT hsite" aria-pressed="false" aria-label="Site mode: bigger text, strong contrast, screen stays on" title="Site mode"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
   <label class="matl" for="mat" data-t="material">Material</label>
@@ -1054,8 +1068,8 @@ p.pkn{font:600 17px/1.4 var(--f)}
 <header class="lhead" id="lhead">
   <div class="wrap lh1">
     <button type="button" class="lib" id="lBack" aria-label="Home"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    <a class="lmk" href="#secHome" data-go="secHome" aria-label="Bore &amp; Wall, home"><svg width="34" height="34" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="#0b2440"/><circle cx="15" cy="15" r="8.5" fill="#ffb020"/><circle cx="15" cy="15" r="6" fill="#fff"/></svg></a>
-    <div class="lt"><small id="lKick">Bore &amp; Wall</small><b id="lTitle">Home</b></div>
+    <a class="lmk" href="#secHome" data-go="secHome" aria-label="Pipetica, home"><svg width="34" height="34" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="230" fill="#0b1f3a"/><g transform="translate(242.5,162.0) scale(3.500)"><g fill="#f6f1e7"><path d="M-10,0 H46 V182 Q46,195 60,200 H-14 Q0,195 0,182 V10 Q0,3 -10,0 Z"/><path d="M40,0 H104 A64,64 0 0 1 104,128 H40 Z"/></g><circle cx="104" cy="64" r="27" fill="#0b1f3a"/><circle cx="104" cy="64" r="46" fill="none" stroke="#c9a24a" stroke-width="7"/></g></svg></a>
+    <div class="lt"><small id="lKick">Pipetica</small><b id="lTitle">Home</b></div>
     <div class="lsrch" id="lSrch"></div>
     <button type="button" class="lctx" id="lCtx" aria-haspopup="dialog" title="Units and material"><span id="lCtxT"></span></button>
     <button type="button" class="lib lgear" aria-label="Settings, layout and theme" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
@@ -1064,7 +1078,7 @@ p.pkn{font:600 17px/1.4 var(--f)}
   <div class="wrap lcrumb"><button type="button" class="lcb" data-go="secHome"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>All tools</span></button><b id="lCrT"></b><button type="button" class="lcb" id="lPrev" aria-label="Previous section"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="lcb" id="lNext" aria-label="Next section"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
   <ol class="wrap lsteps" id="lSteps" aria-label="Job steps"></ol>
 </header>
-<nav class="lrail" id="lrail" aria-label="Sections"><a class="lrmk" href="#secHome" data-go="secHome" aria-label="Bore &amp; Wall, home"><svg width="34" height="34" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="#0b2440"/><circle cx="15" cy="15" r="8.5" fill="#ffb020"/><circle cx="15" cy="15" r="6" fill="#fff"/></svg></a><div class="lrl" id="lrL"></div><button type="button" class="lrg lgear" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Settings</span></button></nav>
+<nav class="lrail" id="lrail" aria-label="Sections"><a class="lrmk" href="#secHome" data-go="secHome" aria-label="Pipetica, home"><svg width="34" height="34" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="230" fill="#0b1f3a"/><g transform="translate(242.5,162.0) scale(3.500)"><g fill="#f6f1e7"><path d="M-10,0 H46 V182 Q46,195 60,200 H-14 Q0,195 0,182 V10 Q0,3 -10,0 Z"/><path d="M40,0 H104 A64,64 0 0 1 104,128 H40 Z"/></g><circle cx="104" cy="64" r="27" fill="#0b1f3a"/><circle cx="104" cy="64" r="46" fill="none" stroke="#c9a24a" stroke-width="7"/></g></svg></a><div class="lrl" id="lrL"></div><button type="button" class="lrg lgear" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Settings</span></button></nav>
 
 <main>
 <section class="hub" id="secHome" aria-label="Home"><div class="wrap">
@@ -1073,6 +1087,7 @@ p.pkn{font:600 17px/1.4 var(--f)}
     <div class="srch"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5l5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><input id="q" type="search" autocomplete="off" spellcheck="false" enterkeyhint="go" placeholder="Search 6, DN150, WN 300, elbow…" aria-label="Search sizes, fittings, flanges and sections" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="qList"><ul id="qList" role="listbox" aria-label="Search results" hidden></ul></div>
     <button type="button" class="btn siteT" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Site mode</span></button>
   </div>
+  <p class="glh">Tap any dotted abbreviation, like <abbr class="gl" data-g="NPS" title="Nominal pipe size" tabindex="0" role="button">NPS</abbr>, for its meaning · <button type="button" data-glall>All abbreviations</button></p>
   <nav class="hubg" aria-label="Sections"><a href="#secSize" data-go="secSize"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="16" cy="16" r="7" fill="none" stroke="var(--heat)" stroke-width="2.4"/></svg><b>Size and wall</b><small id="hS"></small></a><a href="#secVals" data-go="secVals"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 26V14M12 26V8M18 26V17M24 26V11" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><b>Values</b><small id="hV"></small></a><a href="#secPrs" data-go="secPrs"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 22a10 10 0 1 1 20 0" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16 22l6-8" stroke="var(--heat)" stroke-width="2.6" stroke-linecap="round"/><circle cx="16" cy="22" r="2.4" fill="currentColor"/></svg><b>Pressure</b><small id="hP"></small></a><a href="#weld" data-go="weld"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 20h9l3-6 3 6h9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M16 5v5" stroke="var(--heat)" stroke-width="2.6" stroke-linecap="round"/><circle cx="16" cy="14" r="2.6" fill="var(--heat)"/></svg><b>Welding</b><small id="hW"></small></a><a href="#secTbl" data-go="secTbl"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="6" width="24" height="20" rx="2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M4 12h24M4 19h24M12 6v20M20 6v20" stroke="currentColor" stroke-width="1.6"/><rect x="12" y="12" width="8" height="7" fill="var(--heat)"/></svg><b>Full table</b><small id="hT"></small></a><a href="#secWater" data-go="secWater"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4c5 7 8 11 8 15a8 8 0 0 1-16 0c0-4 3-8 8-15z" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 20a4 4 0 0 0 4 4" stroke="var(--heat)" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg><b>Water pipes</b><small id="hWa"></small></a><a href="#secFit" data-go="secFit"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 9h6a10 10 0 0 1 10 10v8" fill="none" stroke="currentColor" stroke-width="5"/><path d="M5 9h6a10 10 0 0 1 10 10v8" fill="none" stroke="var(--heat)" stroke-width="1.6" stroke-dasharray="4 2 1 2"/></svg><b>Fittings</b><small id="hFi"></small></a><a href="#secFlg" data-go="secFlg"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="16" cy="16" r="5" fill="none" stroke="currentColor" stroke-width="2.4"/><g fill="var(--heat)"><circle cx="16" cy="7.5" r="1.8"/><circle cx="16" cy="24.5" r="1.8"/><circle cx="7.5" cy="16" r="1.8"/><circle cx="24.5" cy="16" r="1.8"/></g></svg><b>Flanges</b><small id="hFl"></small></a><a href="#secPick" data-go="secPick"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 12h18M3 20h18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M21 9v14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="25" cy="16" r="4.2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M6 16h9" stroke="var(--heat)" stroke-width="2.6" stroke-linecap="round"/><path d="M13 13.5l3 2.5-3 2.5" fill="none" stroke="var(--heat)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Pipe picker</b><small>Medium, pressure, flow → best pipe</small></a><a href="#secSup" data-go="secSup"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 27V14l7 4v-4l7 4v-4l7 4v-6h3v15z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M4 27h24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><rect x="9" y="21" width="4" height="3" fill="var(--heat)"/><rect x="17" y="21" width="4" height="3" fill="var(--heat)"/></svg><b>Suppliers</b><small id="hSu">401 companies · GCC, Arab world, global</small></a><a href="#secGame" data-go="secGame"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 22h26" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M6 22c2-3 4-3 6 0s4 3 6 0 4-3 6 0" fill="none" stroke="var(--heat)" stroke-width="2.4" stroke-linecap="round"/><path d="M22 4l-6 12" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="15.5" cy="17" r="2.6" fill="var(--heat)"/></svg><b>Weld test</b><small id="hG">Pass the inspector</small></a><a href="#secInfo" data-go="secInfo"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16 14v8" stroke="var(--heat)" stroke-width="3" stroke-linecap="round"/><circle cx="16" cy="10" r="1.8" fill="currentColor"/></svg><b>About</b><small id="hJ"></small></a></nav>
   <div class="hubl">
     <div><h3>★ Favourites</h3><div class="hcs" id="favL"></div></div>
@@ -1743,11 +1758,12 @@ p.pkn{font:600 17px/1.4 var(--f)}
   <p class="note">A training game, not a welder qualification. The bead model is simplified: width and height follow the current and your travel speed, undercut grows when it runs hot and fast or the arc pulls to one side. Limits from ASME B31.3 Table 341.3.2: undercut up to the lesser of 1 mm and Tw/4, cap reinforcement up to 3 mm for walls over 6 to 13 mm, no lack of fusion and no cracks. Porosity at a restart is rejected here, as most project specs do.</p>
 </div></section>
 <section class="band alt" id="secInfo"><div class="wrap">
-  <h2>About Bore &amp; Wall</h2>
+  <h2>About Pipetica</h2>
+  <p class="glh" style="margin:0 0 8px"><button type="button" data-glall>All abbreviations, explained in English and Arabic</button></p>
   <p class="note" style="margin:0">What the app is, where its numbers come from, what comes next, and the spaces kept for future app information.</p>
   <div class="info">
     <div class="panel">
-      <div class="idt"><svg width="52" height="52" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="#0b2440"/><circle cx="15" cy="15" r="8.5" fill="#ffb020"/><circle cx="15" cy="15" r="6" fill="#fff"/></svg><div><b>Bore &amp; Wall</b><small>Version <span id="appVer">3.2.3</span> · December 2026</small></div></div>
+      <div class="idt"><svg width="52" height="52" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="230" fill="#0b1f3a"/><g transform="translate(242.5,162.0) scale(3.500)"><g fill="#f6f1e7"><path d="M-10,0 H46 V182 Q46,195 60,200 H-14 Q0,195 0,182 V10 Q0,3 -10,0 Z"/><path d="M40,0 H104 A64,64 0 0 1 104,128 H40 Z"/></g><circle cx="104" cy="64" r="27" fill="#0b1f3a"/><circle cx="104" cy="64" r="46" fill="none" stroke="#c9a24a" stroke-width="7"/></g></svg><div><b>Pipetica</b><small>Version <span id="appVer">3.3</span> · December 2026</small></div></div>
       <div class="plat"><span>Web</span><span>Android</span><span>iOS</span><span>Works offline</span></div>
       <dl class="vals">
         <div><dt>Pipe data</dt><dd>ASME B36.10M / B36.19M</dd></div>
@@ -1799,13 +1815,13 @@ p.pkn{font:600 17px/1.4 var(--f)}
     <div class="slot"><span class="tag">Reserved</span><b>Store pages</b><p>Links to Google Play and the App Store, with ratings.</p></div>
     <div class="slot"><span class="tag">Reserved</span><b>Licences and credits</b><p>Open-source notices. Today: IBM Plex typefaces, SIL Open Font License 1.1.</p></div>
   </div>
-  <p class="note">Bore &amp; Wall is an independent reference. Check every value against the current edition of the standards and your project piping class before issuing drawings or material take-offs.</p>
+  <p class="note">Pipetica is an independent reference. Check every value against the current edition of the standards and your project piping class before issuing drawings or material take-offs.</p>
 </div></section>
 </main>
 
 <footer><div class="wrap">
-  <div class="fb"><svg width="22" height="22" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="#0b2440"/><circle cx="15" cy="15" r="8.5" fill="#ffb020"/><circle cx="15" cy="15" r="6" fill="#fff"/></svg>Bore &amp; Wall</div>
-  <p data-t="foot1">Bore &amp; Wall is an independent reference.</p>
+  <div class="fb"><svg width="22" height="22" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="230" fill="#0b1f3a"/><g transform="translate(242.5,162.0) scale(3.500)"><g fill="#f6f1e7"><path d="M-10,0 H46 V182 Q46,195 60,200 H-14 Q0,195 0,182 V10 Q0,3 -10,0 Z"/><path d="M40,0 H104 A64,64 0 0 1 104,128 H40 Z"/></g><circle cx="104" cy="64" r="27" fill="#0b1f3a"/><circle cx="104" cy="64" r="46" fill="none" stroke="#c9a24a" stroke-width="7"/></g></svg>Pipetica</div>
+  <p data-t="foot1">Pipetica is an independent reference.</p>
   <p data-t="foot2">Runs entirely in your browser.</p>
 </div></footer>
 <nav class="ldock" id="ldock" aria-label="Sections"></nav>
@@ -1813,6 +1829,8 @@ p.pkn{font:600 17px/1.4 var(--f)}
 <dialog class="lsheet" id="setD" aria-labelledby="setH"><div class="lsh"><h2 id="setH">Settings</h2><button type="button" class="lib" data-close aria-label="Close"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div>
   <div class="lsb"><div class="dset"><div class="drow"><span>Units</span><span id="dU"></span></div><div class="drow" id="dM"></div><button type="button" class="btn siteT" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Site mode: bigger text, screen stays on</span></button></div><div id="dPrefs"></div></div></dialog>
 <dialog class="lsheet" id="moreD" aria-labelledby="moreH"><div class="lsh"><h2 id="moreH">All sections</h2><button type="button" class="lib" data-close aria-label="Close"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div><div class="lsb"><div class="lmore" id="moreL"></div></div></dialog>
+<div class="glpop" id="glPop" role="dialog" aria-label="Abbreviation" hidden></div>
+<dialog class="lsheet" id="glD" aria-labelledby="glH"><div class="lsh"><h2 id="glH">Abbreviations</h2><button type="button" class="lib" data-close aria-label="Close"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div><div class="lsb"><input class="glq" id="glQ" type="search" placeholder="Find: NPS, Sch, flange, لحام…" aria-label="Find an abbreviation"><small class="note" id="glN"></small><div class="glL" id="glL"></div></div></dialog>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -1863,7 +1881,7 @@ const MAT=[[7850,138,'A106 Gr B'],[7930,115,'A312 TP304L'],[7980,115,'A312 TP316
 /* ---------- words ---------- */
 const I={
 en:{
-title:'Bore & Wall pipe schedules',brandSub:'Pipe schedules · weld planner',units:'Units',inch:'inch',material:'Material',
+title:'Pipetica pipe schedules',brandSub:'Pipe schedules · weld planner',units:'Units',inch:'inch',material:'Material',
 navAria:'Sections',navSize:'Size',navVals:'Values',navPrs:'Pressure',navWeld:'Welding',navTbl:'Table',
 h1:'Pipe sizes and schedules',
 intro:'Pick a nominal size and schedule. The section is drawn to scale and every value updates at once. Data: ASME B36.10M (carbon and alloy steel) and B36.19M (stainless, S schedules).',
@@ -1933,7 +1951,7 @@ tblH:'Full schedule table',tblIntro:'Every size and schedule in one grid. Select
 segAria:'Table shows',sgT:'Wall',sgID:'Bore',sgW:'Weight',sgP:'Pressure',fltL:'Filter sizes',fltP:'Filter, e.g. 6 or DN 150',copyAll:'Copy table',
 tblNote:'A dash means the schedule is not listed for that size. Weights are plain-end, empty, for the material picked above. Pressure uses the B31.3 settings under Pressure.',
 capP:'Allowable internal pressure in {u}, ASME B31.3 eq. (3a): S {s} MPa, E {e}, corrosion allowance {c} mm',capT:'{w} in {u}',capW:'Weight, empty, in {u}, {m}',noMatch:'No size matches “{f}”.',
-foot1:'Bore & Wall is an independent reference. Check every value against the current edition of ASME B36.10M / B36.19M and your project piping class before issuing drawings or material take-offs.',
+foot1:'Pipetica is an independent reference. Check every value against the current edition of ASME B36.10M / B36.19M and your project piping class before issuing drawings or material take-offs.',
 foot2:'Runs entirely in your browser: no tracking, no cookies, no accounts. Your last size, schedule, units and weld settings are remembered on this device only.',
 uMin:'min',uH:'h',
 tValues:'Values copied',tTable:'Table copied, paste into Excel',tWeld:'Weld estimate copied',tJL:'Joint list copied, paste into Excel',tSaved:'CSV saved',tDl:'CSV downloaded',tSaveNo:'Save declined: copied instead',tDlNo:'Download blocked: copied instead',tBlocked:'Copy was blocked by the browser',tShop:'Default numbers restored',tJLadd:'Joints added to the existing line',tJLnew:'Added to the joint list',tJLclr:'List cleared'
@@ -3691,7 +3709,7 @@ function qShow(){const q=$('q').value.trim(),L=$('qList');QR=q?qParse(q):[];QA=0
   L.innerHTML=QR.length?QR.map((r,ix)=>`<li role="option" id="qo${ix}" aria-selected="${ix===0}"><button type="button" tabindex="-1" data-ix="${ix}"><b>${esc(r.l)}</b><small>${esc(r.d)}</small></button></li>`).join(''):`<li class="none">No match. Try 6, 1-1/2, DN150, 4 sch 80, WN 6 300, elbow 8, B31.8 or PE.</li>`;
   L.hidden=false;$('q').setAttribute('aria-expanded','true');$('q').setAttribute('aria-activedescendant',QR.length?'qo0':'')}
 function qGo(ix){const r=QR[ix];if(!r)return;$('q').value='';qShow();$('q').blur();r.go()}
-$('q').addEventListener('input',qShow);
+const qShow0=qShow;$('q').addEventListener('input',qShow0);
 $('q').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();qGo(QA)}else if(e.key==='Escape'){$('q').value='';qShow()}
   else if((e.key==='ArrowDown'||e.key==='ArrowUp')&&QR.length){e.preventDefault();QA=(QA+(e.key==='ArrowDown'?1:QR.length-1))%QR.length;document.querySelectorAll('#qList li').forEach((li,ix)=>li.setAttribute('aria-selected',ix===QA));$('q').setAttribute('aria-activedescendant','qo'+QA)}});
 $('qList').addEventListener('click',e=>{const b=e.target.closest('button');if(b)qGo(+b.dataset.ix)});
@@ -3715,7 +3733,7 @@ const LTH={classic:'<rect x="3" y="3" width="20" height="3" rx="1"/><rect x="3" 
   ops:'<circle cx="13" cy="13" r="6" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="13" cy="13" r="2"/><rect x="1" y="2" width="6" height="5" rx="1" opacity=".55"/><rect x="19" y="2" width="6" height="5" rx="1" opacity=".55"/><rect x="1" y="19" width="6" height="5" rx="1" opacity=".55"/><rect x="19" y="19" width="6" height="5" rx="1" opacity=".55"/>',
   flow:'<circle cx="4" cy="5" r="2.5"/><circle cx="13" cy="5" r="2.5"/><circle cx="22" cy="5" r="2.5" opacity=".5"/><rect x="4" y="4.3" width="18" height="1.4" opacity=".6"/><rect x="2" y="10" width="22" height="8" rx="1" opacity=".5"/><rect x="13" y="20" width="11" height="4" rx="1.5"/>'};
 /* [title, kicker, short name] in page order */
-const SEC={secHome:['Home','Bore & Wall','Home'],secSize:['Size and wall','Pipe','Size'],secVals:['Values','Pipe','Values'],secPrs:['Pressure','Design','Pressure'],weld:['Welding','Join','Welding'],secTbl:['Full table','Pipe','Table'],secWater:['Water pipes','Plastics','Water'],secFit:['Fittings','ASME B16.9','Fittings'],secFlg:['Flanges','ASME B16.5','Flanges'],secPick:['Pipe picker','Choose','Picker'],secSup:['Suppliers','GCC','Suppliers'],secGame:['Weld test','Practice','Weld test'],secInfo:['About','Bore & Wall','About']};
+const SEC={secHome:['Home','Pipetica','Home'],secSize:['Size and wall','Pipe','Size'],secVals:['Values','Pipe','Values'],secPrs:['Pressure','Design','Pressure'],weld:['Welding','Join','Welding'],secTbl:['Full table','Pipe','Table'],secWater:['Water pipes','Plastics','Water'],secFit:['Fittings','ASME B16.9','Fittings'],secFlg:['Flanges','ASME B16.5','Flanges'],secPick:['Pipe picker','Choose','Picker'],secSup:['Suppliers','GCC','Suppliers'],secGame:['Weld test','Practice','Weld test'],secInfo:['About','Pipetica','About']};
 const SIDS=Object.keys(SEC),FLOW=['secSize','secVals','secPrs','secFit','secFlg','weld','secTbl'],DOCK=['secHome','secSize','secPrs','secFit','secFlg'];
 const HOMEI='<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 15L16 5l11 10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 13v13h16V13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><rect x="13" y="18" width="6" height="8" fill="var(--heat)"/></svg>';
 const MOREI='<svg viewBox="0 0 32 32" aria-hidden="true"><g fill="currentColor"><rect x="5" y="5" width="9" height="9" rx="2"/><rect x="18" y="5" width="9" height="9" rx="2"/><rect x="5" y="18" width="9" height="9" rx="2"/></g><rect x="18" y="18" width="9" height="9" rx="2" fill="var(--heat)"/></svg>';
@@ -3763,7 +3781,7 @@ const OPS={last:SEC[CUR]&&CUR!=='secHome'?CUR:'secSize',log:[],snap:null,raf:0,b
 const OSC={secSize:'#4f8cff',secVals:'#4f8cff',secTbl:'#4f8cff',secPrs:'#36c9e6',weld:'#ffb020',secFit:'#ff5c9a',secFlg:'#c77dff',secPick:'#36c9e6',secSup:'#2fd27a',secWater:'#36d39a',secGame:'#ffb020',secInfo:'#8a94a2',secHome:'#4f8cff'};
 const ODIAL=['secSize','secVals','secPrs','weld','secFit','secFlg','secWater','secTbl'];
 const OST=['secSize','secPrs','weld','secFit','secFlg','secWater'];
-const LOGO='<svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="#0b2440"/><circle cx="15" cy="15" r="8.5" fill="#ffb020"/><circle cx="15" cy="15" r="6" fill="#fff"/></svg>';
+const LOGO='<svg viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="230" fill="#0b1f3a"/><g transform="translate(242.5,162.0) scale(3.500)"><g fill="#f6f1e7"><path d="M-10,0 H46 V182 Q46,195 60,200 H-14 Q0,195 0,182 V10 Q0,3 -10,0 Z"/><path d="M40,0 H104 A64,64 0 0 1 104,128 H40 Z"/></g><circle cx="104" cy="64" r="27" fill="#0b1f3a"/><circle cx="104" cy="64" r="46" fill="none" stroke="#c9a24a" stroke-width="7"/></g></svg>';
 const okClock=()=>{const d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
 function opsLog(k,v,id){OPS.log.unshift({k,v,t:okClock(),c:OSC[id]||'#ffb020'});OPS.log.length=Math.min(OPS.log.length,8)}
 function bars(vals,hi){const v=vals.map(x=>x>0?x:0),n=v.length;if(!n)return'';const mx=Math.max(...v)||1,gap=n>14?1:2,w=(120-(n-1)*gap)/n;
@@ -3790,7 +3808,7 @@ function opsBuild(){const R=150,C=160,seg=(i,n)=>{const a0=(i/n)*2*Math.PI+.025,
   let tk='';for(let k=0;k<96;k++){const a=k/96*2*Math.PI,r0=k%12?156:153,r1=160;tk+=`<line class="otk${k%12?'':' b'}" x1="${(C+r0*Math.sin(a)).toFixed(1)}" y1="${(C-r0*Math.cos(a)).toFixed(1)}" x2="${(C+r1*Math.sin(a)).toFixed(1)}" y2="${(C-r1*Math.cos(a)).toFixed(1)}"/>`}
   const n=ODIAL.length,btn=ODIAL.map((id,i)=>{const a=(i+.5)/n*2*Math.PI,x=50+127/320*100*Math.sin(a),y=50-127/320*100*Math.cos(a);return `<button type="button" class="odb" data-go="${id}" style="--x:${x.toFixed(2)}%;--y:${y.toFixed(2)}%;--sc:${OSC[id]}" aria-label="${esc(SEC[id][0])}">${secI(id)}</button>`}).join('');
   const st=id=>`<button type="button" class="ost" data-go="${id}" id="os-${id}" style="--sc:${OSC[id]}"></button>`;
-  $('ops').innerHTML=`<header class="oh"><div class="obrand"><span>${LOGO.replace('<svg','<svg width="28" height="28"')}</span><div><b>Bore &amp; Wall</b><small>control room</small></div></div><span class="omode" id="oMode"></span><button type="button" class="lib lgear" aria-label="Settings, layout and theme" aria-haspopup="dialog">${document.querySelector('.lhead .lgear').innerHTML}</button><div class="ocnt" id="oCnt"></div></header>
+  $('ops').innerHTML=`<header class="oh"><div class="obrand"><span>${LOGO.replace('<svg','<svg width="28" height="28"')}</span><div><b>Pipetica</b><small>control room</small></div></div><span class="omode" id="oMode"></span><button type="button" class="lib lgear" aria-label="Settings, layout and theme" aria-haspopup="dialog">${document.querySelector('.lhead .lgear').innerHTML}</button><div class="ocnt" id="oCnt"></div></header>
   <div class="osr" id="oSrch"></div>
   <div class="og" id="oG">
     <div class="ocol">${st('secSize')}${st('secPrs')}<section class="opn ojob" aria-labelledby="oJobH"><h3 id="oJobH">Job card <em id="oJobM"></em></h3><dl id="oJob"></dl><div id="oRules"></div></section></div>
@@ -3836,7 +3854,7 @@ function opsWires(){const svg=$('oWires');if(!svg||innerWidth<1000){if(svg)svg.i
     const a=Math.atan2(sy-cy,sx-cx),tx=cx+r*Math.cos(a),ty=cy+r*Math.sin(a),mx=(sx+tx)/2,c=SEEN.has(id)||id===OPS.last?' class="seen"':'';
     h+=`<path${c} style="--sc:${OSC[id]}" d="M${sx.toFixed(1)} ${sy.toFixed(1)}C${mx.toFixed(1)} ${sy.toFixed(1)} ${mx.toFixed(1)} ${ty.toFixed(1)} ${tx.toFixed(1)} ${ty.toFixed(1)}"/><circle${c} style="--sc:${OSC[id]}" cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="2.6"/>`}
   svg.setAttribute('viewBox',`0 0 ${B.width.toFixed(0)} ${B.height.toFixed(0)}`);svg.innerHTML=h}
-function opsCopy(){const d=opsData(),p=d.p;copy([`Bore & Wall · job sheet · ${new Date().toISOString().slice(0,10)}`,
+function opsCopy(){const d=opsData(),p=d.p;copy([`Pipetica · job sheet · ${new Date().toISOString().slice(0,10)}`,
   `Pipe: NPS ${p[0]} (DN ${p[1]}) Sch ${S.s}, ${t('mat'+S.m)}: OD ${fmtOD(d.g.D)} ${d.L}, wall ${fmtT(d.g.T)} ${d.L}, bore ${fmtL(d.g.d)} ${d.L}`,
   `Pressure: ${secSum('secPrs')} allowable`,`Welding: Sch ${S.s} to Sch ${S.wb}, ${PROCS[S.wp]}: ${WR?hrsN(WR.tot)+' h per joint, '+fx(WR.tot/60/WR.N,2)+' h per inch-dia':'–'}`,
   `Fittings: ${secSum('secFit')}`,`Flanges: ${secSum('secFlg')}; rating ${d.secFlg.v} at ${GS.T} °C (group ${GS.g})`,`Water: ${d.secWater.m}, ${d.secWater.k}, ${d.secWater.v}`,'Estimate only: check against the current standards and your project piping class.'].join('\n'),'Job sheet copied')}
@@ -3872,6 +3890,136 @@ document.addEventListener('visibilitychange',wake);
 setSite(!!store.get('site',false),true);
 
 fillText();render();renderWater();
+/* Abbreviations: every known short form on screen gets a dotted underline; tap it for the full name and a plain explanation in English and Arabic */
+const GL=[
+['NPS','Nominal pipe size','The North American size name of a pipe (ASME B36.10M, B36.19M). It is a name, not a measurement. From NPS 1/8 to 12 the outside diameter is bigger than the number (NPS 6 has a 168.3 mm OD); from NPS 14 up the OD equals the number in inches (NPS 16 = 16 in = 406.4 mm). Every schedule of one NPS has the same OD, so pipe, fittings and flanges of that size fit together.','الحجم الاسمي للبايب بالنظام الأمريكي (ASME B36.10M و B36.19M). هو اسم مو قياس فعلي: من NPS 1/8 إلى 12 القطر الخارجي أكبر من الرقم (NPS 6 قطره الخارجي 168.3 مم)، ومن NPS 14 وفوق القطر الخارجي يساوي الرقم بالإنش (NPS 16 = 16 إنش = 406.4 مم). كل السماكات (Sch) لنفس الـ NPS لها نفس القطر الخارجي، عشان كذا البايب والفتنقز والفلنجات من نفس المقاس تركب على بعض.','NPS 16 · DN 400 · Sch 10: OD 406.4 mm, wall 6.35 mm, bore 393.7 mm'],
+['DN','Nominal diameter (diamètre nominal)','The metric size name (ISO 6708, EN). Like NPS it is a label, not a measured diameter, and it names the same pipe as the NPS beside it. From NPS 4 up, DN = 25 × NPS (NPS 16 = DN 400). Smaller sizes: NPS 1/2 = DN 15, 3/4 = 20, 1 = 25, 1-1/2 = 40, 2 = 50, 3 = 80.','القطر الاسمي بالنظام المتري (ISO 6708 والمواصفات الأوروبية). مثل الـ NPS هو اسم مو قياس، ويدل على نفس البايب اللي جنبه. من NPS 4 وفوق: DN = 25 × NPS (يعني NPS 16 = DN 400). المقاسات الصغيرة: NPS 1/2 = DN 15، و 3/4 = DN 20، و 1 = DN 25، و 1-1/2 = DN 40، و 2 = DN 50، و 3 = DN 80.','NPS 16 = DN 400 · NPS 6 = DN 150 · NPS 2 = DN 50'],
+['Sch','Schedule (wall thickness series)','Sets the wall thickness for a given NPS: Sch 5, 10, 20, 30, 40, 60, 80, 100, 120, 140, 160. A higher number is a thicker wall. The OD stays the same, so a thicker wall makes the bore smaller. The same schedule is not the same thickness in every size: Sch 40 is 3.38 mm at NPS 1 and 7.11 mm at NPS 6. A letter S (5S, 10S, 40S, 80S) marks the stainless steel series of ASME B36.19M.','الـ Schedule يحدد سماكة جدار البايب لمقاس NPS معيّن: Sch 5 و 10 و 20 و 30 و 40 و 60 و 80 و 100 و 120 و 140 و 160. كل ما زاد الرقم زادت السماكة. القطر الخارجي ثابت، فلما يسمك الجدار يصغر القطر الداخلي. نفس الـ Sch مو نفس السماكة بكل المقاسات: Sch 40 سماكته 3.38 مم في NPS 1 و 7.11 مم في NPS 6. حرف S بعد الرقم (مثل 10S و 40S) يعني جداول الستانلس ستيل حسب ASME B36.19M.','NPS 16 Sch 10 = 6.35 mm wall · NPS 16 Sch 40 = 12.70 mm wall',['SCH']],
+['STD','Standard weight','An older wall class of ASME B36.10M. Same wall as Sch 40 up to NPS 10; from NPS 12 up the wall stays at 9.53 mm (0.375 in).','وزن قياسي: تصنيف قديم للسماكة في ASME B36.10M. نفس سماكة Sch 40 لين NPS 10، ومن NPS 12 وفوق تثبت السماكة على 9.53 مم (0.375 إنش).'],
+['XS','Extra strong','Wall class of ASME B36.10M. Same wall as Sch 80 up to NPS 8; from NPS 10 up the wall stays at 12.70 mm (0.500 in).','قوي جداً: تصنيف سماكة في ASME B36.10M. نفس سماكة Sch 80 لين NPS 8، ومن NPS 10 وفوق تثبت السماكة على 12.70 مم (0.500 إنش).'],
+['XXS','Double extra strong','The heaviest wall class of ASME B36.10M, listed from NPS 1/2 to 12. It is not tied to a schedule number; it is used for small-bore high-pressure lines.','قوي جداً مضاعف: أثقل سماكة في ASME B36.10M، موجودة من NPS 1/2 إلى 12. ما لها رقم Sch مقابل، وتستخدم للخطوط الصغيرة عالية الضغط.'],
+['OD','Outside diameter','The measured outside diameter of the pipe. It is fixed by the NPS (or DN) and does not change with the schedule.','القطر الخارجي الفعلي للبايب. ثابت حسب الـ NPS أو الـ DN وما يتغير مع تغيّر الـ Sch.'],
+['ID','Inside diameter (bore)','The inside diameter: OD − 2 × wall. This is the size the fluid sees, so it sets velocity and pressure drop.','القطر الداخلي: القطر الخارجي − 2 × السماكة. هذا اللي يمر فيه السائل، ومنه تنحسب السرعة وهبوط الضغط.'],
+['SDR','Standard dimension ratio','OD divided by wall thickness, used for plastic pipe (PE, PP, PVC). A lower SDR is a thicker wall and a higher pressure: PE100 SDR 11 is PN 16 for water at 20 °C, SDR 17 is PN 10.','نسبة القطر الخارجي إلى السماكة، تستخدم للبايبات البلاستيك (PE و PP و PVC). كل ما قل الرقم زادت السماكة والضغط: PE100 بـ SDR 11 يتحمل PN 16 للماي على 20 °م، و SDR 17 يتحمل PN 10.'],
+['PN','Nominal pressure (pression nominale)','Pressure class in bar at 20 °C for EN and ISO flanges, valves and plastic pipe. PN 16 = 16 bar at 20 °C; at higher temperature the allowed pressure is lower.','درجة الضغط الاسمي بالبار على 20 °م للفلنجات والصمامات والبايبات البلاستيك حسب المواصفات الأوروبية و ISO. PN 16 يعني 16 بار على 20 °م، ومع ارتفاع الحرارة ينزل الضغط المسموح.'],
+['SN','Nominal ring stiffness','How well a buried pipe resists soil and traffic load (ISO 9969). GRP: SN 2500, 5000, 10000 N/m². Plastic sewer pipe: SN 4, 8, 16 kN/m².','صلابة الحلقة: قدرة البايب المدفون على تحمّل وزن التربة والسيارات (ISO 9969). في الـ GRP تكون SN 2500 و 5000 و 10000 نيوتن/م²، وفي بايبات المجاري البلاستيك SN 4 و 8 و 16 كيلونيوتن/م².'],
+['PE100','Polyethylene, MRS 10 MPa','High-density polyethylene whose minimum required strength (MRS) is 10 MPa over 50 years at 20 °C. PE80 is 8 MPa. Used for water, gas and irrigation, joined by butt fusion or electrofusion.','بولي إيثيلين عالي الكثافة، قوّته الدنيا (MRS) 10 ميغاباسكال لمدة 50 سنة على 20 °م (و PE80 قوته 8). يستخدم للماي والغاز والري، ويلحم بالصهر الطرفي (Butt fusion) أو الكهربائي (Electrofusion).',null,['PE80']],
+['HDPE','High-density polyethylene','The plastic that PE80 and PE100 pipe is made of. Flexible, does not corrode, joined by heat fusion.','بولي إيثيلين عالي الكثافة: المادة اللي تنصنع منها بايبات PE80 و PE100. مرن وما يصدّي، ويلحم بالحرارة.'],
+['PE','Polyethylene','Plastic pipe for water, gas and irrigation. Grades PE80 and PE100; sizes and pressure by SDR.','بولي إيثيلين: بايب بلاستيك للماي والغاز والري، بدرجات PE80 و PE100، والضغط يتحدد بالـ SDR.'],
+['PP-R','Polypropylene random copolymer','Plastic pipe for hot and cold water inside buildings, joined by socket fusion.','بولي بروبيلين: بايب بلاستيك للماي الحار والبارد داخل المباني، يلحم بالصهر داخل الوصلة (Socket fusion).',null,['PP']],
+['uPVC','Unplasticised polyvinyl chloride','Rigid PVC pipe for water and drainage, joined by solvent cement or rubber rings. Not for hot water.','PVC صلب: بايب للماي والصرف، يركب بالغراء (Solvent cement) أو بحلقات مطاط. ما يصلح للماي الحار.',null,['PVC']],
+['GRP','Glass-reinforced plastic','Pipe of glass fibre in polyester or vinyl ester resin. Light and does not corrode: water mains, sewer, sea water and cooling water at low and medium pressure.','بلاستيك مقوّى بالألياف الزجاجية (راتنج بوليستر): خفيف وما يصدّي، يستخدم لخطوط الماي والمجاري وماي البحر وماي التبريد بضغط منخفض ومتوسط.'],
+['GRE','Glass-reinforced epoxy','Glass fibre in epoxy resin: stronger and hotter-rated than GRP. Used in oil fields for water injection, produced water and firewater.','ألياف زجاجية مع راتنج إيبوكسي: أقوى من الـ GRP ويتحمل حرارة أعلى. يستخدم في حقول النفط لحقن الماي وماي الإنتاج وماي الإطفاء.'],
+['RTRP','Reinforced thermosetting resin pipe','The family name for GRP and GRE pipe (ISO 14692, API 15LR).','الاسم العام لعائلة بايبات الـ GRP والـ GRE (ISO 14692 و API 15LR).'],
+['ASME','American Society of Mechanical Engineers','Writes the piping codes and dimension standards used in this app: B36.10M, B36.19M, B16.5, B16.9, B31.3 and others.','الجمعية الأمريكية للمهندسين الميكانيكيين: هي اللي تصدر مواصفات الأبعاد وأكواد البايبات المستخدمة بالتطبيق، مثل B36.10M و B16.5 و B31.3.'],
+['API','American Petroleum Institute','Writes oil and gas standards, such as API 5L line pipe and API 6D pipeline valves.','معهد البترول الأمريكي: يصدر مواصفات النفط والغاز، مثل API 5L لبايبات الخطوط و API 6D لصمامات الخطوط.'],
+['API 5L','Line pipe specification','Steel line pipe for oil and gas pipelines. Grades B, X42 to X80 (the number is the minimum yield in ksi: X52 = 52 ksi = 359 MPa). PSL1 and PSL2 set how strict the testing is.','مواصفة بايبات خطوط النفط والغاز. الدرجات B ومن X42 إلى X80، والرقم هو أقل حد خضوع بالـ ksi (X52 = 52 ksi = 359 ميغاباسكال). و PSL1 و PSL2 يحددون مستوى الفحص.',null,['API5L']],
+['ISO','International Organization for Standardization','The international standards body (ISO 6708 for DN, ISO 14692 for GRP and GRE, ISO 9969 for SN).','المنظمة الدولية للتوحيد القياسي (مثلاً ISO 6708 للـ DN، و ISO 14692 للـ GRP والـ GRE).'],
+['EN','European standard','A standard adopted across Europe (for example EN 1092-1 PN flanges).','مواصفة أوروبية موحدة (مثل EN 1092-1 لفلنجات الـ PN).'],
+['DIN','German standard','German national standard (Deutsches Institut für Normung); many DIN pipe standards are now EN.','المواصفة الألمانية، وأغلب مواصفات DIN للبايبات صارت اليوم مواصفات أوروبية EN.'],
+['AWWA','American Water Works Association','Standards for water pipe, valves and linings (for example AWWA C950 for GRP pipe).','جمعية أعمال المياه الأمريكية: مواصفات لبايبات وصمامات وتبطين خطوط الماي (مثل AWWA C950 للـ GRP).'],
+['MSS','Manufacturers Standardization Society','Valve and fitting standards, for example MSS SP-43 for light-wall stainless butt-weld fittings.','جمعية توحيد المصنّعين: مواصفات للصمامات والفتنقز، مثل MSS SP-43 لفتنقز الستانلس الخفيفة.'],
+['BS','British Standard','British national standard. BS 1710 sets pipe identification colours; BS 4800 gives the paint colour references.','المواصفة البريطانية. BS 1710 تحدد ألوان تمييز البايبات، و BS 4800 أرقام ألوان الصبغ.'],
+['B36.10M','ASME B36.10M','Welded and seamless wrought steel pipe: the OD and wall for every NPS and schedule (carbon and alloy steel).','مواصفة أبعاد البايب الحديد (كربون وسبائك)، ملحوم أو سيملس: القطر الخارجي والسماكة لكل NPS وكل Sch.'],
+['B36.19M','ASME B36.19M','Stainless steel pipe dimensions: the S schedules 5S, 10S, 40S, 80S.','مواصفة أبعاد بايبات الستانلس ستيل: جداول 5S و 10S و 40S و 80S.'],
+['B16.5','ASME B16.5','Pipe flanges and flanged fittings NPS 1/2 to 24, Classes 150 to 2500.','مواصفة الفلنجات من NPS 1/2 إلى 24، بدرجات (Class) من 150 إلى 2500.'],
+['B16.47','ASME B16.47','Large-diameter steel flanges NPS 26 to 60 (Series A and B).','مواصفة الفلنجات الكبيرة من NPS 26 إلى 60 (سلسلة A و B).'],
+['B16.9','ASME B16.9','Factory-made butt-welding fittings: elbows, tees, reducers, caps.','مواصفة الفتنقز اللي تلحم طرف بطرف: الأكواع والتيهات والمسلوبات والكابات.'],
+['B16.11','ASME B16.11','Forged socket-welding and threaded fittings for small bore.','مواصفة الفتنقز المطروقة للمقاسات الصغيرة: لحام سوكيت أو سنّ.'],
+['B16.20','ASME B16.20','Metal gaskets for pipe flanges: ring joint, spiral wound, jacketed.','مواصفة الجوانات المعدنية للفلنجات: الرنق (Ring joint) والحلزونية (Spiral wound).'],
+['B16.25','ASME B16.25','Butt-welding ends: the bevel shape and angle on pipe and fittings.','مواصفة أطراف اللحام: شكل وزاوية الشطف (Bevel) على البايب والفتنقز.'],
+['B16.28','ASME B16.28','Short-radius elbows and returns (now part of B16.9).','مواصفة الأكواع قصيرة نصف القطر (صارت اليوم ضمن B16.9).'],
+['B31.3','ASME B31.3 Process piping','The code for piping inside plants and refineries: design pressure, allowable stress, welding and testing.','كود بايبات المصانع والمصافي: يحدد ضغط التصميم والإجهاد المسموح واللحام والفحص.'],
+['B31.4','ASME B31.4 Liquid pipelines','The code for pipelines carrying liquids such as crude oil and products.','كود خطوط نقل السوائل مثل النفط الخام والمشتقات.'],
+['B31.8','ASME B31.8 Gas pipelines','The code for gas transmission and distribution pipelines.','كود خطوط نقل وتوزيع الغاز.'],
+['SMYS','Specified minimum yield strength','The lowest yield strength the material standard guarantees, for example 359 MPa for API 5L X52. Pipeline wall thickness is worked out from it.','أقل حد خضوع تضمنه مواصفة المادة، مثلاً 359 ميغاباسكال لـ X52. منه تنحسب سماكة جدار الخطوط.'],
+['MOP','Maximum operating pressure','The highest pressure the line may run at in normal operation.','أعلى ضغط تشتغل عليه الخط في التشغيل العادي.'],
+['MAOP','Maximum allowable operating pressure','The highest pressure a pipeline is allowed to operate at under its design code.','أعلى ضغط تشغيل يسمح فيه الكود للخط.'],
+['WN','Weld neck flange','Flange with a long tapered hub, butt-welded to the pipe. The strongest type, for high pressure and temperature.','فلنج برقبة: له رقبة طويلة تلحم طرف بطرف مع البايب. أقوى نوع، للضغط والحرارة العالية.'],
+['SO','Slip-on flange','Flange that slides over the pipe and is fillet-welded inside and outside. Cheaper, for lower duty.','فلنج ينزلق على البايب ويلحم لحام زاوية من داخل ومن برّا. أرخص، للخدمة الأخف.'],
+['SW','Socket weld','The pipe end sits in a socket and gets one fillet weld. Used for small bore (NPS 2 and under).','البايب يدخل في تجويف (سوكيت) ويلحم لحام زاوية وحدة. للمقاسات الصغيرة (NPS 2 وأقل).'],
+['TH','Threaded','Joined by taper pipe thread (ASME B1.20.1), no welding.','وصلة بالسنّ المخروطي (ASME B1.20.1) بدون لحام.'],
+['LJ','Lap joint flange','A loose flange that turns freely on a stub end, which is welded to the pipe. Easy bolt-hole alignment.','فلنج سايب يدور على قطعة (Stub end) ملحومة بالبايب، يسهّل ضبط فتحات البراغي.'],
+['BL','Blind flange','A solid flange that closes the end of a line.','فلنج أعمى: قطعة مصمتة تسكّر نهاية الخط.'],
+['RF','Raised face','The gasket sits on a raised ring on the flange face. The most common facing.','وجه مرتفع: الجوان يجلس على حلقة مرتفعة بوجه الفلنج. أشهر نوع.'],
+['FF','Flat face','The whole flange face is flat; used against cast iron or GRP flanges.','وجه مسطح: وجه الفلنج كله مستوي، ويستخدم مع فلنجات الحديد الزهر أو الـ GRP.'],
+['RTJ','Ring type joint','A metal ring sits in a groove in both flanges. For high pressure and temperature.','حلقة معدنية تجلس في مجرى بالفلنجين، للضغط والحرارة العالية.'],
+['GTAW','Gas tungsten arc welding (TIG)','Welding with a tungsten electrode under argon; clean, slow, used for the root pass.','لحام التنجستن بالغاز الخامل (TIG): نظيف وبطيء، ويستخدم لخط الجذر (Root).',null,['TIG']],
+['SMAW','Shielded metal arc welding (stick)','Welding with a coated electrode such as E7018; the common site process for fill and cap passes.','لحام القوس بالإلكترود المغلّف (السلك العادي) مثل E7018، الأشهر بالموقع للتعبئة والغطاء.'],
+['FCAW','Flux-cored arc welding','Welding with a continuous tubular wire filled with flux; faster than stick.','لحام بسلك أنبوبي متواصل محشو بالفلكس، أسرع من الإلكترود العادي.'],
+['GMAW','Gas metal arc welding (MIG/MAG)','Welding with a continuous solid wire under shielding gas.','لحام بسلك مصمت متواصل تحت غاز حماية (MIG/MAG).'],
+['E7018','Low-hydrogen stick electrode','70 ksi tensile strength, all positions, low-hydrogen coating. Must be kept dry in an oven.','إلكترود لحام قوة شدّه 70 ksi، يلحم بكل الأوضاع، وغلافه قليل الهيدروجين؛ لازم ينحفظ ناشف في فرن.'],
+['WPS','Welding procedure specification','The written, qualified recipe for a weld: process, filler, preheat, current, passes.','مواصفة إجراء اللحام: الوصفة المكتوبة والمعتمدة للّحام (الطريقة، السلك، التسخين المسبق، التيار، عدد الطبقات).'],
+['PQR','Procedure qualification record','The test record that proves a WPS gives a sound weld.','سجل اعتماد الإجراء: نتائج الفحص اللي تثبت إن الـ WPS يعطي لحام سليم.'],
+['PWHT','Post-weld heat treatment','Heating the weld after welding to relieve stress; required for thick or alloy steel.','المعالجة الحرارية بعد اللحام لتخفيف الإجهادات، مطلوبة للسماكات الكبيرة والسبائك.'],
+['ERW','Electric resistance welded','Pipe made from strip, with the seam welded by electric resistance.','بايب مصنوع من شريحة حديد ملحومة طولياً بالمقاومة الكهربائية.'],
+['RT','Radiographic testing','X-ray or gamma-ray film of the weld to find inside flaws.','الفحص بالأشعة (X-ray أو جاما) لكشف العيوب داخل اللحام.'],
+['UT','Ultrasonic testing','Sound waves to find flaws in welds or measure wall thickness.','الفحص بالموجات فوق الصوتية لكشف العيوب أو قياس السماكة.'],
+['VT','Visual testing','Looking at the weld with gauges and a light: the first and cheapest test.','الفحص النظري للّحام بالعين والأدوات، أول وأرخص فحص.'],
+['MT','Magnetic particle testing','Shows surface cracks in carbon steel with magnetic powder.','الفحص بالجزيئات المغناطيسية لكشف الشقوق السطحية في الحديد الكربوني.'],
+['A105','ASTM A105','Forged carbon steel for flanges and fittings.','حديد كربوني مطروق للفلنجات والفتنقز.'],
+['A106','ASTM A106','Seamless carbon steel pipe for high temperature; Grade B is the usual process pipe.','بايب حديد كربوني سيملس للحرارة العالية، والدرجة B هي الأشهر بالمصانع.'],
+['A53','ASTM A53','Carbon steel pipe, welded or seamless, for general service.','بايب حديد كربوني ملحوم أو سيملس للخدمة العامة.'],
+['A182','ASTM A182','Forged alloy and stainless steel flanges and fittings (F304, F316, F11, F22).','فلنجات وفتنقز مطروقة من السبائك والستانلس (F304 و F316 و F11 و F22).'],
+['A216','ASTM A216','Carbon steel castings for valves, for example WCB.','مسبوكات حديد كربوني لأجسام الصمامات، مثل WCB.'],
+['WCB','Cast carbon steel grade','ASTM A216 WCB: the usual body material of carbon steel valves.','درجة الحديد الكربوني المسبوك (ASTM A216 WCB)، الأشهر لأجسام الصمامات.'],
+['A217','ASTM A217','Alloy steel castings for high temperature valves (WC6, WC9, C5).','مسبوكات سبائك للصمامات في الحرارة العالية (WC6 و WC9 و C5).'],
+['A234','ASTM A234','Wrought carbon and alloy steel butt-weld fittings (WPB).','فتنقز لحام طرفي من الحديد الكربوني والسبائك (WPB).'],
+['A240','ASTM A240','Stainless steel plate and sheet.','ألواح وصفائح الستانلس ستيل.'],
+['A312','ASTM A312','Seamless and welded austenitic stainless steel pipe (TP304, TP316).','بايب ستانلس أوستنيتي سيملس أو ملحوم (TP304 و TP316).'],
+['A333','ASTM A333','Carbon and alloy steel pipe for low temperature service.','بايب حديد للخدمة في الحرارة المنخفضة.'],
+['A350','ASTM A350','Forged carbon steel for low temperature (LF2).','حديد مطروق للحرارة المنخفضة (LF2).'],
+['A351','ASTM A351','Stainless steel castings for valves (CF8, CF8M).','مسبوكات ستانلس للصمامات (CF8 و CF8M).'],
+['A352','ASTM A352','Steel castings for low temperature valves (LCB, LCC).','مسبوكات حديد لصمامات الحرارة المنخفضة (LCB و LCC).'],
+['A387','ASTM A387','Chrome-moly alloy steel plate for high temperature.','ألواح سبائك كروم موليبدنوم للحرارة العالية.'],
+['A403','ASTM A403','Wrought austenitic stainless butt-weld fittings.','فتنقز ستانلس أوستنيتي للحام الطرفي.'],
+['barg','Bar gauge','Pressure above atmosphere, as a gauge reads it. bara = barg + 1.013.','الضغط فوق الضغط الجوي مثل ما يقراه العداد. والضغط المطلق bara = barg + 1.013.',null,['bara']]];
+const GLM={};GL.forEach((g,i)=>{GLM[g[0]]=i;(g[5]||[]).forEach(a=>GLM[a]=i)});
+const GLRE=new RegExp('(?<![A-Za-z0-9.\\-/])('+Object.keys(GLM).sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.\-]/g,'\\$&')).join('|')+')(?![A-Za-z0-9]|\\.\\d)','g');
+const GLSKIP='script,style,svg,input,textarea,select,option,button,a,label,code,abbr.gl,#glPop,#glD,#qList,.toast,td,[data-nogl]';
+let glBusy=false;
+function glWrap(root){if(!root||root.nodeType!==1&&root.nodeType!==3)return;
+  const el=root.nodeType===3?root.parentElement:root;if(!el||el.closest(GLSKIP))return;
+  const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{GLRE.lastIndex=0;return GLRE.test(n.nodeValue)&&!n.parentElement.closest(GLSKIP)?1:3}}),list=[];
+  while(tw.nextNode())list.push(tw.currentNode);
+  for(const n of list){const s=n.nodeValue,f=document.createDocumentFragment();let last=0;GLRE.lastIndex=0;
+    for(const m of s.matchAll(GLRE)){const g=GL[GLM[m[1]]];if(m.index>last)f.append(s.slice(last,m.index));
+      const a=document.createElement('abbr');a.className='gl';a.dataset.g=m[1];a.title=g[1];a.tabIndex=0;a.setAttribute('role','button');a.textContent=m[1];f.append(a);last=m.index+m[1].length}
+    if(last<s.length)f.append(s.slice(last));n.replaceWith(f)}}
+const glQ=new Set();let glRaf=0;
+const glMO=new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')glQ.add(m.target);else m.addedNodes.forEach(n=>glQ.add(n))}
+  if(!glRaf)glRaf=requestAnimationFrame(()=>{glRaf=0;const q=[...glQ];glQ.clear();q.forEach(n=>{if(n.isConnected)glWrap(n)});glMO.takeRecords()})});
+function glStart(){glWrap(document.querySelector('main'));glWrap(document.querySelector('.lhead'));glMO.takeRecords();glMO.observe(document.body,{childList:true,subtree:true,characterData:true})}
+function glCard(i,full){const g=GL[i],al=(g[5]||[]).length?` <small>also ${g[5].join(', ')}</small>`:'';
+  return `<div class="glc"><div class="glk"><b>${esc(g[0])}</b>${al}</div><div class="gln">${esc(g[1])}</div><p>${esc(g[2])}</p><p class="gla" dir="rtl" lang="ar">${esc(g[3]).replace(/[A-Za-z0-9](?:[A-Za-z0-9 .\/×=+\-−°·%²]*[A-Za-z0-9%²])?/g,m=>`<bdi>${m}</bdi>`)}</p>${g[4]?`<p class="glx">${esc(g[4])}</p>`:''}</div>`}
+function glOpen(k,at){const i=GLM[k];if(i==null)return;const p=$('glPop');
+  p.innerHTML=glCard(i)+`<div class="glb"><button type="button" class="btn" data-glall>All abbreviations</button><button type="button" class="lib" data-glx aria-label="Close"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div>`;
+  p.hidden=false;const W=innerWidth,H=innerHeight,w=Math.min(380,W-16);p.style.width=w+'px';
+  glAt=at||null;glPlace();p.querySelector('[data-glall]').focus({preventScroll:true})}
+let glAt=null;
+function glPlace(){const p=$('glPop'),at=glAt,W=innerWidth,H=innerHeight,w=p.offsetWidth,h=p.offsetHeight;
+  if(!at||!at.isConnected){p.style.left=(W-w)/2+'px';p.style.top=Math.max(8,(H-h)/2)+'px';return}
+  const r=at.getBoundingClientRect();if(r.bottom<0||r.top>H){glClose();return}
+  let x=Math.min(Math.max(8,r.left+r.width/2-w/2),W-w-8),y=r.bottom+8;if(y+h>H-8)y=Math.max(8,r.top-h-8);p.style.left=x+'px';p.style.top=y+'px'}
+function glClose(){const p=$('glPop');if(p.hidden)return;p.hidden=true;if(glAt&&glAt.isConnected)glAt.focus({preventScroll:true});glAt=null}
+function glAll(q){q=(q||'').trim().toLowerCase();
+  const hit=GL.map((g,i)=>[g,i]).filter(([g])=>!q||[g[0],g[1],...(g[5]||[])].some(x=>x.toLowerCase().includes(q))||g[3].includes(q));
+  $('glL').innerHTML=hit.length?hit.map(([g,i])=>glCard(i)).join(''):'<p class="note">No abbreviation matches.</p>';$('glN').textContent=hit.length+' of '+GL.length}
+function glDialog(q){glClose();$('glQ').value=q||'';glAll(q);openD('glD')}
+document.addEventListener('click',e=>{const a=e.target.closest('abbr.gl');
+  if(a){e.preventDefault();e.stopPropagation();const p=$('glPop');if(!p.hidden&&glAt===a){glClose();return}glOpen(a.dataset.g,a);return}
+  if(e.target.closest('[data-glall]')){glDialog();return}
+  if(e.target.closest('[data-glx]')){glClose();return}
+  if(!e.target.closest('#glPop'))glClose()},true);
+document.addEventListener('keydown',e=>{const a=e.target.closest&&e.target.closest('abbr.gl');if(a&&(e.key==='Enter'||e.key===' ')){e.preventDefault();glOpen(a.dataset.g,a)}else if(e.key==='Escape')glClose()});
+addEventListener('resize',glClose);
+$('glQ').addEventListener('input',e=>glAll(e.target.value));
+addEventListener('scroll',e=>{if($('glPop').hidden||(e.target.closest&&e.target.closest('#glPop')))return;glPlace()},{passive:true,capture:true});
+function glKey(q){q=q.trim().toLowerCase();return Object.keys(GLM).find(k=>k.toLowerCase()===q)}
+{const qs0=qShow;qShow=function(){qs0();const q=$('q').value,k=q&&glKey(q);if(!k)return;const g=GL[GLM[k]];QR.unshift({l:`${g[0]}: ${g[1]}`,d:'Abbreviation, tap for the meaning',go(){glOpen(g[0])}});
+  const L=$('qList');L.innerHTML=QR.map((r,ix)=>`<li role="option" id="qo${ix}" aria-selected="${ix===0}"><button type="button" tabindex="-1" data-ix="${ix}"><b>${esc(r.l)}</b><small>${esc(r.d)}</small></button></li>`).join('');L.hidden=false;$('q').setAttribute('aria-expanded','true');$('q').setAttribute('aria-activedescendant','qo0')}}
+$('q').removeEventListener('input',qShow0);$('q').addEventListener('input',qShow);
+glStart();
 try{if('serviceWorker' in navigator&&location.protocol==='https:'&&window.top===window.self&&!window.Capacitor)navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(()=>{})}catch(e){}
 }
 </script>
