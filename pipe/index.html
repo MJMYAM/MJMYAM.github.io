@@ -1680,7 +1680,7 @@ p.pkn{font:600 17px/1.4 var(--f)}
   <div class="chips" aria-hidden="true"><span>GCC · Arab world · global</span><span>27 countries</span><span>401 companies</span></div>
   <h2>Suppliers</h2>
   <p class="note" style="margin:0">Pipe mills, water-pipe makers, fittings and flange makers, valve makers, stockists and valve agents: 93 in the GCC (Kuwait, Saudi Arabia, the UAE, Qatar, Oman and Bahrain), 97 in the rest of the Arab world (Egypt, Iraq, Jordan, Lebanon, Syria, Palestine, Sudan, Libya, Algeria, Tunisia, Morocco and Yemen) and 124 worldwide (Asia: India, Pakistan, China, Japan, South Korea; Europe: the UK, Germany, Italy; North America: the United States). For each: what it supplies, the approvals it states, its presence in the GCC and how to reach it. The profiles are in Arabic, as written in our supplier research. No phone number or email was guessed. Another 87, mostly Kuwaiti stockists and valve agents, come from a vendor list: their phones and emails are as listed and have not been checked.</p>
-  <div class="supbar"><label class="supq"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5l5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><input id="supQ" type="search" autocomplete="off" placeholder="Name, product, brand or city, in English or Arabic" aria-label="Search suppliers"></label></div>
+  <div class="supbar"><label class="supq"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5l5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><input id="supQ" type="search" autocomplete="off" placeholder="Company, product, city or country" aria-label="Search suppliers by name, product, brand, city or country"></label></div>
   <div class="supf" id="supF" role="group" aria-label="Filter suppliers"></div>
   <p class="supn" id="supN" aria-live="polite"></p>
   <div class="supl" id="supL"></div>
@@ -3345,7 +3345,7 @@ const SPSYN=[['الهند','india','indian'],['باكستان','pakistan'],['ا�
 const spAlt=w=>{for(const g of SPSYN)if(g.some(x=>w.startsWith(x)||(x.startsWith(w)&&w.length>2)))return [w,...g];return [w]};
 const spF=(p,re)=>(p.f.find(f=>re.test(f[0]))||[,''])[1];
 SUP.forEach(p=>{p.city=spF(p,/^المقر|^العنوان/);p.type=spF(p,/^النوع/);p.sup=spF(p,/^ما /);p.short=p.tn||p.n.replace(/\s*\(.*$/,'');
-  p.r=p.r||'gcc';p.ix=nzA([p.n,p.x,p.tn,SPC[p.c],SPR[p.r],SPT[p.cat],p.w,p.em,p.ph,...p.f.map(f=>f[1])].join(' '));p.nx=nzA(p.n+' '+(p.tn||''))});
+  p.r=p.r||'gcc';p.ix=nzA([p.n,p.x,p.tn,SPC[p.c],SPR[p.r],SPT[p.cat],p.w,p.em,p.ph,...p.f.map(f=>f[1])].join(' '));p.nx=nzA(p.n+' '+(p.tn||''));p.cx=nzA(SPC[p.c]+' '+SPR[p.r])});
 const SPQ={q:'',r:'',c:'',t:'',v:'',o:-1};
 const spLink=s=>esc(s).replace(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g,m=>`<a href="mailto:${m}">${m}</a>`).replace(/\+?\d[\d\s-]{5,}\d/g,m=>{const t=m.replace(/[^\d+]/g,'');return t.length>=6?`<a href="tel:${t}">${m}</a>`:m});
 const spWeb=w=>!w?'–':/^https?:\/\//.test(w)?`<a href="${esc(w.split(/\s/)[0])}" target="_blank" rel="noopener">${esc(w.replace(/^https?:\/\/(www\.)?/,''))}</a>`:`<span dir="auto">${esc(w)}</span>`;
@@ -3354,9 +3354,8 @@ function renderSup(){if(!$('secSup'))return;const m=spMatch(SPQ.q),ws=nzA(SPQ.q)
   const pass=(p,skip)=>(skip==='r'||!SPQ.r||p.r===SPQ.r)&&(skip==='c'||!SPQ.c||p.c===SPQ.c)&&(skip==='t'||!SPQ.t||p.cat===SPQ.t)&&(skip==='v'||!SPQ.v||spVm(p,SPQ.v))&&m(p);
   const n=(k,v)=>SUP.filter(p=>pass(p,k)&&(k==='v'?spVm(p,v):(k==='c'?p.c:k==='r'?p.r:p.cat)===v)).length;
   const b=(k,v,l)=>`<button type="button" data-k="${k}" data-v="${v}" aria-pressed="${SPQ[k]===v}">${l}${v?`<b>${n(k,v)}</b>`:''}</button>`;
-  const regs=[...new Set(SUP.map(p=>p.r))],ctr=[...new Set(SUP.filter(p=>!SPQ.r||p.r===SPQ.r).map(p=>p.c))];
-  $('supF').innerHTML=(regs.length>1?b('r','','All regions')+regs.map(r=>b('r',r,SPR[r])).join('')+'<i></i>':'')+b('c','','All countries')+ctr.map(c=>b('c',c,SPC[c])).join('')+'<i></i>'+b('t','','All types')+Object.keys(SPT).filter(c=>SUP.some(p=>p.cat===c)).map(c=>b('t',c,SPT[c])).join('')+'<i></i>'+b('v','ok','Verified contact');
-  const res=SUP.map((p,i)=>[p,i]).filter(([p])=>pass(p)).sort((a,c)=>{const s=p=>(ws.some(w=>p.nx.includes(w))?0:2)+(p.k==='ok'?0:p.k==='part'?.5:1);return s(a[0])-s(c[0])});
+  $('supF').innerHTML=b('t','','All types')+Object.keys(SPT).filter(c=>SUP.some(p=>p.cat===c)).map(c=>b('t',c,SPT[c])).join('')+'<i></i>'+b('v','ok','Verified contact');
+  const res=SUP.map((p,i)=>[p,i]).filter(([p])=>pass(p)).sort((a,c)=>{const s=p=>(ws.some(w=>p.nx.includes(w))?0:2)+(ws.some(w=>spAlt(w).some(a=>p.cx.includes(a)))?0:1.5)+(p.k==='ok'?0:p.k==='part'?.5:1);return s(a[0])-s(c[0])});
   $('supN').textContent=`${res.length} of ${SUP.length} companies`+(SPQ.q?` for “${SPQ.q}”`:'');
   $('supL').innerHTML=res.length?res.map(([p,i])=>{const o=SPQ.o===i,em=(p.em||'').match(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/);
     return `<article class="spc${o?' open':''}" data-i="${i}" tabindex="0" aria-expanded="${o}">
@@ -3365,11 +3364,11 @@ function renderSup(){if(!$('secSup'))return;const m=spMatch(SPQ.q),ws=nzA(SPQ.q)
   <div class="sps" dir="rtl" lang="ar">${esc(p.sup||p.type)}</div>
   <div class="spk"><span>${spWeb(p.w)}</span>${p.ph&&/\d{4}/.test(p.ph)?`<span>☎ ${spLink(p.ph.split('؛')[0])}</span>`:''}${em?`<span>✉ ${spLink(em[0])}</span>`:''}</div>
   ${o?`<div class="spd"><dl dir="rtl" lang="ar">${p.x?`<dt>ملاحظة</dt><dd>${esc(p.x)}</dd>`:''}${p.f.map(f=>`<dt>${esc(f[0])}</dt><dd>${esc(f[1])}</dd>`).join('')}</dl>
-  <div class="spct"><b>Website</b><span>${spWeb(p.w)}</span><b>Phone</b><span dir="rtl">${p.ph?spLink(p.ph):'–'}</span><b>Email</b><span dir="rtl">${p.em?spLink(p.em):'–'}</span><b>Checked</b><span dir="rtl" lang="ar">${esc(p.v||'غير مؤكد')}</span></div></div>`:''}</article>`}).join(''):`<p class="spe">No company matches. Try valves, API 5L, HDPE, Dammam, Crane or صمامات.</p>`}
+  <div class="spct"><b>Website</b><span>${spWeb(p.w)}</span><b>Phone</b><span dir="rtl">${p.ph?spLink(p.ph):'–'}</span><b>Email</b><span dir="rtl">${p.em?spLink(p.em):'–'}</span><b>Checked</b><span dir="rtl" lang="ar">${esc(p.v||'غير مؤكد')}</span></div></div>`:''}</article>`}).join(''):`<p class="spe">No company matches. Try valves, API 5L, HDPE, Kuwait, Dammam, Crane or صمامات الكويت.</p>`}
 function supOpen(i){Object.assign(SPQ,{q:i>=0?SUP[i].short:'',r:'',c:'',t:'',v:'',o:i});$('supQ').value=SPQ.q;renderSup();goSec($('secSup'));if(i>=0)setTimeout(()=>{const e=$('supL').querySelector(`[data-i="${i}"]`);if(e)e.focus({preventScroll:true})},50)}
 if($('secSup')){
   $('supQ').addEventListener('input',e=>{SPQ.q=e.target.value.trim();SPQ.o=-1;renderSup()});
-  $('supF').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k,v=b.dataset.v;SPQ[k]=SPQ[k]===v&&v?'':v;if(k==='r')SPQ.c='';SPQ.o=-1;renderSup()});
+  $('supF').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k,v=b.dataset.v;SPQ[k]=SPQ[k]===v&&v?'':v;SPQ.o=-1;renderSup()});
   const tog=el=>{const i=+el.dataset.i;SPQ.o=SPQ.o===i?-1:i;renderSup();const n=$('supL').querySelector(`[data-i="${i}"]`);if(n){n.focus({preventScroll:true});if(SPQ.o===i)n.scrollIntoView({block:'nearest',behavior:smooth()})}};
   $('supL').addEventListener('click',e=>{if(e.target.closest('a'))return;const el=e.target.closest('.spc');if(el&&!(el.classList.contains('open')&&e.target.closest('.spd')))tog(el)});
   $('supL').addEventListener('keydown',e=>{const el=e.target.closest('.spc');if(el&&e.target===el&&(e.key==='Enter'||e.key===' ')){e.preventDefault();tog(el)}});
