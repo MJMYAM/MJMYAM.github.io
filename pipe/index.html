@@ -395,6 +395,21 @@ footer .fb{display:flex;align-items:center;gap:8px;color:var(--ink);font:700 18p
 .gmchk i{flex:none;width:22px;height:22px;border-radius:50%;font:700 12px/22px var(--fh);text-align:center;font-style:normal;color:#fff;background:#22a361}.gmchk li.bad i{background:#d6402f}
 .gmchk b{display:block;font-weight:600}.gmchk small{display:block;color:var(--mute);font-size:12.5px}.gmchk em{display:block;font-style:normal;font-size:13px;color:light-dark(#9d1f16,#ff9d8f);margin-top:2px}
 .gmmac{margin-top:12px;border-radius:8px;overflow:hidden;border:1px solid var(--line)}.gmmac svg{display:block;width:100%;height:auto}.gmmac .gmt{font:600 8.5px var(--fh);fill:#1c2b40}
+.gmview{margin-top:18px}.gmview[hidden],#gmView [hidden]{display:none!important}
+.gmph{display:block;width:100%;height:auto;border-radius:8px;background:#0c1118}
+#gmPh{aspect-ratio:182/48}#gmPz{aspect-ratio:3/2}
+.gmph2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;align-items:start;margin-top:10px}
+.gmmk{color:#e4eefa!important}
+.gm3c{aspect-ratio:16/8}
+.gm3cap{min-height:3em;margin-top:4px}
+.gm3x{display:grid;gap:4px;font-size:13px;color:#c3d4ea;min-width:200px;flex:1}.gm3x b{color:#fff}
+.gm3lg{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:#c3d4ea}.gm3lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;border:1px solid rgb(255 255 255/.25)}
+.gmref{margin:0}.gmref img{display:block;width:100%;height:auto;border-radius:8px;aspect-ratio:1200/896;object-fit:cover;background:#0c1118}
+.gmref figcaption{margin-top:8px;font-size:15px;line-height:1.45;color:#d6e3f2}.gmref figcaption b{color:#fff;margin-right:6px}
+.gmrefs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:10px}
+.gmrefs button{display:grid;gap:4px;padding:4px;border:2px solid transparent;border-radius:8px;background:rgb(255 255 255/.05);color:#c3d4ea;font:600 12px/1.2 var(--fh);cursor:pointer;text-align:left}
+.gmrefs button[aria-pressed=true]{border-color:#ffb020;color:#fff}.gmrefs img{display:block;width:100%;height:auto;border-radius:5px;aspect-ratio:4/3;object-fit:cover}
+@media(max-width:900px){.gmph2{grid-template-columns:minmax(0,1fr)}.gmrefs{grid-template-columns:repeat(4,minmax(0,1fr))}.gm3c{aspect-ratio:4/3}}
 @media(max-width:900px){.gm{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.gmhud{grid-template-columns:repeat(2,minmax(0,1fr))}#gmc{aspect-ratio:178/104}}
 @font-face{font-family:'Anton';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/anton.woff2) format('woff2')}@font-face{font-family:'Archivo';font-style:normal;font-weight:400 900;font-stretch:62% 125%;font-display:swap;src:url(fonts/archivo.woff2) format('woff2')}@font-face{font-family:'Big Shoulders Stencil Display';font-style:normal;font-weight:800;font-display:swap;src:url(fonts/bigshoulders-stencil.woff2) format('woff2')}@font-face{font-family:'Chakra Petch';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/chakra-petch-500.woff2) format('woff2')}@font-face{font-family:'Chakra Petch';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/chakra-petch-700.woff2) format('woff2')}@font-face{font-family:'DM Mono';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/dm-mono-400.woff2) format('woff2')}@font-face{font-family:'DM Mono';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/dm-mono-500.woff2) format('woff2')}@font-face{font-family:'Fraunces';font-style:italic;font-weight:400;font-display:swap;src:url(fonts/fraunces-italic.woff2) format('woff2')}@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/inter-tight.woff2) format('woff2')}@font-face{font-family:'Inter Tight';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/inter-tight.woff2) format('woff2')}@font-face{font-family:'Inter Tight';font-style:normal;font-weight:800;font-display:swap;src:url(fonts/inter-tight.woff2) format('woff2')}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/jetbrains-mono.woff2) format('woff2')}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/jetbrains-mono.woff2) format('woff2')}@font-face{font-family:'Oxanium';font-style:normal;font-weight:300;font-display:swap;src:url(fonts/oxanium.woff2) format('woff2')}@font-face{font-family:'Oxanium';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/oxanium.woff2) format('woff2')}@font-face{font-family:'Oxanium';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/oxanium.woff2) format('woff2')}@font-face{font-family:'Share Tech Mono';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/share-tech-mono.woff2) format('woff2')}
@@ -1701,6 +1716,29 @@ p.pkn{font:600 17px/1.4 var(--f)}
       </div>
     </div>
   </div>
+  <div class="vpic gmview" id="gmView" hidden>
+    <div class="vtop"><b>Your weld</b><div class="seg" role="group" aria-label="Show your weld as" id="gmVw"><button type="button" data-v="ph" aria-pressed="true">Photo</button><button type="button" data-v="3d" aria-pressed="false">3D</button><button type="button" data-v="ref" aria-pressed="false">Real examples</button></div></div>
+    <div id="gmVph">
+      <canvas id="gmPh" class="gmph" role="img" aria-label="Your test coupon drawn as a photo from the bead you laid."></canvas>
+      <div class="gmph2">
+        <canvas id="gmPz" class="gmph" role="img" aria-label="Close-up of your bead."></canvas>
+        <div><p class="vhow" id="gmPzC"></p><label class="chk gmmk" for="gmMk"><input type="checkbox" id="gmMk"> <span>Circle the findings</span></label>
+          <p class="v3h">The section slider under 3D moves this close-up too.</p></div>
+      </div>
+    </div>
+    <div id="gmV3d" hidden>
+      <div class="p3w"><canvas id="gm3c" class="p3c gm3c" tabindex="0" role="img" aria-label=""></canvas><p class="v3h">Drag to turn · pinch or Ctrl + wheel to zoom</p></div>
+      <p class="vhow gm3cap" id="gm3Cap" aria-live="polite"></p>
+      <div class="vbar"><button type="button" class="btn" id="gm3Play">Play: how it is welded</button><label class="gm3x"><span>Section at <b id="gm3Xv">75 mm</b></span><input type="range" id="gm3X" min="0" max="150" step="1" value="75"></label>
+        <button type="button" class="btn" id="gm3Cut" aria-pressed="true">Section</button><button type="button" class="btn" id="gm3Reset">Reset view</button></div>
+      <ul class="gm3lg"><li><i style="background:#cfcfcb"></i>Plate</li><li><i style="background:#7d746b"></i>Heat-affected zone</li><li><i style="background:#575653"></i>Root pass</li><li><i style="background:#656461"></i>Fill pass</li><li><i style="background:#74736f"></i>Your cap</li><li><i style="background:#e0362a;border-radius:50%"></i>Finding</li></ul>
+    </div>
+    <div id="gmVref" hidden>
+      <figure class="gmref"><img id="gmRefI" alt="" width="1200" height="896"><figcaption id="gmRefT"></figcaption></figure>
+      <div class="gmrefs" id="gmRefs" role="group" aria-label="Examples"></div>
+      <p class="v3h">AI-generated illustrations of typical results, not photos of your coupon. It opens on the one closest to your result.</p>
+    </div>
+  </div>
   <p class="note">A training game, not a welder qualification. The bead model is simplified: width and height follow the current and your travel speed, undercut grows when it runs hot and fast or the arc pulls to one side. Limits from ASME B31.3 Table 341.3.2: undercut up to the lesser of 1 mm and Tw/4, cap reinforcement up to 3 mm for walls over 6 to 13 mm, no lack of fusion and no cracks. Porosity at a restart is rejected here, as most project specs do.</p>
 </div></section>
 <section class="band alt" id="secInfo"><div class="wrap">
@@ -1708,7 +1746,7 @@ p.pkn{font:600 17px/1.4 var(--f)}
   <p class="note" style="margin:0">What the app is, where its numbers come from, what comes next, and the spaces kept for future app information.</p>
   <div class="info">
     <div class="panel">
-      <div class="idt"><svg width="52" height="52" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="#0b2440"/><circle cx="15" cy="15" r="8.5" fill="#ffb020"/><circle cx="15" cy="15" r="6" fill="#fff"/></svg><div><b>Bore &amp; Wall</b><small>Version <span id="appVer">3.0</span> · December 2026</small></div></div>
+      <div class="idt"><svg width="52" height="52" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="#0b2440"/><circle cx="15" cy="15" r="8.5" fill="#ffb020"/><circle cx="15" cy="15" r="6" fill="#fff"/></svg><div><b>Bore &amp; Wall</b><small>Version <span id="appVer">3.1</span> · December 2026</small></div></div>
       <div class="plat"><span>Web</span><span>Android</span><span>iOS</span><span>Works offline</span></div>
       <dl class="vals">
         <div><dt>Pipe data</dt><dd>ASME B36.10M / B36.19M</dd></div>
@@ -1732,6 +1770,7 @@ p.pkn{font:600 17px/1.4 var(--f)}
         <li><b>Welding</b>: groove, passes and time per joint, with a joint list to copy or share</li>
         <li><b>Table</b>: every size and schedule in one grid</li>
         <li><b>Water</b>: PE100, PP-R, uPVC and GRP / RTRP pipe classes, flow, surge, joining and site handling</li>
+        <li><b>Your weld</b>: after the weld test, see your own coupon as a photo drawn from your bead, as a 3D model with a movable etched section and a play-through of root, fill and cap, and next to real examples</li>
         <li><b>Pipe picker</b>: give the medium, pressure, flow and length and get the best pipe material, size and class, with velocity and pressure loss</li>
         <li><b>Fittings</b>: elbows, returns, tees, reducers, caps and stub ends to B16.9, drawn to scale, with a spool cut-length calculator</li>
         <li><b>Flanges</b>: weld neck, slip-on, socket weld, threaded, lap joint and blind to B16.5, classes 150 to 2500, bolting, gaskets and pressure–temperature ratings</li>
@@ -2717,7 +2756,7 @@ const gmBead=(I,S)=>{S=Math.max(S,30);const w=14.5*Math.pow(I/120,.6)*Math.pow(1
 /* the speed band that passes at this current: reinforcement ≤ 3 mm, bead covers the groove with 0.5 mm each side, undercut ≤ 1 mm */
 function gmBand(I){let lo=null,hi=null;for(let S=40;S<=420;S+=2){const b=gmBead(I,S),ok=b.h<=3&&b.w>=GM.G+1&&b.u<=1&&I>=100;if(ok){if(lo==null)lo=S;hi=S}}return lo==null?null:[lo,hi]}
 function gmReset(){GM.seg=Array.from({length:GM.N},()=>null);GM.tip=0;GM.arc=false;GM.demo=false;GM.S=0;GM.off=0;GM.breaks=[];GM.done=false;GM.sparks=[];GM.started=false;
-  $('gmRes').hidden=true;$('gmInspect').hidden=true;gmMsg('Press and hold on the green START mark, then drag along the groove to the END line.');gmPlate();gmBeads();gmHud();gmKick()}
+  if(GM.vw)gmViews(false);$('gmRes').hidden=true;$('gmInspect').hidden=true;gmMsg('Press and hold on the green START mark, then drag along the groove to the END line.');gmPlate();gmBeads();gmHud();gmKick()}
 const gmMsg=t=>{$('gmMsg').textContent=t};
 /* canvas layers: plate (static), tint and bead (grow as you weld), and the live frame on top */
 const gmC=$('gmc'),gmX=gmC.getContext('2d'),gmL={plate:document.createElement('canvas'),bead:document.createElement('canvas'),rip:document.createElement('canvas')};
@@ -2825,6 +2864,7 @@ function gmFinish(){GM.arc=false;GM.done=true;GM.sparks=[];$('gmInspect').hidden
   $('gmChk').innerHTML=C.map(c=>`<li class="${c.ok?'ok':'bad'}"><i>${c.ok?'✓':c.n}</i><span><b>${esc(c.t)}</b><small>${esc(c.m)} · limit ${esc(c.lim)}</small>${c.ok?'':`<em>${esc(c.tip)}</em>`}</span></li>`).join('');
   $('gmSum').textContent=`Average ${fx(avg,0)} mm/min at ${GM.I} A, ${GM.V} V: heat input ${fx(hiA,2)} kJ/mm.${cos.length?' '+cos.join(' '):''}`;
   $('gmMac').innerHTML=gmMacro(ws,pass?'Macro section at mid-length':`Macro section at ${fx(wi*.5,0)} mm, where it failed`);
+  GM.hiA=hiA;gmViews(true,!pass&&wi>=0?wi*.5:75,pass?(got.some(s=>s.sp)?'spatter':'good'):({1:'lof',2:'lof',3:'undercut',4:'overlap',5:'overlap',6:'porosity'})[rej[0].n]||'good');
   $('gmRes').hidden=false;gmMsg(pass?'Accepted. Try a higher score: an even speed gives even ripples.':'Rejected. The red circles on the coupon show where; read why on the right.');gmHud();gmKick()}
 /* macro etch drawn like the drawing sheets: 8 mm plate, single V, root and fill passes, then your cap */
 function gmMacro(s,cap){if(!s)return'';const K=9,cx=150,T=8*K,gy=GM.G/2,y0=26,X=v=>cx+v*K,Y=v=>y0+v*K,w=s.w,h=s.h,off=s.off,u=Math.min(1.8,s.u),cv=v=>Math.max(-gy-3,Math.min(gy+3,v));
@@ -3085,17 +3125,18 @@ function fitXp(g){const li=(a,b,c)=>`<li${c?' class="r"':''}><span>${esc(a)}</sp
 
 /* ---------- 3D parts (WebGL only; without it the drawing stays) ---------- */
 const P3S=[];
-function p3Ctl(cv,spec,label){const st={yaw:-.62,pitch:.42,zoom:1,cut:true,ty:0,tp:0,auto:!RM.matches,last:0,dirty:true,raf:0,seen:false,key:'',v:null,on:false};
-  const view=()=>{if(G3.st!==2)return null;if(!st.v){try{st.v=G3.m.partView(cv)}catch(e){g3Off(e);return null}}return st.v};
+function p3Ctl(cv,spec,label,mk='partView',o={}){const y0=o.yaw??-.62,p0d=o.pitch??.42,st={yaw:y0,pitch:p0d,zoom:1,cut:true,ty:0,tp:0,auto:(o.auto??true)&&!RM.matches,last:0,dirty:true,raf:0,seen:false,key:'',v:null,on:false};
+  const view=()=>{if(G3.st!==2)return null;if(!st.v){try{st.v=G3.m[mk](cv)}catch(e){g3Off(e);return null}}return st.v};
   const loop=t=>{st.raf=0;if(!st.on||!st.seen||document.hidden)return;const dt=Math.min(.05,(t-(st.t||t))/1000);st.t=t;
     if(st.auto&&!st.drag&&t-st.last>6000){st.yaw+=dt*.3;st.dirty=true}
+    const an=st.v&&st.v.busy;if(an){st.v.tick(t);st.dirty=true}
     if(st.dirty&&st.v&&st.v.ok){try{st.v.draw(st)}catch(e){g3Off(e)}st.dirty=false}
-    if(st.auto||st.dirty||st.drag)st.raf=requestAnimationFrame(loop)};
+    if(st.auto||st.dirty||st.drag||an)st.raf=requestAnimationFrame(loop)};
   const kick=()=>{st.dirty=true;if(!st.raf){st.t=0;st.raf=requestAnimationFrame(loop)}};
   const api={st,kick,update(){if(!st.on)return;g3Load();const s=spec();if(!s)return;const v=view();if(!v)return;
       const key=JSON.stringify(s)+st.cut;if(key!==st.key){st.key=key;try{v.build(s,st.cut)}catch(e){g3Off(e);return}}
       cv.setAttribute('aria-label',label()+(st.cut?', a quarter cut away to show the wall':'')+'. Drag or use the arrow keys to turn it.');kick()},
-    reset(){Object.assign(st,{yaw:-.62,pitch:.42,zoom:1,last:0});kick()}};
+    reset(){Object.assign(st,{yaw:y0,pitch:p0d,zoom:1,last:0});kick()}};
   const pts=new Map();let p0=0,z0=1;const sep=()=>{const v=[...pts.values()];return Math.hypot(v[0][0]-v[1][0],v[0][1]-v[1][1])},touch=()=>{st.last=performance.now()};
   cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);st.drag=true;touch();if(pts.size===2){p0=sep();z0=st.zoom}kick()});
   cv.addEventListener('pointermove',e=>{const o=pts.get(e.pointerId);if(!o)return;
@@ -3333,6 +3374,122 @@ if($('secSup')){
   $('supL').addEventListener('click',e=>{if(e.target.closest('a'))return;const el=e.target.closest('.spc');if(el&&!(el.classList.contains('open')&&e.target.closest('.spd')))tog(el)});
   $('supL').addEventListener('keydown',e=>{const el=e.target.closest('.spc');if(el&&e.target===el&&(e.key==='Enter'||e.key===' ')){e.preventDefault();tog(el)}});
   renderSup()}
+/* ---------- weld test, after the inspection: your coupon as a photo, as a 3D model, and next to real examples ---------- */
+/* The photo is not a picture library: it is a height field built from the bead you laid (width, crown, offset,
+   undercut, spatter, pores, stops), lit like a macro shot of a brushed coupon, with heat tint from your heat input. */
+const gmHs=(x,y)=>{let h=(Math.imul(x|0,374761393)+Math.imul(y|0,668265263))|0;h=Math.imul(h^(h>>>13),1274126177);return((h^(h>>>16))>>>0)/4294967296};
+function gmVN(x,y){const xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi,u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf),a=gmHs(xi,yi),b=gmHs(xi+1,yi),c=gmHs(xi,yi+1),d=gmHs(xi+1,yi+1);
+  return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v}
+const gmBaseY=z=>{const gy=GM.G/2,a=Math.abs(z),zb=1.2+(gy-1.2)*5.4/6.4;return a>=gy?0:a>=zb?-(gy-a)*6.4/(gy-1.2):-1-.15*(1-(a/zb)**2)};
+/* one column of bead per x: interpolated segment, run-end taper and crater, ripple phase */
+function gmCols(){const sg=GM.seg,N=GM.N,ph=new Float32Array(N+1),ra=new Int16Array(N).fill(-1),rb=new Int16Array(N).fill(-1);
+  for(let i=0;i<N;i++){const s=sg[i];ph[i+1]=ph[i]+(s?.5/(.55+.75*s.S/150):0)}
+  for(let i=0;i<N;i++)if(sg[i]){let j=i;while(j+1<N&&sg[j+1])j++;for(let k=i;k<=j;k++){ra[k]=i;rb[k]=j}i=j}
+  /* a light moving average (±1.5 mm) so the hand's jitter does not draw steps across the bead */
+  const sm={};for(const key of['w','h','off','u']){const a=new Float32Array(N);for(let i=0;i<N;i++){if(!sg[i])continue;let t=0,n=0;for(let k=Math.max(ra[i],i-3);k<=Math.min(rb[i],i+3);k++){t+=sg[k][key];n++}a[i]=t/n}sm[key]=a}
+  return x=>{const f=(x+14)/.5,i=Math.floor(f);if(i<0||i>=N||!sg[i])return null;const c=f-i-.5,j=c>0?i+1:i-1,q=j>=0&&j<N&&sg[j]?sg[j]:sg[i],s=sg[i],t=Math.abs(c);
+    const jq=q===s?i:j,L=(k)=>sm[k][i]+(sm[k][jq]-sm[k][i])*t,w0=L('w'),h0=L('h'),xa=ra[i]*.5-14,xb=(rb[i]+1)*.5-14,r=.35*w0,e=Math.sqrt(Math.min(1,Math.min(x-xa,xb-x)/r));
+    return{off:L('off'),w:w0*(.35+.65*e),h:h0*Math.max(.15,e),h0,w0,u:L('u'),us:s.us,S:s.S,ph:ph[i]+(f-i)*(ph[i+1]-ph[i]),pit:.55+.75*s.S/150,amp:(.05+.05*Math.min(1,s.S/200))*(e>.5?1:e*2),
+      de:xb-x,hi:s.hi,i}}}
+function gmPhoto(cv,x0,x1,zc){const W=cv.width,H=cv.height;if(!W||!H)return null;const ppm=W/(x1-x0),z0=zc-H/ppm/2,gy=GM.G/2,col=gmCols(),zbv=1.2+(gy-1.2)*5.4/6.4;
+  const Hf=new Float32Array(W*H),Mt=new Uint8Array(W*H),Td=new Float32Array(W*H).fill(99),Kt=new Float32Array(W);
+  for(let px=0;px<W;px++){const x=x0+(px+.5)/ppm,c=col(x),bench=x<-14||x>164,seam=(x>-.2&&x<0)||(x>150&&x<150.2);Kt[px]=c?c.hi/1.15:0;
+    for(let py=0;py<H;py++){const z=z0+(py+.5)/ppm,k=py*W+px;
+      if(bench){Hf[k]=-8;Mt[k]=5;continue}if(seam&&Math.abs(z)>gy){Hf[k]=-2;Mt[k]=5;continue}
+      const az=Math.abs(z);let y=gmBaseY(z),m=az>=gy?(az<16+2.4*(gmVN(x*.12,z>0?9:3)-.5)+.5*(gmVN(x*1.3,z*1.3)-.5)?1:0):az>=zbv?2:3;
+      if(c){const t=(z-c.off)/(c.w/2),e=1-t*t;Td[k]=Math.abs(z-c.off)-c.w/2;
+        if(e>0){let sh=(c.ph+.3*c.w*e/c.pit+.18*(gmVN(x*.9,z*.25)-.5))%1;if(sh<0)sh+=1;const tri=sh<.8?sh/.8:(1-sh)/.2;
+          let yb=c.h*Math.pow(e,.65)+c.amp*(.55+.9*gmVN(x*.7,z*.5))*Math.pow(e,.4)*(tri-.5)+.006*(gmVN(x*7+z*3.1,z*7-x*2.3)-.5)+.025*(gmVN(x*2.2,z*2.2)-.5);
+          if(c.de<.6*c.w0){const R=.3*c.w0,dc=c.de-.3*c.w0,q=1-dc*dc/(R*R)-t*t;if(q>0)yb-=.35*Math.max(c.h0,.6)*q}
+          y=Math.max(yb,y+.04);m=4}
+        else if(c.u>.25&&(!c.us||Math.sign(t)===c.us)){const d=Math.abs(z-c.off)-c.w/2,ud=Math.min(1.8,c.u),uw=Math.min(2.4,ud*1.1+.25);if(d<uw){y-=ud*Math.sin(Math.PI*d/uw);m=az>=gy?1:m}}}
+      Hf[k]=y;Mt[k]=m}}
+  /* spatter balls and gas pores, stamped onto the field */
+  const stamp=(x,z,r,a,m)=>{const cx=(x-x0)*ppm,cz=(z-z0)*ppm,R=r*ppm;for(let py=Math.max(0,Math.floor(cz-R));py<Math.min(H,Math.ceil(cz+R));py++)for(let px=Math.max(0,Math.floor(cx-R));px<Math.min(W,Math.ceil(cx+R));px++){
+    const d=((px-cx)**2+(py-cz)**2)/(R*R);if(d<1){const k=py*W+px;Hf[k]+=a*Math.sqrt(1-d);if(m!=null)Mt[k]=m}}};
+  let q=11;const rnd=()=>(q=(q*16807)%2147483647)/2147483647;
+  GM.seg.forEach((s,i)=>{if(!s)return;const x=i*.5-14;
+    if(s.sp)for(let n=0;n<2;n++){if(rnd()<.45)continue;const r=.2+rnd()*.45,sd=rnd()<.5?-1:1;stamp(x+rnd()*.5,s.off+sd*(s.w/2+.8+rnd()*rnd()*9),r,r*.8,6)}
+    if(s.por)for(let n=0;n<2;n++){if(rnd()<.45)continue;const r=.25+rnd()*.5;stamp(x+rnd()*.5,s.off+(rnd()-.5)*s.w*.55,r,-r*.9,7)}});
+  /* blurred height for occlusion in the toes, pores and undercut */
+  const Hb=new Float32Array(W*H),tmp=new Float32Array(W*H),rad=Math.max(2,Math.round(1.1*ppm));
+  for(let py=0;py<H;py++){let s=0,n=0;const o=py*W;for(let px=-rad;px<W;px++){if(px+rad<W){s+=Hf[o+px+rad];n++}if(px-rad-1>=0){s-=Hf[o+px-rad-1];n--}if(px>=0)tmp[o+px]=s/n}}
+  for(let px=0;px<W;px++){let s=0,n=0;for(let py=-rad;py<H;py++){if(py+rad<H){s+=tmp[(py+rad)*W+px];n++}if(py-rad-1>=0){s-=tmp[(py-rad-1)*W+px];n--}if(py>=0)Hb[py*W+px]=s/n}}
+  const img=new ImageData(W,H),D=img.data,Lx=-.5,Ly=-.55,Lz=.67,Ll=Math.hypot(Lx,Ly,Lz),lx=Lx/Ll,ly=Ly/Ll,lz=Lz/Ll;
+  const TC=[[1,.8,.48],[.8,.52,.34],[.58,.42,.72],[.42,.56,.88]];
+  for(let py=0;py<H;py++)for(let px=0;px<W;px++){const k=py*W+px,m=Mt[k],x=x0+(px+.5)/ppm,z=z0+(py+.5)/ppm;
+    const hx=(Hf[k+(px<W-1?1:0)]-Hf[k-(px>0?1:0)])*ppm/2,hz=(Hf[k+(py<H-1?W:0)]-Hf[k-(py>0?W:0)])*ppm/2,nl=Math.hypot(hx,hz,1),nx=-hx/nl,ny=-hz/nl,nz=1/nl;
+    const dif=Math.max(0,nx*lx+ny*ly+nz*lz),rx=2*nz*nx,ry=2*nz*ny,rz=2*nz*nz-1,s=Math.max(0,rx*lx+ry*ly+rz*lz),ao=Math.min(1.08,Math.max(.3,1+.9*(Hf[k]-Hb[k])));
+    let r,g,b;
+    if(m===5){const n=.06+.03*gmVN(x*.4,z*.4);r=n;g=n;b=n*1.05}
+    else if(m===7){r=g=b=.03}
+    else if(m===4||m===6){const a=(m===6?.36:.4)*(.88+.24*gmVN(x*.35,z*.6)),sky=.08+.5*Math.pow(Math.max(0,rz),3),sp=2.6*Math.pow(s,34)+.5*Math.pow(s,7);
+      r=a*(.32*dif+sky*.62)+sp*.8;g=a*(.32*dif+sky*.62)+sp*.82;b=a*(.33*dif+sky*.66)+sp*.86;
+      const o=.5+.5*gmVN(x*1.3,z*1.3);if(m===4){r*=1+.05*o;b*=1-.03*o}}
+    else if(m===3){const a=.4*(.85+.3*gmVN(x*3,z*3));r=g=a*(.35+.7*dif)+.25*Math.pow(s,8);b=r*1.04}
+    else{const brushed=m===1||m===2,n1=gmVN(x*.7,z*22),n2=gmVN(x*.08,z*.08),n3=gmVN(x*1.7,z*1.7);
+      if(brushed){const g1=gmVN(x*.5+z*.3,z*8-x*.45),g2=gmVN(x*.45-z*.28,z*10+x*.38),a=.42*(.78+.26*g1+.2*g2)*(.9+.2*n2),sky=.22+.36*rz,sp=.55*Math.pow(s,14)+.18*Math.pow(s,3);r=a*(.3*dif+sky*.62)+sp*.75;g=r*1.005;b=r*1.035}
+      else{const a=.07*(.6+.8*n2)*(.88+.24*n3);r=a*(.45+.9*dif)+.035*Math.pow(s,5);g=r*1.04;b=r*1.15}
+      const d=Td[k];if(d<99&&d>=0){const kt=Math.max(.4,Kt[px]),u=d/kt;let c;
+        if(u<1.2){const f=u/1.2;c=TC[0].map((v,i)=>v+(TC[1][i]-v)*f)}else if(u<2.4){const f=(u-1.2)/1.2;c=TC[1].map((v,i)=>v+(TC[2][i]-v)*f)}else{const f=Math.min(1,(u-2.4)/1.4);c=TC[2].map((v,i)=>v+(TC[3][i]-v)*f)}
+        const al=(1-Math.min(1,Math.max(0,(u-2.8)/1.8)))*.6;r*=1-al+al*c[0]*1.25;g*=1-al+al*c[1]*1.25;b*=1-al+al*c[2]*1.25}}
+    const vg=(1-.24*(((px/W-.5)*2)**2+((py/H-.5)*2)**2*.6))*(1.08-.16*(px/W*.6+py/H*.4)),gr=(gmHs(px,py+7)-.5)*.03;
+    r=r*ao*vg+gr;g=g*ao*vg+gr;b=b*ao*vg+gr;
+    D[4*k]=255*Math.pow(Math.min(1,Math.max(0,r*1.06)),1/2.2);D[4*k+1]=255*Math.pow(Math.min(1,Math.max(0,g)),1/2.2);D[4*k+2]=255*Math.pow(Math.min(1,Math.max(0,b*.97)),1/2.2);D[4*k+3]=255}
+  return{img,ppm,x0,z0}}
+const GV={v:store.get('gmVw','ph'),x:75,ph:null,pz:null,mk:false,ref:'good'};
+const GREF={good:['Accepted cap','Even ripples, a low crown, toes that blend into the plate.'],undercut:['Undercut','A groove melted into the plate at the toe and left unfilled.'],
+  overlap:['Too high, cold lap','Metal piled up and rolled over the plate without fusing at the toes.'],lof:['Lack of fusion','A narrow, wandering bead leaves the groove edge unfused.'],
+  porosity:['Porosity at a restart','Gas pores and an unfilled crater where the arc was struck again.'],spatter:['Too hot, unsteady','Spatter, strong heat tint and a bead that changes width.'],
+  macro:['Macro etch','A section cut, polished and etched: root, fill, cap and the darker heat-affected zone.']};
+function gmPaint(cv,r,cap){if(!r)return;const c=cv.getContext('2d');c.putImageData(r.img,0,0);
+  if(GV.mk&&GM.marks)for(const m of GM.marks){const X=(m.x-r.x0)*r.ppm,Y=(m.y-r.z0)*r.ppm,R=7*r.ppm;if(X<-R||X>cv.width+R)continue;
+    c.strokeStyle='#ff3b2f';c.lineWidth=Math.max(2,r.ppm*.35);c.beginPath();c.arc(X,Y,R,0,7);c.stroke();
+    const f=Math.max(12,r.ppm*2.6);c.fillStyle='#ff3b2f';c.beginPath();c.arc(X+R*.8,Y-R*.8,f*.75,0,7);c.fill();c.fillStyle='#fff';c.font=`700 ${f}px sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillText(m.n,X+R*.8,Y-R*.8+1)}
+  if(cap){c.fillStyle='rgba(8,12,18,.62)';const f=Math.max(11,cv.width/70);c.font=`600 ${f}px "IBM Plex Sans Condensed",sans-serif`;const w=c.measureText(cap).width;c.fillRect(8,cv.height-f*1.9-8,w+f,f*1.9);
+    c.fillStyle='#eef3f9';c.textAlign='left';c.textBaseline='middle';c.fillText(cap,8+f/2,cv.height-f*.95-8)}}
+function gmPhotos(){if(!GM.done||GV.v!=='ph')return;const d=Math.min(2,devicePixelRatio||1);
+  for(const[id,wide]of[['gmPh',1],['gmPz',0]]){const cv=$(id),w=Math.round(Math.min(wide?1800:1100,cv.clientWidth*d));if(!w)continue;
+    const h=Math.round(w*(wide?48/182:2/3));if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
+    if(wide)GV.ph=gmPhoto(cv,-16,166,0);else{const span=40;GV.pz=gmPhoto(cv,GV.x-span/2,GV.x+span/2,0)}}
+  gmPaintAll()}
+function gmPaintAll(){gmPaint($('gmPh'),GV.ph,'Your coupon, after chipping and brushing');gmPaint($('gmPz'),GV.pz,`Close-up at ${fx(GV.x,0)} mm`);
+  $('gmPzC').textContent=`Close-up at ${fx(GV.x,0)} mm${GM.marks&&GM.marks.length?', where it failed first':', mid-length'}. Drawn from your own bead: width, crown, offset, undercut, spatter and stops.`}
+/* 3D: the coupon, the passes, your cap; play() shows how a butt weld is laid, pass by pass */
+const W3G=p3Ctl($('gm3c'),()=>GM.done?{seg:GM.seg.map(s=>s?[+s.off.toFixed(2),+s.w.toFixed(2),+s.h.toFixed(2),+s.u.toFixed(2),s.us||0,s.sp?1:0,s.por?1:0,Math.round(s.S)]:null),
+    marks:(GM.marks||[]).map(m=>({n:m.n,x:m.x,y:m.y})),focus:GV.x,sx:GV.x,hi:GM.hiA||1.15}:null,
+  ()=>'3D model of your test coupon: two bevelled plates, the root and fill passes and the cap you laid','weldView',{yaw:-1.8,pitch:.4,auto:false});
+const GCAP=()=>['1 · The joint: two 8 mm plates bevelled to a 60° V, 1.6 mm root face and a 2.4 mm gap, with run-on and run-off tabs.',
+  '2 · Root pass: a small rod at low current fuses both root faces and pushes a small bead through underneath.','Chip off the slag and wire-brush before the next pass.',
+  '3 · Fill pass: brings the groove up to about 1 mm under the surface, fused into both bevel walls.','Chip and brush again.',
+  `4 · Cap pass, yours: ${GM.I} A, the rod leaning about 15° back, at your own speed; where you stopped, the arc goes out.`,
+  `5 · Cut and etched at ${fx(GV.x,0)} mm: root, fill and your cap, and the darker heat-affected band in the plate beside the weld.`];
+function gm3Cap(t){$('gm3Cap').textContent=t}
+function gm3Play(){const v=W3G.st.v;if(!v||!v.ok){toast('3D is still loading');return}if(v.busy){v.stop();$('gm3Play').textContent='Play: how it is welded';gm3Cap(GCAP()[6]);W3G.kick();return}
+  $('gm3Play').textContent='Stop';W3G.st.cut=true;$('gm3Cut').setAttribute('aria-pressed','true');
+  v.play(n=>{const c=GCAP();if(n>=6){gm3Cap(c[6]+' Drag the slider to move the cut.');$('gm3Play').textContent='Play again'}else gm3Cap(c[n])});W3G.kick()}
+function gmVw(v){if(v==='3d'&&G3.st===3){toast('3D needs WebGL; showing the photo');v='ph'}GV.v=v;store.set('gmVw',v);
+  $('gmVw').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
+  $('gmVph').hidden=v!=='ph';$('gmV3d').hidden=v!=='3d';$('gmVref').hidden=v!=='ref';W3G.st.on=v==='3d';
+  if(v==='3d'){W3G.update();gm3Cap(GCAP()[6]+' Press Play to watch it being welded.')}else{const w=W3G.st.v;if(w&&w.busy)w.stop()}
+  if(v==='ph')requestAnimationFrame(gmPhotos);if(v==='ref')gmRef(GV.ref)}
+function gmRef(k){GV.ref=k;const r=GREF[k];$('gmRefI').src=`img/weld-${k}.webp`;$('gmRefI').alt=`${r[0]}: ${r[1]} (AI-generated illustration)`;$('gmRefT').innerHTML=`<b>${esc(r[0])}</b> ${esc(r[1])}`;
+  $('gmRefs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k))}
+$('gmRefs').innerHTML=Object.entries(GREF).map(([k,r])=>`<button type="button" data-k="${k}" aria-pressed="false"><img src="img/weld-${k}.webp" alt="" loading="lazy" width="160" height="120"><span>${esc(r[0])}</span></button>`).join('');
+$('gmRefs').onclick=e=>{const b=e.target.closest('button');if(b)gmRef(b.dataset.k)};
+$('gmVw').onclick=e=>{const b=e.target.closest('button');if(b)gmVw(b.dataset.v)};
+$('gmMk').onchange=e=>{GV.mk=e.target.checked;gmPaintAll();};
+$('gm3X').oninput=e=>{GV.x=+e.target.value;$('gm3Xv').textContent=fx(GV.x,0)+' mm';const v=W3G.st.v;if(v&&v.ok&&!v.busy){v.sec(GV.x,W3G.st.cut);W3G.kick()}};
+$('gm3X').onchange=()=>{if(GV.v==='ph')gmPhotos()};
+$('gm3Cut').onclick=e=>{W3G.st.cut=!W3G.st.cut;e.currentTarget.setAttribute('aria-pressed',W3G.st.cut);const v=W3G.st.v;if(v&&v.ok&&!v.busy){v.sec(GV.x,W3G.st.cut);W3G.kick()}};
+$('gm3Reset').onclick=()=>W3G.reset();$('gm3Play').onclick=gm3Play;
+let gmRz=0;if('ResizeObserver' in window)new ResizeObserver(()=>{clearTimeout(gmRz);gmRz=setTimeout(()=>{if(GM.done&&GV.v==='ph'&&$('gmPh').width!==Math.round(Math.min(1800,$('gmPh').clientWidth*Math.min(2,devicePixelRatio||1))))gmPhotos()},250)}).observe($('gmPh'));
+/* called by gmFinish and gmReset */
+GM.vw=1;
+function gmViews(on,focus,ref){$('gmView').hidden=!on;const w=W3G.st.v;if(w&&w.busy)w.stop();if(!on){W3G.st.on=false;return}
+  GV.x=Math.round(focus);$('gm3X').value=GV.x;$('gm3Xv').textContent=fx(GV.x,0)+' mm';GV.ref=ref;$('gm3Play').textContent='Play: how it is welded';
+  W3G.st.key='';setTimeout(()=>gmVw(GV.v),30)}
+
 /* ---------- pipe picker: medium, pressure, flow and length in; ranked pipes out ---------- */
 /* water: viscosity from the Vogel fit (mPa·s), density from the Thiesen formula (kg/m³) */
 const wMu=T=>Math.exp(-3.7188+578.919/(T+273.15-137.546));
