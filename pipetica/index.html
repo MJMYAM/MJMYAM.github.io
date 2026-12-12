@@ -885,6 +885,7 @@ html.site .vals dd{white-space:normal;overflow-wrap:anywhere}
 .wsl img,.wsl video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:var(--ox,50%) var(--oy,50%)}
 .wsl.on img{animation:kb 7s ease-out both}
 @keyframes kb{from{transform:scale(1)}to{transform:scale(1.09)}}
+.wai{position:absolute;top:10px;left:10px;z-index:2;font:600 11px var(--fh);letter-spacing:.06em;text-transform:uppercase;color:#eaf2fc;background:rgb(6 20 38/.6);padding:3px 7px;border-radius:6px}
 .wsl figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 14px 10px;font-size:14px;line-height:1.35;color:#eaf2fc;background:linear-gradient(transparent,rgb(6 20 38/.85))}
 .wsl figcaption b{display:block;font:700 15px var(--fh);color:#ffd27a;letter-spacing:.02em}
 .wphd{display:flex;gap:5px;margin-left:4px}
@@ -1763,7 +1764,7 @@ abbr.gl:hover,abbr.gl:focus-visible{border-bottom-style:solid;background:color-m
   <p class="note" style="margin:0">What the app is, where its numbers come from, what comes next, and the spaces kept for future app information.</p>
   <div class="info">
     <div class="panel">
-      <div class="idt"><svg width="52" height="52" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="230" fill="#0b1f3a"/><g transform="translate(242.5,162.0) scale(3.500)"><g fill="#f6f1e7"><path d="M-10,0 H46 V182 Q46,195 60,200 H-14 Q0,195 0,182 V10 Q0,3 -10,0 Z"/><path d="M40,0 H104 A64,64 0 0 1 104,128 H40 Z"/></g><circle cx="104" cy="64" r="27" fill="#0b1f3a"/><circle cx="104" cy="64" r="46" fill="none" stroke="#c9a24a" stroke-width="7"/></g></svg><div><b>Pipetica</b><small>Version <span id="appVer">3.3</span> · December 2026</small></div></div>
+      <div class="idt"><svg width="52" height="52" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="230" fill="#0b1f3a"/><g transform="translate(242.5,162.0) scale(3.500)"><g fill="#f6f1e7"><path d="M-10,0 H46 V182 Q46,195 60,200 H-14 Q0,195 0,182 V10 Q0,3 -10,0 Z"/><path d="M40,0 H104 A64,64 0 0 1 104,128 H40 Z"/></g><circle cx="104" cy="64" r="27" fill="#0b1f3a"/><circle cx="104" cy="64" r="46" fill="none" stroke="#c9a24a" stroke-width="7"/></g></svg><div><b>Pipetica</b><small>Version <span id="appVer">3.3.1</span> · December 2026</small></div></div>
       <div class="plat"><span>Web</span><span>Android</span><span>iOS</span><span>Works offline</span></div>
       <dl class="vals">
         <div><dt>Pipe data</dt><dd>ASME B36.10M / B36.19M</dd></div>
@@ -2679,7 +2680,7 @@ function w3Update(){g3Load();const key=[W.m,W.gt,W.dn,W.pn,W.od,W.sdr,V3.cut].jo
   if('ResizeObserver' in window)new ResizeObserver(()=>{if(W.vw==='3d'){w3Size();w3Kick()}}).observe(c);
 })();
 
-/* photos: studio shots made for the app, one of the material and one of its joint, shown as a slow cross-fading slideshow */
+/* photos: AI-generated studio illustrations made for the app (labelled on each slide), one of the material and one of its joint, shown as a slow cross-fading slideshow */
 const PH={pe:[['pe','PE100 pipe','Black with blue stripes: the stripes mark pipe for drinking water.'],['pe-butt','Butt-fusion joint','An even double bead all round, the same size on both sides, is the sign of a good weld.'],['v:pe-butt','The bead, all the way round','Check it from every side: no gaps, no notch, no lopsided bead.']],
   pp:[['pp','PP-R pipe and fittings','Elbow, cross and coupling are fused to the pipe: no glue, no thread.'],['pp-socket','Socket fusion','The pipe is heated in the tool bushings, then pushed into the fitting to the mark.'],['v:pp-socket','Tool and joint','The grey bushings sit on the 260 °C heater plate: one heats the pipe, one the fitting.']],
   pvc:[['pvc','uPVC pressure pipe','A belled socket with a rubber ring for mains, and a chamfered spigot.'],['pvc-solvent','Solvent-cement joint','Primer and cement soften both faces; push home, quarter turn, hold.'],['v:pvc-solvent','The finished joint','A thin even line of cement at the mouth; wipe off the rest and let it cure.']],
@@ -2689,7 +2690,7 @@ const VP={i:0,key:'',play:!RM.matches,tm:0};
 function phList(){return PH[W.m==='grp'?W.gt:W.m]||PH.pe}
 function phBuild(){const L=phList(),key=W.m+W.gt;if(key===VP.key)return;VP.key=key;VP.i=0;
   $('wPhS').innerHTML=L.map((s,i)=>{const v=s[0].startsWith('v:'),src='img/'+s[0].replace('v:','');
-    return`<figure class="wsl" style="--ox:${i%2?30:70}%;--oy:${i%2?60:40}%" aria-roledescription="slide" aria-label="${i+1} of ${L.length}">${v?`<video src="${src}.mp4" poster="${src}.webp" muted playsinline preload="none" aria-label="${esc(s[1])}"></video>`:`<img src="${src}.webp" alt="${esc(s[1])}: ${esc(s[2])}" loading="lazy" decoding="async" width="1280" height="956">`}<figcaption><b>${esc(s[1])}</b>${esc(s[2])}</figcaption></figure>`}).join('');
+    return`<figure class="wsl" style="--ox:${i%2?30:70}%;--oy:${i%2?60:40}%" aria-roledescription="slide" aria-label="${i+1} of ${L.length}"><span class="wai">AI-generated</span>${v?`<video src="${src}.mp4" poster="${src}.webp" muted playsinline preload="none" aria-label="${esc(s[1])}"></video>`:`<img src="${src}.webp" alt="${esc(s[1])}: ${esc(s[2])} (AI-generated illustration)" loading="lazy" decoding="async" width="1280" height="956">`}<figcaption><b>${esc(s[1])}</b>${esc(s[2])}</figcaption></figure>`}).join('');
   $('wPhD').innerHTML=L.map(()=>'<i></i>').join('');phShow(0)}
 function phShow(i){const sl=[...$('wPhS').children],n=sl.length;if(!n)return;VP.i=(i+n)%n;
   sl.forEach((f,k)=>{const on=k===VP.i,v=f.querySelector('video');f.classList.toggle('on',on);f.setAttribute('aria-hidden',!on);
