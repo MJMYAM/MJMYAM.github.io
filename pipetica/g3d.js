@@ -334,3 +334,94 @@ export function weldView(c2){const v=new View(c2,1.7,.46,.5,.95,1.05);v.cut=true
   return{get ok(){return v.ok},get busy(){return!!A},build,draw(st){v.draw(st)},tick,play,
     stop(){if(!A)return;A=null;rod.visible=glow.visible=pool.visible=spk.visible=false;GR.forEach(p=>p.constant=1e5);secOn=true;setSec()},
     sec(x,on){secX=x;secOn=on;if(!A)setSec()}}}
+
+/* ---------- hot tap: run pipe, fitting, branch flange, valve, adapter and tapping machine; the cut is driven by setU(u) ----------
+   Pipe, fitting, flange, cutter, pilot and travel come from the page in mm, to scale; the valve and machine bodies are typical proportions. */
+export function hotView(c2){const v=new View(c2,.9,.7,.5,.85,1.04),M=partMats();
+  const paint=(c,m=.25,r=.5)=>cut(phy(c,m,r,{clearcoat:.5,clearcoatRoughness:.3}),0xf08a3c,14);
+  const MV=paint('#3d5a80'),MM=paint('#d9a521',.2,.45),MG=cut(std('#2b2f35',.6,.45),0x6b7078,14),MC=cut(phy('#c8ccd2',1,.18),0xf08a3c,14),
+    MK=cut(std('#ffb020',.3,.4,{emissive:'#7a4a00',emissiveIntensity:0}),0xffd27a,14),MS=cut(std('#2e333a',.75,.45),0x6b7078,14),MH=cut(std('#e8eef6',.9,.25),0xc9d3df,14);
+  let G=null,mv=null,S=null,U=.66;
+  const add=(P,g,m,cast=true)=>{const o=mesh(g,m,cast);P.add(o);return o};
+  /* subtract one solid at a time: overlapping cutters merged into one brush are not a valid solid */
+  const cs=(A,subs,inter=null)=>{let g=csg(A,[],inter);for(const q of subs)g=csg([g],[q]);return g};
+  /* a flange laid on the y axis: face at yf, hub running down (dir -1) or up (dir +1) */
+  const flgY=(f,yf,dir)=>lathe(flangeProfile(f).map(([a,r])=>[yf+dir*a,r]),'y',96,{smooth:20});
+  const disc=(yb,yt,ro,ri)=>lathe(tube(yb,yt,ri,ro),'y',96);
+  function studs(P,f,y0,y1){const gs=[];const hx=f.db*.95;
+    for(const[x,z]of ring(f.nb,f.W/2)){gs.push(cylY(f.db/2,y0-f.db*1.2,y1+f.db*1.2,x,z,12));
+      for(const y of[y0-f.db*.5,y1+f.db*.5])gs.push(new CylinderGeometry(hx,hx,f.db*.9,6).translate(x,y,z))}
+    add(P,merge(gs),MS)}
+  function build(s,cutOn){v.clear();v.cut=cutOn;S=s;G=new Group();
+    const ro=s.D/2,ri=ro-s.t,Rb=s.Db/2,rbi=Rb-s.tb,r=s.d/2,f=s.fl,O=f.O/2,L=Math.max(3.2*s.D,s.D+5*s.Db,420);
+    /* run pipe with the hole, and the coupon as its own piece */
+    const pipeG=csg([cylX(ro,-L/2,L/2,0,0,128)],[cylX(ri,-L/2-1,L/2+1,0,0,128)]);
+    add(G,csg([pipeG],[cylY(r+.6,0,ro+20,0,0,96)]),M.pipe);
+    /* medium in the bore */
+    add(G,cylX(ri*.985,-L/2+2,L/2-2,0,0,64),std('#2f6fbf',0,.3,{transparent:true,opacity:.22,depthWrite:false,clippingPlanes:CLIP,clipIntersection:true}),false);
+    /* fitting */
+    let yN;
+    if(s.f==='tee'){const ts=Math.max(s.t,s.tb,6)*1.15,Rs=ro+ts,Ls=Math.min(L*.8,Math.max(2*s.Db,s.Db+150));yN=Rs+Math.max(.35*s.Db,60);
+      add(G,cs([cylX(Rs,-Ls/2,Ls/2,0,0,128),cylY(Rb,0,yN,0,0,96)],[cylX(ro,-Ls/2-1,Ls/2+1,0,0,128),cylY(rbi,0,yN+1,0,0,96)]),M.steel);
+      const w=Math.max(4,ts*.8);for(const sx of[-1,1])add(G,lathe([[sx*Ls/2,ro],[sx*(Ls/2+w),ro],[sx*Ls/2,ro+w]],'x',128),M.weld);
+      for(const sz of[-1,1])add(G,box([0,0,sz*Rs],[Ls/2,w*.45,w*.45]),M.weld)}
+    else if(s.f==='olet'){yN=ro+Math.max(.6*s.Db,50);const h0=ro*.5;
+      add(G,cs([lathe([[h0,0],[h0,Rb*1.45],[ro+.25*(yN-ro),Rb*1.3],[yN-.2*s.Db,Rb*1.08],[yN,Rb],[yN,0]],'y',96)],[cylX(ro,-L,L,0,0,128),cylY(rbi,h0-1,yN+1,0,0,96)]),M.forged)}
+    else{yN=ro+Math.max(.5*s.Db,60);const tp=Math.max(s.t,6);
+      add(G,cs([cylY(Rb,0,yN,0,0,96)],[cylX(ro-.5,-L,L,0,0,128),cylY(rbi,0,yN+1,0,0,96)]),M.pipe);
+      add(G,cs([cylY(Rb*1.8,0,ro+tp,0,0,96)],[cylX(ro,-L,L,0,0,128),cylY(Rb,0,ro+tp+1,0,0,96)],cylX(ro+tp,-L,L,0,0,128)),M.steel)}
+    /* branch weld-neck flange, face up */
+    const fn=Object.assign({},f,{type:'WN',face:'RF',bore:2*rbi,D:s.Db,t:s.tb,inc:false}),yF=yN+fn.Y+fn.rfh;
+    add(G,csg([flgY(fn,yF,-1)],ring(f.nb,f.W/2).map(([x,z])=>cylY(f.dh/2,yF-fn.tf-fn.rfh-1,yF+1,x,z,16))),M.forged);
+    const g=3,gk=(y)=>add(G,disc(y,y+g,f.R/2,rbi+2),M.gasket);gk(yF);
+    /* gate valve: bore vertical, bonnet out along -x */
+    const yV0=yF+g,Hv=Math.max(1.25*f.O,s.Db*1.6),yV1=yV0+Hv,ft=f.tf+fn.rfh,Rv=Math.max(O*.62,rbi*1.25),yc=(yV0+yV1)/2,hb=Math.max(rbi*1.15,Hv*.18);
+    const bodyG=cs([disc(yV0,yV0+ft,O,0),disc(yV1-ft,yV1,O,0),lathe(bulge(yV0+ft*.8,yV1-ft*.8,rbi*1.35,Rv,20,.55),'y',96),
+        cylX(hb*1.05,-(Rv+2.4*rbi),0,yc,0,64),cylX(hb*1.35,-(Rv+2.4*rbi)-ft*.9,-(Rv+2.4*rbi),yc,0,64)],
+      [cylY(rbi,yV0-1,yV1+1,0,0,96),(()=>{const x0=-(Rv+2.4*rbi)+Math.min(ft*.5,rbi*.3),x1=rbi*.6;return box([(x0+x1)/2,yc,0],[(x1-x0)/2,hb*.42,rbi*1.04])})()]);
+    add(G,bodyG,MV);
+    const xb=-(Rv+2.4*rbi)-ft*.9,ys=yc,yk=Math.max(40,rbi*1.2);
+    add(G,merge([box([xb-yk/2,ys,hb*.85],[yk/2,hb*.12,hb*.12]),box([xb-yk/2,ys,-hb*.85],[yk/2,hb*.12,hb*.12]),cylX(hb*.16,xb-yk-8,xb,ys,0,24)]),MV);
+    add(G,cylX(Math.max(4,hb*.08),xb-yk-8-rbi*2.2,xb-yk-8,ys,0,16),MH);
+    const hw=Math.max(O*.7,90),xw=xb-yk-8-rbi*1.6;
+    add(G,merge([new TorusGeometry(hw,Math.max(5,hw*.07),12,48).rotateY(PI/2).translate(xw,ys,0),
+      ...[0,1,2].map(i=>box([0,0,0],[Math.max(3,hw*.04),hw,Math.max(3,hw*.05)]).rotateX(i*PI/3).translate(xw,ys,0)),cylX(hw*.18,xw-12,xw+12,ys,0,24)]),MG);
+    studs(G,f,yF-ft,yV0+ft);
+    /* gate slides along x inside the bonnet */
+    const gate=add(G,box([0,0,0],[rbi*1.08,hb*.38,rbi*1.02]),MC);gate.position.set(0,yc,0);
+    /* adapter spool */
+    gk(yV1);const yA0=yV1+g,Ha=Math.max(.7*s.Db,110),yA1=yA0+Ha,ra=Math.max(f.X/2,rbi+8);
+    add(G,csg([disc(yA0,yA0+ft,O,0),disc(yA1-ft,yA1,O,0),cylY(ra,yA0,yA1,0,0,96)],[cylY(rbi,yA0-1,yA1+1,0,0,96)]),M.forged);
+    studs(G,f,yV1-ft,yA0+ft);gk(yA1);
+    /* tapping machine: lower flange, housing, gearbox, drive motor, feed tube */
+    const yM0=yA1+g,eS=yV1+20,lp=s.Lp,Lc=Math.max(.55*s.d,45),stroke=(eS-(ro-s.T)),Hm=stroke+Lc+lp*.3+Math.max(80,.25*f.O),
+      rmi=Math.max(rbi,r+6),rmo=Math.max(rmi+Math.max(12,.12*O),O*.55),yM1=yM0+ft+Hm;
+    add(G,csg([disc(yM0,yM0+ft,O,0),cylY(rmo,yM0+ft*.5,yM1,0,0,96),disc(yM1,yM1+ft*.7,rmo*1.18,0)],[cylY(rmi,yM0-1,yM1-ft*.2,0,0,96)]),MM);
+    studs(G,f,yA1-ft,yM0+ft);
+    const gb=Math.max(rmo*1.5,90),yG0=yM1+ft*.7;
+    add(G,box([0,yG0+gb*.4,0],[gb*.75,gb*.4,gb*.6]),MM);
+    add(G,cylX(gb*.32,gb*.75,gb*.75+gb*.9,yG0+gb*.42,0,48),MG);
+    add(G,cylY(Math.max(10,rmo*.25),yG0+gb*.8,yG0+gb*.8+stroke*.55,0,0,32),MH);
+    /* moving parts: boring bar, cutter with teeth, pilot drill, coupon */
+    mv=new Group();G.add(mv);
+    const rbar=Math.max(8,.14*r),wc=Math.max(2.5,Math.min(8,.05*s.d));
+    const spin=new Group();mv.add(spin);
+    add(spin,lathe([[0,r-wc],[Lc,r-wc],[Lc,0],[Lc+wc*1.4,0],[Lc+wc*1.4,r],[0,r]].map(([a,q])=>[a,q]),'y',96),MC);
+    const nT=Math.max(12,Math.round(s.d/12)),tg=[];for(let i=0;i<nT;i++){const a=i*TAU/nT;tg.push(new BoxGeometry(wc*1.3,wc*1.6,Math.max(3,s.d*.05)).translate(0,-wc*.6,0).rotateY(-a).translate(r*Math.cos(a)-wc/2*Math.cos(a),0,-(r-wc/2)*Math.sin(a)))}
+    add(spin,merge(tg),MC);
+    add(spin,cylY(rbar,Lc,Lc+Math.max(40,yG0+gb*.8-eS-Lc),0,0,32),MH);
+    const rp=Math.max(4,.07*r);add(spin,lathe([[-lp,0],[-lp+rp*1.6,rp],[Lc,rp],[Lc,0]],'y',32),MH);
+    const cp=new Group();mv.add(cp);
+    const coup=add(cp,csg([pipeG],[],cylY(r-wc,0,ro+20,0,0,96)),MK);
+    G.userData={ro,ri,eS,T:s.T,lp,Lc,yc,rbi,Rv,coup,gate:null};
+    const b=new Box3().setFromObject(G),k=4/Math.max(1,b.getSize(new Vector3()).length());G.scale.setScalar(k);
+    G.updateMatrixWorld(true);const bb=new Box3().setFromObject(G),c=bb.getCenter(new Vector3());c.y=0;G.position.sub(c);G.updateMatrixWorld(true);
+    v.root.add(G);v.fit(new Box3().setFromObject(G));v.ok=true;G.userData.gate=gate;setU(U)}
+  /* u: 0 start, cutter retracted in the adapter · .12-.28 lower · .28-.40 pilot drills · .40-.66 cutter cuts · .66 coupon free · .72-.88 retract · .88-1 valve closes */
+  function setU(u){if(!G)return;const d=G.userData,lerp=(a,b,t)=>a+(b-a)*Math.min(1,Math.max(0,t)),rel=d.ro-d.T;U=u;
+    const e=u<.12?d.eS:u<.28?lerp(d.eS,d.ro+d.lp,(u-.12)/.16):u<.40?lerp(d.ro+d.lp,d.ro,(u-.28)/.12):u<.66?lerp(d.ro,rel,(u-.40)/.26):u<.72?rel:lerp(rel,d.eS,(u-.72)/.16);
+    mv.children[0].position.y=e;mv.children[0].rotation.y=u*60;
+    const free=u>=.66;mv.children[1].position.y=free?e-rel:0;mv.children[1].visible=true;
+    d.coup.material.emissiveIntensity=free?.6:0;d.coup.material.color.set(free?'#ffb020':'#5d6670');
+    const gx=-2.15*d.rbi;d.gate.position.x=u<.88?gx:lerp(gx,0,(u-.88)/.1)}
+  return{get ok(){return v.ok},build,setU,draw(st){v.draw(st)}}}

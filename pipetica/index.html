@@ -1046,7 +1046,7 @@ abbr.gl:hover,abbr.gl:focus-visible{border-bottom-style:solid;background:color-m
 .htbig{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}.htbig div{background:var(--sel);border-radius:10px;padding:10px 12px}
 .htbig small{display:block;font-size:12px;color:var(--mute)}.htbig b{display:block;font:700 26px var(--fn);color:var(--accInk)}.htbig em{display:block;font-style:normal;font-size:12px;color:var(--mute)}
 .htfit{margin:10px 0 0;font-size:14px;border-left:3px solid var(--heat);padding-left:10px}.htbad{color:#d4473b;font-weight:600}
-.htg2{align-items:start}.htfig{background:var(--pnl);border:1px solid var(--pnlB);border-radius:12px;padding:6px}.htfig svg{display:block;width:100%;height:auto}
+.htg2{align-items:start}.htfig{background:var(--pnl);border:1px solid var(--pnlB);border-radius:12px;padding:6px}.htfig svg{display:block;width:100%;height:auto}.htfig .vtop{padding:6px 8px 6px}.htp3{aspect-ratio:400/430}.htplay{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 8px 0}.htplay input{flex:1;min-width:140px;accent-color:#ffb020}#htStg{flex-basis:100%;font-size:13.5px;min-height:1.4em;color:#e6eefb}.htfig .vtop b{color:#eaf2fc}.htfig .vhow{margin:6px 8px 4px;font-size:12.5px;color:#a9c0dc}
 .htck{list-style:none;margin:0;padding:0;display:grid;gap:8px}.htck li{position:relative;padding:8px 10px 8px 30px;border-radius:8px;background:var(--soft);font-size:14px;line-height:1.45}
 .htck li::before{content:"";position:absolute;left:10px;top:13px;width:10px;height:10px;border-radius:50%;background:#2fb36b}.htck li.warn::before{background:var(--heat)}.htck li.bad::before{background:#e5533d}
 .htsteps{margin:0;padding-left:20px;display:grid;gap:4px;font-size:14px}
@@ -1680,7 +1680,7 @@ abbr.gl:hover,abbr.gl:focus-visible{border-bottom-style:solid;background:color-m
   <details class="xp" id="xpHot" open>
     <summary><span class="xpq" aria-hidden="true">?</span><span><b>What is this? The hot tap stack</b><small>What sits on the pipe, from the run pipe up to the machine, and the order of work</small></span><span class="xpc" aria-hidden="true"></span></summary>
     <div class="xpb">
-      <figure class="xpf"><svg viewBox="0 0 320 300" role="img" aria-label="Diagram of a hot tap: the run pipe with a split tee welded around it, a valve bolted to the tee flange, and the tapping machine on top with its boring bar, hole cutter and pilot drill reaching down through the open valve." id="htStack"></svg><ol class="xpst" aria-hidden="true"><li><b>Fitting</b>welded on the live pipe</li><li><b>Valve</b>full bore, stays on</li><li><b>Machine</b>cuts, then comes off</li></ol></figure>
+      <figure class="xpf"><svg viewBox="0 0 365 462" role="img" aria-label="Elevation of a hot tap with the right half cut away: the live pipe with a split tee welded round it, the weld-neck branch flange, a gate valve with its handwheel, the adapter and the tapping machine with its gearbox and hydraulic drive; inside, the boring bar, the hole cutter, the pilot drill and the coupon." id="htStack"></svg><ol class="xpst" aria-hidden="true"><li><b>Fitting</b>welded on the live pipe</li><li><b>Valve</b>full bore, stays on</li><li><b>Machine</b>cuts, then comes off</li></ol></figure>
       <div class="xpt"><p>The <b>fitting</b> is welded straight onto the live pipe. A <b>split tee</b> (full encirclement) wraps right round the pipe and carries the hoop load, so it suits any branch up to the same size as the run. A <b>weldolet</b> or a nozzle with a pad suits a small branch on a thick wall. Weld it with a procedure qualified for in-service welding, where the flowing contents cool the weld fast.</p><p>A full-bore <b>valve</b> goes on the fitting flange and stays there as the branch valve. The <b>tapping machine</b> bolts on top. Its <b>pilot drill</b> centres the cut and holds the coupon with a latch, and the <b>hole cutter</b> (a hole saw) cuts through the pipe wall. The machine is pulled back past the valve, the valve is shut, and the machine comes off with the coupon.</p>
         <ol class="htsteps"><li>Plan and permit. Confirm the medium, pressure, temperature and flow, and that the line may be hot tapped.</li><li>UT the run pipe where the fitting and its welds will sit: wall thickness, laminations, earlier repairs.</li><li>Fit up and weld the fitting with a qualified in-service procedure. Long seams of a split tee first, then the fillet welds to the pipe.</li><li>Inspect the welds (VT, MT or UT as your procedure says) and pressure-test the fitting.</li><li>Bolt on the valve and the machine. Test the stack against the open valve.</li><li>Cut. The pilot goes through first, then the cutter, until the coupon is free.</li><li>Retract past the valve, close it, bleed the machine and take it off. Check the coupon is there, latch and all.</li><li>Connect the new branch to the valve.</li></ol></div>
     </div>
@@ -1700,7 +1700,14 @@ abbr.gl:hover,abbr.gl:focus-visible{border-bottom-style:solid;background:color-m
     <div class="panel htres" id="htRes" aria-live="polite"></div>
   </div>
   <div class="pgrid htg2">
-    <div class="fig htfig"><svg id="htSvg" viewBox="0 0 400 330" role="img" aria-label="Cross-section of the run pipe with the cutter at the point where the coupon comes free, drawn to scale"></svg></div>
+    <div class="fig htfig">
+      <div class="vtop"><b id="hxH2">Drawing</b><div class="seg" role="group" aria-label="Picture shows" id="hxView"><button type="button" data-v="dw" aria-pressed="true">Drawing</button><button type="button" data-v="3d" aria-pressed="false">3D</button></div></div>
+      <div class="vview" id="hxvDw"><svg id="htSvg" viewBox="0 0 400 330" role="img" aria-label="Section across the run pipe at the branch, drawn to scale"></svg></div>
+      <div class="vview p3w" id="hxv3d" hidden><canvas id="ht3c" class="p3c htp3" tabindex="0" role="img" aria-label="3D model of a hot tap"></canvas><p class="v3h">Drag to turn · pinch or Ctrl + wheel to zoom</p>
+        <div class="vbar"><button type="button" class="btn" id="ht3Cut" aria-pressed="true">Cut away</button><button type="button" class="btn" id="ht3Reset">Reset view</button></div></div>
+      <div class="htplay"><button type="button" class="btn" id="htPlay" aria-pressed="false">Play the cut</button><input type="range" id="htU" min="0" max="1000" step="1" value="660" aria-label="Where the cut is"><span id="htStg" aria-live="polite"></span></div>
+      <p class="vhow">Pipe, fitting, flange, cutter and travel are to scale; the valve and machine bodies are typical proportions.</p>
+    </div>
     <div class="panel"><h3 class="pkh" style="margin-top:0">Checks before you cut</h3><ul class="htck" id="htCk"></ul></div>
   </div>
   <details class="vd" id="htHow"><summary>How the numbers are worked out</summary><div id="htHowB"></div></details>
@@ -1809,7 +1816,7 @@ abbr.gl:hover,abbr.gl:focus-visible{border-bottom-style:solid;background:color-m
   <p class="note" style="margin:0">What the app is, where its numbers come from, what comes next, and the spaces kept for future app information.</p>
   <div class="info">
     <div class="panel">
-      <div class="idt"><svg width="52" height="52" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="230" fill="#0b1f3a"/><g transform="translate(242.5,162.0) scale(3.500)"><g fill="#f6f1e7"><path d="M-10,0 H46 V182 Q46,195 60,200 H-14 Q0,195 0,182 V10 Q0,3 -10,0 Z"/><path d="M40,0 H104 A64,64 0 0 1 104,128 H40 Z"/></g><circle cx="104" cy="64" r="27" fill="#0b1f3a"/><circle cx="104" cy="64" r="46" fill="none" stroke="#c9a24a" stroke-width="7"/></g></svg><div><b>Pipetica</b><small>Version <span id="appVer">3.4.1</span> · December 2026</small></div></div>
+      <div class="idt"><svg width="52" height="52" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="230" fill="#0b1f3a"/><g transform="translate(242.5,162.0) scale(3.500)"><g fill="#f6f1e7"><path d="M-10,0 H46 V182 Q46,195 60,200 H-14 Q0,195 0,182 V10 Q0,3 -10,0 Z"/><path d="M40,0 H104 A64,64 0 0 1 104,128 H40 Z"/></g><circle cx="104" cy="64" r="27" fill="#0b1f3a"/><circle cx="104" cy="64" r="46" fill="none" stroke="#c9a24a" stroke-width="7"/></g></svg><div><b>Pipetica</b><small>Version <span id="appVer">3.5</span> · December 2026</small></div></div>
       <div class="plat"><span>Web</span><span>Android</span><span>iOS</span><span>Works offline</span></div>
       <dl class="vals">
         <div><dt>Pipe data</dt><dd>ASME B36.10M / B36.19M</dd></div>
@@ -3983,9 +3990,9 @@ function htRender(){if(!$('secHot'))return;const o=htCalc();htFill();$('htC').pl
   const head=`<div class="hthd"><b>${esc(nm(o.p))} × ${esc(nm(o.pb))}</b><span>NPS ${o.p[0]} run · NPS ${o.pb[0]} branch${o.sos?' · size on size':''}</span></div>`;
   if(o.bad){$('htRes').innerHTML=head+`<p class="htbad">${esc(o.bad)}</p>`;$('htSvg').innerHTML='';$('htCk').innerHTML='';return}
   $('htRes').innerHTML=head+`<div class="htbig"><div><small>Cutter travel to free the coupon</small><b>${L(o.T)}</b><em>after the cutter first touches the pipe</em></div><div><small>Coupon</small><b>${o.kg<1?fx(o.kg,2):fx(o.kg,1)} kg</b><em>${L(o.d)} across, held by the pilot</em></div></div>`
-    +`<dl class="pkd">${row('Run pipe OD',L(o.D))}${row(o.tm?'Wall, measured':`Wall, ${/^\d/.test(HT.hs)?'Sch '+HT.hs:HT.hs}`,L(o.t))}${row('Run pipe bore',L(2*o.Ri))}${row('Branch bore, STD',L(o.dB))}${row(+HT.c>0?'Cutter OD, yours':'Cutter OD, auto',L(o.d))}${row('Hole vs branch bore',fx(o.hole*100,0)+'%')}${row('Coupon drops at the edge',L(o.sag))}${row('Coupon length round the pipe',L(o.arc))}${o.hoop!=null?row('Hoop stress at line pressure',fx(o.hoop,0)+' MPa'):''}</dl>`
+    +`<dl class="pkd">${row('Run pipe OD',L(o.D))}${row(o.tm?'Wall, measured':`Wall, ${/^\d/.test(HT.hs)?'Sch '+HT.hs:HT.hs}`,L(o.t))}${row('Run pipe bore',L(2*o.Ri))}${row('Branch bore, STD',L(o.dB))}${row(+HT.c>0?'Cutter OD, yours':'Cutter OD, auto',L(o.d))}${row('Hole vs branch bore',fx(o.hole*100,0)+'%')}${row('Coupon drops at the edge',L(o.sag))}${row('Coupon length round the pipe',L(o.arc))}${o.hoop!=null?row('Hoop stress at line pressure',fx(o.hoop,0)+' MPa'):''}${(()=>{const fl=htFlange(o);return fl?row('Branch flange, WN',`Class ${fl.c}${fl.auto?'':', no pressure given'}`):''})()}</dl>`
     +`<p class="htfit">${esc(htFitTxt(o))}</p>`;
-  htDraw(o);$('htCk').innerHTML=htChecks(o).map(([c,x])=>`<li class="${c}">${esc(x)}</li>`).join('');
+  htDraw(o);htSync();$('htCk').innerHTML=htChecks(o).map(([c,x])=>`<li class="${c}">${esc(x)}</li>`).join('');
   $('htHowB').innerHTML=`<ol class="calc"><li><span>Run pipe radii</span><em>Ro = ${fx(o.Ro,2)} mm, Ri = Ro − wall = ${fx(o.Ri,2)} mm</em></li><li><span>Cutter radius</span><em>r = ${fx(o.d,1)} ÷ 2 = ${fx(o.r,2)} mm</em></li><li><span>The cutter touches first at the crown, and the coupon comes free when its edge passes the bore at the sides</span><em>travel = Ro − √(Ri² − r²) = ${fx(o.Ro,2)} − √(${fx(o.Ri,2)}² − ${fx(o.r,2)}²) = ${fx(o.T,1)} mm</em></li><li><span>Coupon: the pipe wall inside the cutter circle, worked out slice by slice</span><em>V = ∫ 2√(r² − x²)·(√(Ro² − x²) − √(Ri² − x²)) dx = ${fx(o.V/1000,0)} cm³ × 7.85 g/cm³ = ${fx(o.kg,2)} kg</em></li><li><span>Automatic cutter</span><em>branch STD bore ${fx(o.dB,1)} mm − 6.35 mm, rounded down = ${fx(o.dAuto,0)} mm. It must pass the valve bore; use the machine maker's cutter chart.</em></li>${o.hoop!=null?`<li><span>Hoop stress</span><em>P × OD ÷ (2 × wall) = ${fx(+HT.P/10,2)} × ${fx(o.D,1)} ÷ (2 × ${fx(o.t,2)}) = ${fx(o.hoop,0)} MPa</em></li>`:''}</ol><p class="note">Add the machine's own distances on top: from its datum to the top of the run pipe through the valve and fitting (the "start to touch"), and the pilot lead. Total stroke = start to touch + travel + a margin.</p>`}
 function htFitTxt(o){const big=o.rat>.5;
   if(HT.f==='tee')return `Split tee: wraps right round the pipe and carries the hoop load${o.sos?', the usual choice for a size-on-size tap':''}. Weld the long seams first, then the two end fillet welds onto the live pipe.`;
@@ -4004,43 +4011,153 @@ function htChecks(o){const c=[],md=HT.md,w=o.t;
   if(o.sos)c.push(['warn',`Size on size: the cutter is close to the run pipe bore, so the coupon is big and the travel long (${fx(o.T,0)} mm). Check the machine stroke covers it.`]);
   c.push(['ok','The pilot drill carries a latch that holds the coupon. Count the coupon out when the machine comes off.']);
   return c}
-function htDraw(o){const W0=400,H0=330,k=Math.min(250/o.D,250/(1.55*o.D)),cx=180,Ro=o.Ro*k,Ri=o.Ri*k,r=o.r*k,top=24,cy=top+.55*o.D*k+Ro,crown=cy-Ro;
-  const Rb=o.Db/2*k,rb=o.dB/2*k,tee=HT.f==='tee',ts=Math.max(o.t,o.tb)*k,Rs=tee?Ro+ts:Ro,yRel=cy-Math.sqrt(o.Ri*o.Ri-o.r*o.r)*k;
-  const yNoz=y=>cy-Math.sqrt(Math.max(0,Rs*Rs-y*y));
-  const box=(x,y,txt,a,c,fs=12)=>{const w=txt.length*fs*.56+10,x0=a==='end'?x-w+5:a==='middle'?x-w/2:x-5;return `<rect x="${x0.toFixed(1)}" y="${(y-fs).toFixed(1)}" width="${w.toFixed(1)}" height="${(fs+7).toFixed(1)}" rx="4" fill="#061428" fill-opacity=".8"/>`+svgText(x,y,txt,a,c,`style="font-size:${fs}px"`)};
-  let s=`<defs><radialGradient id="htw" cx="50%" cy="40%" r="65%"><stop offset="0" stop-color="#4b97ee" stop-opacity=".45"/><stop offset="1" stop-color="#1b4f9a" stop-opacity=".35"/></radialGradient><pattern id="htc" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#ffb020" fill-opacity=".25"/><line x1="0" y1="0" x2="0" y2="6" stroke="#ffb020" stroke-width="1.2"/></pattern></defs>`;
-  if(tee)s+=`<circle cx="${cx}" cy="${cy.toFixed(1)}" r="${(Ro+ts/2).toFixed(1)}" fill="none" stroke="#7d93ad" stroke-width="${ts.toFixed(1)}"/>`;
-  s+=`<circle cx="${cx}" cy="${cy.toFixed(1)}" r="${((Ro+Ri)/2).toFixed(1)}" fill="none" stroke="#9fb3cc" stroke-width="${Math.max(1.5,Ro-Ri).toFixed(1)}"/><circle cx="${cx}" cy="${cy.toFixed(1)}" r="${(Ri-.5).toFixed(1)}" fill="url(#htw)"/>`;
-  const nb=Math.max(1.5,Rb-rb);for(const sg of[-1,1]){const xo=cx+sg*(Rb-nb/2);s+=`<line x1="${xo.toFixed(1)}" y1="${top}" x2="${xo.toFixed(1)}" y2="${yNoz(Rb-nb/2).toFixed(1)}" stroke="#7d93ad" stroke-width="${nb.toFixed(1)}"/>`}
-  const yo=r2=>cy-Math.sqrt(o.Ro*o.Ro-r2*r2)*k,yi=r2=>cy-Math.sqrt(o.Ri*o.Ri-r2*r2)*k;
-  s+=`<path d="M${(cx-r).toFixed(1)} ${yo(o.r).toFixed(1)}A${Ro.toFixed(1)} ${Ro.toFixed(1)} 0 0 1 ${(cx+r).toFixed(1)} ${yo(o.r).toFixed(1)}L${(cx+r).toFixed(1)} ${yi(o.r).toFixed(1)}A${Ri.toFixed(1)} ${Ri.toFixed(1)} 0 0 0 ${(cx-r).toFixed(1)} ${yi(o.r).toFixed(1)}Z" fill="#ffb020" fill-opacity=".85"/>`;
-  const cw=Math.max(1.5,Math.min(r*.12,3*k+1));
-  s+=`<rect x="${(cx-r).toFixed(1)}" y="${top}" width="${(2*r).toFixed(1)}" height="${(yRel-top).toFixed(1)}" fill="url(#htc)" stroke="#ffd27a" stroke-width="1.2"/>`;
-  s+=`<rect x="${(cx-r+cw).toFixed(1)}" y="${top}" width="${(2*r-2*cw).toFixed(1)}" height="${Math.max(0,yRel-top-cw).toFixed(1)}" fill="#0b2440" fill-opacity=".55"/>`;
-  const pw=Math.max(3,Math.min(.14*r,12)),pTip=Math.min(yRel+.45*r+6,cy+Ri-6);
-  s+=`<rect x="${(cx-pw/2).toFixed(1)}" y="${top}" width="${pw.toFixed(1)}" height="${(pTip-top-pw/2).toFixed(1)}" fill="#cfe0f5"/><path d="M${(cx-pw/2).toFixed(1)} ${(pTip-pw/2).toFixed(1)}L${cx} ${(pTip+pw/2).toFixed(1)}L${(cx+pw/2).toFixed(1)} ${(pTip-pw/2).toFixed(1)}Z" fill="#cfe0f5"/>`;
-  const xd=Math.min(cx+Math.max(Rs,Rb)+26,W0-80);
-  s+=`<line x1="${(cx+r).toFixed(1)}" y1="${crown.toFixed(1)}" x2="${xd+6}" y2="${crown.toFixed(1)}" stroke="#ffd27a" stroke-width=".8" stroke-dasharray="3 3"/><line x1="${(cx+r).toFixed(1)}" y1="${yRel.toFixed(1)}" x2="${xd+6}" y2="${yRel.toFixed(1)}" stroke="#ffd27a" stroke-width=".8" stroke-dasharray="3 3"/>`;
-  if(yRel-crown>14)s+=`<line x1="${xd}" y1="${crown.toFixed(1)}" x2="${xd}" y2="${yRel.toFixed(1)}" stroke="#ffd27a" stroke-width="1.5"/><path d="M${xd} ${crown.toFixed(1)}l-4 7h8zM${xd} ${yRel.toFixed(1)}l-4-7h8z" fill="#ffd27a"/>`;
+/* hot tap timeline: u 0 start (cutter in the adapter, valve open) · .12-.28 lower through the valve · .28-.40 pilot drills the crown ·
+   .40-.66 cutter cuts the wall · .66 coupon free · .72-.88 retract past the valve · .88-1 close the valve */
+const HTA={u:.66,play:false,raf:0,t:0,o:null};
+const HTSTG=[[0,'Start: the valve is open and the cutter waits in the adapter'],[.12,'Lowering the cutter through the open valve'],[.28,'The pilot drill goes through the crown first'],[.40,'The hole cutter cuts through the pipe wall'],[.66,'The coupon is free, held on the pilot by its latch'],[.72,'Retracting the cutter and coupon past the valve'],[.88,'Valve closed: bleed the machine and take it off']];
+const htStg=u=>{let s=HTSTG[0];for(const x of HTSTG)if(u>=x[0]-1e-9)s=x;return s};
+function htTools(o){return{Lp:Math.min(50,Math.max(12,.25*o.d)),Lc:Math.max(.55*o.d,45),wc:Math.max(2.5,Math.min(8,.05*o.d))}}
+/* cutter edge height above the pipe centre, mm */
+function htEdge(o,u,eS){const tl=htTools(o),rel=o.Ro-o.T,L=(a,b,t)=>a+(b-a)*Math.min(1,Math.max(0,t));
+  return u<.12?eS:u<.28?L(eS,o.Ro+tl.Lp,(u-.12)/.16):u<.40?L(o.Ro+tl.Lp,o.Ro,(u-.28)/.12):u<.66?L(o.Ro,rel,(u-.40)/.26):u<.72?rel:L(rel,eS,(u-.72)/.16)}
+/* branch flange class: the lowest B16.5 class (Group 1.1) rated for the line pressure at the line temperature; Class 300 when no pressure is given */
+function htClass(){const P=+HT.P,T=Math.max(38,+HT.T||38),g=PT&&PT.g['1.1'];if(!(P>0)||!g)return{c:300,auto:false};
+  for(const c of['150','300','600','900','1500','2500']){const p=g.p[c],Ts=g.T;let i=Ts.findIndex(x=>x>=T);if(i<0)continue;
+    const r=i===0?p[0]:p[i-1]+(p[i]-p[i-1])*(T-Ts[i-1])/(Ts[i]-Ts[i-1]);if(r>=P)return{c:+c,auto:true,r}}
+  return{c:2500,auto:true,over:true}}
+function htFlange(o){const k=htClass();let c=k.c,f=gRow(o.pb[0],c);
+  for(const cc of[300,600,900,1500,2500,150])if(!f){f=gRow(o.pb[0],cc);if(f)c=cc}return f?Object.assign({},k,{c,f}):null}
+
+function htDraw(o,u){if(u==null)u=HTA.u;HTA.o=o;const W0=400,H0=330,k=Math.min(250/o.D,250/(1.55*o.D)),cx=180,Ro=o.Ro*k,Ri=o.Ri*k,r=o.r*k,top=24,cy=top+.55*o.D*k+Ro,crown=cy-Ro;
+  const tl=htTools(o),f2=n=>n.toFixed(1),Rb=o.Db/2*k,rb=o.dB/2*k,tee=HT.f==='tee',ts=Math.max(o.t,o.tb,6)*1.15*k,Rs=tee?Ro+ts:Ro,yRel=cy-Math.sqrt(o.Ri*o.Ri-o.r*o.r)*k;
+  const eS=(cy+8)/k+tl.Lc*0,e=htEdge(o,u,Math.max(eS,o.Ro+tl.Lp+5)),yE=cy-e*k,free=u>=.66,dy=free?(yRel-yE)*-1:0;
+  const box=(x,y,txt,a,c,fs=12)=>{const w=txt.length*fs*.56+10,x0=a==='end'?x-w+5:a==='middle'?x-w/2:x-5;return `<rect x="${f2(x0)}" y="${f2(y-fs)}" width="${f2(w)}" height="${f2(fs+7)}" rx="4" fill="#061428" fill-opacity=".82"/>`+svgText(x,y,txt,a,c,`style="font-size:${fs}px"`)};
+  const hp=(id,ang,bg,ln,sp=5)=>`<pattern id="${id}" width="${sp}" height="${sp}" patternUnits="userSpaceOnUse" patternTransform="rotate(${ang})"><rect width="${sp}" height="${sp}" fill="${bg}"/><line x1="0" y1="0" x2="0" y2="${sp}" stroke="${ln}" stroke-width="1"/></pattern>`;
+  let s=`<defs>${hp('htpW',45,'#3b5878','#9fb6d2')}${hp('htpS',-45,'#4a5f7a','#c3d2e4',4.5)}${hp('htpF',45,'#56677e','#d5dfeb',4)}${hp('htpC',-45,'#c9d3df','#6f7f93',3.5)}${hp('htpK',45,'#ffb020','#7a4a00',4)}
+    <radialGradient id="htw" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#4b97ee" stop-opacity=".5"/><stop offset="1" stop-color="#1b4f9a" stop-opacity=".38"/></radialGradient>
+    <linearGradient id="htBar" x1="0" x2="1"><stop offset="0" stop-color="#8d9aaa"/><stop offset=".45" stop-color="#eef3f9"/><stop offset="1" stop-color="#7a8796"/></linearGradient>
+    <clipPath id="htClipF"><rect x="0" y="0" width="${W0}" height="${H0}"/></clipPath>
+    <mask id="htHole"><rect x="0" y="0" width="${W0}" height="${H0}" fill="#fff"/>${free?`<rect x="${f2(cx-r-1)}" y="0" width="${f2(2*r+2)}" height="${f2(yRel+.5)}" fill="#000"/>`:''}</mask></defs><g clip-path="url(#htClipF)">`;
+  /* medium and flow mark (flow towards you) */
+  s+=`<circle cx="${cx}" cy="${f2(cy)}" r="${f2(Ri)}" fill="url(#htw)"/><circle cx="${cx}" cy="${f2(cy)}" r="${f2(Math.max(5,Ri*.08))}" fill="none" stroke="#8fc0ff" stroke-width="1.4"/><circle cx="${cx}" cy="${f2(cy)}" r="${f2(Math.max(1.6,Ri*.022))}" fill="#8fc0ff"/>`;
+  /* pipe wall in section (the coupon area is masked once it is out) */
+  const ring=(a,b,fill)=>`<path d="M${f2(cx-a)} ${f2(cy)}a${f2(a)} ${f2(a)} 0 1 0 ${f2(2*a)} 0a${f2(a)} ${f2(a)} 0 1 0 ${f2(-2*a)} 0ZM${f2(cx-b)} ${f2(cy)}a${f2(b)} ${f2(b)} 0 1 1 ${f2(2*b)} 0a${f2(b)} ${f2(b)} 0 1 1 ${f2(-2*b)} 0Z" fill="${fill}" fill-rule="evenodd" stroke="#0a1a2e" stroke-width=".8"/>`;
+  s+=`<g mask="url(#htHole)">${ring(Ro,Ri,'url(#htpW)')}</g>`;
+  const yo=x=>cy-Math.sqrt(Math.max(0,o.Ro*o.Ro-x*x))*k,yi=x=>cy-Math.sqrt(Math.max(0,o.Ri*o.Ri-x*x))*k,yS=x=>cy-Math.sqrt(Math.max(0,(Rs/k)**2-x*x))*k;
+  /* fitting */
+  const flg=htFlange(o),yNm=tee?Rs/k+Math.max(.35*o.Db,60):HT.f==='olet'?o.Ro+Math.max(.6*o.Db,50):o.Ro+Math.max(.5*o.Db,60),yN=cy-yNm*k;
+  if(tee){s+=ring(Rs,Ro,'url(#htpS)');
+    for(const sg of[-1,1]){const xw=cx+sg*Rs;s+=`<path d="M${f2(xw)} ${f2(cy-ts*.9)}l${f2(sg*ts*.7)} ${f2(ts*.9)}l${f2(-sg*ts*.7)} ${f2(ts*.9)}Z" fill="#2c3036" stroke="#0a1a2e" stroke-width=".6"/>`}
+    for(const sg of[-1,1]){const x0=cx+sg*rb,x1=cx+sg*Rb,xa=sg*rb/k,xb=sg*Rb/k;s+=`<path d="M${f2(x0)} ${f2(yN)}L${f2(x1)} ${f2(yN)}L${f2(x1)} ${f2(yS(xb))}L${f2(x0)} ${f2(yS(xa))}Z" fill="url(#htpS)" stroke="#0a1a2e" stroke-width=".8"/>`}}
+  else if(HT.f==='olet'){const Rw=Math.min(Rb*1.45,Ro*.98);
+    for(const sg of[-1,1]){s+=`<path d="M${f2(cx+sg*rb)} ${f2(yN)}L${f2(cx+sg*Rb)} ${f2(yN)}L${f2(cx+sg*Rb*1.12)} ${f2(yN+(yo(Rb/k)-yN)*.35)}L${f2(cx+sg*Rw)} ${f2(yo(Rw/k))}L${f2(cx+sg*rb)} ${f2(yo(rb/k))}Z" fill="url(#htpS)" stroke="#0a1a2e" stroke-width=".8"/>`;
+      const xw=cx+sg*Rw,yw=yo(Rw/k),w=Math.max(3,o.t*k*.7);s+=`<path d="M${f2(xw)} ${f2(yw)}l${f2(sg*w)} ${f2(w*.6)}l${f2(-sg*w)} ${f2(-w*1.4)}Z" fill="#2c3036"/>`}}
+  else{const tp=Math.max(o.t,6)*k,Rp=Math.min(Rb*1.8,Ro*.98),rp=Ro+tp;
+    s+=`<path d="M${f2(cx-Rp)} ${f2(yo(Rp/k))}A${f2(Ro)} ${f2(Ro)} 0 0 1 ${f2(cx+Rp)} ${f2(yo(Rp/k))}L${f2(cx+Rp)} ${f2(cy-Math.sqrt(Math.max(0,rp*rp-Rp*Rp)))}A${f2(rp)} ${f2(rp)} 0 0 0 ${f2(cx-Rp)} ${f2(cy-Math.sqrt(Math.max(0,rp*rp-Rp*Rp)))}Z" fill="url(#htpS)" stroke="#0a1a2e" stroke-width=".8"/>`;
+    for(const sg of[-1,1]){const xb=sg*Rb/k,ya=cy-Math.sqrt(Math.max(0,rp*rp-Rb*Rb));s+=`<path d="M${f2(cx+sg*rb)} ${f2(yN)}L${f2(cx+sg*Rb)} ${f2(yN)}L${f2(cx+sg*Rb)} ${f2(ya)}L${f2(cx+sg*rb)} ${f2(yo(rb/k))}Z" fill="url(#htpW)" stroke="#0a1a2e" stroke-width=".8"/>`;
+      const w=Math.max(3,o.tb*k*.8);s+=`<path d="M${f2(cx+sg*Rb)} ${f2(ya)}l${f2(sg*w)} 0l${f2(-sg*w)} ${f2(-w)}Z" fill="#2c3036"/>`}}
+  /* weld-neck flange on the branch, valve above */
+  if(flg){const F=flg.f,y0=yN,yb=yN-F.Y*k,yf=yb-F.rfh*k,yt=yf,yh=yN-(F.Y-F.tf)*k;
+    for(const sg of[-1,1]){const X=sg*F.X/2*k,A=sg*F.Ah/2*k,Od=sg*F.O/2*k,R=sg*F.R/2*k,b=sg*rb;
+      s+=`<path d="M${f2(cx+b)} ${f2(y0)}L${f2(cx+A)} ${f2(y0)}L${f2(cx+X)} ${f2(yh)}L${f2(cx+Od)} ${f2(yh)}L${f2(cx+Od)} ${f2(yb+F.rfh*k*0)}L${f2(cx+R)} ${f2(yb)}L${f2(cx+R)} ${f2(yf)}L${f2(cx+b)} ${f2(yf)}Z" fill="url(#htpF)" stroke="#0a1a2e" stroke-width=".8"/>`;
+      const xbo=cx+sg*F.W/2*k,db=F.db*IN*k*.5;s+=`<rect x="${f2(xbo-db)}" y="${f2(yf-14)}" width="${f2(2*db)}" height="${f2(yh-yf+22)}" fill="#2a2f36" stroke="#0a1a2e" stroke-width=".5"/>`;
+      const w=Math.max(2.5,o.tb*k*.7);s+=`<path d="M${f2(cx+A)} ${f2(y0)}l${f2(sg*w)} 0l${f2(-sg*w*.4)} ${f2(-w)}Z" fill="#2c3036"/>`}
+    s+=`<rect x="${f2(cx-F.R/2*k)}" y="${f2(yf-2.2)}" width="${f2(F.R*k)}" height="2.2" fill="#22262c"/>`;
+    s+=`<rect x="${f2(cx-F.O/2*k)}" y="${f2(yf-2.2-F.tf*1.1*k)}" width="${f2(F.O*k)}" height="${f2(F.tf*1.1*k)}" fill="#3d5a80" fill-opacity=".55" stroke="#9fb3cc" stroke-width=".6" stroke-dasharray="4 3"/>`;
+    if(yf-2.2-F.tf*1.1*k>12)s+=box(cx-F.O/2*k-6,yf-6,`valve above · Class ${flg.c}`,'end','#a9c0dc',10)}
+  /* coupon: dashed outline while it is still part of the wall, solid once free */
+  const cpath=`M${f2(cx-r)} ${f2(yo(o.r))}A${f2(Ro)} ${f2(Ro)} 0 0 1 ${f2(cx+r)} ${f2(yo(o.r))}L${f2(cx+r)} ${f2(yi(o.r))}A${f2(Ri)} ${f2(Ri)} 0 0 0 ${f2(cx-r)} ${f2(yi(o.r))}Z`;
+  s+=free?`<path d="${cpath}" transform="translate(0 ${f2(dy)})" fill="url(#htpK)" stroke="#ffd27a" stroke-width="1"/>`:`<path d="${cpath}" fill="none" stroke="#ffd27a" stroke-width="1" stroke-dasharray="3 2"/>`;
+  /* cutter (hole saw) in section, with teeth, its arbor plate, the pilot drill with the latch, and the boring bar */
+  const cw=Math.max(1.6,tl.wc*k),Lc=tl.Lc*k,yT=yE-Lc,pw=Math.max(3,Math.min(.14*r,12)),yTip=yE+tl.Lp*k,tooth=Math.max(1.5,cw*.7);
+  for(const sg of[-1,1]){const xo=cx+sg*r,xi=cx+sg*(r-cw);s+=`<path d="M${f2(xi)} ${f2(yT)}L${f2(xo)} ${f2(yT)}L${f2(xo)} ${f2(yE)}L${f2((xo+xi)/2)} ${f2(yE+tooth)}L${f2(xi)} ${f2(yE)}Z" fill="url(#htpC)" stroke="#20354e" stroke-width=".7"/>`}
+  s+=`<rect x="${f2(cx-r)}" y="${f2(yT-cw*1.4)}" width="${f2(2*r)}" height="${f2(cw*1.4)}" fill="url(#htpC)" stroke="#20354e" stroke-width=".7"/>`;
+  s+=`<rect x="${f2(cx-pw*1.1)}" y="-10" width="${f2(pw*2.2)}" height="${f2(yT-cw*1.4+10)}" fill="url(#htBar)" stroke="#20354e" stroke-width=".6"/>`;
+  s+=`<rect x="${f2(cx-pw/2)}" y="${f2(yT)}" width="${f2(pw)}" height="${f2(yTip-yT-pw*.6)}" fill="url(#htBar)" stroke="#20354e" stroke-width=".5"/><path d="M${f2(cx-pw/2)} ${f2(yTip-pw*.6)}L${cx} ${f2(yTip+pw*.4)}L${f2(cx+pw/2)} ${f2(yTip-pw*.6)}Z" fill="#dfe8f2" stroke="#20354e" stroke-width=".5"/>`;
+  for(let y=yTip-pw*.6-pw*.9;y>yTip-pw*.6-pw*4.5&&y>yT+pw;y-=pw*.9)s+=`<line x1="${f2(cx-pw/2)}" y1="${f2(y+pw*.5)}" x2="${f2(cx+pw/2)}" y2="${f2(y)}" stroke="#6f7f93" stroke-width=".8"/>`;
+  const yl=yTip-pw*2.2;s+=`<path d="M${f2(cx-pw/2)} ${f2(yl)}l${f2(-pw*.8)} ${f2(pw*.9)}M${f2(cx+pw/2)} ${f2(yl)}l${f2(pw*.8)} ${f2(pw*.9)}" stroke="#ffd27a" stroke-width="1.3" fill="none"/>`;
+  /* travel dimension */
+  const xd=Math.min(cx+Math.max(Rs,Rb,flg?flg.f.O/2*k:0)+18,W0-84);
+  s+=`<line x1="${f2(cx+r)}" y1="${f2(crown)}" x2="${xd+6}" y2="${f2(crown)}" stroke="#ffd27a" stroke-width=".8" stroke-dasharray="3 3"/><line x1="${f2(cx+r)}" y1="${f2(yRel)}" x2="${xd+6}" y2="${f2(yRel)}" stroke="#ffd27a" stroke-width=".8" stroke-dasharray="3 3"/>`;
+  if(yRel-crown>14)s+=`<line x1="${xd}" y1="${f2(crown)}" x2="${xd}" y2="${f2(yRel)}" stroke="#ffd27a" stroke-width="1.5"/><path d="M${xd} ${f2(crown)}l-4 7h8zM${xd} ${f2(yRel)}l-4-7h8z" fill="#ffd27a"/>`;
   s+=box(xd+10,(crown+yRel)/2+5,`travel ${lenU(o.T)}`,'start','#ffd27a',12);
-  s+=box(cx,Math.min(H0-30,cy+Ro+(tee?ts:0)+18),`${nm(o.p)} run · wall ${lenU(o.t)}`,'middle','#cfe0f5',11);
-  s+=box(cx-r-6,top+16,`cutter ${lenU(o.d)}`,'end','#ffd27a',11);
-  s+=box(14,H0-10,'amber: coupon · hatched: cutter · white: pilot','start','#a9c0dc',11);
-  if(tee)s+=box(W0-12,H0-10,'grey ring: split tee','end','#a9c0dc',11);
-  $('htSvg').innerHTML=s}
-function htStack(){const e=$('htStack');if(!e)return;const c='#cfe0f5',m='#7d93ad',lb=(x,y,t,x2,y2)=>`<line x1="${x2}" y1="${y2}" x2="${x-4}" y2="${y-4}" stroke="#5f80a8" stroke-width="1"/>`+svgText(x,y,t,'start','#eaf2fc','style="font-size:12px"');
-  e.innerHTML=`<rect x="10" y="246" width="230" height="36" fill="#2a4a70" stroke="${c}" stroke-width="1.2"/><rect x="10" y="252" width="230" height="24" fill="#1b4f9a" fill-opacity=".5"/>`
-   +`<rect x="72" y="238" width="104" height="52" rx="4" fill="${m}"/><rect x="104" y="196" width="40" height="44" fill="${m}"/><rect x="88" y="190" width="72" height="8" fill="${m}"/>`
-   +`<rect x="88" y="182" width="72" height="8" fill="#9fb3cc"/><path d="M96 144L124 163L96 182ZM152 144L124 163L152 182Z" fill="#9fb3cc"/><rect x="118" y="130" width="12" height="20" fill="#9fb3cc"/><rect x="88" y="136" width="72" height="8" fill="#9fb3cc"/>`
-   +`<rect x="96" y="112" width="56" height="24" fill="#c9b27a"/><rect x="90" y="30" width="68" height="82" rx="6" fill="#c9b27a"/><rect x="118" y="14" width="12" height="16" fill="#c9b27a"/>`
-   +`<line x1="124" y1="112" x2="124" y2="236" stroke="#ffd27a" stroke-width="3" stroke-dasharray="5 3"/><rect x="110" y="236" width="28" height="14" fill="url(#htc2)" stroke="#ffd27a"/><rect x="122" y="250" width="4" height="10" fill="#fff"/>`
-   +`<defs><pattern id="htc2" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="#ffd27a" stroke-width="1.2"/></pattern></defs>`
-   +lb(196,64,'Tapping machine',158,70)+lb(196,124,'Adapter',152,124)+lb(196,166,'Valve, full bore',152,163)+lb(196,212,'Split tee',176,240)+lb(196,236,'Cutter and pilot',138,243)+lb(250,272,'Live pipe',240,266)}
+  s+=box(cx,Math.min(H0-30,cy+Rs+18),`${nm(o.p)} run · wall ${lenU(o.t)}`,'middle','#cfe0f5',11);
+  if(yE>40)s+=box(cx-r-6,Math.max(16,yT+14),`cutter ${lenU(o.d)}`,'end','#ffd27a',11);
+  s+=`</g>`+box(14,H0-10,'hatched: cut section · amber: coupon','start','#a9c0dc',11)+box(W0-12,H0-10,'⊙ flow towards you','end','#a9c0dc',11);
+  $('htSvg').innerHTML=s;$('htSvg').setAttribute('aria-label',`Section across the run pipe at the branch: ${htStg(u)[1].toLowerCase()}. Travel to free the coupon ${lenU(o.T)}.`)}
+
+/* the stack, drawn as an elevation with the right half cut away: machine, adapter, gate valve, branch flange, split tee and live pipe */
+function htStack(){const e=$('htStack');if(!e)return;const cx=165,f2=n=>n.toFixed(1),Y=y=>y-48;
+  const lg=(id,a,b,c)=>`<linearGradient id="${id}" x1="0" x2="1"><stop offset="0" stop-color="${a}"/><stop offset=".42" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></linearGradient>`;
+  let s=`<defs>${lg('htgS','#4d5a69','#c9d3de','#3b4652')}${lg('htgV','#22364f','#6f8fb8','#1b2b40')}${lg('htgM','#7a5a12','#f2c64a','#6a4c0c')}${lg('htgB','#1d2228','#5b636d','#15191e')}${lg('htgC','#7f8b99','#f1f5fa','#6d7987')}
+    <linearGradient id="htgP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b4652"/><stop offset=".35" stop-color="#b9c4cf"/><stop offset="1" stop-color="#2d3640"/></linearGradient>
+    <pattern id="htgH" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="4" fill="#4c5d72"/><line x1="0" y1="0" x2="0" y2="4" stroke="#cdd9e6" stroke-width=".9"/></pattern>
+    <pattern id="htgK" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="4" fill="#ffb020"/><line x1="0" y1="0" x2="0" y2="4" stroke="#7a4a00" stroke-width=".9"/></pattern>
+    <clipPath id="htgR"><path d="M${cx} ${Y(150)}H${cx+46}V${Y(409)}H${cx+92}V${Y(483)}H${cx}Z"/></clipPath></defs>`;
+  const cyl=(y0,y1,R,fill)=>`<rect x="${f2(cx-R)}" y="${f2(Y(y0))}" width="${f2(2*R)}" height="${f2(y1-y0)}" fill="url(#${fill})" stroke="#0b1626" stroke-width=".7"/>`;
+  const studs=(y0,y1)=>{let q='';for(const a of[.35,1.05,1.75,2.45]){const x=cx+33*Math.cos(a),dk=Math.sin(a)>0;if(!dk)continue;
+      q+=`<rect x="${f2(x-2.2)}" y="${f2(Y(y0)-7)}" width="4.4" height="${f2(y1-y0+14)}" fill="url(#htgB)"/><rect x="${f2(x-4)}" y="${f2(Y(y0)-6)}" width="8" height="5" rx="1" fill="url(#htgB)" stroke="#0b1626" stroke-width=".4"/><rect x="${f2(x-4)}" y="${f2(Y(y1)+1)}" width="8" height="5" rx="1" fill="url(#htgB)" stroke="#0b1626" stroke-width=".4"/>`}return q};
+  /* live pipe and split tee */
+  s+=`<rect x="6" y="${Y(420)}" width="300" height="56" fill="url(#htgP)" stroke="#0b1626" stroke-width=".8"/>`;
+  s+=`<rect x="${cx-74}" y="${Y(414)}" width="148" height="68" rx="5" fill="url(#htgP)" stroke="#0b1626" stroke-width=".8"/>`;
+  s+=`<path d="M${cx-74} ${Y(414)+4}l-6 ${f2(30)}l6 ${f2(30)}ZM${cx+74} ${Y(414)+4}l6 30l-6 30Z" fill="#2c3036"/><line x1="${cx-74}" y1="${Y(448)}" x2="${cx+74}" y2="${Y(448)}" stroke="#2c3036" stroke-width="2.4"/>`;
+  s+=cyl(404,414,18,'htgS')+`<path d="M${cx-18} ${Y(404)}L${cx-24} ${Y(394)+10}L${cx+24} ${Y(394)+10}L${cx+18} ${Y(404)}Z" fill="url(#htgS)" stroke="#0b1626" stroke-width=".6"/>`;
+  /* branch flange, valve, adapter, machine flanges and bodies */
+  s+=cyl(394,404,40,'htgS')+cyl(390,394,30,'htgB');
+  s+=cyl(378,390,40,'htgV')+`<path d="M${cx-34} ${Y(378)}C${cx-46} ${Y(360)} ${cx-46} ${Y(340)} ${cx-34} ${Y(322)}L${cx+34} ${Y(322)}C${cx+46} ${Y(340)} ${cx+46} ${Y(360)} ${cx+34} ${Y(378)}Z" fill="url(#htgV)" stroke="#0b1626" stroke-width=".7"/>`+cyl(310,322,40,'htgV');
+  /* bonnet, yoke, stem and handwheel out to the left */
+  s+=`<rect x="${cx-118}" y="${Y(337)}" width="80" height="26" rx="4" fill="url(#htgV)" stroke="#0b1626" stroke-width=".7"/><rect x="${cx-124}" y="${Y(333)}" width="8" height="34" fill="url(#htgV)" stroke="#0b1626" stroke-width=".6"/>`;
+  s+=`<rect x="${cx-146}" y="${Y(339)}" width="22" height="4" fill="#3d5a80"/><rect x="${cx-146}" y="${Y(357)}" width="22" height="4" fill="#3d5a80"/><rect x="${cx-150}" y="${Y(349)}" width="30" height="3.2" fill="url(#htgC)"/>`;
+  s+=`<ellipse cx="${cx-140}" cy="${Y(350)}" rx="5" ry="30" fill="none" stroke="#2b2f35" stroke-width="5"/><ellipse cx="${cx-140}" cy="${Y(350)}" rx="5" ry="30" fill="none" stroke="#596270" stroke-width="1.5"/><line x1="${cx-140}" y1="${Y(322)}" x2="${cx-140}" y2="${Y(378)}" stroke="#2b2f35" stroke-width="3"/>`;
+  s+=cyl(306,310,30,'htgB')+cyl(296,306,40,'htgS')+cyl(272,296,22,'htgS')+cyl(262,272,40,'htgS')+cyl(258,262,30,'htgB')+cyl(248,258,40,'htgS');
+  s+=cyl(160,248,26,'htgM')+cyl(150,160,32,'htgM');
+  /* gearbox, hydraulic drive with hoses, feed tube and travel scale */
+  s+=`<rect x="${cx-34}" y="${Y(118)}" width="68" height="32" rx="4" fill="url(#htgM)" stroke="#0b1626" stroke-width=".7"/><rect x="${cx-86}" y="${Y(124)}" width="52" height="20" rx="6" fill="url(#htgB)" stroke="#0b1626" stroke-width=".6"/>`;
+  s+=`<path d="M${cx-80} ${Y(124)}C${cx-90} ${Y(100)} ${cx-110} ${Y(110)} ${cx-118} ${Y(96)}M${cx-70} ${Y(124)}C${cx-76} ${Y(96)} ${cx-100} ${Y(96)} ${cx-104} ${Y(80)}" stroke="#15191e" stroke-width="3.2" fill="none"/>`;
+  s+=`<rect x="${cx-6}" y="${Y(56)}" width="12" height="62" fill="url(#htgC)" stroke="#0b1626" stroke-width=".6"/>`;
+  for(let i=0;i<=10;i++)s+=`<line x1="${cx+6}" y1="${f2(Y(60+i*5.6))}" x2="${cx+(i%5?10:13)}" y2="${f2(Y(60+i*5.6))}" stroke="#e8eef6" stroke-width=".8"/>`;
+  /* right half cut away: bore, gate pocket, boring bar, cutter, pilot, coupon */
+  let c=`<rect x="${cx}" y="${Y(150)}" width="100" height="500" fill="#0c1a2c"/>`;
+  for(const[y0,y1,R,ri]of[[150,160,32,20],[160,248,26,20],[248,258,40,13],[262,272,40,13],[272,296,22,13],[296,306,40,13],[310,322,40,13],[378,390,40,13],[394,404,40,12],[404,414,18,12]])c+=`<rect x="${cx+ri}" y="${Y(y0)}" width="${R-ri}" height="${y1-y0}" fill="url(#htgH)" stroke="#0b1626" stroke-width=".5"/>`;
+  c+=`<path d="M${cx+13} ${Y(322)}H${cx+34}C${cx+46} ${Y(340)} ${cx+46} ${Y(360)} ${cx+34} ${Y(378)}H${cx+13}V${Y(358)}H${cx+28}V${Y(342)}H${cx+13}Z" fill="url(#htgH)" stroke="#0b1626" stroke-width=".5"/>`;
+  c+=`<rect x="${cx+12}" y="${Y(414)}" width="62" height="6" fill="url(#htgH)" stroke="#0b1626" stroke-width=".4"/><rect x="${cx+12}" y="${Y(476)}" width="0" height="0"/>`;
+  c+=`<rect x="${cx}" y="${Y(476)}" width="74" height="6" fill="url(#htgH)" stroke="#0b1626" stroke-width=".4"/>`;
+  c+=`<rect x="${cx+11.1}" y="${Y(420)}" width="81" height="6" fill="url(#htgH)" stroke="#0b1626" stroke-width=".4"/><rect x="${cx}" y="${Y(426)}" width="92" height="44" fill="#1b4f9a" fill-opacity=".6"/><rect x="${cx}" y="${Y(470)}" width="92" height="6" fill="url(#htgH)" stroke="#0b1626" stroke-width=".4"/>`;
+  c+=`<rect x="${cx}" y="${Y(118)}" width="4.5" height="${406-118}" fill="url(#htgC)"/>`;
+  c+=`<rect x="${cx}" y="${Y(406)}" width="11.1" height="3" fill="url(#htgC)" stroke="#20354e" stroke-width=".4"/><path d="M${cx+8.4} ${Y(409)}H${cx+11.1}V${Y(427)}L${cx+9.75} ${Y(429)}L${cx+8.4} ${Y(427)}Z" fill="url(#htgC)" stroke="#20354e" stroke-width=".4"/>`;
+  c+=`<rect x="${cx}" y="${Y(409)}" width="2" height="29" fill="#dfe8f2"/><path d="M${cx} ${Y(438)}H${cx+2}L${cx} ${Y(441)}Z" fill="#dfe8f2"/><path d="M${cx+2} ${Y(432)}l2.2 2.4" stroke="#ffd27a" stroke-width="1.1"/>`;
+  c+=`<path d="M${cx} ${Y(420)}H${cx+8.4}V${Y(426)}H${cx}Z" fill="url(#htgK)" stroke="#ffd27a" stroke-width=".6"/>`;
+  s+=`<g clip-path="url(#htgR)">${c}</g><line x1="${cx}" y1="${Y(150)}" x2="${cx}" y2="${Y(476)}" stroke="#ffd27a" stroke-width=".7" stroke-dasharray="6 3 1.5 3"/>`+studs(296,310)+studs(248,262)+studs(378,394);
+  const lb=(x,y,t,x2,y2)=>`<line x1="${x2}" y1="${f2(Y(y2))}" x2="${x-4}" y2="${f2(Y(y)-4)}" stroke="#5f80a8" stroke-width="1"/>`+svgText(x,Y(y),t,'start','#eaf2fc','style="font-size:11.5px"');
+  s+=lb(cx+72,124,'Gearbox · feed',cx+34,134)+lb(cx+72,150,'Travel scale',cx+13,88)+lb(cx+72,200,'Tapping machine',cx+26,200)+lb(cx+72,226,'Boring bar',cx+4,226);
+  s+=lb(cx+72,252,'Stud bolts',cx+36,252)+lb(cx+72,284,'Adapter',cx+22,284)+lb(cx+72,330,'Gate valve, full bore',cx+44,350)+lb(cx+72,358,'Gate pocket',cx+28,350);
+  s+=lb(cx+72,380,'Branch flange, WN',cx+40,399)+lb(cx+72,397,'Cutter + pilot',cx+11,416)+lb(cx+72,412,'Coupon',cx+5,423);
+  s+=`<line x1="${cx+60}" y1="${Y(482)}" x2="${cx+40}" y2="${Y(492)}" stroke="#5f80a8"/>`+svgText(cx+40,Y(502),'Split tee','middle','#eaf2fc','style="font-size:11.5px"')+`<line x1="${cx+125}" y1="${Y(476)}" x2="${cx+125}" y2="${Y(490)}" stroke="#5f80a8"/>`+svgText(cx+125,Y(502),'Live pipe','middle','#eaf2fc','style="font-size:11.5px"');
+  s+=svgText(cx-140,Y(312),'Handwheel','middle','#a9c0dc','style="font-size:10px"')+svgText(cx-86,Y(76),'Hydraulic drive','middle','#a9c0dc','style="font-size:10px"');
+  e.setAttribute('viewBox','0 0 365 462');e.innerHTML=s}
+
+/* play, scrub and the 3D model */
+function htPose(){const u=HTA.u;if(HTA.o&&!HTA.o.bad&&!$('hxvDw').hidden)htDraw(HTA.o,u);
+  const v=HT3&&HT3.st.v;if(v&&v.ok&&HT3.st.on){v.setU(u);HT3.kick()}
+  $('htU').value=Math.round(u*1000);const g=htStg(u);$('htStg').textContent=g[1];$('htPlay').textContent=HTA.play?'Pause':HTA.res?'Resume':u>=1?'Play again':'Play the cut';$('htPlay').setAttribute('aria-pressed',HTA.play)}
+function htLoop(t){HTA.raf=0;if(!HTA.play)return;const dt=Math.min(.05,(t-(HTA.t||t))/1000);HTA.t=t;HTA.u=Math.min(1,HTA.u+dt/14);if(HTA.u>=1)HTA.play=false;htPose();if(HTA.play)HTA.raf=requestAnimationFrame(htLoop)}
+function htPlay(on){HTA.play=on;if(!on)HTA.res=HTA.u<1;if(on){if(HTA.u>=1||!HTA.res)HTA.u=0;HTA.res=false;HTA.t=0;if(!HTA.raf)HTA.raf=requestAnimationFrame(htLoop)}htPose()}
+const HT3=$('ht3c')?p3Ctl($('ht3c'),()=>{const o=HTA.o||htCalc();if(!o||o.bad)return null;const fl=htFlange(o);if(!fl)return null;const F=fl.f,tl=htTools(o);
+    return{D:o.D,t:o.t,Db:o.Db,tb:o.tb,d:o.d,T:o.T,Lp:tl.Lp,f:HT.f,fl:{O:F.O,tf:F.tf,X:F.X,Ah:F.Ah,Y:F.Y,R:F.R,W:F.W,nb:F.nb,db:F.db*IN,dh:F.dh,rfh:F.rfh}}},
+  ()=>{const o=HTA.o;return o&&!o.bad?`3D model of a hot tap on an NPS ${o.p[0]} live pipe with an NPS ${o.pb[0]} branch: fitting, flange, gate valve, adapter and tapping machine, ${htStg(HTA.u)[1].toLowerCase()}`:'3D model of a hot tap'},'hotView',{yaw:-.7,pitch:.32,auto:false}):null;
+
+function htSync(){if(HT3&&HT3.st.on){HT3.update();const v=HT3.st.v;if(v&&v.ok){v.setU(HTA.u);HT3.kick()}}}
 {const r0=render;render=function(){const r=r0.apply(this,arguments);htRender();return r}}
 if($('secHot')){
   const on=(id,k,num)=>$(id).addEventListener(num?'input':'change',e=>{HT[k]=e.target.value;if(k==='h'){const p=P[htI(HT.h)];if(!p[4][HT.hs])HT.hs=p[4].STD?'STD':Object.keys(p[4])[0];if(htI(HT.b)>htI(HT.h))HT.b=HT.h}htSave();htRender()});
   on('htH','h');on('htHs','hs');on('htB','b');on('htF','f');on('htM','md');on('htT','t',1);on('htC','c',1);on('htP','P',1);on('htTe','T',1);
-  htStack()}
+  htStack();
+  $('htPlay').onclick=()=>htPlay(!HTA.play);
+  $('htU').addEventListener('input',e=>{HTA.play=false;HTA.res=false;HTA.u=+e.target.value/1000;htPose()});
+  if(HT3){const hxSet=pView('hx',HT,HT3,htSave);$('hxView').addEventListener('click',()=>{htSync();htPose()});
+    $('ht3Cut').onclick=e=>{HT3.st.cut=!HT3.st.cut;e.currentTarget.setAttribute('aria-pressed',HT3.st.cut);htSync()};
+    $('ht3Reset').onclick=()=>HT3.reset();hxSet(HT.v==='3d'?'3d':'dw')}
+  htPose()}
 fillText();render();renderWater();
 /* Abbreviations: every known short form on screen gets a dotted underline; tap it for the full name and a plain explanation in English and Arabic */
 const GL=[
