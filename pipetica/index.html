@@ -1040,6 +1040,17 @@ abbr.gl:hover,abbr.gl:focus-visible{border-bottom-style:solid;background:color-m
 .glq{width:100%;min-height:44px;font:16px var(--f);padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
 .glh{margin:6px 2px 0;font-size:14px;color:var(--mute)}.glh button{font:inherit;color:var(--accInk);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
 @media print{abbr.gl{border:0}.glpop{display:none}}
+/* hot tapping */
+.htf{grid-template-columns:repeat(3,minmax(0,1fr))}
+.hthd{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-bottom:10px}.hthd b{font:700 24px var(--fh)}.hthd span{color:var(--mute);font-size:14px}
+.htbig{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}.htbig div{background:var(--sel);border-radius:10px;padding:10px 12px}
+.htbig small{display:block;font-size:12px;color:var(--mute)}.htbig b{display:block;font:700 26px var(--fn);color:var(--accInk)}.htbig em{display:block;font-style:normal;font-size:12px;color:var(--mute)}
+.htfit{margin:10px 0 0;font-size:14px;border-left:3px solid var(--heat);padding-left:10px}.htbad{color:#d4473b;font-weight:600}
+.htg2{align-items:start}.htfig{background:var(--pnl);border:1px solid var(--pnlB);border-radius:12px;padding:6px}.htfig svg{display:block;width:100%;height:auto}
+.htck{list-style:none;margin:0;padding:0;display:grid;gap:8px}.htck li{position:relative;padding:8px 10px 8px 30px;border-radius:8px;background:var(--soft);font-size:14px;line-height:1.45}
+.htck li::before{content:"";position:absolute;left:10px;top:13px;width:10px;height:10px;border-radius:50%;background:#2fb36b}.htck li.warn::before{background:var(--heat)}.htck li.bad::before{background:#e5533d}
+.htsteps{margin:0;padding-left:20px;display:grid;gap:4px;font-size:14px}
+@media(max-width:600px){.htf{grid-template-columns:repeat(2,minmax(0,1fr))}.htbig b{font-size:21px}}
 </style>
 </head>
 <body>
@@ -1061,10 +1072,11 @@ abbr.gl:hover,abbr.gl:focus-visible{border-bottom-style:solid;background:color-m
   <a href="#secWater" data-go="secWater"><i aria-hidden="true">06</i><span>Water</span></a>
   <a href="#secFit" data-go="secFit"><i aria-hidden="true">07</i><span>Fittings</span></a>
   <a href="#secFlg" data-go="secFlg"><i aria-hidden="true">08</i><span>Flanges</span></a>
-  <a href="#secPick" data-go="secPick"><i aria-hidden="true">09</i><span>Pipe picker</span></a>
-  <a href="#secSup" data-go="secSup"><i aria-hidden="true">10</i><span>Suppliers</span></a>
-  <a href="#secGame" data-go="secGame"><i aria-hidden="true">11</i><span>Weld test</span></a>
-  <a href="#secInfo" data-go="secInfo"><i aria-hidden="true">12</i><span>Info</span></a>
+  <a href="#secHot" data-go="secHot"><i aria-hidden="true">09</i><span>Hot tap</span></a>
+  <a href="#secPick" data-go="secPick"><i aria-hidden="true">10</i><span>Pipe picker</span></a>
+  <a href="#secSup" data-go="secSup"><i aria-hidden="true">11</i><span>Suppliers</span></a>
+  <a href="#secGame" data-go="secGame"><i aria-hidden="true">12</i><span>Weld test</span></a>
+  <a href="#secInfo" data-go="secInfo"><i aria-hidden="true">13</i><span>Info</span></a>
 </div></nav>
 <header class="lhead" id="lhead">
   <div class="wrap lh1">
@@ -1089,7 +1101,7 @@ abbr.gl:hover,abbr.gl:focus-visible{border-bottom-style:solid;background:color-m
     <button type="button" class="btn siteT" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Site mode</span></button>
   </div>
   <p class="glh">Tap any dotted abbreviation, like <abbr class="gl" data-g="NPS" title="Nominal pipe size" tabindex="0" role="button">NPS</abbr>, for its meaning · <button type="button" data-glall>All abbreviations</button></p>
-  <nav class="hubg" aria-label="Sections"><a href="#secSize" data-go="secSize"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="16" cy="16" r="7" fill="none" stroke="var(--heat)" stroke-width="2.4"/></svg><b>Size and wall</b><small id="hS"></small></a><a href="#secVals" data-go="secVals"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 26V14M12 26V8M18 26V17M24 26V11" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><b>Values</b><small id="hV"></small></a><a href="#secPrs" data-go="secPrs"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 22a10 10 0 1 1 20 0" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16 22l6-8" stroke="var(--heat)" stroke-width="2.6" stroke-linecap="round"/><circle cx="16" cy="22" r="2.4" fill="currentColor"/></svg><b>Pressure</b><small id="hP"></small></a><a href="#weld" data-go="weld"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 20h9l3-6 3 6h9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M16 5v5" stroke="var(--heat)" stroke-width="2.6" stroke-linecap="round"/><circle cx="16" cy="14" r="2.6" fill="var(--heat)"/></svg><b>Welding</b><small id="hW"></small></a><a href="#secTbl" data-go="secTbl"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="6" width="24" height="20" rx="2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M4 12h24M4 19h24M12 6v20M20 6v20" stroke="currentColor" stroke-width="1.6"/><rect x="12" y="12" width="8" height="7" fill="var(--heat)"/></svg><b>Full table</b><small id="hT"></small></a><a href="#secWater" data-go="secWater"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4c5 7 8 11 8 15a8 8 0 0 1-16 0c0-4 3-8 8-15z" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 20a4 4 0 0 0 4 4" stroke="var(--heat)" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg><b>Water pipes</b><small id="hWa"></small></a><a href="#secFit" data-go="secFit"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 9h6a10 10 0 0 1 10 10v8" fill="none" stroke="currentColor" stroke-width="5"/><path d="M5 9h6a10 10 0 0 1 10 10v8" fill="none" stroke="var(--heat)" stroke-width="1.6" stroke-dasharray="4 2 1 2"/></svg><b>Fittings</b><small id="hFi"></small></a><a href="#secFlg" data-go="secFlg"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="16" cy="16" r="5" fill="none" stroke="currentColor" stroke-width="2.4"/><g fill="var(--heat)"><circle cx="16" cy="7.5" r="1.8"/><circle cx="16" cy="24.5" r="1.8"/><circle cx="7.5" cy="16" r="1.8"/><circle cx="24.5" cy="16" r="1.8"/></g></svg><b>Flanges</b><small id="hFl"></small></a><a href="#secPick" data-go="secPick"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 12h18M3 20h18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M21 9v14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="25" cy="16" r="4.2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M6 16h9" stroke="var(--heat)" stroke-width="2.6" stroke-linecap="round"/><path d="M13 13.5l3 2.5-3 2.5" fill="none" stroke="var(--heat)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Pipe picker</b><small>Medium, pressure, flow → best pipe</small></a><a href="#secSup" data-go="secSup"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 27V14l7 4v-4l7 4v-4l7 4v-6h3v15z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M4 27h24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><rect x="9" y="21" width="4" height="3" fill="var(--heat)"/><rect x="17" y="21" width="4" height="3" fill="var(--heat)"/></svg><b>Suppliers</b><small id="hSu">401 companies · GCC, Arab world, global</small></a><a href="#secGame" data-go="secGame"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 22h26" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M6 22c2-3 4-3 6 0s4 3 6 0 4-3 6 0" fill="none" stroke="var(--heat)" stroke-width="2.4" stroke-linecap="round"/><path d="M22 4l-6 12" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="15.5" cy="17" r="2.6" fill="var(--heat)"/></svg><b>Weld test</b><small id="hG">Pass the inspector</small></a><a href="#secInfo" data-go="secInfo"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16 14v8" stroke="var(--heat)" stroke-width="3" stroke-linecap="round"/><circle cx="16" cy="10" r="1.8" fill="currentColor"/></svg><b>About</b><small id="hJ"></small></a></nav>
+  <nav class="hubg" aria-label="Sections"><a href="#secSize" data-go="secSize"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="16" cy="16" r="7" fill="none" stroke="var(--heat)" stroke-width="2.4"/></svg><b>Size and wall</b><small id="hS"></small></a><a href="#secVals" data-go="secVals"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 26V14M12 26V8M18 26V17M24 26V11" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><b>Values</b><small id="hV"></small></a><a href="#secPrs" data-go="secPrs"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 22a10 10 0 1 1 20 0" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16 22l6-8" stroke="var(--heat)" stroke-width="2.6" stroke-linecap="round"/><circle cx="16" cy="22" r="2.4" fill="currentColor"/></svg><b>Pressure</b><small id="hP"></small></a><a href="#weld" data-go="weld"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 20h9l3-6 3 6h9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M16 5v5" stroke="var(--heat)" stroke-width="2.6" stroke-linecap="round"/><circle cx="16" cy="14" r="2.6" fill="var(--heat)"/></svg><b>Welding</b><small id="hW"></small></a><a href="#secTbl" data-go="secTbl"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="6" width="24" height="20" rx="2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M4 12h24M4 19h24M12 6v20M20 6v20" stroke="currentColor" stroke-width="1.6"/><rect x="12" y="12" width="8" height="7" fill="var(--heat)"/></svg><b>Full table</b><small id="hT"></small></a><a href="#secWater" data-go="secWater"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4c5 7 8 11 8 15a8 8 0 0 1-16 0c0-4 3-8 8-15z" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 20a4 4 0 0 0 4 4" stroke="var(--heat)" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg><b>Water pipes</b><small id="hWa"></small></a><a href="#secFit" data-go="secFit"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 9h6a10 10 0 0 1 10 10v8" fill="none" stroke="currentColor" stroke-width="5"/><path d="M5 9h6a10 10 0 0 1 10 10v8" fill="none" stroke="var(--heat)" stroke-width="1.6" stroke-dasharray="4 2 1 2"/></svg><b>Fittings</b><small id="hFi"></small></a><a href="#secFlg" data-go="secFlg"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="16" cy="16" r="5" fill="none" stroke="currentColor" stroke-width="2.4"/><g fill="var(--heat)"><circle cx="16" cy="7.5" r="1.8"/><circle cx="16" cy="24.5" r="1.8"/><circle cx="7.5" cy="16" r="1.8"/><circle cx="24.5" cy="16" r="1.8"/></g></svg><b>Flanges</b><small id="hFl"></small></a><a href="#secHot" data-go="secHot"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 24h26" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M11 22V12h10v10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M9 12h14M12 7h8v5h-8z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 3v19" stroke="var(--heat)" stroke-width="2.4" stroke-linecap="round"/><path d="M13 22h6" stroke="var(--heat)" stroke-width="2.6"/></svg><b>Hot tap</b><small id="hH">Live line branch · cutter travel</small></a><a href="#secPick" data-go="secPick"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 12h18M3 20h18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M21 9v14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="25" cy="16" r="4.2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M6 16h9" stroke="var(--heat)" stroke-width="2.6" stroke-linecap="round"/><path d="M13 13.5l3 2.5-3 2.5" fill="none" stroke="var(--heat)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Pipe picker</b><small>Medium, pressure, flow → best pipe</small></a><a href="#secSup" data-go="secSup"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 27V14l7 4v-4l7 4v-4l7 4v-6h3v15z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M4 27h24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><rect x="9" y="21" width="4" height="3" fill="var(--heat)"/><rect x="17" y="21" width="4" height="3" fill="var(--heat)"/></svg><b>Suppliers</b><small id="hSu">401 companies · GCC, Arab world, global</small></a><a href="#secGame" data-go="secGame"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 22h26" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M6 22c2-3 4-3 6 0s4 3 6 0 4-3 6 0" fill="none" stroke="var(--heat)" stroke-width="2.4" stroke-linecap="round"/><path d="M22 4l-6 12" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="15.5" cy="17" r="2.6" fill="var(--heat)"/></svg><b>Weld test</b><small id="hG">Pass the inspector</small></a><a href="#secInfo" data-go="secInfo"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16 14v8" stroke="var(--heat)" stroke-width="3" stroke-linecap="round"/><circle cx="16" cy="10" r="1.8" fill="currentColor"/></svg><b>About</b><small id="hJ"></small></a></nav>
   <div class="hubl">
     <div><h3>★ Favourites</h3><div class="hcs" id="favL"></div></div>
     <div><h3>Recent</h3><div class="hcs" id="recL"></div></div>
@@ -1661,7 +1673,40 @@ abbr.gl:hover,abbr.gl:focus-visible{border-bottom-style:solid;background:color-m
     <details class="vd" id="gdS"><summary>Where the numbers come from</summary><div><p class="note" style="margin:0" id="gSrc">Dimensions: the ASME B16.5 inch tables (unchanged from 2003 to 2020): O, tf, X, hub, Y, bores, R, bolt circle, holes, stud lengths and ring numbers. Each value agrees across at least two independent tables (a maker's 2025 catalogue, a stockist's 2026 tables and wermac). In mm the app converts exactly (× 25.4); the B16.5 metric tables round these (3.50 in → 90 mm). Socket depth, thread length and the lap-joint bore, length and corner radius are from one maker's table. tf and Y exclude the raised face: 0.06 in for Class 150 and 300, 0.25 in above. Class 900 at NPS 2-1/2 and under uses the Class 1500 flange. Gaskets: ASME B16.20 spiral-wound, checked across three makers' data. Ratings: ASME B16.5-2020, Tables 2-1.1 to 2-2.3 (the same as 2013 and 2017); the 2025 edition changed them by a few tenths of a bar. Values in psi are converted from bar and can differ by a psi from the B16.5 psi tables. Flanges over NPS 24 are in ASME B16.47.</p></div></details>
   </div>
 </div></section>
-<section class="band" id="secPick"><div class="wrap">
+<section class="band" id="secHot"><div class="wrap">
+  <div class="chips" aria-hidden="true"><span>Live line · no shutdown</span><span>Split tee · valve · machine</span><span>Cutter travel · coupon</span></div>
+  <h2>Hot tapping</h2>
+  <p class="note" style="margin:0">A hot tap adds a branch to a pipe while it stays in service: weld a fitting on the live line, bolt a valve and a tapping machine to it, cut the hole through the open valve, pull the cut-out piece (the coupon) back, close the valve and take the machine off. Pick the run pipe and the branch to get the cutter size, how far it travels and what the coupon weighs, then go through the checks.</p>
+  <details class="xp" id="xpHot" open>
+    <summary><span class="xpq" aria-hidden="true">?</span><span><b>What is this? The hot tap stack</b><small>What sits on the pipe, from the run pipe up to the machine, and the order of work</small></span><span class="xpc" aria-hidden="true"></span></summary>
+    <div class="xpb">
+      <figure class="xpf"><svg viewBox="0 0 320 300" role="img" aria-label="Diagram of a hot tap: the run pipe with a split tee welded around it, a valve bolted to the tee flange, and the tapping machine on top with its boring bar, hole cutter and pilot drill reaching down through the open valve." id="htStack"></svg><ol class="xpst" aria-hidden="true"><li><b>Fitting</b>welded on the live pipe</li><li><b>Valve</b>full bore, stays on</li><li><b>Machine</b>cuts, then comes off</li></ol></figure>
+      <div class="xpt"><p>The <b>fitting</b> is welded straight onto the live pipe. A <b>split tee</b> (full encirclement) wraps right round the pipe and carries the hoop load, so it suits any branch up to the same size as the run. A <b>weldolet</b> or a nozzle with a pad suits a small branch on a thick wall. Weld it with a procedure qualified for in-service welding, where the flowing contents cool the weld fast.</p><p>A full-bore <b>valve</b> goes on the fitting flange and stays there as the branch valve. The <b>tapping machine</b> bolts on top. Its <b>pilot drill</b> centres the cut and holds the coupon with a latch, and the <b>hole cutter</b> (a hole saw) cuts through the pipe wall. The machine is pulled back past the valve, the valve is shut, and the machine comes off with the coupon.</p>
+        <ol class="htsteps"><li>Plan and permit. Confirm the medium, pressure, temperature and flow, and that the line may be hot tapped.</li><li>UT the run pipe where the fitting and its welds will sit: wall thickness, laminations, earlier repairs.</li><li>Fit up and weld the fitting with a qualified in-service procedure. Long seams of a split tee first, then the fillet welds to the pipe.</li><li>Inspect the welds (VT, MT or UT as your procedure says) and pressure-test the fitting.</li><li>Bolt on the valve and the machine. Test the stack against the open valve.</li><li>Cut. The pilot goes through first, then the cutter, until the coupon is free.</li><li>Retract past the valve, close it, bleed the machine and take it off. Check the coupon is there, latch and all.</li><li>Connect the new branch to the valve.</li></ol></div>
+    </div>
+  </details>
+  <div class="pgrid htg">
+    <div class="panel pform htf">
+      <label><span>Run pipe, NPS</span><select class="sel" id="htH"></select></label>
+      <label><span>Run pipe wall</span><select class="sel" id="htHs"></select></label>
+      <label><span>Measured wall, mm</span><input class="inp" id="htT" type="number" min="0" step="0.1" inputmode="decimal" placeholder="from UT"></label>
+      <label><span>Branch, NPS</span><select class="sel" id="htB"></select></label>
+      <label><span>Cutter OD, mm</span><input class="inp" id="htC" type="number" min="0" step="0.5" inputmode="decimal" placeholder="auto"></label>
+      <label><span>Fitting</span><select class="sel" id="htF"><option value="tee">Split tee, full encirclement</option><option value="olet">Weldolet</option><option value="noz">Nozzle with pad</option></select></label>
+      <label><span>Medium</span><select class="sel" id="htM"><option value="liq">Water or oil</option><option value="gas">Gas</option><option value="stm">Steam</option><option value="h2">Hydrogen-rich</option><option value="sour">Sour (H₂S)</option><option value="o2">Oxygen-rich or chlorine</option><option value="caus">Caustic or amine</option></select></label>
+      <label><span>Line pressure, bar</span><input class="inp" id="htP" type="number" min="0" step="any" inputmode="decimal"></label>
+      <label><span>Line temperature, °C</span><input class="inp" id="htTe" type="number" step="1" inputmode="decimal"></label>
+    </div>
+    <div class="panel htres" id="htRes" aria-live="polite"></div>
+  </div>
+  <div class="pgrid htg2">
+    <div class="fig htfig"><svg id="htSvg" viewBox="0 0 400 330" role="img" aria-label="Cross-section of the run pipe with the cutter at the point where the coupon comes free, drawn to scale"></svg></div>
+    <div class="panel"><h3 class="pkh" style="margin-top:0">Checks before you cut</h3><ul class="htck" id="htCk"></ul></div>
+  </div>
+  <details class="vd" id="htHow"><summary>How the numbers are worked out</summary><div id="htHowB"></div></details>
+  <p class="note">For planning a hot tap, not a procedure. The tapping contractor's machine chart gives the real cutter, pilot lead and travel, and your company's hot tap procedure and permit decide whether the tap goes ahead. Industry practice: API RP 2201 (safe hot tapping) and API 1104 Annex B (in-service welding).</p>
+</div></section>
+<section class="band alt" id="secPick"><div class="wrap">
   <div class="chips" aria-hidden="true"><span>Medium · pressure · flow</span><span>Steel · PE100 · uPVC · GRP · GRE</span><span>Size and class</span></div>
   <h2>Pipe picker</h2>
   <p class="note" style="margin:0">Say what goes through the line, at what pressure, how much of it and how far. The picker tries every pipe material that suits that medium, finds the smallest size and the lightest class that hold the pressure and keep the flow at a sensible speed, and ranks them. Then open the winner in the pressure or water sections, or find who sells it.</p>
@@ -1693,7 +1738,7 @@ abbr.gl:hover,abbr.gl:focus-visible{border-bottom-style:solid;background:color-m
   <details class="vd" id="pkHow"><summary>How the pick is worked out</summary><div id="pkHowB"></div></details>
   <p class="note">A first pick for planning and quotes, not a design: it takes a flat route and the pipe alone, so add fittings, valves and elevation (1 bar for every 10 m of climb with water). Surge, buckling under soil load, thermal stress and your company's own pipe class come on top.</p>
 </div></section>
-<section class="band alt" id="secSup"><div class="wrap">
+<section class="band" id="secSup"><div class="wrap">
   <div class="chips" aria-hidden="true"><span>GCC · Arab world · global</span><span>27 countries</span><span>401 companies</span></div>
   <h2>Suppliers</h2>
   <p class="note" style="margin:0">Pipe mills, water-pipe makers, fittings and flange makers, valve makers, stockists and valve agents: 93 in the GCC (Kuwait, Saudi Arabia, the UAE, Qatar, Oman and Bahrain), 97 in the rest of the Arab world (Egypt, Iraq, Jordan, Lebanon, Syria, Palestine, Sudan, Libya, Algeria, Tunisia, Morocco and Yemen) and 124 worldwide (Asia: India, Pakistan, China, Japan, South Korea; Europe: the UK, Germany, Italy; North America: the United States). For each: what it supplies, the approvals it states, its presence in the GCC and how to reach it. The profiles are in Arabic, as written in our supplier research. No phone number or email was guessed. Another 87, mostly Kuwaiti stockists and valve agents, come from a vendor list: their phones and emails are as listed and have not been checked.</p>
@@ -1703,7 +1748,7 @@ abbr.gl:hover,abbr.gl:focus-visible{border-bottom-style:solid;background:color-m
   <div class="supl" id="supL"></div>
   <p class="note">An approval here is what the company states, or what a published contract shows: no official approved-vendor list for KOC, KNPC, Aramco, ADNOC, QatarEnergy or PDO is public. Websites and numbers were read in December 2026; check them before you rely on them.</p>
 </div></section>
-<section class="band" id="secGame"><div class="wrap">
+<section class="band alt" id="secGame"><div class="wrap">
   <div class="chips" aria-hidden="true"><span>Game</span><span>SMAW E7018</span><span>ASME B31.3 VT</span></div>
   <h2>Weld test</h2>
   <p class="note" style="margin:0">Lay the cap pass on a test coupon, then an inspector checks it. Set the current, strike the arc on the green START mark, and drag along the groove to the END line: keep on the joint and keep your speed in the green band.</p>
@@ -1758,13 +1803,13 @@ abbr.gl:hover,abbr.gl:focus-visible{border-bottom-style:solid;background:color-m
   </div>
   <p class="note">A training game, not a welder qualification. The bead model is simplified: width and height follow the current and your travel speed, undercut grows when it runs hot and fast or the arc pulls to one side. Limits from ASME B31.3 Table 341.3.2: undercut up to the lesser of 1 mm and Tw/4, cap reinforcement up to 3 mm for walls over 6 to 13 mm, no lack of fusion and no cracks. Porosity at a restart is rejected here, as most project specs do.</p>
 </div></section>
-<section class="band alt" id="secInfo"><div class="wrap">
+<section class="band" id="secInfo"><div class="wrap">
   <h2>About Pipetica</h2>
   <p class="glh" style="margin:0 0 8px"><button type="button" data-glall>All abbreviations, explained in English and Arabic</button></p>
   <p class="note" style="margin:0">What the app is, where its numbers come from, what comes next, and the spaces kept for future app information.</p>
   <div class="info">
     <div class="panel">
-      <div class="idt"><svg width="52" height="52" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="230" fill="#0b1f3a"/><g transform="translate(242.5,162.0) scale(3.500)"><g fill="#f6f1e7"><path d="M-10,0 H46 V182 Q46,195 60,200 H-14 Q0,195 0,182 V10 Q0,3 -10,0 Z"/><path d="M40,0 H104 A64,64 0 0 1 104,128 H40 Z"/></g><circle cx="104" cy="64" r="27" fill="#0b1f3a"/><circle cx="104" cy="64" r="46" fill="none" stroke="#c9a24a" stroke-width="7"/></g></svg><div><b>Pipetica</b><small>Version <span id="appVer">3.3.2</span> · December 2026</small></div></div>
+      <div class="idt"><svg width="52" height="52" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="230" fill="#0b1f3a"/><g transform="translate(242.5,162.0) scale(3.500)"><g fill="#f6f1e7"><path d="M-10,0 H46 V182 Q46,195 60,200 H-14 Q0,195 0,182 V10 Q0,3 -10,0 Z"/><path d="M40,0 H104 A64,64 0 0 1 104,128 H40 Z"/></g><circle cx="104" cy="64" r="27" fill="#0b1f3a"/><circle cx="104" cy="64" r="46" fill="none" stroke="#c9a24a" stroke-width="7"/></g></svg><div><b>Pipetica</b><small>Version <span id="appVer">3.4</span> · December 2026</small></div></div>
       <div class="plat"><span>Web</span><span>Android</span><span>iOS</span><span>Works offline</span></div>
       <dl class="vals">
         <div><dt>Pipe data</dt><dd>ASME B36.10M / B36.19M</dd></div>
@@ -2941,6 +2986,7 @@ function renderHub(){
   const set=(id,v)=>{const e=$(id);if(e)e.textContent=v};
   set('hS',`NPS ${p[0]} · Sch ${S.s}`);set('hV',`${sig(d.w)} ${u.w}`);set('hP',pa.P>0?`${pu.n} ${pu.u}`:'–');set('hW',WR?`${txtMin(WR.tot)} per joint`:'');
   set('hT',`${P.length} sizes, every schedule`);set('hWa',{pe:'PE100',pp:'PP-R',pvc:'uPVC',grp:'GRP / RTRP'}[W.m]||'Water pipes');
+  if(typeof HT==='object'&&HT)set('hH',`NPS ${HT.h} run × NPS ${HT.b} branch · cutter travel`);
   set('hJ','Sources, privacy, version');{const r=fRow(p[0]);set('hFi',r&&r.A!=null?`LR elbow A ${lenU(r.A)} · cut lengths`:'B16.9, NPS 1/2 to 48')}{const f=gRow(GS.n,GS.c);set('hFl',f?`NPS ${GS.n} Class ${GS.c} · ${f.nb} × ${frac(f.db)} in`:'B16.5, Class 150 to 2500')}{const b=store.get('gmBest',null);set('hG',b!=null?`Best score ${b} · try to beat it`:'Lay a weld, pass the inspector')}
   $('favL').innerHTML=FAV.length?FAV.map((f,ix)=>`<span class="hc"><button type="button" class="hcb" data-i="${f.i}" data-s="${f.s}">${esc(chipL(f))}</button><button type="button" class="hcx" data-fx="${ix}" aria-label="Remove ${esc(chipL(f))} from favourites">×</button></span>`).join(''):`<p class="empty">Tap ☆ beside a size to keep it here.</p>`;
   $('recL').innerHTML=REC.length?REC.map(f=>`<span class="hc"><button type="button" class="hcb" data-i="${f.i}" data-s="${f.s}">${esc(chipL(f))}</button></span>`).join(''):`<p class="empty">Sizes you open appear here.</p>`;
@@ -3685,13 +3731,14 @@ function pkRender(){if(!$('secPick'))return;if(!(+PK.Q>0)||!(+PK.P>0)){PKR=null;
 pkInit();
 /* search: sizes as 6, 6", 1-1/2, 1 1/2, 1.5, DN150; a schedule; fitting and flange words and classes; section words */
 const KW=[
+  [/^(hot|hottap|hot-tap|hottapping|tap|tapping|coupon|cutter|هوت|تاب|تابنق|التابنق)$/,{sec:'secHot'}],
   [/^(picker|pick|selector|advisor|choose|recommend|best|اختيار|اختار|افضل|أفضل|بايب)$/,{sec:'secPick'}],
   [/^(supplier|suppliers|vendor|vendors|stockist|stockists|distributor|distributors|مورد|موردين|الموردين|موردو)$/,{sec:'secSup'}],
   [/^(weld|welding|welder|joint|joints|bevel)$/,{sec:'weld'}],[/^(pe|pe100|hdpe)$/,{sec:'secWater',wm:'pe'}],[/^(pp|ppr|pp-r)$/,{sec:'secWater',wm:'pp'}],[/^(pvc|upvc)$/,{sec:'secWater',wm:'pvc'}],[/^(grp|gre|rtrp|frp)$/,{sec:'secWater',wm:'grp'}],[/^water$/,{sec:'secWater'}],
   [/^(table|grid|chart)$/,{sec:'secTbl'}],[/^(pressure|bar|psi|mawp|hydrotest)$/,{sec:'secPrs'}],[/^(values|weight|kg|mass|area)$/,{sec:'secVals'}],[/^(info|about|help)$/,{sec:'secInfo'}],[/^(game|test|play|trainer|practice|inspection|vt)$/,{sec:'secGame'}],[/^(flange|flanges|bolt|bolts|stud|studs|gasket|gaskets|rating|class)$/,{sec:'secFlg'}],[/^(wn|weldneck|weld-neck)$/,{sec:'secFlg',ft:'WN'}],[/^(so|slip-on|slipon)$/,{sec:'secFlg',ft:'SO'}],[/^(sw|socket)$/,{sec:'secFlg',ft:'SW'}],[/^(blind|bl)$/,{sec:'secFlg',ft:'BL'}],[/^(lj|lap)$/,{sec:'secFlg',ft:'LJ'}],[/^(threaded|thd)$/,{sec:'secFlg',ft:'TH'}],[/^(rtj|ring)$/,{sec:'secFlg',ff:'RTJ'}],
   [/^(fitting|fittings|b16\.9)$/,{sec:'secFit'}],[/^(elbow|elbows|ell|90|lr)$/,{sec:'secFit',fk:'e90'}],[/^(sr)$/,{sec:'secFit',fk:'e90s'}],[/^(45)$/,{sec:'secFit',fk:'e45'}],[/^(return|180)$/,{sec:'secFit',fk:'r180'}],[/^(tee|tees)$/,{sec:'secFit',fk:'tee'}],[/^(reducer|reducers|conc|concentric)$/,{sec:'secFit',fk:'conc'}],[/^(ecc|eccentric)$/,{sec:'secFit',fk:'ecc'}],[/^(cap|caps)$/,{sec:'secFit',fk:'cap'}],[/^(stub|stubend)$/,{sec:'secFit',fk:'stub'}],[/^(cut|takeoff|take-off|spool)$/,{sec:'secFit',cut:1}],
   [/^(pipeline|pipelines|b31\.4|liquid)$/,{sec:'secPrs',pk:'314'}],[/^(b31\.8|gas)$/,{sec:'secPrs',pk:'318'}],[/^(api|5l|api5l)$/,{sec:'secPrs',pk:'314'}],[/^x(42|46|52|56|60|65|70|80)$/,{sec:'secPrs',pk:'314',gr:1}]];
-const SECN={secSize:'Size',secVals:'Values',secPrs:'Pressure',weld:'Welding',secTbl:'Table',secWater:'Water',secFit:'Fittings',secFlg:'Flanges',secPick:'Pipe picker',secSup:'Suppliers',secGame:'Weld test',secInfo:'Info'};
+const SECN={secSize:'Size',secVals:'Values',secPrs:'Pressure',weld:'Welding',secTbl:'Table',secWater:'Water',secFit:'Fittings',secFlg:'Flanges',secHot:'Hot tap',secPick:'Pipe picker',secSup:'Suppliers',secGame:'Weld test',secInfo:'Info'};
 const DEC={'.125':'1/8','.25':'1/4','.375':'3/8','.5':'1/2','.75':'3/4'};
 function qParse(q){
   let s=' '+q.toLowerCase().replace(/[″”"]/g,' in ').replace(/(\d)\s*(inch|in)\b/g,'$1 ').replace(/\bnps\b/g,' ').replace(/[,;]+/g,' ')+' ';
@@ -3753,7 +3800,7 @@ const LTH={classic:'<rect x="3" y="3" width="20" height="3" rx="1"/><rect x="3" 
   ops:'<circle cx="13" cy="13" r="6" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="13" cy="13" r="2"/><rect x="1" y="2" width="6" height="5" rx="1" opacity=".55"/><rect x="19" y="2" width="6" height="5" rx="1" opacity=".55"/><rect x="1" y="19" width="6" height="5" rx="1" opacity=".55"/><rect x="19" y="19" width="6" height="5" rx="1" opacity=".55"/>',
   flow:'<circle cx="4" cy="5" r="2.5"/><circle cx="13" cy="5" r="2.5"/><circle cx="22" cy="5" r="2.5" opacity=".5"/><rect x="4" y="4.3" width="18" height="1.4" opacity=".6"/><rect x="2" y="10" width="22" height="8" rx="1" opacity=".5"/><rect x="13" y="20" width="11" height="4" rx="1.5"/>'};
 /* [title, kicker, short name] in page order */
-const SEC={secHome:['Home','Pipetica','Home'],secSize:['Size and wall','Pipe','Size'],secVals:['Values','Pipe','Values'],secPrs:['Pressure','Design','Pressure'],weld:['Welding','Join','Welding'],secTbl:['Full table','Pipe','Table'],secWater:['Water pipes','Plastics','Water'],secFit:['Fittings','ASME B16.9','Fittings'],secFlg:['Flanges','ASME B16.5','Flanges'],secPick:['Pipe picker','Choose','Picker'],secSup:['Suppliers','GCC','Suppliers'],secGame:['Weld test','Practice','Weld test'],secInfo:['About','Pipetica','About']};
+const SEC={secHome:['Home','Pipetica','Home'],secSize:['Size and wall','Pipe','Size'],secVals:['Values','Pipe','Values'],secPrs:['Pressure','Design','Pressure'],weld:['Welding','Join','Welding'],secTbl:['Full table','Pipe','Table'],secWater:['Water pipes','Plastics','Water'],secFit:['Fittings','ASME B16.9','Fittings'],secFlg:['Flanges','ASME B16.5','Flanges'],secHot:['Hot tap','Live line','Hot tap'],secPick:['Pipe picker','Choose','Picker'],secSup:['Suppliers','GCC','Suppliers'],secGame:['Weld test','Practice','Weld test'],secInfo:['About','Pipetica','About']};
 const SIDS=Object.keys(SEC),FLOW=['secSize','secVals','secPrs','secFit','secFlg','weld','secTbl'],DOCK=['secHome','secSize','secPrs','secFit','secFlg'];
 const HOMEI='<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 15L16 5l11 10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 13v13h16V13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><rect x="13" y="18" width="6" height="8" fill="var(--heat)"/></svg>';
 const MOREI='<svg viewBox="0 0 32 32" aria-hidden="true"><g fill="currentColor"><rect x="5" y="5" width="9" height="9" rx="2"/><rect x="18" y="5" width="9" height="9" rx="2"/><rect x="5" y="18" width="9" height="9" rx="2"/></g><rect x="18" y="18" width="9" height="9" rx="2" fill="var(--heat)"/></svg>';
@@ -3798,7 +3845,7 @@ function showSec(id,el){if(LAY==='ops'&&id==='secHome')requestAnimationFrame(()=
   if(window.parent!==window)parent.postMessage({bw:'sec',id},'*')}
 /* ---------- control room: a live board for the home screen ---------- */
 const OPS={last:SEC[CUR]&&CUR!=='secHome'?CUR:'secSize',log:[],snap:null,raf:0,built:false};
-const OSC={secSize:'#4f8cff',secVals:'#4f8cff',secTbl:'#4f8cff',secPrs:'#36c9e6',weld:'#ffb020',secFit:'#ff5c9a',secFlg:'#c77dff',secPick:'#36c9e6',secSup:'#2fd27a',secWater:'#36d39a',secGame:'#ffb020',secInfo:'#8a94a2',secHome:'#4f8cff'};
+const OSC={secSize:'#4f8cff',secVals:'#4f8cff',secTbl:'#4f8cff',secPrs:'#36c9e6',weld:'#ffb020',secFit:'#ff5c9a',secFlg:'#c77dff',secPick:'#36c9e6',secHot:'#ff7a45',secSup:'#2fd27a',secWater:'#36d39a',secGame:'#ffb020',secInfo:'#8a94a2',secHome:'#4f8cff'};
 const ODIAL=['secSize','secVals','secPrs','weld','secFit','secFlg','secWater','secTbl'];
 const OST=['secSize','secPrs','weld','secFit','secFlg','secWater'];
 const LOGO='<svg viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="230" fill="#0b1f3a"/><g transform="translate(242.5,162.0) scale(3.500)"><g fill="#f6f1e7"><path d="M-10,0 H46 V182 Q46,195 60,200 H-14 Q0,195 0,182 V10 Q0,3 -10,0 Z"/><path d="M40,0 H104 A64,64 0 0 1 104,128 H40 Z"/></g><circle cx="104" cy="64" r="27" fill="#0b1f3a"/><circle cx="104" cy="64" r="46" fill="none" stroke="#c9a24a" stroke-width="7"/></g></svg>';
@@ -3909,6 +3956,91 @@ document.querySelectorAll('.siteT').forEach(b=>b.onclick=()=>setSite(!document.d
 document.addEventListener('visibilitychange',wake);
 setSite(!!store.get('site',false),true);
 
+/* hot tapping: run pipe and branch → cutter, travel to coupon release, coupon size and weight; to-scale section; checks */
+var HT=Object.assign({h:'12',hs:'STD',b:'6',t:'',c:'',f:'tee',md:'liq',P:'',T:''},store.get('ht',{}));
+function htSave(){store.set('ht',HT)}
+const htI=n=>P.findIndex(p=>p[0]===n);
+function htCalc(){let hi=htI(HT.h);if(hi<0)hi=htI('12');const p=P[hi];if(!p[4][HT.hs])HT.hs=p[4].STD?'STD':Object.keys(p[4])[0];
+  let bi=htI(HT.b);if(bi<0||bi>hi){bi=Math.min(hi,Math.max(htI('1/2'),bi<0?htI('6'):hi));HT.b=P[bi][0]}const pb=P[bi];
+  const D=p[3],tn=mmT(p[4][HT.hs]),tm=+HT.t>0?+HT.t:0,t=tm||tn,Ro=D/2,Ri=Ro-t;
+  const Db=pb[3],tb=mmT(pb[4].STD||pb[4]['40']||Object.values(pb[4])[0]),dB=Db-2*tb;
+  const dAuto=Math.max(5,Math.floor(dB-6.35)),d=+HT.c>0?+HT.c:dAuto,r=d/2;
+  const o={hi,bi,p,pb,D,tn,tm,t,Ro,Ri,Db,tb,dB,dAuto,d,r,sos:bi===hi};
+  if(!(Ri>0)){o.bad='The wall is thicker than the radius: check the measured wall.';return o}
+  if(r>=Ri*.995){o.bad=`A ${fx(d,1)} mm cutter does not fit inside the ${fx(2*Ri,1)} mm bore of the run pipe. Use a smaller cutter or branch.`;return o}
+  o.T=Ro-Math.sqrt(Ri*Ri-r*r);o.sag=Ro-Math.sqrt(Ro*Ro-r*r);o.arc=2*Ro*Math.asin(r/Ro);
+  const n=400;let V=0;for(let k=0;k<=n;k++){const x=-r+2*r*k/n,w=k===0||k===n?1:k%2?4:2;V+=w*2*Math.sqrt(Math.max(0,r*r-x*x))*(Math.sqrt(Ro*Ro-x*x)-Math.sqrt(Ri*Ri-x*x))}
+  o.V=V*(2*r/n)/3;o.kg=o.V*7.85e-6;o.hole=(d/dB)**2;o.rat=Db/D;
+  if(+HT.P>0)o.hoop=(+HT.P/10)*D/(2*t);return o}
+function htFill(){const hi=htI(HT.h);
+  $('htH').innerHTML=P.map((p,i)=>i>=htI('2')?`<option value="${p[0]}">${nm(p)} · DN ${p[1]}</option>`:'').join('');$('htH').value=HT.h;
+  const p=P[htI(HT.h)];$('htHs').innerHTML=SCH.filter(s=>p[4][s]).map(s=>`<option value="${s}">${/^\d/.test(s)?'Sch '+s:s} · ${fx(mmT(p[4][s]),2)} mm</option>`).join('');$('htHs').value=HT.hs;
+  $('htB').innerHTML=P.map((q,i)=>i>=htI('1/2')&&i<=hi?`<option value="${q[0]}">${nm(q)} · DN ${q[1]}</option>`:'').join('');$('htB').value=HT.b;
+  for(const[id,k]of[['htT','t'],['htC','c'],['htP','P'],['htTe','T']])if(document.activeElement!==$(id))$(id).value=HT[k];
+  $('htF').value=HT.f;$('htM').value=HT.md}
+function htRender(){if(!$('secHot'))return;const o=htCalc();htFill();$('htC').placeholder=`auto ${fx(o.dAuto,0)}`;
+  const row=(a,b)=>`<div><dt>${a}</dt><dd>${b}</dd></div>`,L=lenU;
+  const head=`<div class="hthd"><b>${esc(nm(o.p))} × ${esc(nm(o.pb))}</b><span>NPS ${o.p[0]} run · NPS ${o.pb[0]} branch${o.sos?' · size on size':''}</span></div>`;
+  if(o.bad){$('htRes').innerHTML=head+`<p class="htbad">${esc(o.bad)}</p>`;$('htSvg').innerHTML='';$('htCk').innerHTML='';return}
+  $('htRes').innerHTML=head+`<div class="htbig"><div><small>Cutter travel to free the coupon</small><b>${L(o.T)}</b><em>after the cutter first touches the pipe</em></div><div><small>Coupon</small><b>${o.kg<1?fx(o.kg,2):fx(o.kg,1)} kg</b><em>${L(o.d)} across, held by the pilot</em></div></div>`
+    +`<dl class="pkd">${row('Run pipe OD',L(o.D))}${row(o.tm?'Wall, measured':`Wall, ${/^\d/.test(HT.hs)?'Sch '+HT.hs:HT.hs}`,L(o.t))}${row('Run pipe bore',L(2*o.Ri))}${row('Branch bore, STD',L(o.dB))}${row(+HT.c>0?'Cutter OD, yours':'Cutter OD, auto',L(o.d))}${row('Hole vs branch bore',fx(o.hole*100,0)+'%')}${row('Coupon drops at the edge',L(o.sag))}${row('Coupon length round the pipe',L(o.arc))}${o.hoop!=null?row('Hoop stress at line pressure',fx(o.hoop,0)+' MPa'):''}</dl>`
+    +`<p class="htfit">${esc(htFitTxt(o))}</p>`;
+  htDraw(o);$('htCk').innerHTML=htChecks(o).map(([c,x])=>`<li class="${c}">${esc(x)}</li>`).join('');
+  $('htHowB').innerHTML=`<ol class="calc"><li><span>Run pipe radii</span><em>Ro = ${fx(o.Ro,2)} mm, Ri = Ro − wall = ${fx(o.Ri,2)} mm</em></li><li><span>Cutter radius</span><em>r = ${fx(o.d,1)} ÷ 2 = ${fx(o.r,2)} mm</em></li><li><span>The cutter touches first at the crown, and the coupon comes free when its edge passes the bore at the sides</span><em>travel = Ro − √(Ri² − r²) = ${fx(o.Ro,2)} − √(${fx(o.Ri,2)}² − ${fx(o.r,2)}²) = ${fx(o.T,1)} mm</em></li><li><span>Coupon: the pipe wall inside the cutter circle, worked out slice by slice</span><em>V = ∫ 2√(r² − x²)·(√(Ro² − x²) − √(Ri² − x²)) dx = ${fx(o.V/1000,0)} cm³ × 7.85 g/cm³ = ${fx(o.kg,2)} kg</em></li><li><span>Automatic cutter</span><em>branch STD bore ${fx(o.dB,1)} mm − 6.35 mm, rounded down = ${fx(o.dAuto,0)} mm. It must pass the valve bore; use the machine maker's cutter chart.</em></li>${o.hoop!=null?`<li><span>Hoop stress</span><em>P × OD ÷ (2 × wall) = ${fx(+HT.P/10,2)} × ${fx(o.D,1)} ÷ (2 × ${fx(o.t,2)}) = ${fx(o.hoop,0)} MPa</em></li>`:''}</ol><p class="note">Add the machine's own distances on top: from its datum to the top of the run pipe through the valve and fitting (the "start to touch"), and the pilot lead. Total stroke = start to touch + travel + a margin.</p>`}
+function htFitTxt(o){const big=o.rat>.5;
+  if(HT.f==='tee')return `Split tee: wraps right round the pipe and carries the hoop load${o.sos?', the usual choice for a size-on-size tap':''}. Weld the long seams first, then the two end fillet welds onto the live pipe.`;
+  return big?`A ${HT.f==='olet'?'weldolet':'nozzle with a pad'} for a branch over half the run size is unusual; a full-encirclement split tee is the normal choice.`:`${HT.f==='olet'?'Weldolet':'Nozzle with a pad'}: fine for a small branch. Check the branch reinforcement with your piping code.`}
+function htChecks(o){const c=[],md=HT.md,w=o.t;
+  c.push(w>=4.8?['ok',`Wall ${fx(w,1)} mm: at or above 4.8 mm, the wall often taken as the least for welding on a live line without special burn-through controls.`]:['bad',`Wall ${fx(w,1)} mm is under 4.8 mm: real burn-through risk. Weld only with a procedure qualified for this wall (API 1104 Annex B) and low heat input, or don't hot tap here.`]);
+  if(!o.tm)c.push(['warn','UT the wall where the fitting and its welds will sit, and enter the thinnest reading. Corrosion or a lamination there changes everything.']);
+  const M={liq:['ok','Water or oil: normal hot tap service.'],gas:['ok','Gas: normal hot tap service. Keep the flow steady while welding.'],stm:['warn','Steam: hot metal and fast pressure rise if anything leaks. Machine, valve and gaskets must be rated for the temperature.'],h2:['bad','Hydrogen-rich: needs a special review for hydrogen cracking in the weld and the pipe. Many companies do not hot tap it.'],sour:['bad','Sour (H₂S): weld hardness limits (NACE MR0175 / ISO 15156) and sulfide cracking. Needs a special review.'],o2:['bad','Oxygen-rich or chlorine: a hot spot can ignite or attack the steel. Normally not hot tapped.'],caus:['bad','Caustic or amine: stress corrosion cracking at fresh welds. Needs a special review.']};
+  c.push(M[md]);
+  c.push(['warn','Keep a steady, known flow while welding. Flow cools the weld fast (hard welds that crack), and no flow lets the wall overheat. The in-service procedure is qualified for a cooling rate.']);
+  if(o.hoop!=null)c.push(['warn',`Line pressure ${fx(+HT.P,1)} bar gives ${fx(o.hoop,0)} MPa hoop stress in this wall. Many procedures lower the pressure while welding; yours sets the limit.`]);
+  if(+HT.T||HT.T==='0')c.push([+HT.T>200?'warn':'ok',`Line at ${fx(+HT.T,0)} °C: the machine seals, valve and gaskets must be rated for it.`]);
+  c.push(['warn','Keep the fitting welds clear of girth and seam welds; your procedure gives the distance.']);
+  c.push(['warn','Pressure-test the welded fitting before cutting. The test pushes on the outside of the live pipe, so pick a test pressure the run pipe cannot collapse under.']);
+  c.push(['ok',`Valve: full bore, with a bore bigger than the ${fx(o.d,0)} mm cutter.`]);
+  if(o.sos)c.push(['warn',`Size on size: the cutter is close to the run pipe bore, so the coupon is big and the travel long (${fx(o.T,0)} mm). Check the machine stroke covers it.`]);
+  c.push(['ok','The pilot drill carries a latch that holds the coupon. Count the coupon out when the machine comes off.']);
+  return c}
+function htDraw(o){const W0=400,H0=330,k=Math.min(250/o.D,250/(1.55*o.D)),cx=180,Ro=o.Ro*k,Ri=o.Ri*k,r=o.r*k,top=24,cy=top+.55*o.D*k+Ro,crown=cy-Ro;
+  const Rb=o.Db/2*k,rb=o.dB/2*k,tee=HT.f==='tee',ts=Math.max(o.t,o.tb)*k,Rs=tee?Ro+ts:Ro,yRel=cy-Math.sqrt(o.Ri*o.Ri-o.r*o.r)*k;
+  const yNoz=y=>cy-Math.sqrt(Math.max(0,Rs*Rs-y*y));
+  const box=(x,y,txt,a,c,fs=12)=>{const w=txt.length*fs*.56+10,x0=a==='end'?x-w+5:a==='middle'?x-w/2:x-5;return `<rect x="${x0.toFixed(1)}" y="${(y-fs).toFixed(1)}" width="${w.toFixed(1)}" height="${(fs+7).toFixed(1)}" rx="4" fill="#061428" fill-opacity=".8"/>`+svgText(x,y,txt,a,c,`style="font-size:${fs}px"`)};
+  let s=`<defs><radialGradient id="htw" cx="50%" cy="40%" r="65%"><stop offset="0" stop-color="#4b97ee" stop-opacity=".45"/><stop offset="1" stop-color="#1b4f9a" stop-opacity=".35"/></radialGradient><pattern id="htc" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#ffb020" fill-opacity=".25"/><line x1="0" y1="0" x2="0" y2="6" stroke="#ffb020" stroke-width="1.2"/></pattern></defs>`;
+  if(tee)s+=`<circle cx="${cx}" cy="${cy.toFixed(1)}" r="${(Ro+ts/2).toFixed(1)}" fill="none" stroke="#7d93ad" stroke-width="${ts.toFixed(1)}"/>`;
+  s+=`<circle cx="${cx}" cy="${cy.toFixed(1)}" r="${((Ro+Ri)/2).toFixed(1)}" fill="none" stroke="#9fb3cc" stroke-width="${Math.max(1.5,Ro-Ri).toFixed(1)}"/><circle cx="${cx}" cy="${cy.toFixed(1)}" r="${(Ri-.5).toFixed(1)}" fill="url(#htw)"/>`;
+  const nb=Math.max(1.5,Rb-rb);for(const sg of[-1,1]){const xo=cx+sg*(Rb-nb/2);s+=`<line x1="${xo.toFixed(1)}" y1="${top}" x2="${xo.toFixed(1)}" y2="${yNoz(Rb-nb/2).toFixed(1)}" stroke="#7d93ad" stroke-width="${nb.toFixed(1)}"/>`}
+  const yo=r2=>cy-Math.sqrt(o.Ro*o.Ro-r2*r2)*k,yi=r2=>cy-Math.sqrt(o.Ri*o.Ri-r2*r2)*k;
+  s+=`<path d="M${(cx-r).toFixed(1)} ${yo(o.r).toFixed(1)}A${Ro.toFixed(1)} ${Ro.toFixed(1)} 0 0 1 ${(cx+r).toFixed(1)} ${yo(o.r).toFixed(1)}L${(cx+r).toFixed(1)} ${yi(o.r).toFixed(1)}A${Ri.toFixed(1)} ${Ri.toFixed(1)} 0 0 0 ${(cx-r).toFixed(1)} ${yi(o.r).toFixed(1)}Z" fill="#ffb020" fill-opacity=".85"/>`;
+  const cw=Math.max(1.5,Math.min(r*.12,3*k+1));
+  s+=`<rect x="${(cx-r).toFixed(1)}" y="${top}" width="${(2*r).toFixed(1)}" height="${(yRel-top).toFixed(1)}" fill="url(#htc)" stroke="#ffd27a" stroke-width="1.2"/>`;
+  s+=`<rect x="${(cx-r+cw).toFixed(1)}" y="${top}" width="${(2*r-2*cw).toFixed(1)}" height="${Math.max(0,yRel-top-cw).toFixed(1)}" fill="#0b2440" fill-opacity=".55"/>`;
+  const pw=Math.max(3,Math.min(.14*r,12)),pTip=Math.min(yRel+.45*r+6,cy+Ri-6);
+  s+=`<rect x="${(cx-pw/2).toFixed(1)}" y="${top}" width="${pw.toFixed(1)}" height="${(pTip-top-pw/2).toFixed(1)}" fill="#cfe0f5"/><path d="M${(cx-pw/2).toFixed(1)} ${(pTip-pw/2).toFixed(1)}L${cx} ${(pTip+pw/2).toFixed(1)}L${(cx+pw/2).toFixed(1)} ${(pTip-pw/2).toFixed(1)}Z" fill="#cfe0f5"/>`;
+  const xd=Math.min(cx+Math.max(Rs,Rb)+26,W0-80);
+  s+=`<line x1="${(cx+r).toFixed(1)}" y1="${crown.toFixed(1)}" x2="${xd+6}" y2="${crown.toFixed(1)}" stroke="#ffd27a" stroke-width=".8" stroke-dasharray="3 3"/><line x1="${(cx+r).toFixed(1)}" y1="${yRel.toFixed(1)}" x2="${xd+6}" y2="${yRel.toFixed(1)}" stroke="#ffd27a" stroke-width=".8" stroke-dasharray="3 3"/>`;
+  if(yRel-crown>14)s+=`<line x1="${xd}" y1="${crown.toFixed(1)}" x2="${xd}" y2="${yRel.toFixed(1)}" stroke="#ffd27a" stroke-width="1.5"/><path d="M${xd} ${crown.toFixed(1)}l-4 7h8zM${xd} ${yRel.toFixed(1)}l-4-7h8z" fill="#ffd27a"/>`;
+  s+=box(xd+10,(crown+yRel)/2+5,`travel ${lenU(o.T)}`,'start','#ffd27a',12);
+  s+=box(cx,Math.min(H0-30,cy+Ro+(tee?ts:0)+18),`${nm(o.p)} run · wall ${lenU(o.t)}`,'middle','#cfe0f5',11);
+  s+=box(cx-r-6,top+16,`cutter ${lenU(o.d)}`,'end','#ffd27a',11);
+  s+=box(14,H0-10,'amber: coupon · hatched: cutter · white: pilot','start','#a9c0dc',11);
+  if(tee)s+=box(W0-12,H0-10,'grey ring: split tee','end','#a9c0dc',11);
+  $('htSvg').innerHTML=s}
+function htStack(){const e=$('htStack');if(!e)return;const c='#cfe0f5',m='#7d93ad',lb=(x,y,t,x2,y2)=>`<line x1="${x2}" y1="${y2}" x2="${x-4}" y2="${y-4}" stroke="#5f80a8" stroke-width="1"/>`+svgText(x,y,t,'start','#eaf2fc','style="font-size:12px"');
+  e.innerHTML=`<rect x="10" y="246" width="230" height="36" fill="#2a4a70" stroke="${c}" stroke-width="1.2"/><rect x="10" y="252" width="230" height="24" fill="#1b4f9a" fill-opacity=".5"/>`
+   +`<rect x="72" y="238" width="104" height="52" rx="4" fill="${m}"/><rect x="104" y="196" width="40" height="44" fill="${m}"/><rect x="88" y="190" width="72" height="8" fill="${m}"/>`
+   +`<rect x="88" y="182" width="72" height="8" fill="#9fb3cc"/><path d="M96 144L124 163L96 182ZM152 144L124 163L152 182Z" fill="#9fb3cc"/><rect x="118" y="130" width="12" height="20" fill="#9fb3cc"/><rect x="88" y="136" width="72" height="8" fill="#9fb3cc"/>`
+   +`<rect x="96" y="112" width="56" height="24" fill="#c9b27a"/><rect x="90" y="30" width="68" height="82" rx="6" fill="#c9b27a"/><rect x="118" y="14" width="12" height="16" fill="#c9b27a"/>`
+   +`<line x1="124" y1="112" x2="124" y2="236" stroke="#ffd27a" stroke-width="3" stroke-dasharray="5 3"/><rect x="110" y="236" width="28" height="14" fill="url(#htc2)" stroke="#ffd27a"/><rect x="122" y="250" width="4" height="10" fill="#fff"/>`
+   +`<defs><pattern id="htc2" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="#ffd27a" stroke-width="1.2"/></pattern></defs>`
+   +lb(196,64,'Tapping machine',158,70)+lb(196,124,'Adapter',152,124)+lb(196,166,'Valve, full bore',152,163)+lb(196,212,'Split tee',176,240)+lb(196,236,'Cutter and pilot',138,243)+lb(250,272,'Live pipe',240,266)}
+{const r0=render;render=function(){const r=r0.apply(this,arguments);htRender();return r}}
+if($('secHot')){
+  const on=(id,k,num)=>$(id).addEventListener(num?'input':'change',e=>{HT[k]=e.target.value;if(k==='h'){const p=P[htI(HT.h)];if(!p[4][HT.hs])HT.hs=p[4].STD?'STD':Object.keys(p[4])[0];if(htI(HT.b)>htI(HT.h))HT.b=HT.h}htSave();htRender()});
+  on('htH','h');on('htHs','hs');on('htB','b');on('htF','f');on('htM','md');on('htT','t',1);on('htC','c',1);on('htP','P',1);on('htTe','T',1);
+  htStack()}
 fillText();render();renderWater();
 /* Abbreviations: every known short form on screen gets a dotted underline; tap it for the full name and a plain explanation in English and Arabic */
 const GL=[
