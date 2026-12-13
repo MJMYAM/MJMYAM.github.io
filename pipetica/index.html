@@ -1816,7 +1816,7 @@ abbr.gl:hover,abbr.gl:focus-visible{border-bottom-style:solid;background:color-m
   <p class="note" style="margin:0">What the app is, where its numbers come from, what comes next, and the spaces kept for future app information.</p>
   <div class="info">
     <div class="panel">
-      <div class="idt"><svg width="52" height="52" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="230" fill="#0b1f3a"/><g transform="translate(242.5,162.0) scale(3.500)"><g fill="#f6f1e7"><path d="M-10,0 H46 V182 Q46,195 60,200 H-14 Q0,195 0,182 V10 Q0,3 -10,0 Z"/><path d="M40,0 H104 A64,64 0 0 1 104,128 H40 Z"/></g><circle cx="104" cy="64" r="27" fill="#0b1f3a"/><circle cx="104" cy="64" r="46" fill="none" stroke="#c9a24a" stroke-width="7"/></g></svg><div><b>Pipetica</b><small>Version <span id="appVer">3.5</span> · December 2026</small></div></div>
+      <div class="idt"><svg width="52" height="52" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="230" fill="#0b1f3a"/><g transform="translate(242.5,162.0) scale(3.500)"><g fill="#f6f1e7"><path d="M-10,0 H46 V182 Q46,195 60,200 H-14 Q0,195 0,182 V10 Q0,3 -10,0 Z"/><path d="M40,0 H104 A64,64 0 0 1 104,128 H40 Z"/></g><circle cx="104" cy="64" r="27" fill="#0b1f3a"/><circle cx="104" cy="64" r="46" fill="none" stroke="#c9a24a" stroke-width="7"/></g></svg><div><b>Pipetica</b><small>Version <span id="appVer">3.5.1</span> · December 2026</small></div></div>
       <div class="plat"><span>Web</span><span>Android</span><span>iOS</span><span>Works offline</span></div>
       <dl class="vals">
         <div><dt>Pipe data</dt><dd>ASME B36.10M / B36.19M</dd></div>
@@ -3443,10 +3443,11 @@ const spLink=s=>esc(s).replace(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g,m=>`<a href="mail
 const spWeb=w=>!w?'–':/^https?:\/\//.test(w)?`<a href="${esc(w.split(/\s/)[0])}" target="_blank" rel="noopener">${esc(w.replace(/^https?:\/\/(www\.)?/,''))}</a>`:`<span dir="auto">${esc(w)}</span>`;
 function spMatch(q){const ws=nzA(q).split(/\s+/).filter(Boolean);return p=>ws.every(w=>spAlt(w).some(a=>p.ix.includes(a)))}
 function renderSup(){if(!$('secSup'))return;const m=spMatch(SPQ.q),ws=nzA(SPQ.q).split(/\s+/).filter(Boolean);
-  const pass=(p,skip)=>(skip==='r'||!SPQ.r||p.r===SPQ.r)&&(skip==='c'||!SPQ.c||p.c===SPQ.c)&&(skip==='t'||!SPQ.t||p.cat===SPQ.t)&&(skip==='v'||!SPQ.v||spVm(p,SPQ.v))&&m(p);
+  const pass=(p,skip)=>(skip==='r'||!SPQ.r||p.r===SPQ.r)&&(skip==='c'||skip==='r'||!SPQ.c||p.c===SPQ.c)&&(skip==='t'||!SPQ.t||p.cat===SPQ.t)&&(skip==='v'||!SPQ.v||spVm(p,SPQ.v))&&m(p);
   const n=(k,v)=>SUP.filter(p=>pass(p,k)&&(k==='v'?spVm(p,v):(k==='c'?p.c:k==='r'?p.r:p.cat)===v)).length;
   const b=(k,v,l)=>`<button type="button" data-k="${k}" data-v="${v}" aria-pressed="${SPQ[k]===v}">${l}${v?`<b>${n(k,v)}</b>`:''}</button>`;
-  $('supF').innerHTML=b('t','','All types')+Object.keys(SPT).filter(c=>SUP.some(p=>p.cat===c)).map(c=>b('t',c,SPT[c])).join('')+'<i></i>'+b('v','ok','Verified contact');
+  const regs=Object.keys(SPR).filter(r=>SUP.some(p=>p.r===r)),ctr=[...new Set(SUP.filter(p=>!SPQ.r||p.r===SPQ.r).map(p=>p.c))];
+  $('supF').innerHTML=(regs.length>1?b('r','','All regions')+regs.map(r=>b('r',r,SPR[r])).join('')+'<i></i>':'')+b('c','','All countries')+ctr.map(c=>b('c',c,SPC[c])).join('')+'<i></i>'+b('t','','All types')+Object.keys(SPT).filter(c=>SUP.some(p=>p.cat===c)).map(c=>b('t',c,SPT[c])).join('')+'<i></i>'+b('v','ok','Verified contact');
   const res=SUP.map((p,i)=>[p,i]).filter(([p])=>pass(p)).sort((a,c)=>{const s=p=>(ws.some(w=>p.nx.includes(w))?0:2)+(ws.some(w=>spAlt(w).some(a=>p.cx.includes(a)))?0:1.5)+(p.k==='ok'?0:p.k==='part'?.5:1);return s(a[0])-s(c[0])});
   $('supN').textContent=`${res.length} of ${SUP.length} companies`+(SPQ.q?` for “${SPQ.q}”`:'');
   $('supL').innerHTML=res.length?res.map(([p,i])=>{const o=SPQ.o===i,em=(p.em||'').match(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/);
@@ -3460,7 +3461,7 @@ function renderSup(){if(!$('secSup'))return;const m=spMatch(SPQ.q),ws=nzA(SPQ.q)
 function supOpen(i){Object.assign(SPQ,{q:i>=0?SUP[i].short:'',r:'',c:'',t:'',v:'',o:i});$('supQ').value=SPQ.q;renderSup();goSec($('secSup'));if(i>=0)setTimeout(()=>{const e=$('supL').querySelector(`[data-i="${i}"]`);if(e)e.focus({preventScroll:true})},50)}
 if($('secSup')){
   $('supQ').addEventListener('input',e=>{SPQ.q=e.target.value.trim();SPQ.o=-1;renderSup()});
-  $('supF').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k,v=b.dataset.v;SPQ[k]=SPQ[k]===v&&v?'':v;SPQ.o=-1;renderSup()});
+  $('supF').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k,v=b.dataset.v;SPQ[k]=SPQ[k]===v&&v?'':v;if(k==='r')SPQ.c='';SPQ.o=-1;renderSup()});
   const tog=el=>{const i=+el.dataset.i;SPQ.o=SPQ.o===i?-1:i;renderSup();const n=$('supL').querySelector(`[data-i="${i}"]`);if(n){n.focus({preventScroll:true});if(SPQ.o===i)n.scrollIntoView({block:'nearest',behavior:smooth()})}};
   $('supL').addEventListener('click',e=>{if(e.target.closest('a'))return;const el=e.target.closest('.spc');if(el&&!(el.classList.contains('open')&&e.target.closest('.spd')))tog(el)});
   $('supL').addEventListener('keydown',e=>{const el=e.target.closest('.spc');if(el&&e.target===el&&(e.key==='Enter'||e.key===' ')){e.preventDefault();tog(el)}});
