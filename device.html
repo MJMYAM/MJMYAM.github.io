@@ -41,6 +41,16 @@
   .fps canvas{width:100%;height:46px;display:block;margin-top:4px;border-radius:8px;background:rgba(255,255,255,.035);}
   .fps .sub{font-size:10px;color:var(--mut);margin-top:4px;display:flex;justify-content:space-between;}
 
+  .gauges{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:11px;}
+  .g{background:rgba(255,255,255,.045);border:1px solid rgba(240,194,75,.14);border-radius:14px;padding:9px 4px 8px;text-align:center;min-width:0;}
+  .gr{width:66px;height:66px;margin:0 auto;position:relative;}
+  .gr svg{width:100%;height:100%;transform:rotate(-90deg);}
+  .gr .bg{stroke:rgba(255,255,255,.08);}
+  .gr .fg{stroke:var(--ok);stroke-linecap:round;transition:stroke-dashoffset .6s ease,stroke .4s;}
+  .gr b{direction:ltr;position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:"Changa";font-weight:800;font-size:17px;font-variant-numeric:tabular-nums;}
+  .gr b small{font-size:10px;color:var(--mut);margin-left:1px;}
+  .gl{font-weight:800;font-size:12px;margin-top:5px;}
+  .gs{font-size:9.5px;color:var(--mut);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px;}
   .grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:11px;}
   .t{background:rgba(255,255,255,.045);border:1px solid rgba(240,194,75,.14);border-radius:12px;padding:8px 10px;min-width:0;}
   .t .k{font-size:10.5px;color:var(--mut);display:flex;align-items:center;gap:5px;}
@@ -74,9 +84,15 @@
     </div>
   </div>
 
+  <div class="gauges">
+    <div class="g"><div class="gr"><svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="42" fill="none" stroke-width="9"/><circle class="fg" id="gCpu" cx="50" cy="50" r="42" fill="none" stroke-width="9" stroke-dasharray="263.9" stroke-dashoffset="263.9"/></svg><b id="gCpuV">—</b></div><div class="gl">المعالج CPU</div><div class="gs" id="gCpuS">جارٍ القياس…</div></div>
+    <div class="g"><div class="gr"><svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="42" fill="none" stroke-width="9"/><circle class="fg" id="gGpu" cx="50" cy="50" r="42" fill="none" stroke-width="9" stroke-dasharray="263.9" stroke-dashoffset="263.9"/></svg><b id="gGpuV">—</b></div><div class="gl">كرت الشاشة GPU</div><div class="gs" id="gGpuS">جارٍ القياس…</div></div>
+    <div class="g"><div class="gr"><svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="42" fill="none" stroke-width="9"/><circle class="fg" id="gRam" cx="50" cy="50" r="42" fill="none" stroke-width="9" stroke-dasharray="263.9" stroke-dashoffset="263.9"/></svg><b id="gRamV">—</b></div><div class="gl">الذاكرة RAM</div><div class="gs" id="gRamS">جارٍ القياس…</div></div>
+  </div>
+
   <div class="grid">
     <div class="t"><div class="k">🧠 المعالج</div><div class="v" id="cpu">—</div><div class="bar"><i id="cpuBar"></i></div></div>
-    <div class="t"><div class="k">💾 الذاكرة</div><div class="v" id="ram">—</div><div class="bar"><i id="ramBar"></i></div></div>
+    <div class="t"><div class="k">🎮 كرت الشاشة</div><div class="v" id="gpu">—</div><div class="bar"><i id="gpuBar"></i></div></div>
     <div class="t"><div class="k" id="batK">🔋 البطارية</div><div class="v" id="bat">—</div><div class="bar"><i id="batBar"></i></div></div>
     <div class="t"><div class="k">📶 الشبكة</div><div class="v" id="net">—</div><div class="bar"><i id="netBar"></i></div></div>
     <div class="t"><div class="k">🗄️ التخزين (للمتصفح)</div><div class="v" id="sto">—</div><div class="bar"><i id="stoBar"></i></div></div>
@@ -85,7 +101,7 @@
 
   <div class="act">
     <button class="btn" id="run">اختبار السرعة</button>
-    <div class="note" id="note">اضغط لقياس <b>سرعة المعالج</b> (ثانيتين تقريباً).</div>
+    <div class="note" id="note">اضغط لقياس <b>سرعة المعالج</b> (ثانيتين تقريباً).<br>استهلاك المعالج وكرت الشاشة <b>تقديري</b> من المتصفح.</div>
   </div>
 </div>
 
@@ -136,16 +152,89 @@ function drawSpark(){
 /* ---------- Static / slow-changing info ---------- */
 var cores=navigator.hardwareConcurrency||0;
 $("cpu").textContent=cores?cores+" أنوية":"—";
-setBar("cpuBar",cores?Math.min(100,cores/12*100):0);
+setBar("cpuBar",cores?Math.min(100,cores/12*100):0,"var(--gold)");
 
+/* ---------- Usage gauges: CPU / GPU / RAM ---------- */
+var GC=2*Math.PI*42;
+function colU(p){ return p<50?"var(--ok)":p<80?"var(--mid)":"var(--bad)"; }
+function gauge(k,p,sub){
+  var r=$("g"+k), v=$("g"+k+"V");
+  if(p==null){ v.innerHTML="—"; r.style.strokeDashoffset=GC; }
+  else{ p=Math.max(0,Math.min(100,Math.round(p))); v.innerHTML=p+"<small>%</small>"; r.style.strokeDashoffset=GC*(1-p/100); r.style.stroke=colU(p); }
+  if(sub!=null) $("g"+k+"S").innerHTML=sub;
+}
+// Load estimate: time a fixed task (best of 3 to drop noise); slowdown vs the fastest run seen = how busy the device is.
+function Probe(){ this.h=[]; this.ema=null; }
+Probe.prototype.add=function(t){
+  this.h.push(t); if(this.h.length>300) this.h.shift();
+  if(this.h.length<5) return null;
+  var srt=this.h.slice().sort(function(a,b){return a-b;});
+  var base=srt[Math.floor(srt.length*0.1)];         // 10th percentile = "idle speed" (ignores lucky outliers)
+  var rec=this.h.slice(-5).sort(function(a,b){return a-b;})[2];  // median of last 5: ignores one-off hiccups
+  var l=Math.max(0,Math.min(100,(rec/base-1)*100));  // 2x slower ≈ 100% busy
+  this.ema=this.ema==null?l:this.ema*0.6+l*0.4;
+  return this.ema;
+};
+
+// CPU
+var PS={nominal:"هادئ",fair:"عادي",serious:"مرتفع",critical:"حرج 🔥"}, PV={nominal:15,fair:45,serious:75,critical:95}, pState=null;
+if("PressureObserver" in window){
+  try{ new PressureObserver(function(rs){ pState=rs[rs.length-1].state; }).observe("cpu",{sampleInterval:1000}).catch(function(){}); }catch(e){}
+}
+var cpuP=new Probe(), cpuN=40000, cw=null;
+try{
+  cw=new Worker(URL.createObjectURL(new Blob(["onmessage=function(e){var best=1e9,x=0;for(var r=0;r<3;r++){var t=performance.now();for(var i=0;i<e.data;i++){x+=Math.sqrt(i)*Math.sin(i);}best=Math.min(best,performance.now()-t);}postMessage([best,x>1e300]);};"],{type:"text/javascript"})));
+  cw.onmessage=function(m){
+    var t=m.data[0];
+    if(t<3 && cpuN<4e6){ cpuN*=2; return; }        // calibrate to a ~3-6 ms task
+    var p=cpuP.add(t);
+    if(pState) p=PV[pState];                        // real OS signal wins over the estimate
+    gauge("Cpu",p,(cores?bd(cores+" أنوية"):"")+" · "+(pState?PS[pState]:"تقديري"));
+  };
+  setInterval(function(){ if(!document.hidden) cw.postMessage(cpuN); },700);
+}catch(e){ gauge("Cpu",null,"غير متاح"); }
+
+// GPU
+(function(){
+  var c=document.createElement("canvas"); c.width=c.height=128;
+  var gl=c.getContext("webgl",{antialias:false,preserveDrawingBuffer:false});
+  if(!gl){ gauge("Gpu",null,"غير متاح"); na("gpu"); return; }
+  var ext=gl.getExtension("WEBGL_debug_renderer_info");
+  var raw=ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER), name=raw;
+  if(/^ANGLE \(/.test(raw)){                         // "ANGLE (Vendor, GPU name (0x…) Direct3D…, driver)"
+    var parts=raw.slice(7,-1).split(/,\s*(?![^(]*\))/);
+    name=(parts[1]||parts[0]).replace(/\s*\(0x[0-9a-fA-F]+\).*$/,"").replace(/\s*Direct3D.*$/,"");
+  }
+  name=String(name).replace(/\(TM\)|\(R\)|®|™/g,"").replace(/\s+/g," ").trim();
+  var gv=$("gpu"); gv.innerHTML=bd(name); gv.title=raw; setBar("gpuBar",100,"var(--gold)");
+  function sh(t,src){ var o=gl.createShader(t); gl.shaderSource(o,src); gl.compileShader(o); return o; }
+  var pr=gl.createProgram();
+  gl.attachShader(pr,sh(gl.VERTEX_SHADER,"attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}"));
+  gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,"precision mediump float;uniform float u;void main(){vec2 q=gl_FragCoord.xy/128.;float a=u;for(int i=0;i<160;i++){a=sin(a*1.01+q.x)*cos(a+q.y)+a*.5;}gl_FragColor=vec4(fract(a),q,1.);}"));
+  gl.linkProgram(pr); gl.useProgram(pr);
+  var b=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,b);
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+  var u=gl.getUniformLocation(pr,"u"), px=new Uint8Array(4), gp=new Probe(), warm=0, reps=4;
+  function run(){
+    if(document.hidden) return;
+    var t0=performance.now();
+    for(var i=0;i<reps;i++){ gl.uniform1f(u,Math.random()); gl.drawArrays(gl.TRIANGLES,0,3); }
+    gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);   // waits for the GPU to finish
+    var t=performance.now()-t0;
+    if(warm<3){ warm++; return; }
+    if(t<2 && reps<256){ reps*=2; return; }
+    gauge("Gpu",gp.add(t),"تقديري");
+  }
+  setInterval(run,1000);
+})();
+
+// RAM
 function ram(){
-  var dm=navigator.deviceMemory, pm=performance.memory;
+  var dm=navigator.deviceMemory, pm=performance.memory, tot=dm?"الجهاز ≈ "+bd(dm+" GB"):"";
   if(pm && pm.jsHeapSizeLimit){
-    var used=pm.usedJSHeapSize, lim=pm.jsHeapSizeLimit, p=used/lim*100;
-    $("ram").innerHTML=(dm?bd(dm+" GB")+" · ":"")+"الصفحة "+bd((used/1e6).toFixed(0)+" MB");
-    setBar("ramBar",p,p>70?"var(--bad)":p>40?"var(--mid)":"var(--ok)");
-  } else if(dm){ $("ram").innerHTML=bd("≈ "+dm+" GB"); setBar("ramBar",Math.min(100,dm/8*100)); }
-  else na("ram");
+    gauge("Ram",pm.usedJSHeapSize/pm.jsHeapSizeLimit*100,"هذه الصفحة "+bd((pm.usedJSHeapSize/1e6).toFixed(0)+" MB"));
+  } else gauge("Ram",null,tot||"غير متاح");
 }
 ram(); setInterval(ram,2000);
 
