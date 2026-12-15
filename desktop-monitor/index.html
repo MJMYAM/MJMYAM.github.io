@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أداء الجهاز</title>
+<meta name="claude:search" content="A small floating desktop widget that shows live CPU, GPU and RAM usage of the computer, with a percentage and a one-minute history line for each. It stays on top of other windows and puts the CPU figure in the menu bar or system tray. Similar to a system monitor or task manager performance tab, in Arabic.">
+<script type="application/json" id="claude-artifacts-manifest">{"permissions":["full-access","overlay","menu-bar"]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Inter:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e9eef0);--mut:light-dark(#5d6670,#8d9aa0);
+  --rule:light-dark(#e3e6e8,#1f2b2e);--acc:light-dark(#0b5d63,#3fb8be);--hot:light-dark(#b3261e,#ff6b5e);--fill:light-dark(rgba(11,93,99,.12),rgba(63,184,190,.16))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:transparent}
+.app,.app body{overflow:hidden}
+[hidden]{display:none!important}
+body{color:var(--ink);font:14px/1.4 Inter,"IBM Plex Sans Arabic",system-ui,sans-serif;padding:6px;user-select:none;-webkit-user-select:none}
+main{background:var(--bg);border:1px solid var(--rule);border-radius:16px;padding:10px 14px 12px;box-shadow:0 8px 28px rgba(0,0,0,.18);max-width:420px;margin:0 auto}
+header{display:flex;align-items:center;gap:8px;padding-bottom:6px;border-bottom:1px solid var(--rule);-webkit-app-region:drag;app-region:drag;cursor:grab}
+h1{font:700 14px/1.2 "IBM Plex Sans Arabic",sans-serif;margin:0;flex:1}
+header button{-webkit-app-region:no-drag;app-region:no-drag;width:28px;height:28px;border:0;border-radius:8px;background:transparent;color:var(--mut);cursor:pointer;display:grid;place-items:center;padding:0}
+header button:hover{background:var(--fill);color:var(--ink)}
+header button.on{color:var(--acc)}
+header button:focus-visible,.btn:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+header svg{width:16px;height:16px}
+.row{padding:8px 0 4px;border-bottom:1px solid var(--rule)}
+.row:last-child{border-bottom:0;padding-bottom:0}
+.top{display:flex;align-items:baseline;gap:8px}
+.top b{font:700 13px "IBM Plex Sans Arabic",sans-serif}
+.sub{flex:1;color:var(--mut);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;direction:ltr;text-align:right}
+.pct{font:800 24px/1 Inter,sans-serif;font-variant-numeric:tabular-nums;direction:ltr;color:var(--acc);min-width:62px;text-align:left}
+.pct small{font-size:13px;color:var(--mut);font-weight:700;margin-left:1px}
+.pct.hot{color:var(--hot)}.pct.na{color:var(--mut);font-size:15px}
+svg.sp{display:block;width:100%;height:24px;margin-top:4px;direction:ltr}
+.sp polyline{fill:none;stroke:var(--acc);stroke-width:1.6;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.sp polygon{fill:var(--fill);stroke:none}
+.hot~svg.sp polyline,.row.hot polyline{stroke:var(--hot)}
+#note{margin:8px 0 0;color:var(--mut);font-size:12px;line-height:1.5}
+#note:empty{display:none}
+.btn{font:700 14px "IBM Plex Sans Arabic",sans-serif;min-height:40px;padding:0 16px;border:0;border-radius:10px;background:var(--acc);color:#fff;cursor:pointer;margin-top:8px;-webkit-app-region:no-drag;app-region:no-drag}
+.btn.ghost{background:var(--fill);color:var(--ink)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>أداء الجهاز</h1>
+    <button id="pin" title="فوق كل النوافذ" aria-label="فوق كل النوافذ" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v5M9 3h6l-1 6 3 3v2H7v-2l3-3z"/></svg></button>
+    <button id="min" title="إخفاء" aria-label="إخفاء" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 12h12"/></svg></button>
+  </header>
+  <div id="rows"></div>
+  <div id="note"></div>
+  <div id="acts"></div>
+</main>
+<script>
+{
+const $=id=>document.getElementById(id);
+const K=[["cpu","المعالج"],["gpu","كرت الشاشة"],["ram","الذاكرة"]];
+const S={};
+$("rows").innerHTML=K.map(([k,n])=>`<div class="row" id="r-${k}"><div class="top"><b>${n}</b><span class="sub" id="d-${k}"></span><span class="pct na" id="p-${k}">—</span></div><svg class="sp" id="s-${k}" viewBox="0 0 59 100" preserveAspectRatio="none"><polygon/><polyline/></svg></div>`).join("");
+K.forEach(([k])=>S[k]={v:null,h:[]});
+
+function push(k,v,detail){
+  const s=S[k];
+  if(v==null||!isFinite(v)){ s.v=null; const p=$("p-"+k); p.className="pct na"; p.textContent="غير متاح"; if(detail!=null) $("d-"+k).textContent=detail; return; }
+  v=Math.max(0,Math.min(100,v)); s.v=v; s.h.push(v); if(s.h.length>60) s.h.shift();
+  const p=$("p-"+k), hot=v>=85;
+  p.className="pct"+(hot?" hot":""); p.innerHTML=Math.round(v)+"<small>%</small>";
+  $("r-"+k).classList.toggle("hot",hot);
+  if(detail!=null) $("d-"+k).textContent=detail;
+  const off=60-s.h.length, pts=s.h.map((x,i)=>(off+i)+","+(97-x*0.94).toFixed(1)).join(" ");
+  const svg=$("s-"+k);
+  svg.querySelector("polyline").setAttribute("points",pts);
+  svg.querySelector("polygon").setAttribute("points",s.h.length>1?off+",100 "+pts+" 59,100":"");
+  onTick();
+}
+const gb=b=>(b/1073741824).toFixed(1)+" GB";
+const note=(t)=>{ $("note").textContent=t||""; };
+function actions(list){ const a=$("acts"); a.innerHTML=""; list.forEach(([t,f,g])=>{ const b=document.createElement("button"); b.className="btn"+(g?" ghost":""); b.textContent=t; b.onclick=f; a.appendChild(b); }); }
+
+/* ---------- outside the desktop app: sample view + install ---------- */
+function demo(){
+  const base={cpu:22,gpu:9,ram:58}; let t=0;
+  const det={cpu:"أرقام توضيحية",gpu:"أرقام توضيحية",ram:"9.3 GB / 16 GB"};
+  const step=()=>{ t++; K.forEach(([k])=>push(k,base[k]+Math.sin(t/3+k.length)*6+Math.random()*5,det[k])); };
+  for(let i=0;i<40;i++) step();
+  setInterval(step,1500);
+}
+
+/* ---------- inside the desktop app ---------- */
+let d=null, plat="", info={cpu:"",cores:0,gpu:""}, trayOn=false, lastTray="";
+const PIN_KEY="devmon_pin";
+let pin=true; try{ pin=localStorage.getItem(PIN_KEY)!=="0"; }catch(e){}
+const OPTS=()=>({frame:false,transparent:true,alwaysOnTop:pin,resizable:false,maximizable:false,fullscreenable:false,dragHeight:0,width:320,height:262});
+
+function drawIcon(){
+  const c=document.createElement("canvas"); c.width=c.height=256; const x=c.getContext("2d");
+  x.fillStyle="#0b5d63"; x.beginPath(); x.roundRect(8,8,240,240,56); x.fill();
+  x.strokeStyle="rgba(255,255,255,.25)"; x.lineWidth=22; x.lineCap="round";
+  x.beginPath(); x.arc(128,150,72,Math.PI*0.95,Math.PI*2.05); x.stroke();
+  x.strokeStyle="#fff"; x.beginPath(); x.arc(128,150,72,Math.PI*0.95,Math.PI*1.65); x.stroke();
+  x.lineWidth=14; x.beginPath(); x.moveTo(128,150); x.lineTo(170,104); x.stroke();
+  x.fillStyle="#fff"; x.beginPath(); x.arc(128,150,14,0,7); x.fill();
+  return c.toDataURL("image/png");
+}
+function trayIcon(color){
+  const c=document.createElement("canvas"); c.width=c.height=36; const x=c.getContext("2d");
+  x.fillStyle=color; [[4,18],[14,8],[24,13]].forEach(([l,t])=>{ x.beginPath(); x.roundRect(l,t,8,32-t,2); x.fill(); });
+  return c.toDataURL("image/png");
+}
+async function applyWindow(){ try{ await d.window.setOptions(OPTS()); }catch(e){} }
+
+function onTick(){
+  if(!trayOn) return;
+  const c=S.cpu.v, g=S.gpu.v, r=S.ram.v, f=v=>v==null?"—":Math.round(v)+"%";
+  const title="CPU "+f(c);
+  if(title===lastTray) return; lastTray=title;
+  d.tray.set({icon:plat==="win32"?trayIcon("#3fb8be"):trayIcon("#000"),iconIsTemplate:plat!=="win32",title,
+    toolTip:"المعالج "+f(c)+" · كرت الشاشة "+f(g)+" · الذاكرة "+f(r),
+    menu:[{label:"إظهار الويدجت",click:()=>d.window.show()},{label:"فوق كل النوافذ",type:"checkbox",checked:pin,click:togglePin}]
+  }).catch(()=>{ trayOn=false; });
+}
+function togglePin(){ pin=!pin; try{ localStorage.setItem(PIN_KEY,pin?"1":"0"); }catch(e){} $("pin").classList.toggle("on",pin); applyWindow(); }
+
+const ex=(cmd,t)=>d.childProcess.exec(cmd,{timeout:t||8000}).then(r=>r.stdout||"").catch(()=>"");
+function lines(proc,cb){ let buf=""; proc.stdout.on("data",ch=>{ buf+=ch; let i; while((i=buf.indexOf("\n"))>=0){ const l=buf.slice(0,i).trim(); buf=buf.slice(i+1); if(l) cb(l); } }); }
+const cpuLabel=()=>[info.cpu.replace(/\(R\)|\(TM\)|CPU|Processor|@.*$/gi,"").replace(/\s+/g," ").trim(),info.cores?info.cores+" cores":""].filter(Boolean).join(" · ");
+
+/* Windows: one long-running PowerShell that prints a JSON line every ~1.2 s (WMI class names are the same in every Windows language) */
+const PS=`$ErrorActionPreference='SilentlyContinue'
+$c=Get-CimInstance Win32_Processor|Select-Object -First 1
+$g=(@(Get-CimInstance Win32_VideoController|ForEach-Object{$_.Name}) -join ' / ')
+[Console]::Out.WriteLine((@{t='i';cpu="$($c.Name)";cores=[int]$c.NumberOfLogicalProcessors;gpu=$g}|ConvertTo-Json -Compress));[Console]::Out.Flush()
+while($true){
+ $p=(Get-CimInstance Win32_PerfFormattedData_Counters_ProcessorInformation -Filter "Name='_Total'").PercentProcessorUtility
+ if($p -eq $null){$p=(Get-CimInstance Win32_PerfFormattedData_PerfOS_Processor -Filter "Name='_Total'").PercentProcessorTime}
+ $os=Get-CimInstance Win32_OperatingSystem
+ $e=@(Get-CimInstance Win32_PerfFormattedData_GPUPerformanceCounters_GPUEngine)
+ $gu=$null
+ if($e.Count){$gu=($e|Group-Object {$_.Name -replace '^pid_\\d+_',''}|ForEach-Object{($_.Group|Measure-Object UtilizationPercentage -Sum).Sum}|Measure-Object -Maximum).Maximum}
+ [Console]::Out.WriteLine((@{t='s';cpu=$p;gpu=$gu;tot=[double]$os.TotalVisibleMemorySize*1024;free=[double]$os.FreePhysicalMemory*1024}|ConvertTo-Json -Compress));[Console]::Out.Flush()
+ Start-Sleep -Milliseconds 1200
+}`;
+function enc16(s){ let b=""; for(let i=0;i<s.length;i++){ const c=s.charCodeAt(i); b+=String.fromCharCode(c&255,c>>8); } return btoa(b); }
+function runWindows(){
+  const p=d.childProcess.spawn("powershell.exe",["-NoProfile","-NonInteractive","-ExecutionPolicy","Bypass","-EncodedCommand",enc16(PS)]);
+  lines(p,l=>{ let o; try{ o=JSON.parse(l); }catch(e){ return; }
+    if(o.t==="i"){ info.cpu=o.cpu||""; info.cores=o.cores||0; info.gpu=o.gpu||""; return; }
+    push("cpu",o.cpu,cpuLabel());
+    push("gpu",o.gpu,info.gpu);
+    if(o.tot) push("ram",(o.tot-o.free)/o.tot*100,gb(o.tot-o.free)+" / "+gb(o.tot));
+  });
+  p.on("error",e=>note("ما قدرت أشغل PowerShell: "+e.message));
+  p.on("exit",()=>{ note("انقطعت القراءة، أعيد التشغيل…"); setTimeout(()=>{ note(""); runWindows(); },3000); });
+}
+
+/* macOS: top streams CPU and memory; ioreg gives the GPU's own utilisation */
+async function runMac(){
+  const [brand,sp,tot,cores]=await Promise.all([ex("sysctl -n machdep.cpu.brand_string"),ex("system_profiler SPDisplaysDataType",15000),d.os.totalmem().catch(()=>0),d.os.cpus().catch(()=>0)]);
+  info.cpu=brand.trim(); info.cores=cores; info.gpu=((/Chipset Model:\s*(.+)/.exec(sp)||[])[1]||"").trim();
+  const U={K:1024,M:1048576,G:1073741824,T:1099511627776};
+  let first=true;
+  const t=d.childProcess.spawn("/usr/bin/top",["-l","0","-n","0","-s","2"]);
+  lines(t,l=>{
+    let m=/CPU usage:.*?([\d.]+)% idle/.exec(l);
+    if(m){ if(first){ first=false; return; } push("cpu",100-parseFloat(m[1]),cpuLabel()); return; }
+    m=/PhysMem:\s*([\d.]+)([KMGT])\s+used/.exec(l);
+    if(m && tot){ const used=parseFloat(m[1])*U[m[2]]; push("ram",used/tot*100,gb(used)+" / "+gb(tot)); }
+  });
+  t.on("exit",()=>{ note("انقطعت القراءة، أعيد التشغيل…"); setTimeout(()=>{ note(""); runMac(); },3000); });
+  const gpu=async()=>{ const o=await ex("/usr/sbin/ioreg -r -d 1 -w 0 -c IOAccelerator");
+    const v=[...o.matchAll(/"Device Utilization %"\s*=\s*(\d+)/g)].map(x=>+x[1]);
+    push("gpu",v.length?Math.max(...v):null,info.gpu); };
+  gpu(); setInterval(gpu,2000);
+}
+
+/* Linux: /proc for CPU and memory; nvidia-smi or the amdgpu busy file for the GPU */
+async function runLinux(){
+  const ci=await d.fs.readFile("/proc/cpuinfo","utf8").catch(()=>"");
+  info.cpu=((/model name\s*:\s*(.+)/.exec(ci)||[])[1]||""); info.cores=(ci.match(/^processor/gm)||[]).length;
+  let prev=null;
+  const tick=async()=>{
+    const st=await d.fs.readFile("/proc/stat","utf8").catch(()=>"");
+    const n=(st.split("\n")[0]||"").trim().split(/\s+/).slice(1).map(Number);
+    if(n.length>4){ const idle=n[3]+(n[4]||0), tot=n.reduce((a,b)=>a+b,0);
+      if(prev) push("cpu",(1-(idle-prev[0])/(tot-prev[1]))*100,cpuLabel()); prev=[idle,tot]; }
+    const mi=await d.fs.readFile("/proc/meminfo","utf8").catch(()=>"");
+    const T=+(/MemTotal:\s*(\d+)/.exec(mi)||[])[1]*1024, A=+(/MemAvailable:\s*(\d+)/.exec(mi)||[])[1]*1024;
+    if(T) push("ram",(T-A)/T*100,gb(T-A)+" / "+gb(T));
+    let o=await ex("nvidia-smi --query-gpu=utilization.gpu,name --format=csv,noheader,nounits",4000), v=null;
+    if(o.trim()){ const [u,...nm]=o.split("\n")[0].split(","); v=+u; info.gpu=nm.join(",").trim(); }
+    else { const b=await d.fs.readFile("/sys/class/drm/card0/device/gpu_busy_percent","utf8").catch(()=>""); if(b.trim()) v=+b; }
+    push("gpu",v,info.gpu||"");
+  };
+  tick(); setInterval(tick,2000);
+}
+
+async function start(){
+  actions([]); note("");
+  const st=await d.permissions.state().catch(()=>({}));
+  if(st["menu-bar"]==="granted"){ trayOn=true; lastTray=""; onTick(); }
+  if(plat==="win32") runWindows(); else if(plat==="darwin") runMac(); else runLinux();
+}
+async function ask(){
+  const st=await d.permissions.request(["full-access","overlay","menu-bar"]).catch(e=>{ note("ما قدرت أطلب الإذن: "+e.message); return null; });
+  if(!st) return;
+  if(st["full-access"]==="granted"){ if(st.overlay==="granted") await applyWindow(); start(); }
+  else gate(st["full-access"]);
+}
+function gate(s){
+  note(s==="unavailable"
+    ?"هذا الحساب أو هذا الجهاز ما يسمح للتطبيق يقرأ معلومات الجهاز."
+    :"عشان أقرأ استهلاك المعالج وكرت الشاشة والذاكرة، التطبيق يحتاج إذن يشغّل أوامر النظام (للقراءة فقط).");
+  if(s==="denied") actions([["الأذونات",()=>d.permissions.manage().then(()=>location.reload()).catch(()=>{})]]);
+  else if(s!=="unavailable") actions([["ابدأ القراءة",ask]]);
+}
+
+(async()=>{
+  d=await claude.use("desktop");
+  if(!d?.fs){
+    demo();
+    const s=await d?.install?.state?.().catch(()=>"unavailable");
+    const offer=st=>{
+      if(st==="opened"||st==="cancelled") return;
+      const open=st==="installed"&&d.install.open;
+      if(open||st==="available"){
+        note("هذا ويدجت للكمبيوتر: يطفو فوق النوافذ ويقرأ الأرقام الحقيقية من جهازك. الأرقام هنا توضيحية.");
+        actions([[open?"افتح التطبيق":"ثبّته كتطبيق",()=>d.install[open?"open":"request"]().then(offer,()=>{})]]);
+      } else note("هذا ويدجت للكمبيوتر. افتح هذه الصفحة في تطبيق Claude للكمبيوتر (ويندوز أو ماك) وثبّتها كتطبيق عشان تقرأ أرقام جهازك الحقيقية. الأرقام هنا توضيحية.");
+    };
+    offer(s);
+    return;
+  }
+  document.documentElement.classList.add("app");
+  d.app.dock.setIcon(drawIcon()).catch(()=>{});
+  plat=await d.os.platform().catch(()=>"");
+  $("pin").hidden=false; $("min").hidden=false; $("pin").classList.toggle("on",pin);
+  $("pin").onclick=togglePin; $("min").onclick=()=>d.window.hide().catch(()=>{});
+  const st=await d.permissions.state().catch(()=>({}));
+  if(st.overlay==="granted") await applyWindow();
+  if(st["full-access"]==="granted") start(); else gate(st["full-access"]);
+})();
+}
+</script>
+</body>
+</html>
