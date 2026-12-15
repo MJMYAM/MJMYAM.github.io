@@ -12,7 +12,7 @@ self.addEventListener("fetch", e=>{
   const req=e.request, url=req.url;
   const isDoc = req.mode==="navigate" || req.destination==="document" || url.endsWith("/") || url.endsWith("index.html");
   if(isDoc){
-    e.respondWith(fetch(req,{cache:"no-store"}).catch(()=>caches.match(req).then(r=>r||caches.match("/index.html"))));
+    e.respondWith(fetch(req,{cache:"no-store"}).catch(()=>caches.match(req).then(r=>r||caches.match("/worldcup.html"))));
     return;
   }
   e.respondWith(fetch(req).catch(()=>caches.match(req)));
