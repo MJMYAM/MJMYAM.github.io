@@ -341,7 +341,7 @@ export function hotView(c2){const v=new View(c2,.9,.7,.5,.85,1.04),M=partMats();
   const paint=(c,m=.25,r=.5)=>cut(phy(c,m,r,{clearcoat:.5,clearcoatRoughness:.3}),0xf08a3c,14);
   const MV=paint('#3d5a80'),MM=paint('#d9a521',.2,.45),MG=cut(std('#2b2f35',.6,.45),0x6b7078,14),MC=cut(phy('#c8ccd2',1,.18),0xf08a3c,14),
     MK=cut(std('#ffb020',.3,.4,{emissive:'#7a4a00',emissiveIntensity:0}),0xffd27a,14),MS=cut(std('#2e333a',.75,.45),0x6b7078,14),MH=cut(std('#e8eef6',.9,.25),0xc9d3df,14);
-  let G=null,mv=null,S=null,U=.66;
+  let G=null,mv=null,mach=null,S=null,U=.65;
   const add=(P,g,m,cast=true)=>{const o=mesh(g,m,cast);P.add(o);return o};
   /* subtract one solid at a time: overlapping cutters merged into one brush are not a valid solid */
   const cs=(A,subs,inter=null)=>{let g=csg(A,[],inter);for(const q of subs)g=csg([g],[q]);return g};
@@ -373,7 +373,7 @@ export function hotView(c2){const v=new View(c2,.9,.7,.5,.85,1.04),M=partMats();
     /* branch weld-neck flange, face up */
     const fn=Object.assign({},f,{type:'WN',face:'RF',bore:2*rbi,D:s.Db,t:s.tb,inc:false}),yF=yN+fn.Y+fn.rfh;
     add(G,csg([flgY(fn,yF,-1)],ring(f.nb,f.W/2).map(([x,z])=>cylY(f.dh/2,yF-fn.tf-fn.rfh-1,yF+1,x,z,16))),M.forged);
-    const g=3,gk=(y)=>add(G,disc(y,y+g,f.R/2,rbi+2),M.gasket);gk(yF);
+    const g=3,gk=(y,P=G)=>add(P,disc(y,y+g,f.R/2,rbi+2),M.gasket);gk(yF);
     /* gate valve: bore vertical, bonnet out along -x */
     const yV0=yF+g,Hv=Math.max(1.25*f.O,s.Db*1.6),yV1=yV0+Hv,ft=f.tf+fn.rfh,Rv=Math.max(O*.62,rbi*1.25),yc=(yV0+yV1)/2,hb=Math.max(rbi*1.15,Hv*.18);
     const bodyG=cs([disc(yV0,yV0+ft,O,0),disc(yV1-ft,yV1,O,0),lathe(bulge(yV0+ft*.8,yV1-ft*.8,rbi*1.35,Rv,20,.55),'y',96),
@@ -389,21 +389,24 @@ export function hotView(c2){const v=new View(c2,.9,.7,.5,.85,1.04),M=partMats();
     studs(G,f,yF-ft,yV0+ft);
     /* gate slides along x inside the bonnet */
     const gate=add(G,box([0,0,0],[rbi*1.08,hb*.38,rbi*1.02]),MC);gate.position.set(0,yc,0);
-    /* adapter spool */
-    gk(yV1);const yA0=yV1+g,Ha=Math.max(.7*s.Db,110),yA1=yA0+Ha,ra=Math.max(f.X/2,rbi+8);
-    add(G,csg([disc(yA0,yA0+ft,O,0),disc(yA1-ft,yA1,O,0),cylY(ra,yA0,yA1,0,0,96)],[cylY(rbi,yA0-1,yA1+1,0,0,96)]),M.forged);
-    studs(G,f,yV1-ft,yA0+ft);gk(yA1);
+    /* adapter spool and machine: one group, lifted on before the test and off at the end */
+    mach=new Group();G.add(mach);
+    gk(yV1,mach);const yA0=yV1+g,Ha=Math.max(.7*s.Db,110),yA1=yA0+Ha,ra=Math.max(f.X/2,rbi+8);
+    add(mach,csg([disc(yA0,yA0+ft,O,0),disc(yA1-ft,yA1,O,0),cylY(ra,yA0,yA1,0,0,96)],[cylY(rbi,yA0-1,yA1+1,0,0,96)]),M.forged);
+    /* bleed valve on the adapter */
+    add(mach,merge([cylX(Math.max(4,ra*.08),ra-2,ra+Math.max(30,ra*.35),(yA0+yA1)/2,0,16),box([ra+Math.max(30,ra*.35),(yA0+yA1)/2+Math.max(10,ra*.1),0],[Math.max(4,ra*.05),Math.max(10,ra*.1),Math.max(4,ra*.05)])]),MH);
+    studs(mach,f,yV1-ft,yA0+ft);gk(yA1,mach);
     /* tapping machine: lower flange, housing, gearbox, drive motor, feed tube */
-    const yM0=yA1+g,eS=yV1+20,lp=s.Lp,Lc=Math.max(.55*s.d,45),stroke=(eS-(ro-s.T)),Hm=stroke+Lc+lp*.3+Math.max(80,.25*f.O),
+    const yM0=yA1+g,lp=s.Lp,eS=Math.max(yV1+20,yc+hb*.4+lp+8),Lc=Math.max(.55*s.d,45),stroke=(eS-(ro-s.T)),Hm=stroke+Lc+lp*.3+Math.max(80,.25*f.O),
       rmi=Math.max(rbi,r+6),rmo=Math.max(rmi+Math.max(12,.12*O),O*.55),yM1=yM0+ft+Hm;
-    add(G,csg([disc(yM0,yM0+ft,O,0),cylY(rmo,yM0+ft*.5,yM1,0,0,96),disc(yM1,yM1+ft*.7,rmo*1.18,0)],[cylY(rmi,yM0-1,yM1-ft*.2,0,0,96)]),MM);
-    studs(G,f,yA1-ft,yM0+ft);
+    add(mach,csg([disc(yM0,yM0+ft,O,0),cylY(rmo,yM0+ft*.5,yM1,0,0,96),disc(yM1,yM1+ft*.7,rmo*1.18,0)],[cylY(rmi,yM0-1,yM1-ft*.2,0,0,96)]),MM);
+    studs(mach,f,yA1-ft,yM0+ft);
     const gb=Math.max(rmo*1.5,90),yG0=yM1+ft*.7;
-    add(G,box([0,yG0+gb*.4,0],[gb*.75,gb*.4,gb*.6]),MM);
-    add(G,cylX(gb*.32,gb*.75,gb*.75+gb*.9,yG0+gb*.42,0,48),MG);
-    add(G,cylY(Math.max(10,rmo*.25),yG0+gb*.8,yG0+gb*.8+stroke*.55,0,0,32),MH);
+    add(mach,box([0,yG0+gb*.4,0],[gb*.75,gb*.4,gb*.6]),MM);
+    add(mach,cylX(gb*.32,gb*.75,gb*.75+gb*.9,yG0+gb*.42,0,48),MG);
+    add(mach,cylY(Math.max(10,rmo*.25),yG0+gb*.8,yG0+gb*.8+stroke*.55,0,0,32),MH);
     /* moving parts: boring bar, cutter with teeth, pilot drill, coupon */
-    mv=new Group();G.add(mv);
+    mv=new Group();mach.add(mv);
     const rbar=Math.max(8,.14*r),wc=Math.max(2.5,Math.min(8,.05*s.d));
     const spin=new Group();mv.add(spin);
     add(spin,lathe([[0,r-wc],[Lc,r-wc],[Lc,0],[Lc+wc*1.4,0],[Lc+wc*1.4,r],[0,r]].map(([a,q])=>[a,q]),'y',96),MC);
@@ -411,17 +414,19 @@ export function hotView(c2){const v=new View(c2,.9,.7,.5,.85,1.04),M=partMats();
     add(spin,merge(tg),MC);
     add(spin,cylY(rbar,Lc,Lc+Math.max(40,yG0+gb*.8-eS-Lc),0,0,32),MH);
     const rp=Math.max(4,.07*r);add(spin,lathe([[-lp,0],[-lp+rp*1.6,rp],[Lc,rp],[Lc,0]],'y',32),MH);
-    const cp=new Group();mv.add(cp);
+    const cp=new Group();G.add(cp);
     const coup=add(cp,csg([pipeG],[],cylY(r-wc,0,ro+20,0,0,96)),MK);
-    G.userData={ro,ri,eS,T:s.T,lp,Lc,yc,rbi,Rv,coup,gate:null};
+    G.userData={ro,ri,eS,T:s.T,lp,Lc,yc,rbi,Rv,coup,cp,gate:null,lift:Math.max(.55*(yG0+gb-yV1),200)};
     const b=new Box3().setFromObject(G),k=4/Math.max(1,b.getSize(new Vector3()).length());G.scale.setScalar(k);
     G.updateMatrixWorld(true);const bb=new Box3().setFromObject(G),c=bb.getCenter(new Vector3());c.y=0;G.position.sub(c);G.updateMatrixWorld(true);
     v.root.add(G);v.fit(new Box3().setFromObject(G));v.ok=true;G.userData.gate=gate;setU(U)}
-  /* u: 0 start, cutter retracted in the adapter · .12-.28 lower · .28-.40 pilot drills · .40-.66 cutter cuts · .66 coupon free · .72-.88 retract · .88-1 valve closes */
-  function setU(u){if(!G)return;const d=G.userData,lerp=(a,b,t)=>a+(b-a)*Math.min(1,Math.max(0,t)),rel=d.ro-d.T;U=u;
-    const e=u<.12?d.eS:u<.28?lerp(d.eS,d.ro+d.lp,(u-.12)/.16):u<.40?lerp(d.ro+d.lp,d.ro,(u-.28)/.12):u<.66?lerp(d.ro,rel,(u-.40)/.26):u<.72?rel:lerp(rel,d.eS,(u-.72)/.16);
-    mv.children[0].position.y=e;mv.children[0].rotation.y=u*60;
-    const free=u>=.66;mv.children[1].position.y=free?e-rel:0;mv.children[1].visible=true;
+  /* u runs the page's hot tap timeline (S.tl): machine on, valve opens, test, lower, pilot, cut, coupon free, retract, valve closes, bleed, machine off */
+  function setU(u){if(!G)return;const d=G.userData,rel=d.ro-d.T;U=u;
+    const t=S&&S.tl?S.tl(u):{m:0,g:1,free:u>=.66,e:()=>d.eS};
+    const e=t.e(d.eS,d.ro+d.lp,d.ro,rel);
+    mach.position.y=t.m*d.lift;
+    mv.children[0].position.y=e;mv.children[0].rotation.y=u*90;
+    const free=t.free;d.cp.position.y=free?e-rel+t.m*d.lift:0;
     d.coup.material.emissiveIntensity=free?.6:0;d.coup.material.color.set(free?'#ffb020':'#5d6670');
-    const gx=-2.15*d.rbi;d.gate.position.x=u<.88?gx:lerp(gx,0,(u-.88)/.1)}
+    d.gate.position.x=-2.15*d.rbi*t.g}
   return{get ok(){return v.ok},build,setU,draw(st){v.draw(st)}}}
