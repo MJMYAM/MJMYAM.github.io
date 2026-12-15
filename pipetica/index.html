@@ -65,7 +65,7 @@ header.top{background:var(--card);padding-top:env(safe-area-inset-top,0px)}
 .seg button[aria-pressed=true]{background:var(--acc);color:var(--onAcc)}
 .sel{font:500 16px var(--f);color:var(--ink);background-color:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 34px 9px 12px;min-height:44px;appearance:none;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 18px) 52%,calc(100% - 13px) 52%;background-size:5px 5px;background-repeat:no-repeat}
 .btn:hover,.step:hover,.sch:hover,.sel:hover,.inp:hover{border-color:var(--acc)}
-.secnav{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:color-mix(in srgb,var(--card) 88%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(10px);backdrop-filter:saturate(1.4) blur(10px);border-block:1px solid var(--line)}
+.secnav{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--card);border-block:1px solid var(--line)}
 .secnav .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
 .secnav .wrap::-webkit-scrollbar{display:none}
 .secnav a{flex:none;display:flex;align-items:center;gap:8px;color:var(--mute);text-decoration:none;font:600 14px var(--fh);letter-spacing:.06em;text-transform:uppercase;padding:13px 12px 11px;border-bottom:2px solid transparent;min-height:46px}
@@ -437,7 +437,7 @@ h1,h2,.brand b,.sub{font-family:var(--fd)}
 [data-skin=dial] header.top,[data-skin=dial] .secnav{background:#1F2226}
 [data-skin=dial] h1,[data-skin=dial] h2,[data-skin=dial] .brand b{font-weight:800;text-transform:uppercase;letter-spacing:.02em}
 [data-skin=dial] h1{font-size:clamp(44px,6vw,72px);line-height:.92}
-[data-skin=dial] .fig-n{color:#FFB000;font-weight:400;text-shadow:0 0 10px rgb(255 176 0/.55)}
+[data-skin=dial] .fig-n{color:#FFB000;font-weight:400}
 [data-skin=dial] .fig-n span{color:#C9A35A;text-shadow:none}
 [data-skin=dial] .tile{background:#0E0B05;border-color:#3B3F45;box-shadow:inset 0 2px 10px #000}
 [data-skin=dial] .tile small{color:#A9B0B8}
@@ -451,10 +451,10 @@ h1,h2,.brand b,.sub{font-family:var(--fd)}
   --f:"Oxanium",system-ui,sans-serif;--fh:"Oxanium",system-ui,sans-serif;--fd:"Oxanium",system-ui,sans-serif;--fn:"JetBrains Mono",ui-monospace,monospace;
   --pnl:radial-gradient(circle at 50% 45%,#173A26 0,#06140C 50%,#020604 85%);--pnlB:#2E5A40;--bo1:#0F2A1A;--bo2:#020604;--lbg:#06140C}
 [data-skin=lens] body{background:radial-gradient(140% 90% at 50% 0%,#0F2A1A 0,#06140C 40%,#020604 80%) fixed}
-[data-skin=lens] header.top,[data-skin=lens] .secnav{background:rgb(4 14 8/.92)}
+[data-skin=lens] header.top,[data-skin=lens] .secnav{background:#040E08}
 [data-skin=lens] h1,[data-skin=lens] h2{font-weight:300;letter-spacing:.01em}
 [data-skin=lens] h1{font-size:clamp(36px,5vw,58px)}
-[data-skin=lens] .fig-n{color:#F4FFF8;font-weight:700;text-shadow:0 0 14px rgb(125 255 178/.45)}
+[data-skin=lens] .fig-n{color:#F4FFF8;font-weight:700}
 [data-skin=lens] .hubg a,[data-skin=lens] .tile,[data-skin=lens] .card{box-shadow:inset 0 0 0 1px rgb(125 255 178/.06),0 0 24px -12px rgb(125 255 178/.35)}
 [data-skin=lens] .lead{background-image:radial-gradient(60% 80% at 70% 40%,rgb(125 255 178/.08),transparent 70%)}
 
@@ -482,7 +482,7 @@ h1,h2,.brand b,.sub{font-family:var(--fd)}
 [data-skin=forge] h1{font-size:clamp(48px,7vw,92px);line-height:.92}
 [data-skin=forge] h2{font-size:clamp(28px,3.4vw,44px);line-height:1}
 [data-skin=forge] .intro p,[data-skin=forge] .xp summary small,[data-skin=forge] .sub+p{font-family:"Fraunces",Georgia,serif;font-style:italic;font-size:1.06em}
-[data-skin=forge] .fig-n{font-weight:800;letter-spacing:-.03em}
+[data-skin=forge] .fig-n{font-weight:800;letter-spacing:-.01em}
 [data-skin=forge] .hubg a,[data-skin=forge] .tile,[data-skin=forge] .btn,[data-skin=forge] .step,[data-skin=forge] .xp,[data-skin=forge] .skl button{border-radius:2px;box-shadow:none}
 [data-skin=forge] .tile.hero .fig-n{color:#FF6A2B}
 [data-skin=forge] .lead{background-image:none}
@@ -500,13 +500,13 @@ h1,h2,.brand b,.sub{font-family:var(--fd)}
 [data-skin=hallmark] h1{font-size:clamp(38px,5.4vw,66px);line-height:1}
 [data-skin=hallmark] h2{font-size:clamp(26px,2.9vw,36px);line-height:1.08}
 [data-skin=hallmark] h3{font-variation-settings:"opsz" 24}
-[data-skin=hallmark] .fig-n{font-weight:500;letter-spacing:-.03em}
+[data-skin=hallmark] .fig-n{font-weight:500;letter-spacing:0}
 [data-skin=hallmark] .tile.hero .fig-n{color:var(--acc)}
 /* labels set like the small capitals on a certificate */
 [data-skin=hallmark] :is(.tile small,.hubl h3,.skins h3,.lays h3,.schs h3,.kick,.lt small,.lflow small,.drow>span:first-child,.secnav a,.ldock button,.lrail button>span){font-family:var(--f);font-weight:600;letter-spacing:.11em;text-transform:uppercase}
 [data-skin=hallmark] .secnav a{font-size:12px}
 [data-skin=hallmark] .secnav a i{font-family:var(--fn);border-radius:2px 2px 7px 7px;border-color:currentColor}
-[data-skin=hallmark] :is(.sch em,.vals dd,.brk em,table td,.calc,.ptt td,.ainfo span,.dtab b,.hstep b,.lflow em,#qList small){font-family:var(--fn);font-size:.9em;letter-spacing:-.01em}
+[data-skin=hallmark] :is(.sch em,.vals dd,.brk em,table td,.calc,.ptt td,.ainfo span,.dtab b,.hstep b,.lflow em,#qList small){font-family:var(--fn);font-size:.9em;letter-spacing:0}
 /* punch marks: the standard chips and the drawing's stencil are struck like a hallmark, shield at the foot */
 [data-skin=hallmark] .chips span,[data-skin=hallmark] .tag{font-family:var(--fn);font-weight:500;letter-spacing:.04em;color:var(--acc);background:var(--card);border:1.5px solid var(--acc);border-radius:2px 2px 10px 10px;padding:2px 9px 3px}
 [data-skin=hallmark] .stencil{font-family:var(--fn);font-weight:500;letter-spacing:.08em;color:#F1DFB2;border:1px solid rgb(201 149 47/.7);border-radius:2px 2px 9px 9px;background:rgb(20 17 16/.6);box-shadow:inset 0 0 0 2px rgb(20 17 16/.6),inset 0 0 0 3px rgb(201 149 47/.35)}
@@ -521,10 +521,7 @@ h1,h2,.brand b,.sub{font-family:var(--fd)}
 [data-skin=hallmark] .seg button[aria-pressed=true]{box-shadow:none;font-weight:600}
 [data-skin=hallmark] .sch[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 3px 0 0 var(--acc)}
 [data-skin=hallmark] .intro p,[data-skin=hallmark] .xp summary small{font-family:"Fraunces",Georgia,serif;font-variation-settings:"opsz" 14;font-size:1.04em}
-/* Hallmark, quieter drawing: no grid, no ghost rings, no centre lines; standard chips and section numbers gone.
-   The section is recoloured as polished steel on a dark ground, gilt for the bore and the leaders, ivory text */
-[data-skin=hallmark] :is(.chips,.capG,#sec .dgrid,#sec .ghosts,#sec .cl){display:none}
-[data-skin=hallmark] .secnav a:not([data-go=secHome]) i{display:none}
+/* Hallmark: the section is recoloured as polished steel on a dark ground, gilt for the bore and the leaders, ivory text */
 [data-skin=hallmark] main svg [stroke="#eaf2fc"]{stroke:#F2E8D2}
 [data-skin=hallmark] main svg [fill="#eaf2fc"],[data-skin=hallmark] main svg text[fill="#eaf2fc"]{fill:#F2E8D2}
 [data-skin=hallmark] main svg [stroke="#ffb020"]{stroke:#D9A441}
@@ -539,33 +536,33 @@ h1,h2,.brand b,.sub{font-family:var(--fd)}
 [data-skin=hallmark] main svg :is([stroke="#5f80a8"],[stroke="#a9c0dc"]){stroke:#B0A48E}
 [data-skin=hallmark] .pic .cap{color:#CDBFA3}
 /* type: every label on a drawing in IBM Plex Mono; tabular figures; italic Fraunces for captions */
-[data-skin=hallmark] main svg text{font-family:var(--fn);font-weight:500;letter-spacing:-.02em}
+[data-skin=hallmark] main svg text{font-family:var(--fn);font-weight:500;letter-spacing:0}
 [data-skin=hallmark] :is(.fig-n,.sch em,.vals dd,table td,.calc){font-variant-numeric:tabular-nums lining-nums}
 [data-skin=hallmark] .fig-n span{font-family:var(--f);font-weight:500;letter-spacing:0;margin-left:2px}
 [data-skin=hallmark] .cap{font-family:"Fraunces",Georgia,serif;font-style:italic;font-weight:400}
 [data-skin=hallmark] :is(h1,h2){font-feature-settings:"kern","liga","dlig";text-wrap:balance}
 [data-skin=hallmark] h3{font-weight:600;letter-spacing:-.005em}
-[data-skin=hallmark] body{font-feature-settings:"kern","liga";-webkit-font-smoothing:antialiased}
+[data-skin=hallmark] body{font-feature-settings:"kern","liga"}
 /* Blueprint identity (the default theme only): drafting-office type and shapes.
    Headings in Sofia Sans Condensed, every figure in Martian Mono, labels set like a drawing's title block;
    square corners, hairline rules instead of soft shadows, corner ticks on the figure tiles */
 :root:not([data-skin]){--sh:none;--r:3px}
 :root:not([data-skin]) h1,:root:not([data-skin]) h2{font-weight:800;letter-spacing:-.012em}
 :root:not([data-skin]) h1{line-height:1}
-:root:not([data-skin]) .fig-n{font-weight:600;letter-spacing:-.02em}
-:root:not([data-skin]) :is(.sch em,.vals dd,.brk em,table td,.calc,.ptt td,.ainfo span,.dtab b,.hstep b,.lflow em,#qList small){font-family:var(--fn);font-weight:500;font-size:.9em;letter-spacing:-.01em}
+:root:not([data-skin]) .fig-n{font-weight:600;letter-spacing:0}
+:root:not([data-skin]) :is(.sch em,.vals dd,.brk em,table td,.calc,.ptt td,.ainfo span,.dtab b,.hstep b,.lflow em,#qList small){font-family:var(--fn);font-weight:500;font-size:.9em;letter-spacing:0}
 :root:not([data-skin]) :is(.tile small,.hubl h3,.skins h3,.lays h3,.lt small,.lflow small,.drow>span:first-child,.dset .matl,.secnav a,.ldock button,.lrail button>span){font-family:var(--fn);font-weight:500;letter-spacing:.04em;text-transform:uppercase}
 :root:not([data-skin]) .secnav a{font-size:12px}
-:root:not([data-skin]) .ldock button,:root:not([data-skin]) .lrail button>span{font-size:9.5px}
+:root:not([data-skin]) .ldock button,:root:not([data-skin]) .lrail button>span{font-size:10.5px}
 :root:not([data-skin]) .lt b,:root:not([data-skin]) .lflow b,:root:not([data-skin]) .lcrumb b{font-weight:800;letter-spacing:-.01em}
-:root:not([data-skin]) #sec text,:root:not([data-skin]) #wsvg text,:root:not([data-skin]) .dsh text,:root:not([data-skin]) #vsvg text{font-family:var(--fn);font-weight:500;letter-spacing:-.03em}
+:root:not([data-skin]) #sec text,:root:not([data-skin]) #wsvg text,:root:not([data-skin]) .dsh text,:root:not([data-skin]) #vsvg text{font-family:var(--fn);font-weight:500;letter-spacing:0}
 :root:not([data-skin]) :is(.tile,.hubg a,.xp,.btn,.step,.sel,.inp,.sch,.seg,.seg button,.skl button,.skl i,.lmore button,.lib,.lflow button,.panel,.card,.pic,.pic::after,.srch input,#qList,#qList button,.lsheet,.hstep,.toast,.tag,.chip,.lctx,.lcb,.hubtop .siteT,.empty,.scroll,.xpf,.xpe,.xpst li,.hc,.vtypes button,.vpic,.vd,.dshw,.p3c,.ptrw,.gmstage,.gmcw,.gmhud>div,.gmset,.gmres,.gmv,.gmmac,.jl .x){border-radius:var(--r)}
 :root:not([data-skin]) .xpq{border-radius:2px;font-family:var(--fn)}
 @media(max-width:700px){:root:not([data-skin]) .lsheet{border-radius:6px 6px 0 0}}
 :root:not([data-skin]) .ldock button,:root:not([data-skin]) .lrail button{border-radius:2px}
 :root:not([data-skin]) .tile,:root:not([data-skin]) .hubg a{background-image:linear-gradient(var(--acc),var(--acc)),linear-gradient(var(--acc),var(--acc)),linear-gradient(var(--bar),var(--bar)),linear-gradient(var(--bar),var(--bar));background-size:12px 2px,2px 12px,8px 1px,1px 8px;background-position:0 0,0 0,100% 100%,100% 100%;background-repeat:no-repeat}
 :root:not([data-skin]) .hubg a:hover{border-color:var(--ink)}
-:root:not([data-skin]) .lctx{font-weight:500;font-size:12.5px;letter-spacing:-.01em}
+:root:not([data-skin]) .lctx{font-weight:500;font-size:13px;letter-spacing:0}
 /* layouts: Scroll is the long page; Dock, Workbench, Command and Job flow show one section at a time */
 .lhead,.lrail,.ldock,.lflow,.lsrch,.lchips,.lcrumb,.lsteps{display:none}
 .lays{margin-top:14px}.lays h3{font:700 13px var(--fh);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0 0 6px}
@@ -573,7 +570,7 @@ h1,h2,.brand b,.sub{font-family:var(--fd)}
 .paged header.top,.paged .secnav{display:none}
 .paged main>section:not(.cur){display:none}
 .paged main>section.cur{min-height:62vh}
-.paged .lhead{display:block;position:sticky;top:0;z-index:35;background:color-mix(in srgb,var(--card) 92%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(10px);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.paged .lhead{display:block;position:sticky;top:0;z-index:35;background:var(--card);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
 .lh1{display:flex;align-items:center;gap:10px;min-height:60px}
 .lib{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;padding:0}
 .lib:hover,.lctx:hover,.lcb:hover{border-color:var(--acc)}
@@ -611,7 +608,7 @@ h1,h2,.brand b,.sub{font-family:var(--fd)}
 @media(max-width:700px){.lsheet{margin:auto 0 0;width:100vw;border-radius:20px 20px 0 0;padding-bottom:env(safe-area-inset-bottom,0px)}}
 /* Dock: one screen at a time, five tabs and More at the thumb */
 [data-lay=dock] body{padding-bottom:calc(80px + env(safe-area-inset-bottom,0px))}
-[data-lay=dock] .ldock{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;position:fixed;left:0;right:0;bottom:0;z-index:36;background:color-mix(in srgb,var(--card) 94%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px);border-top:1px solid var(--line);padding:6px max(6px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-left,0px))}
+[data-lay=dock] .ldock{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;position:fixed;left:0;right:0;bottom:0;z-index:36;background:var(--card);border-top:1px solid var(--line);padding:6px max(6px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-left,0px))}
 .ldock button{display:grid;justify-items:center;align-content:center;gap:3px;background:none;border:0;color:var(--mute);font:600 11.5px/1.1 var(--fh);letter-spacing:.03em;padding:6px 2px;min-height:58px;border-radius:14px;cursor:pointer;min-width:0}
 .ldock button span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ldock svg{width:26px;height:26px}
@@ -668,7 +665,7 @@ h1,h2,.brand b,.sub{font-family:var(--fd)}
 .lsteps [aria-current=step]{color:var(--ink);border-bottom-color:var(--heat)}
 .lsteps [aria-current=step] i{background:var(--heat);color:#0b2440;border-color:var(--heat)}
 @media(max-width:760px){.lsteps button span{display:none}.lsteps [aria-current=step] span{display:inline}}
-[data-lay=flow] .lflow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:36;background:color-mix(in srgb,var(--card) 94%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px);border-top:1px solid var(--line);padding:8px max(12px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}
+[data-lay=flow] .lflow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:36;background:var(--card);border-top:1px solid var(--line);padding:8px max(12px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}
 .lflow button{display:grid;align-content:center;text-align:left;gap:1px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 14px;min-height:60px;cursor:pointer;min-width:0;font:inherit}
 .lflow button:disabled{color:var(--mute);background:var(--soft);border-style:dashed;cursor:default}.lflow button:disabled b,.lflow button:disabled em{visibility:hidden}
 .lflow small{font:600 11px var(--fh);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
@@ -1124,19 +1121,19 @@ abbr.gl:hover,abbr.gl:focus-visible{border-bottom-style:solid;background:color-m
 </div></header>
 <nav class="secnav" aria-label="Sections" data-ta="navAria"><div class="wrap">
   <a href="#secHome" data-go="secHome" class="on"><i aria-hidden="true">⌂</i><span>Home</span></a>
-  <a href="#secSize" data-go="secSize"><i aria-hidden="true">01</i><span data-t="navSize">Size</span></a>
-  <a href="#secVals" data-go="secVals"><i aria-hidden="true">02</i><span data-t="navVals">Values</span></a>
-  <a href="#secPrs" data-go="secPrs"><i aria-hidden="true">03</i><span data-t="navPrs">Pressure</span></a>
-  <a href="#weld" data-go="weld"><i aria-hidden="true">04</i><span data-t="navWeld">Welding</span></a>
-  <a href="#secTbl" data-go="secTbl"><i aria-hidden="true">05</i><span data-t="navTbl">Table</span></a>
-  <a href="#secWater" data-go="secWater"><i aria-hidden="true">06</i><span>Water</span></a>
-  <a href="#secFit" data-go="secFit"><i aria-hidden="true">07</i><span>Fittings</span></a>
-  <a href="#secFlg" data-go="secFlg"><i aria-hidden="true">08</i><span>Flanges</span></a>
-  <a href="#secHot" data-go="secHot"><i aria-hidden="true">09</i><span>Hot tap</span></a>
-  <a href="#secPick" data-go="secPick"><i aria-hidden="true">10</i><span>Pipe picker</span></a>
-  <a href="#secSup" data-go="secSup"><i aria-hidden="true">11</i><span>Suppliers</span></a>
-  <a href="#secGame" data-go="secGame"><i aria-hidden="true">12</i><span>Weld test</span></a>
-  <a href="#secInfo" data-go="secInfo"><i aria-hidden="true">13</i><span>Info</span></a>
+  <a href="#secSize" data-go="secSize"><span data-t="navSize">Size</span></a>
+  <a href="#secVals" data-go="secVals"><span data-t="navVals">Values</span></a>
+  <a href="#secPrs" data-go="secPrs"><span data-t="navPrs">Pressure</span></a>
+  <a href="#weld" data-go="weld"><span data-t="navWeld">Welding</span></a>
+  <a href="#secTbl" data-go="secTbl"><span data-t="navTbl">Table</span></a>
+  <a href="#secWater" data-go="secWater"><span>Water</span></a>
+  <a href="#secFit" data-go="secFit"><span>Fittings</span></a>
+  <a href="#secFlg" data-go="secFlg"><span>Flanges</span></a>
+  <a href="#secHot" data-go="secHot"><span>Hot tap</span></a>
+  <a href="#secPick" data-go="secPick"><span>Pipe picker</span></a>
+  <a href="#secSup" data-go="secSup"><span>Suppliers</span></a>
+  <a href="#secGame" data-go="secGame"><span>Weld test</span></a>
+  <a href="#secInfo" data-go="secInfo"><span>Info</span></a>
 </div></nav>
 <header class="lhead" id="lhead">
   <div class="wrap lh1">
@@ -1170,7 +1167,6 @@ abbr.gl:hover,abbr.gl:focus-visible{border-bottom-style:solid;background:color-m
 </div></section>
 <section class="lead" id="secSize"><div class="wrap">
   <div class="intro">
-    <div class="chips" aria-hidden="true"><span>ASME B36.10M</span><span>B36.19M</span><span>B31.3</span><span>B16.25</span></div>
     <h1 data-t="h1">Pipe sizes and schedules</h1>
     <p data-t="intro">Pick a nominal size and schedule.</p>
   </div>
@@ -1178,7 +1174,7 @@ abbr.gl:hover,abbr.gl:focus-visible{border-bottom-style:solid;background:color-m
     <div class="pic" id="pic">
       <div class="stencil" id="stencil"></div>
       <div class="fig"><svg id="sec" role="img" aria-labelledby="secT"><title id="secT">Pipe cross-section</title></svg></div>
-      <div class="cap"><span data-t="secCap">Drawn to scale.</span><span class="capG" data-t="secCapG"></span><span id="ratio"></span></div>
+      <div class="cap"><span data-t="secCap">Drawn to scale.</span><span id="ratio"></span></div>
     </div>
     <div class="side">
       <div class="pick">
@@ -1630,7 +1626,6 @@ abbr.gl:hover,abbr.gl:focus-visible{border-bottom-style:solid;background:color-m
   <p class="note">Walls come from the SDR the same way the standard tables are built (ISO 4065 series, rounded up to 0.1 mm), so they match EN 12201-2, DIN 8077 and ISO 1452-2 for the sizes listed. Joining times follow the DVS 2207 pattern and are a guide only: always use the pipe maker's data sheet and your fusion machine's welding table. GRP and GRE walls are designed by each maker for the PN and SN ordered, so for GRP the app gives classes, hydraulics, surge and a soil-only deflection screen (modified Iowa formula, AWWA M45), not a wall thickness or a final buried-pipe design.</p>
 </div></section>
 <section class="band" id="secFit"><div class="wrap">
-  <div class="chips" aria-hidden="true"><span>ASME B16.9</span><span>B16.28</span><span>B16.25</span><span>MSS SP-43</span></div>
   <h2>Fittings</h2>
   <p class="note" style="margin:0">Butt-weld fittings for the size and schedule you picked: drawn to scale, turned in 3D, with every B16.9 dimension, the weight and the welds; then the length of pipe to cut between two fittings.</p>
   <details class="xp" id="xpFit" open>
@@ -1687,7 +1682,6 @@ abbr.gl:hover,abbr.gl:focus-visible{border-bottom-style:solid;background:color-m
   </div>
 </div></section>
 <section class="band alt" id="secFlg"><div class="wrap">
-  <div class="chips" aria-hidden="true"><span>ASME B16.5</span><span>B16.20</span><span>B16.21</span><span>B16.47</span></div>
   <h2>Flanges</h2>
   <p class="note" style="margin:0">Pipe flanges NPS 1/2 to 24 in classes 150 to 2500: the six types drawn to scale and in 3D, every B16.5 dimension, the bolting and gasket, and the pressure the flange may carry at your temperature.</p>
   <details class="xp" id="xpFlg" open>
@@ -1734,7 +1728,6 @@ abbr.gl:hover,abbr.gl:focus-visible{border-bottom-style:solid;background:color-m
   </div>
 </div></section>
 <section class="band" id="secHot"><div class="wrap">
-  <div class="chips" aria-hidden="true"><span>Live line · no shutdown</span><span>Split tee · valve · machine</span><span>Cutter travel · coupon</span></div>
   <h2>Hot tapping</h2>
   <p class="note" style="margin:0">A hot tap adds a branch to a pipe while it stays in service: weld a fitting on the live line, bolt a valve and a tapping machine to it, cut the hole through the open valve, pull the cut-out piece (the coupon) back, close the valve and take the machine off. Pick the run pipe and the branch to get the cutter size, how far it travels and what the coupon weighs, then go through the checks.</p>
   <details class="xp" id="xpHot" open>
@@ -1774,7 +1767,6 @@ abbr.gl:hover,abbr.gl:focus-visible{border-bottom-style:solid;background:color-m
   <p class="note">For planning a hot tap, not a procedure. The tapping contractor's machine chart gives the real cutter, pilot lead and travel, and your company's hot tap procedure and permit decide whether the tap goes ahead. Industry practice: API RP 2201 (safe hot tapping) and API 1104 Annex B (in-service welding).</p>
 </div></section>
 <section class="band alt" id="secPick"><div class="wrap">
-  <div class="chips" aria-hidden="true"><span>Medium · pressure · flow</span><span>Steel · PE100 · uPVC · GRP · GRE</span><span>Size and class</span></div>
   <h2>Pipe picker</h2>
   <p class="note" style="margin:0">Say what goes through the line, at what pressure, how much of it and how far. The picker tries every pipe material that suits that medium, finds the smallest size and the lightest class that hold the pressure and keep the flow at a sensible speed, and ranks them. Then open the winner in the pressure or water sections, or find who sells it.</p>
   <div class="pgrid pkg">
@@ -1806,7 +1798,6 @@ abbr.gl:hover,abbr.gl:focus-visible{border-bottom-style:solid;background:color-m
   <p class="note">A first pick for planning and quotes, not a design: it takes a flat route and the pipe alone, so add fittings, valves and elevation (1 bar for every 10 m of climb with water). Surge, buckling under soil load, thermal stress and your company's own pipe class come on top.</p>
 </div></section>
 <section class="band" id="secSup"><div class="wrap">
-  <div class="chips" aria-hidden="true"><span>GCC · Arab world · global</span><span>27 countries</span><span>401 companies</span></div>
   <h2>Suppliers</h2>
   <p class="note" style="margin:0">Pipe mills, water-pipe makers, fittings and flange makers, valve makers, stockists and valve agents: 93 in the GCC (Kuwait, Saudi Arabia, the UAE, Qatar, Oman and Bahrain), 97 in the rest of the Arab world (Egypt, Iraq, Jordan, Lebanon, Syria, Palestine, Sudan, Libya, Algeria, Tunisia, Morocco and Yemen) and 124 worldwide (Asia: India, Pakistan, China, Japan, South Korea; Europe: the UK, Germany, Italy; North America: the United States). For each: what it supplies, the approvals it states, its presence in the GCC and how to reach it. The profiles are in Arabic, as written in our supplier research. No phone number or email was guessed. Another 87, mostly Kuwaiti stockists and valve agents, come from a vendor list: their phones and emails are as listed and have not been checked.</p>
   <div class="supbar"><label class="supq"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5l5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><input id="supQ" type="search" autocomplete="off" placeholder="Company, product, city or country" aria-label="Search suppliers by name, product, brand, city or country"></label></div>
@@ -1816,7 +1807,6 @@ abbr.gl:hover,abbr.gl:focus-visible{border-bottom-style:solid;background:color-m
   <p class="note">An approval here is what the company states, or what a published contract shows: no official approved-vendor list for KOC, KNPC, Aramco, ADNOC, QatarEnergy or PDO is public. Websites and numbers were read in December 2026; check them before you rely on them.</p>
 </div></section>
 <section class="band alt" id="secGame"><div class="wrap">
-  <div class="chips" aria-hidden="true"><span>Game</span><span>SMAW E7018</span><span>ASME B31.3 VT</span></div>
   <h2>Weld test</h2>
   <p class="note" style="margin:0">Lay the cap pass on a test coupon, then an inspector checks it. Set the current, strike the arc on the green START mark, and drag along the groove to the END line: keep on the joint and keep your speed in the green band.</p>
   <div class="gm">
@@ -1998,7 +1988,7 @@ title:'Pipetica pipe schedules',brandSub:'Pipe schedules · weld planner',units:
 navAria:'Sections',navSize:'Size',navVals:'Values',navPrs:'Pressure',navWeld:'Welding',navTbl:'Table',
 h1:'Pipe sizes and schedules',
 intro:'Pick a nominal size and schedule. The section is drawn to scale and every value updates at once. Data: ASME B36.10M (carbon and alloy steel) and B36.19M (stainless, S schedules).',
-secCap:'Drawn to scale.',secCapG:' Dashed rings: the bore at every other schedule.',ratio:'Wall is {x}% of OD',
+secCap:'Drawn to scale.',ratio:'Wall is {x}% of OD',
 prev:'Smaller size',next:'Larger size',nps:'Nominal size',bOD:'Outside diameter',bT:'Wall',bID:'Bore',
 schH:'Schedule (bar length = wall thickness)',svOD:'OD',svID:'ID',svWall:'Wall',
 secT:'NPS {n} schedule {s}: OD {d}, wall {w}, bore {b}',
@@ -2122,19 +2112,18 @@ $('nps').innerHTML=P.map((p,i)=>`<option value="${i}">${nm(p)} · DN ${p[1]}</op
 function drawSection(){
   const svg=$('sec'),W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
   const p=P[S.i],g=geo(p,S.s),tm=W<520?74:40,cx=W/2,R=Math.min(W*.4,(H-tm-70)/2),cy=Math.max(R+tm,H/2-22),k=2*R/g.D,r=g.d/2*k;
-  const ghosts=SCH.filter(s=>p[4][s]&&s!==S.s).map(s=>geo(p,s).d/2*k).filter((v,i,a)=>a.indexOf(v)===i&&Math.abs(v-r)>.6);
   const L=U().L,lab=(x,y,s,a='middle',ex='')=>svgText(x,y,s,a,'#eaf2fc',ex);
   const ang=-Math.PI/4,lx=cx+Math.cos(ang)*(R+r)/2,ly=cy+Math.sin(ang)*(R+r)/2,tx=Math.min(W-16,cx+R+14);
   svg.innerHTML=`<title id="secT">${esc(t('secT',{n:p[0],s:S.s,d:(fmtOD(g.D)+' '+L),w:(fmtT(g.T)+' '+L),b:(fmtL(g.d)+' '+L)}))}</title>
   <defs><pattern id="hat" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#d6e3f2"/><line x1="0" y1="0" x2="0" y2="7" stroke="#9db4cf" stroke-width="2"/></pattern>
   <radialGradient id="bore" cx=".42" cy=".38" r=".7"><stop offset="0" style="stop-color:var(--bo1)"/><stop offset="1" style="stop-color:var(--bo2)"/></radialGradient></defs>
-  <g class="dgrid" stroke="#eaf2fc" stroke-opacity=".07" stroke-width="1">${Array.from({length:Math.ceil(W/24)},(_,i)=>`<line x1="${i*24}" y1="0" x2="${i*24}" y2="${H}"/>`).join('')}${Array.from({length:Math.ceil(H/24)},(_,i)=>`<line x1="0" y1="${i*24}" x2="${W}" y2="${i*24}"/>`).join('')}</g>
+  
   <ellipse cx="${cx}" cy="${cy+R+16}" rx="${R*.9}" ry="7" fill="#000" opacity=".25"/>
   <circle cx="${cx}" cy="${cy}" r="${R}" fill="url(#hat)"/>
   <circle cx="${cx}" cy="${cy}" r="${R-.5}" fill="none" stroke="#eaf2fc" stroke-width="1.5"/>
   <circle cx="${cx}" cy="${cy}" r="${Math.max(r,1)}" fill="url(#bore)" stroke="#ffb020" stroke-width="2"/>
-  <g class="ghosts">${ghosts.map(gr=>`<circle cx="${cx}" cy="${cy}" r="${gr}" fill="none" stroke="#7fa3c9" stroke-width="1" stroke-dasharray="3 4"/>`).join('')}</g>
-  <g class="cl" stroke="#5f84ad" stroke-dasharray="10 4 2 4"><line x1="${cx-R-14}" y1="${cy}" x2="${cx+R+14}" y2="${cy}"/><line x1="${cx}" y1="${cy-R-14}" x2="${cx}" y2="${cy+R+14}"/></g>
+  
+  
   <g stroke="#eaf2fc" stroke-width="1.2" fill="#eaf2fc"><line x1="${cx-R}" y1="${cy+R+34}" x2="${cx+R}" y2="${cy+R+34}"/><line x1="${cx-R}" y1="${cy+R+4}" x2="${cx-R}" y2="${cy+R+40}"/><line x1="${cx+R}" y1="${cy+R+4}" x2="${cx+R}" y2="${cy+R+40}"/>
   <path d="M${cx-R} ${cy+R+34}l9 -4v8z M${cx+R} ${cy+R+34}l-9 -4v8z" stroke="none"/></g>
   <rect id="odR" x="${cx-58}" y="${cy+R+24}" width="116" height="20" rx="4" style="fill:var(--lbg)"/>${lab(cx,cy+R+39,t('svOD')+' '+(fmtOD(g.D)+' '+L),'middle','id="odT"')}
