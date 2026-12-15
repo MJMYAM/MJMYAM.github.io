@@ -4,55 +4,88 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>أداء الجهاز</title>
-<meta name="claude:search" content="A small floating desktop widget that shows live CPU, GPU and RAM usage of the computer, with a percentage and a one-minute history line for each. It stays on top of other windows and puts the CPU figure in the menu bar or system tray. Similar to a system monitor or task manager performance tab, in Arabic.">
+<meta name="claude:search" content="A floating desktop widget that shows live CPU, GPU and RAM usage of the computer as three ring gauges, a combined one-minute history chart, graphics memory and the programs using the most CPU and memory. It stays on top of other windows and shows the CPU figure in the menu bar or system tray. Similar to a task manager performance tab or a system monitor gadget, in Arabic.">
 <script type="application/json" id="claude-artifacts-manifest">{"permissions":["full-access","overlay","menu-bar"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Inter:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Inter:wght@500;600;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e9eef0);--mut:light-dark(#5d6670,#8d9aa0);
-  --rule:light-dark(#e3e6e8,#1f2b2e);--acc:light-dark(#0b5d63,#3fb8be);--hot:light-dark(#b3261e,#ff6b5e);--fill:light-dark(rgba(11,93,99,.12),rgba(63,184,190,.16))}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{--card:#11161b;--card2:#171e24;--ink:#eef3f5;--mut:#8b979f;--rule:#232c33;--cpu:#3fc6cc;--gpu:#ff8a5b;--ram:#7aa7ff;--hot:#ff5d5d}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;background:transparent}
-.app,.app body{overflow:hidden}
+html{background:#dfe5e8}
+@media(prefers-color-scheme:dark){html{background:#070a0c}}
+:root[data-theme=light]{background:#dfe5e8}:root[data-theme=dark]{background:#070a0c}
+html.app,html.app body{background:transparent!important;overflow:hidden}
+body{margin:0;color:var(--ink);font:14px/1.4 Inter,"IBM Plex Sans Arabic",system-ui,sans-serif;padding:8px;user-select:none;-webkit-user-select:none}
 [hidden]{display:none!important}
-body{color:var(--ink);font:14px/1.4 Inter,"IBM Plex Sans Arabic",system-ui,sans-serif;padding:6px;user-select:none;-webkit-user-select:none}
-main{background:var(--bg);border:1px solid var(--rule);border-radius:16px;padding:10px 14px 12px;box-shadow:0 8px 28px rgba(0,0,0,.18);max-width:420px;margin:0 auto}
-header{display:flex;align-items:center;gap:8px;padding-bottom:6px;border-bottom:1px solid var(--rule);-webkit-app-region:drag;app-region:drag;cursor:grab}
-h1{font:700 14px/1.2 "IBM Plex Sans Arabic",sans-serif;margin:0;flex:1}
+main{max-width:380px;margin:0 auto;border-radius:20px;padding:12px 14px 14px;color-scheme:dark;
+  background:radial-gradient(120% 70% at 85% -10%,rgba(63,198,204,.16),transparent 60%),radial-gradient(90% 60% at 0% 0%,rgba(255,138,91,.10),transparent 55%),var(--card);
+  border:1px solid rgba(255,255,255,.08);box-shadow:0 18px 40px rgba(0,0,0,.45)}
+header{display:flex;align-items:center;gap:6px;margin-bottom:10px;-webkit-app-region:drag;app-region:drag;cursor:grab}
+h1{font:700 14px/1.2 "IBM Plex Sans Arabic",sans-serif;margin:0}
+.live{width:7px;height:7px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 3px rgba(74,222,128,.18);margin-inline-start:2px}
+.live.off{background:var(--mut);box-shadow:none}
+.sp1{flex:1}
 header button{-webkit-app-region:no-drag;app-region:no-drag;width:28px;height:28px;border:0;border-radius:8px;background:transparent;color:var(--mut);cursor:pointer;display:grid;place-items:center;padding:0}
-header button:hover{background:var(--fill);color:var(--ink)}
-header button.on{color:var(--acc)}
-header button:focus-visible,.btn:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+header button:hover{background:rgba(255,255,255,.07);color:var(--ink)}
+header button.on{color:var(--cpu)}
+button:focus-visible{outline:2px solid var(--cpu);outline-offset:2px}
 header svg{width:16px;height:16px}
-.row{padding:8px 0 4px;border-bottom:1px solid var(--rule)}
-.row:last-child{border-bottom:0;padding-bottom:0}
-.top{display:flex;align-items:baseline;gap:8px}
-.top b{font:700 13px "IBM Plex Sans Arabic",sans-serif}
-.sub{flex:1;color:var(--mut);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;direction:ltr;text-align:right}
-.pct{font:800 24px/1 Inter,sans-serif;font-variant-numeric:tabular-nums;direction:ltr;color:var(--acc);min-width:62px;text-align:left}
-.pct small{font-size:13px;color:var(--mut);font-weight:700;margin-left:1px}
-.pct.hot{color:var(--hot)}.pct.na{color:var(--mut);font-size:15px}
-svg.sp{display:block;width:100%;height:24px;margin-top:4px;direction:ltr}
-.sp polyline{fill:none;stroke:var(--acc);stroke-width:1.6;vector-effect:non-scaling-stroke;stroke-linejoin:round}
-.sp polygon{fill:var(--fill);stroke:none}
-.hot~svg.sp polyline,.row.hot polyline{stroke:var(--hot)}
-#note{margin:8px 0 0;color:var(--mut);font-size:12px;line-height:1.5}
+
+.gauges{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.g{text-align:center}
+.ring{position:relative;width:84px;height:84px;margin:0 auto}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .bg{stroke:rgba(255,255,255,.07)}
+.ring .fg{stroke-linecap:round;transition:stroke-dashoffset .7s cubic-bezier(.2,.8,.2,1),stroke .3s;filter:drop-shadow(0 0 5px var(--c))}
+.ring .v{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;direction:ltr}
+.ring .v b{font:800 22px/1 Inter,sans-serif;font-variant-numeric:tabular-nums}
+.ring .v b small{font-size:11px;color:var(--mut);font-weight:600;margin-left:1px}
+.ring .v b.na{font-size:13px;color:var(--mut);font-weight:600}
+.g .n{font:700 12.5px "IBM Plex Sans Arabic",sans-serif;margin-top:4px;display:flex;align-items:center;justify-content:center;gap:5px}
+.g .n i{width:7px;height:7px;border-radius:2px;background:var(--c)}
+.g .d{font-size:10.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;direction:ltr;margin-top:1px}
+
+.chart{margin-top:12px;background:var(--card2);border:1px solid var(--rule);border-radius:12px;padding:8px 8px 4px}
+.chart svg{display:block;width:100%;height:58px;direction:ltr}
+.chart polyline{fill:none;stroke-width:1.7;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.chart .grid line{stroke:rgba(255,255,255,.06);vector-effect:non-scaling-stroke}
+.chart .cap{display:flex;justify-content:space-between;font-size:10px;color:var(--mut);margin-top:2px}
+
+.procs{margin-top:12px}
+.procs h2{font:700 12.5px "IBM Plex Sans Arabic",sans-serif;margin:0 0 6px;display:grid;grid-template-columns:minmax(0,1fr) 46px 62px;gap:8px;color:var(--ink)}
+.procs h2 span{color:var(--mut);font:600 10.5px Inter,sans-serif;text-align:left;align-self:end}
+.pr{display:grid;grid-template-columns:minmax(0,1fr) 46px 62px;gap:8px;align-items:center;padding:5px 0;border-top:1px solid var(--rule);font-size:12px}
+.pr .nm{direction:ltr;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;position:relative}
+.pr .c,.pr .m{direction:ltr;text-align:left;font-variant-numeric:tabular-nums;color:var(--mut)}
+.pr .c{color:var(--cpu);font-weight:600}
+.pr .bar{height:3px;border-radius:2px;background:var(--cpu);opacity:.55;margin-top:3px;margin-inline-start:auto}
+.foot{margin-top:10px;font-size:10.5px;color:var(--mut);direction:ltr;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#note{margin:10px 0 0;color:var(--mut);font-size:12px;line-height:1.55;text-align:center}
 #note:empty{display:none}
-.btn{font:700 14px "IBM Plex Sans Arabic",sans-serif;min-height:40px;padding:0 16px;border:0;border-radius:10px;background:var(--acc);color:#fff;cursor:pointer;margin-top:8px;-webkit-app-region:no-drag;app-region:no-drag}
-.btn.ghost{background:var(--fill);color:var(--ink)}
+#acts{text-align:center}
+.btn{font:700 14px "IBM Plex Sans Arabic",sans-serif;min-height:42px;padding:0 18px;border:0;border-radius:11px;background:var(--cpu);color:#062a2c;cursor:pointer;margin-top:8px;-webkit-app-region:no-drag;app-region:no-drag}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <main>
   <header>
-    <h1>أداء الجهاز</h1>
+    <h1>أداء الجهاز</h1><span class="live off" id="live"></span><span class="sp1"></span>
+    <button id="more" title="البرامج" aria-label="إظهار البرامج" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
     <button id="pin" title="فوق كل النوافذ" aria-label="فوق كل النوافذ" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v5M9 3h6l-1 6 3 3v2H7v-2l3-3z"/></svg></button>
     <button id="min" title="إخفاء" aria-label="إخفاء" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 12h12"/></svg></button>
   </header>
-  <div id="rows"></div>
+  <section class="gauges" id="gauges"></section>
+  <section class="chart">
+    <svg id="chart" viewBox="0 0 59 100" preserveAspectRatio="none"><g class="grid"><line x1="0" x2="59" y1="25" y2="25"/><line x1="0" x2="59" y1="50" y2="50"/><line x1="0" x2="59" y1="75" y2="75"/></g><polyline id="l-ram"/><polyline id="l-gpu"/><polyline id="l-cpu"/></svg>
+    <div class="cap"><span>الآن</span><span>قبل دقيقة</span></div>
+  </section>
+  <section class="procs" id="procs">
+    <h2>الأكثر استهلاكاً<span>CPU</span><span>RAM</span></h2>
+    <div id="plist"></div>
+  </section>
+  <div class="foot" id="foot"></div>
   <div id="note"></div>
   <div id="acts"></div>
 </main>
@@ -60,51 +93,71 @@ svg.sp{display:block;width:100%;height:24px;margin-top:4px;direction:ltr}
 {
 const $=id=>document.getElementById(id);
 const K=[["cpu","المعالج"],["gpu","كرت الشاشة"],["ram","الذاكرة"]];
-const S={};
-$("rows").innerHTML=K.map(([k,n])=>`<div class="row" id="r-${k}"><div class="top"><b>${n}</b><span class="sub" id="d-${k}"></span><span class="pct na" id="p-${k}">—</span></div><svg class="sp" id="s-${k}" viewBox="0 0 59 100" preserveAspectRatio="none"><polygon/><polyline/></svg></div>`).join("");
+const R=2*Math.PI*40, S={};
+$("gauges").innerHTML=K.map(([k,n])=>`<div class="g" style="--c:var(--${k})"><div class="ring"><svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="40" fill="none" stroke-width="9"/><circle class="fg" id="r-${k}" cx="50" cy="50" r="40" fill="none" stroke-width="9" stroke="var(--${k})" stroke-dasharray="${R.toFixed(1)}" stroke-dashoffset="${R.toFixed(1)}"/></svg><div class="v"><b id="p-${k}" class="na">—</b></div></div><div class="n"><i></i>${n}</div><div class="d" id="d-${k}">&nbsp;</div></div>`).join("");
 K.forEach(([k])=>S[k]={v:null,h:[]});
 
 function push(k,v,detail){
-  const s=S[k];
-  if(v==null||!isFinite(v)){ s.v=null; const p=$("p-"+k); p.className="pct na"; p.textContent="غير متاح"; if(detail!=null) $("d-"+k).textContent=detail; return; }
+  const s=S[k], p=$("p-"+k), r=$("r-"+k);
+  if(detail!=null) $("d-"+k).textContent=detail||" ";
+  if(v==null||!isFinite(v)){ s.v=null; p.className="na"; p.textContent="غير متاح"; r.style.strokeDashoffset=R; return; }
   v=Math.max(0,Math.min(100,v)); s.v=v; s.h.push(v); if(s.h.length>60) s.h.shift();
-  const p=$("p-"+k), hot=v>=85;
-  p.className="pct"+(hot?" hot":""); p.innerHTML=Math.round(v)+"<small>%</small>";
-  $("r-"+k).classList.toggle("hot",hot);
-  if(detail!=null) $("d-"+k).textContent=detail;
-  const off=60-s.h.length, pts=s.h.map((x,i)=>(off+i)+","+(97-x*0.94).toFixed(1)).join(" ");
-  const svg=$("s-"+k);
-  svg.querySelector("polyline").setAttribute("points",pts);
-  svg.querySelector("polygon").setAttribute("points",s.h.length>1?off+",100 "+pts+" 59,100":"");
-  onTick();
+  p.className=""; p.innerHTML=Math.round(v)+"<small>%</small>";
+  r.style.strokeDashoffset=R*(1-v/100); r.style.stroke=v>=90?"var(--hot)":"var(--"+k+")";
+  $("live").classList.remove("off");
+  draw(); onTick();
 }
-const gb=b=>(b/1073741824).toFixed(1)+" GB";
-const note=(t)=>{ $("note").textContent=t||""; };
-function actions(list){ const a=$("acts"); a.innerHTML=""; list.forEach(([t,f,g])=>{ const b=document.createElement("button"); b.className="btn"+(g?" ghost":""); b.textContent=t; b.onclick=f; a.appendChild(b); }); }
+function draw(){
+  K.forEach(([k])=>{ const h=S[k].h, off=60-h.length;
+    $("l-"+k).setAttribute("points",h.map((x,i)=>(off+i)+","+(98-x*0.96).toFixed(1)).join(" "));
+    $("l-"+k).setAttribute("stroke","var(--"+k+")"); });
+}
+const gb=b=>(b/1073741824).toFixed(b>=1e10?0:1)+" GB";
+const mb=b=>b>=1073741824?(b/1073741824).toFixed(1)+" GB":Math.round(b/1048576)+" MB";
+const note=t=>{ $("note").textContent=t||""; };
+function actions(list){ const a=$("acts"); a.innerHTML=""; list.forEach(([t,f])=>{ const b=document.createElement("button"); b.className="btn"; b.textContent=t; b.onclick=f; a.appendChild(b); }); }
+
+/* processes: list of [name, cpu (per-core %), bytes]; merged by name, top 5 */
+function procs(list,cores){
+  const m=new Map();
+  list.forEach(([n,c,b])=>{ n=String(n).replace(/#\d+$/,"").replace(/\.exe$/i,"").trim(); if(!n) return;
+    const o=m.get(n)||{n,c:0,b:0}; o.c+=+c||0; o.b+=+b||0; m.set(n,o); });
+  const top=[...m.values()].map(o=>(o.c=o.c/(cores||1),o)).sort((a,b)=>b.c-a.c||b.b-a.b).slice(0,5);
+  const mx=Math.max(1,...top.map(o=>o.c));
+  const box=$("plist"); box.textContent="";
+  top.forEach(o=>{ const row=document.createElement("div"); row.className="pr";
+    const nm=document.createElement("div"); nm.className="nm"; nm.textContent=o.n;
+    const bar=document.createElement("div"); bar.className="bar"; bar.style.width=Math.max(4,o.c/mx*100)+"%"; nm.appendChild(bar);
+    const c=document.createElement("div"); c.className="c"; c.textContent=o.c.toFixed(o.c<10?1:0)+"%";
+    const mm=document.createElement("div"); mm.className="m"; mm.textContent=mb(o.b);
+    row.append(nm,c,mm); box.appendChild(row); });
+}
 
 /* ---------- outside the desktop app: sample view + install ---------- */
 function demo(){
-  const base={cpu:22,gpu:9,ram:58}; let t=0;
-  const det={cpu:"أرقام توضيحية",gpu:"أرقام توضيحية",ram:"9.3 GB / 16 GB"};
-  const step=()=>{ t++; K.forEach(([k])=>push(k,base[k]+Math.sin(t/3+k.length)*6+Math.random()*5,det[k])); };
-  for(let i=0;i<40;i++) step();
-  setInterval(step,1500);
+  const base={cpu:24,gpu:12,ram:58}; let t=0;
+  const det={cpu:"8 أنوية · توضيحي",gpu:"توضيحي",ram:"9.3 / 16 GB"};
+  const step=()=>{ t++; K.forEach(([k],i)=>push(k,base[k]+Math.sin(t/4+i*2)*8+Math.random()*6,det[k])); };
+  for(let i=0;i<59;i++) step(); setInterval(step,1500);
+  procs([["Chrome",88,1.9e9],["Code",31,8.1e8],["Discord",14,4.2e8],["Spotify",9,3.1e8],["Explorer",4,1.2e8]],8);
+  $("foot").textContent="أرقام توضيحية";
 }
 
 /* ---------- inside the desktop app ---------- */
-let d=null, plat="", info={cpu:"",cores:0,gpu:""}, trayOn=false, lastTray="";
-const PIN_KEY="devmon_pin";
-let pin=true; try{ pin=localStorage.getItem(PIN_KEY)!=="0"; }catch(e){}
-const OPTS=()=>({frame:false,transparent:true,alwaysOnTop:pin,resizable:false,maximizable:false,fullscreenable:false,dragHeight:0,width:320,height:262});
+let d=null, plat="", info={cpu:"",cores:0,gpu:"",vt:0}, trayOn=false, lastTray="";
+const store=(k,v)=>{ try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k,v); }catch(e){} return null; };
+let pin=store("devmon_pin")!=="0", more=store("devmon_more")==="1";
+const W=340, H_S=286, H_L=470;
+const OPTS=()=>({frame:false,transparent:true,alwaysOnTop:pin,resizable:false,maximizable:false,fullscreenable:false,dragHeight:0,width:W,height:H_S});
 
 function drawIcon(){
   const c=document.createElement("canvas"); c.width=c.height=256; const x=c.getContext("2d");
-  x.fillStyle="#0b5d63"; x.beginPath(); x.roundRect(8,8,240,240,56); x.fill();
-  x.strokeStyle="rgba(255,255,255,.25)"; x.lineWidth=22; x.lineCap="round";
-  x.beginPath(); x.arc(128,150,72,Math.PI*0.95,Math.PI*2.05); x.stroke();
-  x.strokeStyle="#fff"; x.beginPath(); x.arc(128,150,72,Math.PI*0.95,Math.PI*1.65); x.stroke();
-  x.lineWidth=14; x.beginPath(); x.moveTo(128,150); x.lineTo(170,104); x.stroke();
-  x.fillStyle="#fff"; x.beginPath(); x.arc(128,150,14,0,7); x.fill();
+  const g=x.createLinearGradient(0,0,256,256); g.addColorStop(0,"#18232a"); g.addColorStop(1,"#0b1013");
+  x.fillStyle=g; x.beginPath(); x.roundRect(8,8,240,240,56); x.fill();
+  x.lineCap="round"; x.lineWidth=20;
+  [["#7aa7ff",84,1.55],["#ff8a5b",62,1.2],["#3fc6cc",40,1.75]].forEach(([col,r,end])=>{
+    x.strokeStyle="rgba(255,255,255,.08)"; x.beginPath(); x.arc(128,128,r,0,Math.PI*2); x.stroke();
+    x.strokeStyle=col; x.beginPath(); x.arc(128,128,r,-Math.PI/2,-Math.PI/2+Math.PI*end); x.stroke(); });
   return c.toDataURL("image/png");
 }
 function trayIcon(color){
@@ -113,88 +166,114 @@ function trayIcon(color){
   return c.toDataURL("image/png");
 }
 async function applyWindow(){ try{ await d.window.setOptions(OPTS()); }catch(e){} }
+function setMore(v,save){
+  more=v; $("procs").hidden=!v; $("more").classList.toggle("on",v);
+  if(save) store("devmon_more",v?"1":"0");
+  if(d?.window) d.window.place({pin:"top_left",width:W,height:v?H_L:H_S}).catch(()=>{});
+}
 
 function onTick(){
   if(!trayOn) return;
-  const c=S.cpu.v, g=S.gpu.v, r=S.ram.v, f=v=>v==null?"—":Math.round(v)+"%";
+  const f=v=>v==null?"—":Math.round(v)+"%", c=S.cpu.v, g=S.gpu.v, r=S.ram.v;
   const title="CPU "+f(c);
   if(title===lastTray) return; lastTray=title;
-  d.tray.set({icon:plat==="win32"?trayIcon("#3fb8be"):trayIcon("#000"),iconIsTemplate:plat!=="win32",title,
+  d.tray.set({icon:plat==="win32"?trayIcon("#3fc6cc"):trayIcon("#000"),iconIsTemplate:plat!=="win32",title,
     toolTip:"المعالج "+f(c)+" · كرت الشاشة "+f(g)+" · الذاكرة "+f(r),
     menu:[{label:"إظهار الويدجت",click:()=>d.window.show()},{label:"فوق كل النوافذ",type:"checkbox",checked:pin,click:togglePin}]
   }).catch(()=>{ trayOn=false; });
 }
-function togglePin(){ pin=!pin; try{ localStorage.setItem(PIN_KEY,pin?"1":"0"); }catch(e){} $("pin").classList.toggle("on",pin); applyWindow(); }
+function togglePin(){ pin=!pin; store("devmon_pin",pin?"1":"0"); $("pin").classList.toggle("on",pin); applyWindow(); }
 
 const ex=(cmd,t)=>d.childProcess.exec(cmd,{timeout:t||8000}).then(r=>r.stdout||"").catch(()=>"");
-function lines(proc,cb){ let buf=""; proc.stdout.on("data",ch=>{ buf+=ch; let i; while((i=buf.indexOf("\n"))>=0){ const l=buf.slice(0,i).trim(); buf=buf.slice(i+1); if(l) cb(l); } }); }
-const cpuLabel=()=>[info.cpu.replace(/\(R\)|\(TM\)|CPU|Processor|@.*$/gi,"").replace(/\s+/g," ").trim(),info.cores?info.cores+" cores":""].filter(Boolean).join(" · ");
+function lines(proc,cb){ let buf=""; proc.stdout.on("data",ch=>{ buf+=ch; let i; while((i=buf.indexOf("\n"))>=0){ const l=buf.slice(0,i).replace(/\r$/,""); buf=buf.slice(i+1); cb(l); } }); }
+const cpuName=()=>info.cpu.replace(/\(R\)|\(TM\)|CPU|Processor|\d+-Core|@.*$/gi,"").replace(/\s+/g," ").trim();
+const coresTxt=()=>info.cores?info.cores+" أنوية":"";
+function foot(){ $("foot").textContent=[cpuName(),info.gpu].filter(Boolean).join("  ·  "); }
+function restart(fn){ $("live").classList.add("off"); note("انقطعت القراءة، أعيد التشغيل…"); setTimeout(()=>{ note(""); fn(); },3000); }
 
-/* Windows: one long-running PowerShell that prints a JSON line every ~1.2 s (WMI class names are the same in every Windows language) */
-const PS=`$ErrorActionPreference='SilentlyContinue'
+/* Windows: one long-running PowerShell (WMI class names are the same in every Windows language) */
+const PS=String.raw`$ErrorActionPreference='SilentlyContinue'
 $c=Get-CimInstance Win32_Processor|Select-Object -First 1
 $g=(@(Get-CimInstance Win32_VideoController|ForEach-Object{$_.Name}) -join ' / ')
-[Console]::Out.WriteLine((@{t='i';cpu="$($c.Name)";cores=[int]$c.NumberOfLogicalProcessors;gpu=$g}|ConvertTo-Json -Compress));[Console]::Out.Flush()
+$vt=0;Get-ItemProperty 'HKLM:\SYSTEM\ControlSet001\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0*'|ForEach-Object{$q=[double]$_.'HardwareInformation.qwMemorySize';if($q -gt $vt){$vt=$q}}
+[Console]::Out.WriteLine((@{t='i';cpu="$($c.Name)";cores=[int]$c.NumberOfLogicalProcessors;gpu=$g;vt=$vt}|ConvertTo-Json -Compress));[Console]::Out.Flush()
+$n=0
 while($true){
  $p=(Get-CimInstance Win32_PerfFormattedData_Counters_ProcessorInformation -Filter "Name='_Total'").PercentProcessorUtility
  if($p -eq $null){$p=(Get-CimInstance Win32_PerfFormattedData_PerfOS_Processor -Filter "Name='_Total'").PercentProcessorTime}
  $os=Get-CimInstance Win32_OperatingSystem
  $e=@(Get-CimInstance Win32_PerfFormattedData_GPUPerformanceCounters_GPUEngine)
  $gu=$null
- if($e.Count){$gu=($e|Group-Object {$_.Name -replace '^pid_\\d+_',''}|ForEach-Object{($_.Group|Measure-Object UtilizationPercentage -Sum).Sum}|Measure-Object -Maximum).Maximum}
- [Console]::Out.WriteLine((@{t='s';cpu=$p;gpu=$gu;tot=[double]$os.TotalVisibleMemorySize*1024;free=[double]$os.FreePhysicalMemory*1024}|ConvertTo-Json -Compress));[Console]::Out.Flush()
- Start-Sleep -Milliseconds 1200
+ if($e.Count){$gu=($e|Group-Object {$_.Name -replace '^pid_\d+_',''}|ForEach-Object{($_.Group|Measure-Object UtilizationPercentage -Sum).Sum}|Measure-Object -Maximum).Maximum}
+ $vu=(@(Get-CimInstance Win32_PerfFormattedData_GPUPerformanceCounters_GPUAdapterMemory)|Measure-Object DedicatedUsage -Sum).Sum
+ $pr=$null
+ if($n%3 -eq 0){$pr=@(Get-CimInstance Win32_PerfFormattedData_PerfProc_Process|Where-Object{$_.Name -ne '_Total' -and $_.Name -ne 'Idle'}|Sort-Object PercentProcessorTime,WorkingSetPrivate -Descending|Select-Object -First 30|ForEach-Object{,@($_.Name,[double]$_.PercentProcessorTime,[double]$_.WorkingSetPrivate)})}
+ $n++
+ [Console]::Out.WriteLine((@{t='s';cpu=$p;gpu=$gu;tot=[double]$os.TotalVisibleMemorySize*1024;free=[double]$os.FreePhysicalMemory*1024;vu=$vu;pr=$pr}|ConvertTo-Json -Compress -Depth 4));[Console]::Out.Flush()
+ Start-Sleep -Milliseconds 1000
 }`;
 function enc16(s){ let b=""; for(let i=0;i<s.length;i++){ const c=s.charCodeAt(i); b+=String.fromCharCode(c&255,c>>8); } return btoa(b); }
 function runWindows(){
   const p=d.childProcess.spawn("powershell.exe",["-NoProfile","-NonInteractive","-ExecutionPolicy","Bypass","-EncodedCommand",enc16(PS)]);
   lines(p,l=>{ let o; try{ o=JSON.parse(l); }catch(e){ return; }
-    if(o.t==="i"){ info.cpu=o.cpu||""; info.cores=o.cores||0; info.gpu=o.gpu||""; return; }
-    push("cpu",o.cpu,cpuLabel());
-    push("gpu",o.gpu,info.gpu);
+    if(o.t==="i"){ info.cpu=o.cpu||""; info.cores=o.cores||0; info.gpu=o.gpu||""; info.vt=o.vt||0; foot(); return; }
+    push("cpu",o.cpu,coresTxt());
+    push("gpu",o.gpu,o.vu?("VRAM "+gb(o.vu)+(info.vt?" / "+gb(info.vt):"")):"");
     if(o.tot) push("ram",(o.tot-o.free)/o.tot*100,gb(o.tot-o.free)+" / "+gb(o.tot));
+    if(Array.isArray(o.pr)) procs(o.pr,info.cores);
   });
-  p.on("error",e=>note("ما قدرت أشغل PowerShell: "+e.message));
-  p.on("exit",()=>{ note("انقطعت القراءة، أعيد التشغيل…"); setTimeout(()=>{ note(""); runWindows(); },3000); });
+  p.on("error",e=>note("ما قدرت أشغّل PowerShell: "+e.message));
+  p.on("exit",()=>restart(runWindows));
 }
 
-/* macOS: top streams CPU and memory; ioreg gives the GPU's own utilisation */
+/* macOS: top streams CPU, memory and the busiest processes; ioreg gives the GPU */
 async function runMac(){
   const [brand,sp,tot,cores]=await Promise.all([ex("sysctl -n machdep.cpu.brand_string"),ex("system_profiler SPDisplaysDataType",15000),d.os.totalmem().catch(()=>0),d.os.cpus().catch(()=>0)]);
-  info.cpu=brand.trim(); info.cores=cores; info.gpu=((/Chipset Model:\s*(.+)/.exec(sp)||[])[1]||"").trim();
-  const U={K:1024,M:1048576,G:1073741824,T:1099511627776};
-  let first=true;
-  const t=d.childProcess.spawn("/usr/bin/top",["-l","0","-n","0","-s","2"]);
+  info.cpu=brand.trim(); info.cores=cores; info.gpu=((/Chipset Model:\s*(.+)/.exec(sp)||[])[1]||"").trim(); foot();
+  const U={B:1,K:1024,M:1048576,G:1073741824,T:1099511627776};
+  let sample=0, rows=[];
+  const t=d.childProcess.spawn("/usr/bin/top",["-l","0","-s","2","-n","12","-o","cpu","-stats","cpu,mem,command"]);
   lines(t,l=>{
+    if(/^Processes:/.test(l)){ if(sample>1&&rows.length) procs(rows,info.cores); rows=[]; sample++; return; }
     let m=/CPU usage:.*?([\d.]+)% idle/.exec(l);
-    if(m){ if(first){ first=false; return; } push("cpu",100-parseFloat(m[1]),cpuLabel()); return; }
+    if(m){ if(sample>1) push("cpu",100-parseFloat(m[1]),coresTxt()); return; }
     m=/PhysMem:\s*([\d.]+)([KMGT])\s+used/.exec(l);
-    if(m && tot){ const used=parseFloat(m[1])*U[m[2]]; push("ram",used/tot*100,gb(used)+" / "+gb(tot)); }
+    if(m&&tot){ const used=parseFloat(m[1])*U[m[2]]; push("ram",used/tot*100,gb(used)+" / "+gb(tot)); return; }
+    m=/^\s*([\d.]+)\s+([\d.]+)([BKMGT])[+-]?\s+(.+?)\s*$/.exec(l);
+    if(m) rows.push([m[4],+m[1],parseFloat(m[2])*U[m[3]]]);
   });
-  t.on("exit",()=>{ note("انقطعت القراءة، أعيد التشغيل…"); setTimeout(()=>{ note(""); runMac(); },3000); });
+  t.on("exit",()=>restart(runMac));
   const gpu=async()=>{ const o=await ex("/usr/sbin/ioreg -r -d 1 -w 0 -c IOAccelerator");
     const v=[...o.matchAll(/"Device Utilization %"\s*=\s*(\d+)/g)].map(x=>+x[1]);
-    push("gpu",v.length?Math.max(...v):null,info.gpu); };
+    const mem=[...o.matchAll(/"In use system memory"\s*=\s*(\d+)/g)].map(x=>+x[1]);
+    push("gpu",v.length?Math.max(...v):null,mem.length?"ذاكرة "+gb(Math.max(...mem)):""); };
   gpu(); setInterval(gpu,2000);
 }
 
-/* Linux: /proc for CPU and memory; nvidia-smi or the amdgpu busy file for the GPU */
+/* Linux: /proc for CPU and memory, top for processes, nvidia-smi or amdgpu for the GPU */
 async function runLinux(){
   const ci=await d.fs.readFile("/proc/cpuinfo","utf8").catch(()=>"");
-  info.cpu=((/model name\s*:\s*(.+)/.exec(ci)||[])[1]||""); info.cores=(ci.match(/^processor/gm)||[]).length;
-  let prev=null;
+  info.cpu=((/model name\s*:\s*(.+)/.exec(ci)||[])[1]||""); info.cores=(ci.match(/^processor/gm)||[]).length; foot();
+  let prev=null, n=0;
+  const U={k:1024,m:1048576,g:1073741824,t:1099511627776};
   const tick=async()=>{
     const st=await d.fs.readFile("/proc/stat","utf8").catch(()=>"");
-    const n=(st.split("\n")[0]||"").trim().split(/\s+/).slice(1).map(Number);
-    if(n.length>4){ const idle=n[3]+(n[4]||0), tot=n.reduce((a,b)=>a+b,0);
-      if(prev) push("cpu",(1-(idle-prev[0])/(tot-prev[1]))*100,cpuLabel()); prev=[idle,tot]; }
+    const a=(st.split("\n")[0]||"").trim().split(/\s+/).slice(1).map(Number);
+    if(a.length>4){ const idle=a[3]+(a[4]||0), tot=a.reduce((x,y)=>x+y,0);
+      if(prev) push("cpu",(1-(idle-prev[0])/(tot-prev[1]))*100,coresTxt()); prev=[idle,tot]; }
     const mi=await d.fs.readFile("/proc/meminfo","utf8").catch(()=>"");
     const T=+(/MemTotal:\s*(\d+)/.exec(mi)||[])[1]*1024, A=+(/MemAvailable:\s*(\d+)/.exec(mi)||[])[1]*1024;
     if(T) push("ram",(T-A)/T*100,gb(T-A)+" / "+gb(T));
-    let o=await ex("nvidia-smi --query-gpu=utilization.gpu,name --format=csv,noheader,nounits",4000), v=null;
-    if(o.trim()){ const [u,...nm]=o.split("\n")[0].split(","); v=+u; info.gpu=nm.join(",").trim(); }
-    else { const b=await d.fs.readFile("/sys/class/drm/card0/device/gpu_busy_percent","utf8").catch(()=>""); if(b.trim()) v=+b; }
-    push("gpu",v,info.gpu||"");
+    const o=await ex("nvidia-smi --query-gpu=utilization.gpu,memory.used,memory.total,name --format=csv,noheader,nounits",4000);
+    if(o.trim()){ const [u,mu,mt,...nm]=o.split("\n")[0].split(","); info.gpu=nm.join(",").trim(); foot();
+      push("gpu",+u,"VRAM "+gb(mu*1048576)+" / "+gb(mt*1048576)); }
+    else { const b=await d.fs.readFile("/sys/class/drm/card0/device/gpu_busy_percent","utf8").catch(()=>""); push("gpu",b.trim()?+b:null,""); }
+    if(n++%2===0){ const tp=await ex("top -bn1 -w 200",4000), rows=[]; let on=false;
+      tp.split("\n").forEach(l=>{ if(/^\s*PID\s/.test(l)){ on=true; return; } if(!on) return;
+        const f=l.trim().split(/\s+/); if(f.length<12) return;
+        const res=/^([\d.]+)([kmgt]?)$/i.exec(f[5]); const b=res?parseFloat(res[1])*(res[2]?U[res[2].toLowerCase()]:1024):0;
+        rows.push([f.slice(11).join(" "),+f[8]||0,b]); });
+      if(rows.length) procs(rows,info.cores); }
   };
   tick(); setInterval(tick,2000);
 }
@@ -214,7 +293,7 @@ async function ask(){
 function gate(s){
   note(s==="unavailable"
     ?"هذا الحساب أو هذا الجهاز ما يسمح للتطبيق يقرأ معلومات الجهاز."
-    :"عشان أقرأ استهلاك المعالج وكرت الشاشة والذاكرة، التطبيق يحتاج إذن يشغّل أوامر النظام (للقراءة فقط).");
+    :"عشان أقرأ المعالج وكرت الشاشة والذاكرة، التطبيق يحتاج إذن يشغّل أوامر النظام (للقراءة فقط).");
   if(s==="denied") actions([["الأذونات",()=>d.permissions.manage().then(()=>location.reload()).catch(()=>{})]]);
   else if(s!=="unavailable") actions([["ابدأ القراءة",ask]]);
 }
@@ -228,9 +307,9 @@ function gate(s){
       if(st==="opened"||st==="cancelled") return;
       const open=st==="installed"&&d.install.open;
       if(open||st==="available"){
-        note("هذا ويدجت للكمبيوتر: يطفو فوق النوافذ ويقرأ الأرقام الحقيقية من جهازك. الأرقام هنا توضيحية.");
+        note("ويدجت للكمبيوتر يطفو فوق النوافذ ويقرأ الأرقام الحقيقية من جهازك. الأرقام هنا توضيحية.");
         actions([[open?"افتح التطبيق":"ثبّته كتطبيق",()=>d.install[open?"open":"request"]().then(offer,()=>{})]]);
-      } else note("هذا ويدجت للكمبيوتر. افتح هذه الصفحة في تطبيق Claude للكمبيوتر (ويندوز أو ماك) وثبّتها كتطبيق عشان تقرأ أرقام جهازك الحقيقية. الأرقام هنا توضيحية.");
+      } else note("ويدجت للكمبيوتر: افتح هذه الصفحة في تطبيق Claude للكمبيوتر (ويندوز أو ماك) وثبّتها كتطبيق عشان يقرأ أرقام جهازك الحقيقية. الأرقام هنا توضيحية.");
     };
     offer(s);
     return;
@@ -238,10 +317,13 @@ function gate(s){
   document.documentElement.classList.add("app");
   d.app.dock.setIcon(drawIcon()).catch(()=>{});
   plat=await d.os.platform().catch(()=>"");
-  $("pin").hidden=false; $("min").hidden=false; $("pin").classList.toggle("on",pin);
+  ["more","pin","min"].forEach(id=>$(id).hidden=false);
+  $("pin").classList.toggle("on",pin);
   $("pin").onclick=togglePin; $("min").onclick=()=>d.window.hide().catch(()=>{});
+  $("more").onclick=()=>setMore(!more,true);
   const st=await d.permissions.state().catch(()=>({}));
   if(st.overlay==="granted") await applyWindow();
+  setMore(more,false);
   if(st["full-access"]==="granted") start(); else gate(st["full-access"]);
 })();
 }
