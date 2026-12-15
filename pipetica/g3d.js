@@ -168,17 +168,30 @@ export function partView(c2){const v=new View(c2,1.25,.44,.44,.85,1.04),M=partMa
     draw(st){v.draw(st)}}}
 
 /* ---------- water-pipe joints: the page's to-scale station profiles, turned into solids ---------- */
-const WM={pe:[.0,.5,.12],pp:[0,.42,.35],pvc:[0,.32,.5],grp:[0,.58,.2],gre:[0,.55,.25]};
+const WM={pe:[.0,.5,.12],pp:[0,.42,.35],pvc:[0,.32,.5],grp:[0,.36,.75],gre:[0,.55,.25],fib:[0,.36,.75],sl:[0,.3,.85],plain:[0,.5,.3]};
+/* filament-wound glass: two helical families at ±55° to the axis, a faint resin mottle and the glass showing through; uFs is the winding pitch in mm */
+const FIB={value:12};
+function fibre(m){const pre=m.onBeforeCompile;m.onBeforeCompile=s=>{pre(s);s.uniforms.uFs=FIB;
+    s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vOp;').replace('#include <begin_vertex>','#include <begin_vertex>\nvOp=position;');
+    s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vOp;uniform float uFs;')
+      .replace('#include <color_fragment>',`#include <color_fragment>
+      {float rr=length(vOp.yz),u=atan(vOp.z,vOp.y)*rr,w1=vOp.x*.819+u*.574,w2=vOp.x*.819-u*.574;
+       float a1=abs(fract(w1/uFs)-.5),a2=abs(fract(w2/uFs)-.5),b1=abs(fract(w1/(uFs*.37)+.3)-.5),b2=abs(fract(w2/(uFs*.37)+.6)-.5);
+       float l=max(1.-smoothstep(.02,.1,a1),1.-smoothstep(.02,.1,a2)),f=max(1.-smoothstep(.0,.06,b1),1.-smoothstep(.0,.06,b2));
+       float mo=.5+.5*sin(w1*.9/uFs)*sin(w2*1.3/uFs);
+       diffuseColor.rgb*=mix(.9,1.0,mo)*(1.+.16*l+.06*f);}`)};
+  const k=m.customProgramCacheKey;m.customProgramCacheKey=()=>k()+'fib';return m}
 export function waterView(c2){const v=new View(c2,1.15,.42,.47,.5,.98);const cache=new Map();
   const matFor=(c,kind,cutc)=>{const h=(c[0]<<16)|(c[1]<<8)|c[2],key=h+kind;if(cache.has(key))return cache.get(key);
-    const f=kind==='gk'?[0,.82,0]:WM[kind]||WM.pe,lt=c.map(v=>Math.round(v+(255-v)*.42)),m=cut(phy(new Color(`rgb(${c[0]},${c[1]},${c[2]})`),f[0],f[1],{clearcoat:f[2],clearcoatRoughness:.4}),(lt[0]<<16)|(lt[1]<<8)|lt[2],6);
+    const f=kind==='gk'?[0,.82,0]:WM[kind]||WM.pe,lt=c.map(v=>Math.round(v+(255-v)*.42)),m=(kind==='grp'||kind==='fib'||kind==='sl'?fibre:x=>x)(cut(phy(new Color(`rgb(${c[0]},${c[1]},${c[2]})`),f[0],f[1],{clearcoat:f[2],clearcoatRoughness:.4}),(lt[0]<<16)|(lt[1]<<8)|lt[2],6));
     cache.set(key,m);return m};
   return{get ok(){return v.ok},
     build(m,cutOn,kind){v.clear();v.cut=cutOn;const G=new Group(),k=1/m.rad;
+      if(kind==='grp')FIB.value=Math.max(6,m.R*.075);
       for(const p of m.P){const st=p.st,pr=[];for(const s of st)pr.push([s[0],s[2]]);for(let i=st.length-1;i>=0;i--)pr.push([st[i][0],st[i][1]]);
         const clean=pr.filter((q,i)=>i===0||q[0]!==pr[i-1][0]||q[1]!==pr[i-1][1]);
         const gk=p.c[0]<40&&p.c[1]<40&&p.c[2]<40&&kind!=='pe';
-        G.add(mesh(lathe(clean,'x',96),matFor(p.c,gk?'gk':kind,p.cut)));
+        G.add(mesh(lathe(clean,'x',kind==='grp'?160:96),matFor(p.c,gk?'gk':p.k||kind,p.cut)));
         if(p.stripe){const sm=cut(phy(new Color(`rgb(${p.stripe})`),0,.45,{clearcoat:.2}),0x3d8bff,6),op=st.map(s=>[s[0],s[2]*1.004+.02]);
           for(let q=0;q<4;q++)G.add(mesh(lathe(op,'x',6,{open:true,flip:true,p0:(24+90*q)*PI/180,pl:12*PI/180}),sm,false))}}
       G.scale.setScalar(k);v.root.add(G);G.updateMatrixWorld(true);v.fit(new Box3().setFromObject(G));v.ok=true},
