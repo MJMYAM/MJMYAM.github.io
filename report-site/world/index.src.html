@@ -4,13 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>عالم الحداق: الكويت بالوقت الحقيقي</title>
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="عالم الحداق">
+<meta name="theme-color" content="#0b4a5a"><meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" href="icon-180.png"><link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Reem+Kufi:wght@500;700&display=swap">
 <style>
 :root{--teal:#0b4a5a;--teal2:#1b8a9a;--sand:#f6efe3;--sand4:#c9a46a;--coral:#e8734f;--coralink:#b9482a;--ink:#14262b;--muted:#55686d;--rule:#e3d9c6;--bg:#fbf8f2;--ok:#2f9a5c;--bad:#c23b2a;--warn:#c98a12;
 --font:"IBM Plex Sans Arabic",Tahoma,sans-serif;--display:"Reem Kufi","IBM Plex Sans Arabic",sans-serif}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.65}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.65;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+.wrap{padding-top:env(safe-area-inset-top);padding-right:max(16px,env(safe-area-inset-right));padding-left:max(16px,env(safe-area-inset-left));padding-bottom:env(safe-area-inset-bottom)}
+button,.pull,nav.tabs{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+.install{display:none;background:#0b4a5a;color:#fff;border-radius:14px;padding:10px 14px;margin:10px 0;font-size:14px}.install.on{display:block}.install b{color:#f2c14e}
 button{font-family:inherit;font-size:14px;cursor:pointer}
 .wrap{max-width:1240px;margin:0 auto;padding:0 16px}
 h1{font-family:var(--display);color:var(--teal);font-size:clamp(24px,3.4vw,36px);line-height:1.2;margin:18px 0 2px}
@@ -109,7 +116,7 @@ th{color:var(--muted);font-weight:500;font-size:12.5px}
 .opts button.on{border-color:var(--teal);background:#e8f3f4;color:var(--teal);font-weight:700}
 .opts button[disabled]{opacity:.45}
 .note{background:#fff8e8;border:1px solid #efd9a2;border-radius:12px;padding:8px 12px;font-size:13px;color:#6b4c00;margin:10px 0}
-@media (max-width:600px){.chips{display:grid;grid-template-columns:1fr 1fr;gap:6px}.chip{min-width:0;padding:5px 8px}.chip b{font-size:12.5px}.chip:last-child{grid-column:1/-1}.sky .sun{width:26px!important;height:26px!important;top:12px!important;left:14px!important}.sky{padding:12px}.player{gap:6px 12px}}
+@media (max-width:600px){.setup select,.cc input,select,input{font-size:16px!important}nav.tabs{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;top:env(safe-area-inset-top)}nav.tabs button{flex:none}.pull{padding:20px}.chips{display:grid;grid-template-columns:1fr 1fr;gap:6px}.chip{min-width:0;padding:5px 8px}.chip b{font-size:12.5px}.chip:last-child{grid-column:1/-1}.sky .sun{width:26px!important;height:26px!important;top:12px!important;left:14px!important}.sky{padding:12px}.player{gap:6px 12px}}
 footer{color:var(--muted);font-size:12px;padding:20px 0 40px;border-top:1px solid var(--rule)}
 </style>
 </head>
@@ -128,6 +135,7 @@ footer{color:var(--muted);font-size:12px;padding:20px 0 40px;border-top:1px soli
   <div class="chips" id="chips"></div>
  </div>
 
+ <div class="install" id="install">على الآيفون: اضغط زر المشاركة <b>⬆︎</b> بعدين <b>«إضافة إلى الشاشة الرئيسية»</b>، وتصير عالم الحداق أيقونة تفتح مثل التطبيق وبدون نت. <button class="btn sm alt" onclick="this.parentNode.classList.remove('on');try{localStorage.setItem('hw-inst','1')}catch(e){}">تمام</button></div>
  <div class="player" id="player"></div>
 
  <nav class="tabs" id="tabs">

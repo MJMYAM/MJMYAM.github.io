@@ -117,7 +117,7 @@ function renderStage(){const g=$('stage');
  if(FS.st=='wait'){g.innerHTML=`<div class="big">ننطر العضة…</div><p style="text-align:center;opacity:.85" id="wt">${FS.note||''}</p><button class="btn alt" id="lift" style="display:block;margin:20px auto 0">شيل الخيط</button>`;$('lift').onclick=()=>{endSession('شلت الخيط.')};return}
  if(FS.st=='bite'){g.innerHTML=`<div class="big" style="color:#f2c14e">عضة!</div><p style="text-align:center">${FS.cue}</p><button class="pull" id="strike">اشبك!</button>`;$('strike').onpointerdown=strike;return}
  if(FS.st=='fight'){g.innerHTML=`<div class="big" id="fmsg">مشبوكة!</div><div class="small" style="color:#cfe">الشد على الخيط (الخط الأبيض = يشيل ${Math.round(FS.G)} كغ)</div><div class="meter t"><i id="mT"></i><b style="right:${100/1.3}%"></b></div><div class="small" style="color:#cfe">الخيط بالماية: <span id="mLn"></span></div><div class="meter"><i id="mL"></i></div><div class="small" style="color:#cfe">تعب السمكة</div><div class="meter"><i id="mS" style="background:#f2c14e"></i></div><button class="pull" id="pull">اسحب (اضغط وخلّك ماسك)</button><p class="small" style="color:#cfe;text-align:center">إذا ركضت خلّها تاخذ (فك إيدك). إذا الخيط ارتخى وايد تفلت.</p>`;
-  const b=$('pull');const on=e=>{e.preventDefault();FS.hold=1;b.classList.add('on')},off=()=>{FS.hold=0;b.classList.remove('on')};b.onpointerdown=on;b.onpointerup=off;b.onpointerleave=off;b.onpointercancel=off;return}
+  const b=$('pull');const on=e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch(_){};FS.hold=1;b.classList.add('on')},off=()=>{FS.hold=0;b.classList.remove('on')};b.onpointerdown=on;b.onpointerup=off;b.oncontextmenu=e=>e.preventDefault();b.onpointercancel=off;return}
  if(FS.st=='result')g.innerHTML=FS.html}
 function startDrop(){const sp=spot(),set=S.set;if(!sp)return;
  if(!sp.shore&&!atSea())return toast('هذا مكان بحر: تحتاج طرادك بالماية');
@@ -356,3 +356,11 @@ setInterval(tickHeader,1000);setInterval(patrolTick,15000);
 document.addEventListener('keydown',e=>{if(e.code=='Space'&&FS.st=='fight'){e.preventDefault();FS.hold=1}if(e.code=='Space'&&FS.st=='bite'){e.preventDefault();strike()}});
 document.addEventListener('keyup',e=>{if(e.code=='Space')FS.hold=0});
 if(Q.has('test'))window.__W={S,FS,chances,tideState,tideH,sun,moonAge,tali,weather,canGo,travel,startDrop,hook,landed,inspect,violations,go,refresh,patrolRoll,launch,nextTides,hijriDay};
+
+/* ---------- الآيفون: تثبيت على الشاشة الرئيسية وشغل بدون نت ---------- */
+(function(){const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1);
+ const standalone=window.navigator.standalone||matchMedia('(display-mode: standalone)').matches;let seen=0;try{seen=localStorage.getItem('hw-inst')}catch(e){}
+ if((ios||Q.has('ios'))&&!standalone&&!seen)$('install').classList.add('on');
+ if('serviceWorker' in navigator&&location.protocol=='https:'&&!/claude\.ai|claudeusercontent/.test(location.host)){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden){tickHeader.force=1;lastMin=-1;tickHeader()}});
+ document.addEventListener('gesturestart',e=>{if(FS.st=='fight')e.preventDefault()});})();
