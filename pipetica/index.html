@@ -14,11 +14,14 @@ try{var l=new URLSearchParams(location.search).get('lay')||(window.top===window.
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
 /* Blueprint type: Sofia Sans and Sofia Sans Condensed (Lettersoup), Martian Mono at 87.5% width (Evil Martians); SIL OFL 1.1, latin subset */
-@font-face{font-family:'Sofia Sans';font-style:normal;font-weight:300 900;font-display:swap;src:url(fonts/sofia-sans.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
-@font-face{font-family:'Sofia Sans Condensed';font-style:normal;font-weight:400 900;font-display:swap;src:url(fonts/sofia-sans-condensed.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
-@font-face{font-family:'Martian Mono';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/martian-mono-87.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Sofia Sans';font-style:normal;font-weight:300 900;font-display:swap;src:url(fonts/sofia-sans.woff2) format('woff2')}
+@font-face{font-family:'Sofia Sans Condensed';font-style:normal;font-weight:400 900;font-display:swap;src:url(fonts/sofia-sans-condensed.woff2) format('woff2')}
+@font-face{font-family:'Martian Mono';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/martian-mono-87.woff2) format('woff2')}
+/* PT Sym: symbols the text fonts lack (inch and foot marks, arrows, math, Greek, shapes, phone and mail); IBM Plex Sans (OFL) and DejaVu Sans (Bitstream Vera licence, fonts/DejaVu-LICENSE.txt), listed after each theme's text font */
+@font-face{font-family:'PT Sym';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/sym-plex.woff2) format('woff2');unicode-range:U+02BB-02BC, U+02C6-02C7, U+02D8-02DD, U+037E, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03CE, U+2000-200D, U+2010-2015, U+2018-201A, U+201C-201E, U+2020-2022, U+2026, U+2028-2029, U+202F-2030, U+2032-2033, U+2039-203A, U+2044, U+2070, U+2074-2079, U+2080-2089, U+20A1, U+20A4, U+20A6, U+20A8-20AE, U+20B1-20B2, U+20B4-20B5, U+20B8-20BA, U+20BD, U+20BF, U+2113, U+2116, U+2122, U+2126, U+212E, U+2150-2151, U+2153-215E, U+2190-2199, U+21A9-21AA, U+21B0-21B3, U+21B6-21B7, U+21BA-21BB, U+21C4, U+21C6, U+2202, U+2206, U+220F, U+2211-2212, U+2215, U+2219-221A, U+221E, U+222B, U+2236, U+2248, U+2260, U+2264-2265, U+25CA, U+2713, U+274C}
+@font-face{font-family:'PT Sym';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/sym-dejavu.woff2) format('woff2');unicode-range:U+2299, U+2300, U+2302, U+23CE, U+25A0-25A1, U+25B2, U+25B6, U+25BC, U+25C0, U+25C6-25C7, U+25CB, U+25CF, U+2605-2606, U+260E, U+2699, U+26A0, U+2709, U+2713-2715, U+2717, U+275A}
 /* IBM Plex, SIL Open Font License 1.1 (fonts/OFL.txt); latin subset, served from this folder */
-@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:400 600;font-display:swap;src:url(fonts/ibm-plex-sans.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:100 700;font-display:swap;src:url(fonts/ibm-plex-sans.woff2) format('woff2')}
 @font-face{font-family:'IBM Plex Sans Condensed';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/ibm-plex-sans-condensed-500.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 @font-face{font-family:'IBM Plex Sans Condensed';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/ibm-plex-sans-condensed-600.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 @font-face{font-family:'IBM Plex Sans Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/ibm-plex-sans-condensed-700.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
@@ -34,11 +37,12 @@ try{var l=new URLSearchParams(location.search).get('lay')||(window.top===window.
   --acc:light-dark(#1f5bd6,#6aa6ff);--accInk:light-dark(#1a4fbd,#9cc3ff);--onAcc:light-dark(#ffffff,#06101e);--sel:light-dark(#e3ecfe,#17396e);
   --heat:#ffb020;--shc:light-dark(rgb(13 27 46/.2),rgb(0 0 0/.55));--hl:light-dark(rgb(255 255 255/0),rgb(255 255 255/.06));
   --sh:inset 0 1px 0 var(--hl),0 1px 2px var(--shc),0 14px 30px -18px var(--shc);
-  --f:"Sofia Sans",system-ui,sans-serif;--fh:"Sofia Sans Condensed","Sofia Sans",sans-serif;--fd:var(--fh);--fn:"Martian Mono",ui-monospace,monospace;
+  --f:"Sofia Sans","PT Sym",system-ui,sans-serif;--fh:"Sofia Sans Condensed","PT Sym","Sofia Sans",sans-serif;--fd:var(--fh);--fn:"Martian Mono","PT Sym",ui-monospace,monospace;
   --pnl:radial-gradient(120% 100% at 30% 10%,#16416f 0%,#0d2b4f 52%,#081c35 100%);--pnlB:#1d4270;--bo1:#0e2747;--bo2:#061325;--lbg:#0b2440}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+button,input,select,textarea,optgroup{font-family:inherit}
 html{scroll-padding-top:calc(64px + env(safe-area-inset-top,0px))}
 body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--card);z-index:40}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f);overflow-x:clip}
@@ -431,7 +435,7 @@ h1,h2,.brand b,.sub{font-family:var(--fd)}
 /* D · Dial: a welding set's front panel. Brushed metal, amber LCD digits, one signal orange */
 :root[data-skin=dial]{color-scheme:dark;--bg:#1A1D21;--bg2:#202428;--card:#262A2F;--ink:#EDEFF2;--mute:#A9B0B8;--line:#454A51;--soft:#2C3036;--bar:#5A6068;--grid:rgb(255 255 255/.03);
   --acc:#FF6A2B;--accInk:#FF9466;--onAcc:#1A0A02;--sel:#3B2A20;--heat:#FFB000;--shc:rgb(0 0 0/.6);--hl:rgb(255 255 255/.08);
-  --f:"Chakra Petch",system-ui,sans-serif;--fh:"Chakra Petch",system-ui,sans-serif;--fd:"Big Shoulders Stencil Display","Chakra Petch",sans-serif;--fn:"Share Tech Mono",ui-monospace,monospace;
+  --f:"Chakra Petch","PT Sym",system-ui,sans-serif;--fh:"Chakra Petch","PT Sym",system-ui,sans-serif;--fd:"Big Shoulders Stencil Display","PT Sym","Chakra Petch",sans-serif;--fn:"Share Tech Mono","PT Sym",ui-monospace,monospace;
   --pnl:#0E0B05;--pnlB:#3B3F45;--bo1:#1F2226;--bo2:#0B0C0E;--lbg:#0E0B05}
 [data-skin=dial] body{background-color:#2A2E33;background-image:repeating-linear-gradient(90deg,rgb(255 255 255/.035) 0 1px,rgb(0 0 0/.05) 1px 3px)}
 [data-skin=dial] header.top,[data-skin=dial] .secnav{background:#1F2226}
@@ -448,7 +452,7 @@ h1,h2,.brand b,.sub{font-family:var(--fd)}
 /* E · Lens: seen through the welding helmet. Green glass, light at the centre */
 :root[data-skin=lens]{color-scheme:dark;--bg:#020604;--bg2:#06140C;--card:#0A1F13;--ink:#DFFFEA;--mute:#8FB9A0;--line:#1C3C29;--soft:#0E2819;--bar:#2E5A40;--grid:rgb(125 255 178/.05);
   --acc:#7DFFB2;--accInk:#7DFFB2;--onAcc:#020604;--sel:#123A24;--heat:#FFD27A;--shc:rgb(0 0 0/.7);--hl:rgb(125 255 178/.06);
-  --f:"Oxanium",system-ui,sans-serif;--fh:"Oxanium",system-ui,sans-serif;--fd:"Oxanium",system-ui,sans-serif;--fn:"JetBrains Mono",ui-monospace,monospace;
+  --f:"Oxanium","PT Sym",system-ui,sans-serif;--fh:"Oxanium","PT Sym",system-ui,sans-serif;--fd:"Oxanium","PT Sym",system-ui,sans-serif;--fn:"JetBrains Mono","PT Sym",ui-monospace,monospace;
   --pnl:radial-gradient(circle at 50% 45%,#173A26 0,#06140C 50%,#020604 85%);--pnlB:#2E5A40;--bo1:#0F2A1A;--bo2:#020604;--lbg:#06140C}
 [data-skin=lens] body{background:radial-gradient(140% 90% at 50% 0%,#0F2A1A 0,#06140C 40%,#020604 80%) fixed}
 [data-skin=lens] header.top,[data-skin=lens] .secnav{background:#040E08}
@@ -461,7 +465,7 @@ h1,h2,.brand b,.sub{font-family:var(--fd)}
 /* F · Isoline: the app is an isometric pipe drawing. Iso paper, ink lines, one blue, yellow highlight */
 :root[data-skin=iso]{color-scheme:light;--bg:#F6F7F9;--bg2:#EEF0F3;--card:#FFFFFF;--ink:#1B1F24;--mute:#4D5560;--line:#1B1F24;--soft:#E8EBEF;--bar:#B9C0CA;--grid:rgb(27 31 36/.07);
   --acc:#1747FF;--accInk:#1747FF;--onAcc:#FFFFFF;--sel:#FFF6CC;--heat:#FFD43B;--shc:rgb(27 31 36/.18);--hl:rgb(255 255 255/0);--sh:4px 4px 0 #1B1F24;
-  --f:"Archivo",system-ui,sans-serif;--fh:"Archivo",system-ui,sans-serif;--fd:"Archivo",system-ui,sans-serif;--fn:"DM Mono",ui-monospace,monospace;
+  --f:"Archivo","PT Sym",system-ui,sans-serif;--fh:"Archivo","PT Sym",system-ui,sans-serif;--fd:"Archivo","PT Sym",system-ui,sans-serif;--fn:"DM Mono","PT Sym",ui-monospace,monospace;
   --pnl:repeating-linear-gradient(30deg,rgb(255 255 255/.07) 0 1px,transparent 1px 24px),repeating-linear-gradient(150deg,rgb(255 255 255/.07) 0 1px,transparent 1px 24px),#1B1F24;--pnlB:#1B1F24;--bo1:#2B3038;--bo2:#111418;--lbg:#1B1F24}
 [data-skin=iso] body{background-color:#F6F7F9;background-image:repeating-linear-gradient(30deg,#E2E5EA 0 1px,transparent 1px 24px),repeating-linear-gradient(150deg,#E2E5EA 0 1px,transparent 1px 24px)}
 [data-skin=iso] .lead,[data-skin=iso] .band{background-image:none;background-color:transparent}
@@ -476,12 +480,12 @@ h1,h2,.brand b,.sub{font-family:var(--fd)}
 /* G · Forge: editorial. Graphite, one molten orange, type set like a magazine cover */
 :root[data-skin=forge]{color-scheme:dark;--bg:#121314;--bg2:#0C0D0E;--card:#1A1B1D;--ink:#F2EFEA;--mute:#A8A49E;--line:#3A3B3E;--soft:#26272A;--bar:#55575C;--grid:rgb(242 239 234/.03);
   --acc:#FF6A2B;--accInk:#FF9466;--onAcc:#1A0A02;--sel:#2E1C12;--heat:#FFB000;--shc:rgb(0 0 0/.6);--hl:rgb(255 255 255/.04);
-  --f:"Inter Tight",system-ui,sans-serif;--fh:"Inter Tight",system-ui,sans-serif;--fd:"Anton","Inter Tight",sans-serif;--fn:"Inter Tight",system-ui,sans-serif;
+  --f:"Inter Tight","PT Sym",system-ui,sans-serif;--fh:"Inter Tight","PT Sym",system-ui,sans-serif;--fd:"Anton","PT Sym","Inter Tight",sans-serif;--fn:"Inter Tight","PT Sym",system-ui,sans-serif;
   --pnl:radial-gradient(110% 90% at 30% 15%,#2A2B2E 0,#121314 60%,#0C0D0E 100%);--pnlB:#3A3B3E;--bo1:#26272A;--bo2:#0C0D0E;--lbg:#121314}
 [data-skin=forge] h1,[data-skin=forge] h2,[data-skin=forge] .brand b{font-weight:400;text-transform:uppercase;letter-spacing:.01em}
 [data-skin=forge] h1{font-size:clamp(48px,7vw,92px);line-height:.92}
 [data-skin=forge] h2{font-size:clamp(28px,3.4vw,44px);line-height:1}
-[data-skin=forge] .intro p,[data-skin=forge] .xp summary small,[data-skin=forge] .sub+p{font-family:"Fraunces",Georgia,serif;font-style:italic;font-size:1.06em}
+[data-skin=forge] .intro p,[data-skin=forge] .xp summary small,[data-skin=forge] .sub+p{font-family:"Fraunces","PT Sym",Georgia,serif;font-style:italic;font-size:1.06em}
 [data-skin=forge] .fig-n{font-weight:800;letter-spacing:-.01em}
 [data-skin=forge] .hubg a,[data-skin=forge] .tile,[data-skin=forge] .btn,[data-skin=forge] .step,[data-skin=forge] .xp,[data-skin=forge] .skl button{border-radius:2px;box-shadow:none}
 [data-skin=forge] .tile.hero .fig-n{color:#FF6A2B}
@@ -491,7 +495,7 @@ h1,h2,.brand b,.sub{font-family:var(--fd)}
    and shield-shaped punch marks, the way a hallmark is struck into the metal */
 :root[data-skin=hallmark]{color-scheme:light;--bg:#F3EEE3;--bg2:#EBE4D5;--card:#FBF8F1;--ink:#1E1A16;--mute:#574E43;--line:#D3C8B2;--soft:#F0E9DB;--bar:#A99C84;--grid:rgb(30 26 22/.045);
   --acc:#8C1C1C;--accInk:#841A1A;--onAcc:#FBF8F1;--sel:#F5E6DC;--heat:#C9952F;--shc:rgb(60 40 20/.16);--hl:rgb(255 255 255/0);--sh:0 1px 0 rgb(60 40 20/.06);--r:3px;
-  --f:"IBM Plex Sans",system-ui,sans-serif;--fh:"Fraunces",Georgia,serif;--fd:"Fraunces",Georgia,serif;--fn:"IBM Plex Mono",ui-monospace,monospace;
+  --f:"IBM Plex Sans","PT Sym",system-ui,sans-serif;--fh:"Fraunces","PT Sym",Georgia,serif;--fd:"Fraunces","PT Sym",Georgia,serif;--fn:"IBM Plex Mono","PT Sym",ui-monospace,monospace;
   --pnl:radial-gradient(120% 100% at 30% 10%,#342C25 0,#1E1A16 58%,#141110 100%);--pnlB:#3B332A;--bo1:#28231E;--bo2:#100E0C;--lbg:#1D1916}
 [data-skin=hallmark] body{background-color:#F3EEE3;background-image:repeating-radial-gradient(circle at 0 0,rgb(140 28 28/.028) 0 1px,transparent 1px 14px),repeating-radial-gradient(circle at 100% 0,rgb(30 26 22/.025) 0 1px,transparent 1px 14px)}
 [data-skin=hallmark] .lead{background-color:transparent;background-image:none;border-bottom:3px double var(--line)}
@@ -520,7 +524,7 @@ h1,h2,.brand b,.sub{font-family:var(--fd)}
 [data-skin=hallmark] .seg button[aria-pressed=true],[data-skin=hallmark] .skl button[aria-pressed=true]{box-shadow:0 0 0 1px var(--acc),inset 0 0 0 2px var(--card),inset 0 0 0 3px var(--acc)}
 [data-skin=hallmark] .seg button[aria-pressed=true]{box-shadow:none;font-weight:600}
 [data-skin=hallmark] .sch[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 3px 0 0 var(--acc)}
-[data-skin=hallmark] .intro p,[data-skin=hallmark] .xp summary small{font-family:"Fraunces",Georgia,serif;font-variation-settings:"opsz" 14;font-size:1.04em}
+[data-skin=hallmark] .intro p,[data-skin=hallmark] .xp summary small{font-family:"Fraunces","PT Sym",Georgia,serif;font-variation-settings:"opsz" 14;font-size:1.04em}
 /* Hallmark: the section is recoloured as polished steel on a dark ground, gilt for the bore and the leaders, ivory text */
 [data-skin=hallmark] main svg [stroke="#eaf2fc"]{stroke:#F2E8D2}
 [data-skin=hallmark] main svg [fill="#eaf2fc"],[data-skin=hallmark] main svg text[fill="#eaf2fc"]{fill:#F2E8D2}
@@ -539,7 +543,7 @@ h1,h2,.brand b,.sub{font-family:var(--fd)}
 [data-skin=hallmark] main svg text{font-family:var(--fn);font-weight:500;letter-spacing:0}
 [data-skin=hallmark] :is(.fig-n,.sch em,.vals dd,table td,.calc){font-variant-numeric:tabular-nums lining-nums}
 [data-skin=hallmark] .fig-n span{font-family:var(--f);font-weight:500;letter-spacing:0;margin-left:2px}
-[data-skin=hallmark] .cap{font-family:"Fraunces",Georgia,serif;font-style:italic;font-weight:400}
+[data-skin=hallmark] .cap{font-family:"Fraunces","PT Sym",Georgia,serif;font-style:italic;font-weight:400}
 [data-skin=hallmark] :is(h1,h2){font-feature-settings:"kern","liga","dlig";text-wrap:balance}
 [data-skin=hallmark] h3{font-weight:600;letter-spacing:-.005em}
 [data-skin=hallmark] body{font-feature-settings:"kern","liga"}
@@ -1866,7 +1870,7 @@ abbr.gl:hover,abbr.gl:focus-visible{border-bottom-style:solid;background:color-m
   <p class="note" style="margin:0">What the app is, where its numbers come from, what comes next, and the spaces kept for future app information.</p>
   <div class="info">
     <div class="panel">
-      <div class="idt"><svg width="52" height="52" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="230" fill="#0b1f3a"/><g transform="translate(242.5,162.0) scale(3.500)"><g fill="#f6f1e7"><path d="M-10,0 H46 V182 Q46,195 60,200 H-14 Q0,195 0,182 V10 Q0,3 -10,0 Z"/><path d="M40,0 H104 A64,64 0 0 1 104,128 H40 Z"/></g><circle cx="104" cy="64" r="27" fill="#0b1f3a"/><circle cx="104" cy="64" r="46" fill="none" stroke="#c9a24a" stroke-width="7"/></g></svg><div><b>Pipetica</b><small>Version <span id="appVer">3.7</span> · December 2026</small></div></div>
+      <div class="idt"><svg width="52" height="52" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="230" fill="#0b1f3a"/><g transform="translate(242.5,162.0) scale(3.500)"><g fill="#f6f1e7"><path d="M-10,0 H46 V182 Q46,195 60,200 H-14 Q0,195 0,182 V10 Q0,3 -10,0 Z"/><path d="M40,0 H104 A64,64 0 0 1 104,128 H40 Z"/></g><circle cx="104" cy="64" r="27" fill="#0b1f3a"/><circle cx="104" cy="64" r="46" fill="none" stroke="#c9a24a" stroke-width="7"/></g></svg><div><b>Pipetica</b><small>Version <span id="appVer">3.7.1</span> · December 2026</small></div></div>
       <div class="plat"><span>Web</span><span>Android</span><span>iOS</span><span>Works offline</span></div>
       <dl class="vals">
         <div><dt>Pipe data</dt><dd>ASME B36.10M / B36.19M</dd></div>
