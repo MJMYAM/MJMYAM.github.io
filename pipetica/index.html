@@ -902,6 +902,7 @@ html.site .vals dd{white-space:normal;overflow-wrap:anywhere}
 .idt small{display:block;color:var(--mute);font-size:14px}
 .plat{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 2px}
 .plat span{font:600 13px var(--fh);border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--soft)}
+.apkdl{display:grid;gap:4px;justify-items:start;margin:10px 0 4px}.apkdl .btn{text-decoration:none;display:inline-flex;align-items:center}.apkdl small{color:var(--mute);font-size:13px}
 .info .vals{grid-template-columns:minmax(0,1fr);margin-top:8px}
 .info .vals div{padding:8px 2px}
 .info .vals dd{white-space:normal;text-align:right;min-width:0;overflow-wrap:anywhere}
@@ -1870,8 +1871,9 @@ abbr.gl:hover,abbr.gl:focus-visible{border-bottom-style:solid;background:color-m
   <p class="note" style="margin:0">What the app is, where its numbers come from, what comes next, and the spaces kept for future app information.</p>
   <div class="info">
     <div class="panel">
-      <div class="idt"><svg width="52" height="52" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="230" fill="#0b1f3a"/><g transform="translate(242.5,162.0) scale(3.500)"><g fill="#f6f1e7"><path d="M-10,0 H46 V182 Q46,195 60,200 H-14 Q0,195 0,182 V10 Q0,3 -10,0 Z"/><path d="M40,0 H104 A64,64 0 0 1 104,128 H40 Z"/></g><circle cx="104" cy="64" r="27" fill="#0b1f3a"/><circle cx="104" cy="64" r="46" fill="none" stroke="#c9a24a" stroke-width="7"/></g></svg><div><b>Pipetica</b><small>Version <span id="appVer">3.7.1</span> · December 2026</small></div></div>
+      <div class="idt"><svg width="52" height="52" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="230" fill="#0b1f3a"/><g transform="translate(242.5,162.0) scale(3.500)"><g fill="#f6f1e7"><path d="M-10,0 H46 V182 Q46,195 60,200 H-14 Q0,195 0,182 V10 Q0,3 -10,0 Z"/><path d="M40,0 H104 A64,64 0 0 1 104,128 H40 Z"/></g><circle cx="104" cy="64" r="27" fill="#0b1f3a"/><circle cx="104" cy="64" r="46" fill="none" stroke="#c9a24a" stroke-width="7"/></g></svg><div><b>Pipetica</b><small>Version <span id="appVer">3.8</span> · December 2026</small></div></div>
       <div class="plat"><span>Web</span><span>Android</span><span>iOS</span><span>Works offline</span></div>
+      <p class="apkdl" id="apkDl"><a class="btn" href="https://github.com/MJMYAM/MJMYAM.github.io/releases/latest/download/Pipetica.apk" download>Download the Android app (APK)</a><small>Open it on the phone and allow “install unknown apps”. Each new version installs over the last.</small></p>
       <dl class="vals">
         <div><dt>Pipe data</dt><dd>ASME B36.10M / B36.19M</dd></div>
         <div><dt>Pressure</dt><dd>ASME B31.3 eq. (3a)</dd></div>
@@ -4332,6 +4334,7 @@ function glKey(q){q=q.trim().toLowerCase();return Object.keys(GLM).find(k=>k.toL
   const L=$('qList');L.innerHTML=QR.map((r,ix)=>`<li role="option" id="qo${ix}" aria-selected="${ix===0}"><button type="button" tabindex="-1" data-ix="${ix}"><b>${esc(r.l)}</b><small>${esc(r.d)}</small></button></li>`).join('');L.hidden=false;$('q').setAttribute('aria-expanded','true');$('q').setAttribute('aria-activedescendant','qo0')}}
 $('q').removeEventListener('input',qShow0);$('q').addEventListener('input',qShow);
 glStart();
+if(window.Capacitor&&$('apkDl'))$('apkDl').hidden=true;
 try{if('serviceWorker' in navigator&&location.protocol==='https:'&&window.top===window.self&&!window.Capacitor)navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(()=>{})}catch(e){}
 }
 </script>

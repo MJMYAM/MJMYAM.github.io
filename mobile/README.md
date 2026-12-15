@@ -24,6 +24,13 @@ npm run android:debug   # → android/app/build/outputs/apk/debug/app-debug.apk
 
 Install the debug APK on a phone: copy it over, open it and allow "install unknown apps" for the file manager or browser.
 
+**Ready-made APK.** Every push to `main` that touches `pipetica/` or `mobile/` builds the APK in GitHub Actions and publishes it as a release (tag `android-v<version>`). The newest one is always at
+<https://github.com/MJMYAM/MJMYAM.github.io/releases/latest/download/Pipetica.apk>, with no GitHub sign-in needed; the About section of the web app links to it.
+
+- The version comes from the web app: `versionName` is the "Version" in `pipetica/index.html` (`id="appVer"`), and `versionCode` is major×10000 + minor×100 + patch (3.8 → 30800). Bump the web version and the app follows.
+- Debug builds are signed with one fixed key, `android/app/pipetica-debug.keystore` (password `android`), committed on purpose so each APK installs over the last. Builds before 3.8 were signed with a random CI key: uninstall that one once before installing 3.8. This key is for sideloading only; Google Play uses your own upload key (below).
+- The iOS simulator build runs only when you start the workflow by hand (Actions → Mobile apps → Run workflow).
+
 **Google Play** needs a release bundle signed with your own upload key ($25 one-time Play Console account):
 
 1. Make a key once and keep it safe (losing it means you can't update the app):

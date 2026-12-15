@@ -9,6 +9,12 @@ def androidxEspressoCoreVersion = rootProject.ext.androidxEspressoCoreVersion
 
 // Release signing: put keystore.properties next to this folder's build.gradle (it is git-ignored) with
 // storeFile=/path/to/upload.jks, storePassword=..., keyAlias=..., keyPassword=...
+// Version follows the web app: versionName is the "Version" shown in pipetica/index.html (id="appVer"),
+// versionCode is major*10000 + minor*100 + patch (3.7.1 -> 30701), so every release installs over the last.
+def appVer = (new File(rootDir, '../../pipetica/index.html').getText('UTF-8') =~ /id="appVer">([0-9][0-9.]*)</)[0][1]
+def appVerParts = (appVer.tokenize('.') + ['0', '0'])[0..2].collect { it as int }
+def appVerCode = appVerParts[0] * 10000 + appVerParts[1] * 100 + appVerParts[2]
+
 def keystorePropsFile = rootProject.file('keystore.properties')
 def keystoreProps = new Properties()
 if (keystorePropsFile.exists()) { keystorePropsFile.withInputStream { keystoreProps.load(it) } }
@@ -19,8 +25,8 @@ android {
     defaultConfig {
         applicationId "io.github.mjmyam.borewall"
         minSdkVersion rootProject.ext.minSdkVersion
-        versionCode 26
-        versionName "3.5.1"
+        versionCode appVerCode
+        versionName appVer
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
@@ -29,6 +35,14 @@ android {
         }
     }
     signingConfigs {
+        // One fixed debug key (committed on purpose, password "android") so every debug APK from CI is
+        // signed the same way and installs over the previous one. It is for sideloading only; Play uses the release key.
+        debug {
+            storeFile file('pipetica-debug.keystore')
+            storePassword 'android'
+            keyAlias 'androiddebugkey'
+            keyPassword 'android'
+        }
         release {
             if (keystorePropsFile.exists()) {
                 storeFile file(keystoreProps['storeFile'])
