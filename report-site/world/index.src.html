@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>عالم الحداق: الكويت بالوقت الحقيقي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Reem+Kufi:wght@500;700&display=swap">
+<style>
+:root{--teal:#0b4a5a;--teal2:#1b8a9a;--sand:#f6efe3;--sand4:#c9a46a;--coral:#e8734f;--coralink:#b9482a;--ink:#14262b;--muted:#55686d;--rule:#e3d9c6;--bg:#fbf8f2;--ok:#2f9a5c;--bad:#c23b2a;--warn:#c98a12;
+--font:"IBM Plex Sans Arabic",Tahoma,sans-serif;--display:"Reem Kufi","IBM Plex Sans Arabic",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.65}
+button{font-family:inherit;font-size:14px;cursor:pointer}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+h1{font-family:var(--display);color:var(--teal);font-size:clamp(24px,3.4vw,36px);line-height:1.2;margin:18px 0 2px}
+h2{font-family:var(--display);color:var(--teal);font-size:22px;margin:4px 0 10px}
+h3{font-size:16px;margin:12px 0 6px;color:var(--teal)}
+.lede{color:var(--muted);margin:0 0 10px;max-width:900px}
+.small{font-size:12.5px;color:var(--muted)}
+.tag{display:inline-block;font-size:11.5px;border-radius:99px;padding:0 8px;background:#eef3f2;color:var(--teal);border:1px solid #d6e4e2;white-space:nowrap}
+.tag.bad{background:#fde9e5;color:var(--bad);border-color:#f3c6bd}.tag.ok{background:#e6f5ec;color:var(--ok);border-color:#bfe3cc}.tag.warn{background:#fdf3dc;color:#8a5d00;border-color:#efd9a2}.tag.lock{background:#eee;color:#666;border-color:#ddd}
+/* السما والساعة */
+.sky{border-radius:18px;padding:16px 18px;color:#fff;position:relative;overflow:hidden;transition:background 2s;margin-top:8px}
+.sky .row{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:flex-end;position:relative;z-index:1}
+.clock{font-family:var(--display);font-size:clamp(40px,7vw,64px);line-height:1;letter-spacing:1px;direction:ltr}
+.dates b{font-size:16px;display:block}.dates span{opacity:.9;font-size:13.5px;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;position:relative;z-index:1}
+.chip{background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:6px 10px;min-width:120px}
+.chip small{display:block;opacity:.85;font-size:11.5px}.chip b{font-size:14.5px}
+.sky .sun{position:absolute;width:46px;height:46px;border-radius:50%;z-index:0;transition:all 2s}
+.tidechart{width:100%;height:58px;display:block}
+.prev{position:absolute;bottom:8px;left:12px;z-index:2;font-size:11.5px;background:rgba(0,0,0,.25);border-radius:8px;padding:2px 6px;color:#fff}
+.prev select{font-family:inherit;font-size:11.5px;background:transparent;color:#fff;border:0}
+.prev select option{color:#000}
+/* اللاعب */
+.player{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;background:#fff;border:1px solid var(--rule);border-radius:14px;padding:8px 12px;margin:10px 0}
+.player .av{width:46px;height:46px;border-radius:12px;background:var(--sand);overflow:hidden;flex:none}
+.player .st{font-size:13px;color:var(--muted)}.player .st b{color:var(--ink);font-size:14.5px}
+.xpbar{height:6px;background:#eee;border-radius:9px;width:120px;overflow:hidden;margin-top:3px}.xpbar i{display:block;height:100%;background:var(--sand4)}
+.coins{font-weight:700;color:#8a5d00}
+.btn{background:var(--teal);color:#fff;border:0;border-radius:10px;padding:7px 14px;font-weight:700}
+.btn:hover{background:#0e5d70}.btn.alt{background:#fff;color:var(--teal);border:1.5px solid var(--teal2)}.btn.warm{background:var(--coral)}.btn.red{background:var(--bad)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn.sm{padding:3px 10px;font-size:12.5px;border-radius:8px}
+/* التبويبات */
+nav.tabs{display:flex;gap:6px;flex-wrap:wrap;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:5;border-bottom:1px solid var(--rule)}
+nav.tabs button{background:#fff;border:1px solid var(--rule);border-radius:99px;padding:5px 13px;color:var(--teal);font-weight:500}
+nav.tabs button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+section.tab{display:none;padding:14px 0 30px}section.tab.on{display:block}
+.grid2{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px}
+@media (max-width:900px){.grid2{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--rule);border-radius:14px;padding:12px 14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{text-align:right;padding:5px 6px;border-bottom:1px solid #eee5d4;vertical-align:top}
+th{color:var(--muted);font-weight:500;font-size:12.5px}
+/* الخريطة */
+.mapbox{background:#cfe6ea;border-radius:16px;overflow:hidden;border:1px solid var(--rule);position:relative}
+#map{display:block;width:100%;height:auto;max-height:82vh}
+#map .spot{cursor:pointer}
+#map text{font-family:var(--font);paint-order:stroke;stroke:#fff;stroke-width:3px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted);margin:8px 2px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;vertical-align:-1px;margin-left:4px}
+/* الحداقة */
+.setup{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
+.setup label{font-size:12.5px;color:var(--muted);display:block}
+.setup select{width:100%;font-family:inherit;font-size:14px;padding:5px;border-radius:8px;border:1px solid var(--rule);background:#fff}
+.stage{background:linear-gradient(#0d3d4a,#082a33);color:#fff;border-radius:16px;padding:14px;min-height:250px;position:relative;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.stage .big{font-family:var(--display);font-size:24px;text-align:center;margin:6px 0}
+.meter{height:14px;background:rgba(255,255,255,.15);border-radius:9px;overflow:hidden;position:relative;margin:4px 0 8px}
+.meter i{display:block;height:100%;width:0;background:#5ad1a0;transition:width .08s}
+.meter.t i{background:linear-gradient(90deg,#5ad1a0,#f2c14e 70%,#e8734f)}
+.meter b{position:absolute;top:-2px;bottom:-2px;width:3px;background:#fff}
+.pull{display:block;width:100%;margin-top:10px;padding:16px;font-size:20px;border-radius:14px;border:0;background:var(--coral);color:#fff;font-weight:700;touch-action:none}
+.pull.on{background:#b9482a;transform:scale(.99)}
+.fc td.c{width:110px}.bar{height:8px;border-radius:9px;background:#eee;overflow:hidden}.bar i{display:block;height:100%;background:var(--teal2)}
+.why{font-size:12px;color:var(--muted)}
+.ccard{background:#fff;color:var(--ink);border-radius:14px;padding:12px;margin-top:10px}
+/* السمك */
+.fish h4{margin:0;font-family:var(--display);font-size:19px;color:var(--teal)}
+.months{display:grid;grid-template-columns:repeat(12,1fr);gap:2px;margin:6px 0}
+.months i{height:22px;border-radius:3px;background:var(--teal2);position:relative}
+.months i.now{outline:2px solid var(--coral);outline-offset:1px}
+.months span{font-size:9.5px;color:var(--muted);text-align:center}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:13px}.kv dt{color:var(--muted)}.kv dd{margin:0}
+/* المحل */
+.item{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid #f0e8da}
+.item:last-child{border:0}
+.item .nm b{display:block}.item .nm span{font-size:12.5px;color:var(--muted)}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--rule)}
+.steps li::before{counter-increment:s;content:counter(s);width:26px;height:26px;border-radius:50%;background:#eee;display:grid;place-items:center;font-weight:700;flex:none}
+.steps li.done::before{content:'✓';background:var(--ok);color:#fff}
+.steps li.cur::before{background:var(--coral);color:#fff}
+.steps li div{flex:1}
+.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#14262b;color:#fff;padding:10px 16px;border-radius:12px;z-index:50;max-width:92vw;box-shadow:0 6px 24px rgba(0,0,0,.25);font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.on{opacity:1}
+.alert{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:60;width:min(560px,94vw);background:#fff;border:2px solid var(--bad);border-radius:14px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.alert h4{margin:0 0 4px;color:var(--bad);font-family:var(--display);font-size:19px}
+.alert[hidden]{display:none}
+/* الحسبة */
+.cc{display:grid;grid-template-columns:240px 1fr;gap:16px}@media (max-width:700px){.cc{grid-template-columns:1fr}}
+.cc .av{background:linear-gradient(#e9f4f6,#f6efe3);border-radius:16px;border:1px solid var(--rule)}
+.cc label{display:block;font-size:12.5px;color:var(--muted);margin-top:8px}
+.cc input[type=range]{width:100%}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts button{background:#fff;border:1px solid var(--rule);border-radius:10px;padding:4px 10px;font-size:13px}
+.opts button.on{border-color:var(--teal);background:#e8f3f4;color:var(--teal);font-weight:700}
+.opts button[disabled]{opacity:.45}
+.note{background:#fff8e8;border:1px solid #efd9a2;border-radius:12px;padding:8px 12px;font-size:13px;color:#6b4c00;margin:10px 0}
+@media (max-width:600px){.chips{display:grid;grid-template-columns:1fr 1fr;gap:6px}.chip{min-width:0;padding:5px 8px}.chip b{font-size:12.5px}.chip:last-child{grid-column:1/-1}.sky .sun{width:26px!important;height:26px!important;top:12px!important;left:14px!important}.sky{padding:12px}.player{gap:6px 12px}}
+footer{color:var(--muted);font-size:12px;padding:20px 0 40px;border-top:1px solid var(--rule)}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <h1>عالم الحداق: الكويت بالوقت الحقيقي</h1>
+ <p class="lede">نموذج يلعب على ساعة الكويت الحين بالدقيقة. الليل والنهار والطالع والقمر والماية كلها تمشي على الوقت الحقيقي، وتتحكم بالأسماك العشرين. تبدأ حداق على السيف بدشداشتك، وتجمع لين تملك طراد ومرسى.</p>
+
+ <div class="sky" id="sky">
+  <div class="sun" id="sunDot"></div>
+  <label class="prev" title="للمصمم بس: اللعبة نفسها على وقت الكويت">معاينة: <select id="prev"><option value="0">الحين</option><option value="3">+3 ساعات</option><option value="6">+6</option><option value="12">+12</option><option value="24">بكرة</option><option value="2160">بعد 3 شهور</option><option value="4380">بعد 6 شهور</option></select></label>
+  <div class="row">
+   <div class="clock" id="clock">--:--</div>
+   <div class="dates"><b id="dG"></b><span id="dH"></span><span id="dT"></span></div>
+  </div>
+  <div class="chips" id="chips"></div>
+ </div>
+
+ <div class="player" id="player"></div>
+
+ <nav class="tabs" id="tabs">
+  <button data-t="sea" class="on">البحر والخريطة</button>
+  <button data-t="fish">الحداقة</button>
+  <button data-t="species">السمك العشرين</button>
+  <button data-t="bait">الييم</button>
+  <button data-t="boat">الطراد والمرسى</button>
+  <button data-t="shop">الدكان</button>
+  <button data-t="market">سوق السمك</button>
+  <button data-t="char">الحسبة</button>
+  <button data-t="law">القوانين والدوريات</button>
+  <button data-t="design">التصميم (21 نقطة)</button>
+ </nav>
+
+ <section class="tab on" id="t-sea">
+  <div class="grid2">
+   <div>
+    <div class="mapbox"><svg id="map" role="img" aria-label="خريطة مياه الكويت"></svg></div>
+    <div class="legend"><span><i style="background:#c9a46a"></i>سيف</span><span><i style="background:#1b8a9a"></i>بالطراد</span><span><i style="background:#aaa"></i>مقفول (يبيله طراد أو رتبة أو مدى)</span><span><i style="background:#c23b2a"></i>محظور</span><span><i style="background:#14262b;border-radius:2px"></i>مرسى / مسنة</span><span>الخطوط الحمرا: مناطق منع التواجد (1907/2024) · البرتقالي: الجون المسكّر لقوارب النزهة</span></div>
+   </div>
+   <div id="spotPanel" class="card"></div>
+  </div>
+ </section>
+
+ <section class="tab" id="t-fish">
+  <div class="grid2">
+   <div>
+    <div class="card"><h2 id="fishWhere">الحداقة</h2><div class="setup" id="setup"></div><p class="small" id="setupNote"></p></div>
+    <div class="stage" id="stage" style="margin-top:12px"></div>
+   </div>
+   <div class="card"><h3>وش يعض الحين؟ <span class="small" id="fcTime"></span></h3><table class="fc" id="fc"></table><p class="small">الاحتمال من كل عضة، محسوب من: الشهر، الوقت، الماية، القمر، العمق، القاع، الطريقة، الييمة، الركة، ثخن الخيط، البلد، الجهاز.</p></div>
+  </div>
+ </section>
+
+ <section class="tab" id="t-species"><h2>السمك العشرين المشهور بالكويت</h2><p class="lede">لكل سمكة شروطها: الموسم، والوقت، والماية، والعمق، والقاع، والطريقة، والييمة، والحد الأدنى للطول بالقرار 222/2020. المربع المحدد هو الشهر الحين.</p><div class="cards" id="species"></div></section>
+
+ <section class="tab" id="t-bait"><h2>الييم: طبيعي وصناعي</h2><p class="lede">الحي غالباً يرفع الاحتمال، والفرق يختلف حسب السمكة. الشريب تجمعه بإيدك من الصخر وقت الثبر، والميد تصيده بالخبز وتخليه ييمة حية. وعلى الطراد تحتاج محاياة وإلا يموت الحي.</p><div class="grid2"><div class="card" id="baitList"></div><div class="card" id="baitMatrix"></div></div></section>
+
+ <section class="tab" id="t-boat"><h2>الطراد والمرسى</h2><div class="grid2"><div class="card" id="boatFlow"></div><div class="card" id="marinaList"></div></div></section>
+
+ <section class="tab" id="t-shop"><h2>الدكان</h2><div class="grid2"><div id="shopA"></div><div id="shopB"></div></div></section>
+
+ <section class="tab" id="t-market"><h2>سوق السمك والديوانية</h2><div class="grid2"><div class="card" id="box"></div><div class="card" id="prices"></div></div></section>
+
+ <section class="tab" id="t-char"><h2>الحسبة: سوّ شخصيتك</h2><div class="cc"><div><svg class="av" id="avBig" viewBox="0 0 200 260"></svg></div><div id="ccForm"></div></div></section>
+
+ <section class="tab" id="t-law"><h2>القوانين والدوريات</h2><div class="grid2"><div class="card" id="lawRules"></div><div class="card" id="lawLog"></div></div></section>
+
+ <section class="tab" id="t-design"><h2>تعليماتك الـ21: وش انبنى</h2><div class="card" id="design21"></div></section>
+
+ <footer>المصادر: أطلس الحداقة (research_notes) وملف التحقق game_world_verification.md. الماية والجو بهذا النموذج تقريبية (نموذج فلكي ومتوسطات شهرية)، ولازم تنربط بجداول المد الرسمية وبمحطة أرصاد قبل الإطلاق. الشراء بالروبيات نموذج بدون دفع حقيقي.</footer>
+</div>
+<div class="toast" id="toast"></div>
+<div class="alert" id="alert" hidden></div>
+<script>
+/*MAPJS*/
+/*DATAJS*/
+/*APPJS*/
+</script>
+</body>
+</html>
