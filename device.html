@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0f24">
+<title>أداء الجهاز</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Changa:wght@600;700;800&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{min-height:100%;}
+  body{font-family:"Tajawal",sans-serif;background:transparent;display:flex;align-items:center;justify-content:center;padding:8px;}
+  :root{--gold:#f0c24b;--gold2:#ffe9b0;--ok:#4ade80;--mid:#f0c24b;--bad:#ff6b6b;--mut:#aab2d0;}
+  .w{width:100%;max-width:440px;border-radius:22px;padding:15px 16px 14px;color:#fff;position:relative;overflow:hidden;
+     background:linear-gradient(160deg,#101938 0%,#0a1024 55%,#070b1a 100%);
+     border:1px solid rgba(240,194,75,.32);box-shadow:0 14px 40px rgba(0,0,0,.5);}
+  .w::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 80% at 50% -10%,rgba(240,194,75,.14),transparent 60%);pointer-events:none;}
+  .w>*{position:relative;z-index:1;}
+  .hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;}
+  .ttl{font-family:"Changa";font-weight:800;font-size:14px;
+     background:linear-gradient(110deg,var(--gold2),var(--gold) 60%,#d9a02c);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .badge{font-size:10.5px;font-weight:700;color:var(--ok);background:rgba(74,222,128,.1);border:1px solid rgba(74,222,128,.35);padding:3px 9px;border-radius:20px;display:flex;align-items:center;gap:5px;}
+  .badge i{width:6px;height:6px;border-radius:50%;background:currentColor;animation:p 1.4s infinite;}
+  @keyframes p{50%{opacity:.25}}
+
+  .top{display:flex;align-items:center;gap:14px;margin-bottom:12px;}
+  .ring{width:104px;height:104px;flex:0 0 auto;position:relative;}
+  .ring svg{width:100%;height:100%;transform:rotate(-90deg);}
+  .ring .bg{stroke:rgba(255,255,255,.08);}
+  .ring .fg{stroke:var(--gold);stroke-linecap:round;transition:stroke-dashoffset .8s ease,stroke .4s;}
+  .ring .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+  .ring .c b{font-family:"Changa";font-weight:800;font-size:30px;line-height:1;font-variant-numeric:tabular-nums;}
+  .ring .c span{font-size:10px;color:var(--mut);margin-top:3px;}
+  .fps{flex:1;min-width:0;}
+  .fps .row{display:flex;align-items:baseline;justify-content:space-between;}
+  .fps .lbl{font-size:11px;color:var(--mut);}
+  .fps .v{font-family:"Changa";font-weight:800;font-size:22px;font-variant-numeric:tabular-nums;}
+  .fps .v small{font-size:11px;color:var(--mut);font-weight:600;margin-right:3px;}
+  .fps canvas{width:100%;height:46px;display:block;margin-top:4px;border-radius:8px;background:rgba(255,255,255,.035);}
+  .fps .sub{font-size:10px;color:var(--mut);margin-top:4px;display:flex;justify-content:space-between;}
+
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:11px;}
+  .t{background:rgba(255,255,255,.045);border:1px solid rgba(240,194,75,.14);border-radius:12px;padding:8px 10px;min-width:0;}
+  .t .k{font-size:10.5px;color:var(--mut);display:flex;align-items:center;gap:5px;}
+  .t .v{font-family:"Changa";font-weight:700;font-size:15px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums;}
+  .t .v.na{color:rgba(255,255,255,.35);font-size:13px;}
+  .bar{height:4px;border-radius:3px;background:rgba(255,255,255,.08);margin-top:6px;overflow:hidden;}
+  .bar i{display:block;height:100%;width:0;border-radius:3px;background:var(--gold);transition:width .6s,background .4s;}
+
+  .act{display:flex;gap:8px;align-items:center;border-top:1px solid rgba(255,255,255,.08);padding-top:10px;}
+  .btn{flex:0 0 auto;font-family:"Changa";font-weight:700;font-size:13px;color:#1a1300;border:0;border-radius:11px;padding:8px 14px;cursor:pointer;
+       background:linear-gradient(110deg,var(--gold2),var(--gold) 60%,#d9a02c);}
+  .btn:disabled{opacity:.55;cursor:default;}
+  .note{font-size:10.5px;color:var(--mut);line-height:1.45;flex:1;}
+  .note b{color:#fff;}
+</style>
+</head>
+<body>
+<div class="w">
+  <div class="hd"><div class="ttl">⚡ أداء الجهاز</div><div class="badge"><i></i>مباشر</div></div>
+
+  <div class="top">
+    <div class="ring">
+      <svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="43" fill="none" stroke-width="8"/>
+        <circle class="fg" id="ring" cx="50" cy="50" r="43" fill="none" stroke-width="8" stroke-dasharray="270.2" stroke-dashoffset="270.2"/></svg>
+      <div class="c"><b id="score">—</b><span id="scoreLbl">النتيجة</span></div>
+    </div>
+    <div class="fps">
+      <div class="row"><span class="lbl">🎞️ سلاسة العرض</span><span class="v" id="fps">—<small>FPS</small></span></div>
+      <canvas id="spark"></canvas>
+      <div class="sub"><span>آخر 60 ثانية</span><span id="fpsMin"></span></div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="t"><div class="k">🧠 المعالج</div><div class="v" id="cpu">—</div><div class="bar"><i id="cpuBar"></i></div></div>
+    <div class="t"><div class="k">💾 الذاكرة</div><div class="v" id="ram">—</div><div class="bar"><i id="ramBar"></i></div></div>
+    <div class="t"><div class="k" id="batK">🔋 البطارية</div><div class="v" id="bat">—</div><div class="bar"><i id="batBar"></i></div></div>
+    <div class="t"><div class="k">📶 الشبكة</div><div class="v" id="net">—</div><div class="bar"><i id="netBar"></i></div></div>
+    <div class="t"><div class="k">🗄️ التخزين (للمتصفح)</div><div class="v" id="sto">—</div><div class="bar"><i id="stoBar"></i></div></div>
+    <div class="t"><div class="k">📱 الشاشة</div><div class="v" id="scr">—</div><div class="bar"><i id="scrBar"></i></div></div>
+  </div>
+
+  <div class="act">
+    <button class="btn" id="run">اختبار السرعة</button>
+    <div class="note" id="note">اضغط لقياس <b>سرعة المعالج</b> (ثانيتين تقريباً).</div>
+  </div>
+</div>
+
+<script>
+(function(){
+var $=function(id){return document.getElementById(id);};
+function col(p){ return p>=70?"var(--ok)":p>=40?"var(--mid)":"var(--bad)"; }
+function setBar(id,p,c){ var e=$(id); p=Math.max(0,Math.min(100,p)); e.style.width=p+"%"; e.style.background=c||col(p); }
+function na(id,txt){ var e=$(id); e.textContent=txt||"غير متاح"; e.className="v na"; }
+function bd(t){ return "<bdi>"+t+"</bdi>"; }
+function gb(b){ return b>=1e9?(b/1e9).toFixed(1)+" GB":(b/1e6).toFixed(0)+" MB"; }
+
+/* ---------- FPS (live) ---------- */
+var hist=[], frames=0, last=performance.now(), curFps=0;
+function loop(now){
+  frames++;
+  if(now-last>=1000){
+    curFps=Math.round(frames*1000/(now-last)); frames=0; last=now;
+    hist.push(curFps); if(hist.length>60) hist.shift();
+    $("fps").innerHTML=curFps+"<small>FPS</small>";
+    $("fps").style.color=col(curFps/60*100);
+    var mn=Math.min.apply(null,hist); $("fpsMin").textContent="الأدنى "+mn;
+    drawSpark(); updateScore();
+  }
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+document.addEventListener("visibilitychange",function(){ frames=0; last=performance.now(); });
+
+var cv=$("spark"), cx=cv.getContext("2d");
+function drawSpark(){
+  var dpr=window.devicePixelRatio||1, W=cv.clientWidth, H=cv.clientHeight;
+  if(cv.width!==W*dpr){ cv.width=W*dpr; cv.height=H*dpr; }
+  cx.setTransform(dpr,0,0,dpr,0,0); cx.clearRect(0,0,W,H);
+  if(hist.length<2) return;
+  // newest sample at the right edge
+  var top=Math.max(60,Math.max.apply(null,hist)), step=W/59, L=hist.length;
+  function y(v){ return H-3-(v/top)*(H-8); }
+  function x(i){ return W-(L-1-i)*step; }
+  cx.beginPath();
+  for(var i=0;i<L;i++){ i?cx.lineTo(x(i),y(hist[i])):cx.moveTo(x(i),y(hist[i])); }
+  cx.strokeStyle="#f0c24b"; cx.lineWidth=1.8; cx.lineJoin="round"; cx.stroke();
+  cx.lineTo(W,H); cx.lineTo(x(0),H); cx.closePath();
+  var g=cx.createLinearGradient(0,0,0,H); g.addColorStop(0,"rgba(240,194,75,.28)"); g.addColorStop(1,"rgba(240,194,75,0)");
+  cx.fillStyle=g; cx.fill();
+}
+
+/* ---------- Static / slow-changing info ---------- */
+var cores=navigator.hardwareConcurrency||0;
+$("cpu").textContent=cores?cores+" أنوية":"—";
+setBar("cpuBar",cores?Math.min(100,cores/12*100):0);
+
+function ram(){
+  var dm=navigator.deviceMemory, pm=performance.memory;
+  if(pm && pm.jsHeapSizeLimit){
+    var used=pm.usedJSHeapSize, lim=pm.jsHeapSizeLimit, p=used/lim*100;
+    $("ram").innerHTML=(dm?bd(dm+" GB")+" · ":"")+"الصفحة "+bd((used/1e6).toFixed(0)+" MB");
+    setBar("ramBar",p,p>70?"var(--bad)":p>40?"var(--mid)":"var(--ok)");
+  } else if(dm){ $("ram").innerHTML=bd("≈ "+dm+" GB"); setBar("ramBar",Math.min(100,dm/8*100)); }
+  else na("ram");
+}
+ram(); setInterval(ram,2000);
+
+if(navigator.getBattery){
+  navigator.getBattery().then(function(b){
+    function u(){
+      var p=Math.round(b.level*100);
+      $("bat").textContent=p+"%"+(b.charging?" · يشحن ⚡":"");
+      $("batK").textContent=b.charging?"🔌 البطارية":"🔋 البطارية";
+      setBar("batBar",p);
+    }
+    u(); ["levelchange","chargingchange"].forEach(function(e){ b.addEventListener(e,u); });
+  }).catch(function(){ na("bat"); });
+} else na("bat");
+
+var NET={"slow-2g":15,"2g":30,"3g":60,"4g":100};
+function net(){
+  var c=navigator.connection;
+  if(!navigator.onLine){ $("net").textContent="غير متصل"; setBar("netBar",0,"var(--bad)"); return; }
+  if(c && c.effectiveType){
+    var t=c.effectiveType.toUpperCase(), d=c.downlink, r=c.rtt;
+    $("net").innerHTML=bd(t)+(d?" · "+bd(d+" Mbps"):"")+(r?" · "+bd(r+" ms"):"");
+    setBar("netBar",d?Math.min(100,d/10*100):NET[c.effectiveType]||50);
+  } else { $("net").textContent="متصل ✓"; setBar("netBar",100,"var(--ok)"); }
+}
+net(); window.addEventListener("online",net); window.addEventListener("offline",net);
+if(navigator.connection && navigator.connection.addEventListener) navigator.connection.addEventListener("change",net);
+
+if(navigator.storage && navigator.storage.estimate){
+  navigator.storage.estimate().then(function(e){
+    if(!e.quota){ na("sto"); return; }
+    var p=e.usage/e.quota*100;
+    $("sto").innerHTML=bd(gb(e.usage)+" / "+gb(e.quota));
+    setBar("stoBar",Math.max(p,2),p>80?"var(--bad)":p>50?"var(--mid)":"var(--ok)");
+  }).catch(function(){ na("sto"); });
+} else na("sto");
+
+function scr(){
+  var d=window.devicePixelRatio||1, w=Math.round(screen.width*d), h=Math.round(screen.height*d);
+  $("scr").innerHTML=bd(w+"×"+h)+" · "+bd(d.toFixed(d%1?1:0)+"x");
+  setBar("scrBar",Math.min(100,d/3*100));
+}
+scr(); window.addEventListener("resize",scr);
+
+/* ---------- CPU benchmark (Web Worker, so the UI stays smooth) ---------- */
+var bench=null;
+try{ bench=JSON.parse(localStorage.getItem("devperf_bench")||"null"); }catch(e){}
+var WORKER="onmessage=function(){var end=performance.now()+1500,ops=0,x=0;"
+ +"while(performance.now()<end){for(var i=0;i<20000;i++){x+=Math.sqrt(i*1.0001)*Math.sin(i);}ops+=20000;}"
+ +"postMessage({ops:ops/1.5,x:x});};";
+$("run").onclick=function(){
+  var b=this; b.disabled=true; b.textContent="جارٍ القياس…"; $("note").innerHTML="لا تغلق الصفحة…";
+  var w;
+  try{ w=new Worker(URL.createObjectURL(new Blob([WORKER],{type:"text/javascript"}))); }
+  catch(e){ $("note").textContent="المتصفح لا يدعم الاختبار."; b.disabled=false; b.textContent="اختبار السرعة"; return; }
+  w.onmessage=function(m){
+    w.terminate();
+    var mops=m.data.ops/1e6;
+    bench={mops:mops,at:Date.now()};
+    try{ localStorage.setItem("devperf_bench",JSON.stringify(bench)); }catch(e){}
+    b.disabled=false; b.textContent="أعد الاختبار";
+    showBench(); updateScore();
+  };
+  w.postMessage(0);
+};
+function benchPct(){ return bench?Math.min(100,bench.mops/60*100):null; } // ~60 Mops/s ≈ top-tier device
+function showBench(){
+  if(!bench){ return; }
+  var p=benchPct(), lvl=p>=70?"سريع 🚀":p>=40?"متوسط":"بطيء 🐢";
+  $("cpu").textContent=(cores?cores+" أنوية · ":"")+lvl;
+  setBar("cpuBar",p);
+  $("note").innerHTML="سرعة المعالج: <b>"+bench.mops.toFixed(1)+"</b> مليون عملية/ث";
+  $("run").textContent="أعد الاختبار";
+}
+showBench();
+
+/* ---------- Overall score ---------- */
+var C=2*Math.PI*43;
+function updateScore(){
+  if(!hist.length) return;
+  var avg=hist.reduce(function(a,b){return a+b;},0)/hist.length;
+  var f=Math.min(100,avg/60*100), bp=benchPct();
+  var s=Math.round(bp==null?f:f*0.4+bp*0.6);
+  $("score").textContent=s;
+  $("scoreLbl").textContent=bp==null?"سلاسة فقط":s>=70?"ممتاز":s>=40?"جيد":"ضعيف";
+  var r=$("ring"); r.style.strokeDashoffset=C*(1-s/100); r.style.stroke=col(s);
+}
+})();
+</script>
+</body>
+</html>
