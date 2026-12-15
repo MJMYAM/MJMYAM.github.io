@@ -7,7 +7,7 @@
 <meta name="description" content="Steel pipe sizes NPS 1/8 to 48 to ASME B36.10M and B36.19M: OD, wall, bore, weight, B31.3 pressure, an animated weld planner, and PE100, PP-R, uPVC and GRP water pipes with joining and handling.">
 <meta name="theme-color" content="#0b2440">
 <meta name="color-scheme" content="light dark">
-<script>try{var k=new URLSearchParams(location.search).get('skin')||JSON.parse(localStorage.getItem('bw_skin')||'"bp"');if(/^(dial|lens|iso|forge)$/.test(k))document.documentElement.dataset.skin=k}catch(e){}
+<script>try{var k=new URLSearchParams(location.search).get('skin')||JSON.parse(localStorage.getItem('bw_skin')||'"bp"');if(/^(dial|lens|iso|forge|hall)$/.test(k))document.documentElement.dataset.skin=k}catch(e){}
 try{var l=new URLSearchParams(location.search).get('lay')||(window.top===window.self?JSON.parse(localStorage.getItem('bw_lay')||'"classic"'):'classic');if(/^(dock|rail|cmd|flow|ops)$/.test(l)){document.documentElement.dataset.lay=l;document.documentElement.classList.add('paged')}}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" type="image/png">
@@ -413,12 +413,12 @@ footer .fb{display:flex;align-items:center;gap:8px;color:var(--ink);font:700 18p
 @media(max-width:900px){.gm{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.gmhud{grid-template-columns:repeat(2,minmax(0,1fr))}#gmc{aspect-ratio:178/104}}
 @font-face{font-family:'Anton';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/anton.woff2) format('woff2')}@font-face{font-family:'Archivo';font-style:normal;font-weight:400 900;font-stretch:62% 125%;font-display:swap;src:url(fonts/archivo.woff2) format('woff2')}@font-face{font-family:'Big Shoulders Stencil Display';font-style:normal;font-weight:800;font-display:swap;src:url(fonts/bigshoulders-stencil.woff2) format('woff2')}@font-face{font-family:'Chakra Petch';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/chakra-petch-500.woff2) format('woff2')}@font-face{font-family:'Chakra Petch';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/chakra-petch-700.woff2) format('woff2')}@font-face{font-family:'DM Mono';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/dm-mono-400.woff2) format('woff2')}@font-face{font-family:'DM Mono';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/dm-mono-500.woff2) format('woff2')}@font-face{font-family:'Fraunces';font-style:italic;font-weight:400;font-display:swap;src:url(fonts/fraunces-italic.woff2) format('woff2')}@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/inter-tight.woff2) format('woff2')}@font-face{font-family:'Inter Tight';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/inter-tight.woff2) format('woff2')}@font-face{font-family:'Inter Tight';font-style:normal;font-weight:800;font-display:swap;src:url(fonts/inter-tight.woff2) format('woff2')}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/jetbrains-mono.woff2) format('woff2')}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/jetbrains-mono.woff2) format('woff2')}@font-face{font-family:'Oxanium';font-style:normal;font-weight:300;font-display:swap;src:url(fonts/oxanium.woff2) format('woff2')}@font-face{font-family:'Oxanium';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/oxanium.woff2) format('woff2')}@font-face{font-family:'Oxanium';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/oxanium.woff2) format('woff2')}@font-face{font-family:'Share Tech Mono';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/share-tech-mono.woff2) format('woff2')}
-/* ---------- themes: Blueprint (default), Dial, Lens, Isoline, Forge ---------- */
+/* ---------- themes: Blueprint (default), Dial, Lens, Isoline, Forge, Hallmark ---------- */
 h1,h2,.brand b,.sub{font-family:var(--fd)}
 .fig-n,.hubg small b{font-family:var(--fn)}
 .skins{margin-top:14px}
 .skins h3{font:700 13px var(--fh);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0 0 6px}
-.skl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.skl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .lyl{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:700px){.lyl{grid-template-columns:repeat(2,minmax(0,1fr))}.lyl button:first-child{grid-column:auto}}
 .skl button{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;align-items:center;text-align:left;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:52px;cursor:pointer}
@@ -426,7 +426,7 @@ h1,h2,.brand b,.sub{font-family:var(--fd)}
 .skl button[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
 .skl i{grid-row:1/3;width:30px;height:30px;border-radius:8px;border:1px solid rgb(127 127 127/.4)}
 .skl b{font:700 14px/1.1 var(--fh)}.skl small{font-size:12px;color:var(--mute);line-height:1.2}
-@media(max-width:700px){.skl{grid-template-columns:repeat(2,minmax(0,1fr))}.skl button:first-child{grid-column:1/-1}}
+@media(max-width:700px){.skl{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* D · Dial: a welding set's front panel. Brushed metal, amber LCD digits, one signal orange */
 :root[data-skin=dial]{color-scheme:dark;--bg:#1A1D21;--bg2:#202428;--card:#262A2F;--ink:#EDEFF2;--mute:#A9B0B8;--line:#454A51;--soft:#2C3036;--bar:#5A6068;--grid:rgb(255 255 255/.03);
@@ -486,6 +486,56 @@ h1,h2,.brand b,.sub{font-family:var(--fd)}
 [data-skin=forge] .hubg a,[data-skin=forge] .tile,[data-skin=forge] .btn,[data-skin=forge] .step,[data-skin=forge] .xp,[data-skin=forge] .skl button{border-radius:2px;box-shadow:none}
 [data-skin=forge] .tile.hero .fig-n{color:#FF6A2B}
 [data-skin=forge] .lead{background-image:none}
+/* H · Hallmark: a mill test certificate with the inspector's stamp. Warm paper, carbon ink, one stamp red;
+   follows the system's day and night like Blueprint. Headings in IBM Plex Sans Condensed, figures in JetBrains Mono (a plain zero, never read as Ø), ledger rules */
+/* colours step aside in site mode, so its sunlight contrast wins */
+:root[data-skin=hall]:not(.site){
+  --bg:light-dark(#F3EFE6,#141210);--bg2:light-dark(#ECE6D9,#1A1714);--card:light-dark(#FBF9F4,#221E1A);
+  --ink:light-dark(#1A1814,#F1ECE3);--mute:light-dark(#5A5348,#B3AA9C);--line:light-dark(#D5CCBC,#3B342D);
+  --soft:light-dark(#EEE8DC,#2A2520);--bar:light-dark(#B5AA97,#6B6156);--grid:light-dark(rgb(26 24 20/.07),rgb(241 236 227/.05));
+  --acc:light-dark(#B3261E,#FF6B57);--accInk:light-dark(#A1221B,#FF9C8C);--onAcc:light-dark(#FFFFFF,#1A0705);--sel:light-dark(#F5E0D8,#3A1F19);
+  --heat:#FFB020;--shc:light-dark(rgb(26 24 20/.14),rgb(0 0 0/.55));--hl:light-dark(rgb(255 255 255/0),rgb(255 255 255/.04))}
+:root[data-skin=hall]{--sh:none;--r:2px;
+  --f:"IBM Plex Sans",system-ui,sans-serif;--fh:"IBM Plex Sans Condensed","IBM Plex Sans",sans-serif;--fd:var(--fh);--fn:"JetBrains Mono",ui-monospace,monospace;
+  --pnl:radial-gradient(120% 100% at 28% 8%,#37322C 0%,#221F1B 55%,#171513 100%);--pnlB:#3E3830;--bo1:#2B2723;--bo2:#11100E;--lbg:#221F1B}
+[data-skin=hall] header.top{border-bottom:3px double var(--ink)}
+[data-skin=hall] .secnav{border-top:0}
+[data-skin=hall] .secnav a.on{border-bottom-width:3px}
+[data-skin=hall] h1,[data-skin=hall] h2,[data-skin=hall] .brand b{font-weight:700;letter-spacing:-.015em}
+[data-skin=hall] h1{font-size:clamp(36px,5vw,60px);line-height:.98}
+[data-skin=hall]:not(.site) .lead{background-image:linear-gradient(var(--grid) 1px,transparent 1px);background-size:100% 28px}
+[data-skin=hall] .kick{display:flex;align-items:center;gap:8px}
+[data-skin=hall] .kick::before{content:"";width:18px;height:2px;background:currentColor}
+/* standards chips read as inspection stamps */
+[data-skin=hall] .chips span{font:600 11.5px var(--fh);letter-spacing:.1em;text-transform:uppercase;color:var(--accInk);background:transparent;border:1.5px solid currentColor;border-radius:3px;outline:1px solid color-mix(in srgb,currentColor 35%,transparent);outline-offset:2px;padding:1px 7px;margin:3px}
+[data-skin=hall] .chips span:nth-child(odd){transform:rotate(-1.5deg)}
+[data-skin=hall] .chips span:nth-child(even){transform:rotate(1deg)}
+/* certificate boxes: hairlines, square corners, no soft shadows */
+[data-skin=hall] :is(.tile,.hubg a,.xp,.btn,.step,.sel,.inp,.sch,.seg,.seg button,.skl button,.skl i,.panel,.card,.pic,.pic::after,.scroll,.srch input,#qList,.lsheet,.hstep,.toast,.tag,.lctx,.lcb,.hubtop .siteT,.xpf,.vpic,.gmstage,.gmset,.gmres,.ldock button,.lrail button,.lflow button,.lmore button){border-radius:var(--r)}
+[data-skin=hall] .tile{background:var(--card);border-color:var(--line)}
+[data-skin=hall] .tile.hero,[data-skin=hall] .big .tile.hero{background:var(--card);border-color:var(--ink);box-shadow:inset 0 3px 0 var(--acc)}
+[data-skin=hall] :is(.tile small,.hubl h3,.skins h3,.lays h3,.schs h3,.drow>span:first-child,.secnav a){font-family:var(--fn);font-weight:400;letter-spacing:.06em;text-transform:uppercase}
+[data-skin=hall] .tile small{font-size:11px}
+[data-skin=hall] .fig-n{font-family:var(--fn);font-weight:400;letter-spacing:-.05em}
+[data-skin=hall] :is(#sec,#wsvg,.dsh,#vsvg) text{font-family:var(--fn);letter-spacing:-.02em}
+[data-skin=hall] :is(.sch em,.vals dd,.brk em,table td,.calc,.ptt td,.ainfo span,.dtab b,.hstep b,.lflow em,#qList small,.lctx){font-family:var(--fn);font-weight:400;font-size:.92em;letter-spacing:-.02em}
+[data-skin=hall] .secnav a{font-size:12px}
+[data-skin=hall] .sch i{height:6px;border-radius:0}
+[data-skin=hall] .hubg a{border-color:var(--line);transition:border-color .15s,box-shadow .15s}
+[data-skin=hall] .hubg a:hover{border-color:var(--ink);box-shadow:inset 3px 0 0 var(--acc)}
+[data-skin=hall] .xp{border-top:2px solid var(--ink)}
+[data-skin=hall] .seg{background:transparent;border-color:var(--ink)}
+[data-skin=hall] .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+[data-skin=hall] .skl button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 3px 0 var(--acc)}
+/* tables set like the certificate's results grid */
+[data-skin=hall] .scroll{border-color:var(--ink)}
+[data-skin=hall] thead th{background:var(--card);border-bottom:2px solid var(--ink);font:600 12px var(--fh);letter-spacing:.08em;text-transform:uppercase}
+[data-skin=hall] tbody tr:nth-child(even){background:color-mix(in srgb,var(--soft) 55%,transparent)}
+[data-skin=hall] tbody tr:hover{background:var(--soft)}
+[data-skin=hall] tbody tr.on{background:var(--sel);box-shadow:inset 3px 0 0 var(--acc)}
+[data-skin=hall] .pic{box-shadow:none}
+[data-skin=hall] .pic::after{border-color:rgb(241 236 227/.12)}
+[data-skin=hall] .toast{border-radius:2px;box-shadow:inset 0 -3px 0 var(--acc)}
 /* Blueprint identity (the default theme only): drafting-office type and shapes.
    Headings in Sofia Sans Condensed, every figure in Martian Mono, labels set like a drawing's title block;
    square corners, hairline rules instead of soft shadows, corner ticks on the figure tiles */
@@ -1816,7 +1866,7 @@ abbr.gl:hover,abbr.gl:focus-visible{border-bottom-style:solid;background:color-m
   <p class="note" style="margin:0">What the app is, where its numbers come from, what comes next, and the spaces kept for future app information.</p>
   <div class="info">
     <div class="panel">
-      <div class="idt"><svg width="52" height="52" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="230" fill="#0b1f3a"/><g transform="translate(242.5,162.0) scale(3.500)"><g fill="#f6f1e7"><path d="M-10,0 H46 V182 Q46,195 60,200 H-14 Q0,195 0,182 V10 Q0,3 -10,0 Z"/><path d="M40,0 H104 A64,64 0 0 1 104,128 H40 Z"/></g><circle cx="104" cy="64" r="27" fill="#0b1f3a"/><circle cx="104" cy="64" r="46" fill="none" stroke="#c9a24a" stroke-width="7"/></g></svg><div><b>Pipetica</b><small>Version <span id="appVer">3.5.1</span> · December 2026</small></div></div>
+      <div class="idt"><svg width="52" height="52" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="230" fill="#0b1f3a"/><g transform="translate(242.5,162.0) scale(3.500)"><g fill="#f6f1e7"><path d="M-10,0 H46 V182 Q46,195 60,200 H-14 Q0,195 0,182 V10 Q0,3 -10,0 Z"/><path d="M40,0 H104 A64,64 0 0 1 104,128 H40 Z"/></g><circle cx="104" cy="64" r="27" fill="#0b1f3a"/><circle cx="104" cy="64" r="46" fill="none" stroke="#c9a24a" stroke-width="7"/></g></svg><div><b>Pipetica</b><small>Version <span id="appVer">3.6</span> · December 2026</small></div></div>
       <div class="plat"><span>Web</span><span>Android</span><span>iOS</span><span>Works offline</span></div>
       <dl class="vals">
         <div><dt>Pipe data</dt><dd>ASME B36.10M / B36.19M</dd></div>
@@ -3792,7 +3842,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('.srch'))$('qList').h
 /* site mode: larger type and targets, strong contrast for sunlight, keeps the screen on while open */
 let WL=null;const wake=async()=>{try{if(document.documentElement.classList.contains('site')&&'wakeLock' in navigator&&!document.hidden&&!WL){WL=await navigator.wakeLock.request('screen');WL.addEventListener('release',()=>{WL=null})}}catch(e){}};
 /* themes */
-const SKINS=[['bp','Blueprint','Drafting blue, the default','#0b2440','#ffb020','#0b2440'],['dial','Dial','Machine panel, amber digits','#262A2F','#FFB000','#1A1D21'],['lens','Lens','Through the helmet glass','#06140C','#7DFFB2','#020604'],['iso','Isoline','Isometric drawing paper','#F6F7F9','#1747FF','#F6F7F9'],['forge','Forge','Graphite, editorial','#121314','#FF6A2B','#121314']];
+const SKINS=[['bp','Blueprint','Drafting blue, the default','#0b2440','#ffb020','#0b2440'],['dial','Dial','Machine panel, amber digits','#262A2F','#FFB000','#1A1D21'],['lens','Lens','Through the helmet glass','#06140C','#7DFFB2','#020604'],['iso','Isoline','Isometric drawing paper','#F6F7F9','#1747FF','#F6F7F9'],['forge','Forge','Graphite, editorial','#121314','#FF6A2B','#121314'],['hall','Hallmark','Mill certificate, stamped red','#F3EFE6','#B3261E','#F3EFE6']];
 function setSkin(k,quiet){if(!SKINS.some(x=>x[0]===k))k='bp';const r=document.documentElement;if(k==='bp')delete r.dataset.skin;else r.dataset.skin=k;
   document.querySelectorAll('#skL button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
   const tc=document.querySelector('meta[name=theme-color]');if(tc)tc.content=SKINS.find(x=>x[0]===k)[5];if(!quiet){store.set('skin',k);toast(`Theme: ${SKINS.find(x=>x[0]===k)[1]}`)}}
