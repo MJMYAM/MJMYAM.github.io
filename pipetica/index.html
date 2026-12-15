@@ -1873,7 +1873,7 @@ abbr.gl:hover,abbr.gl:focus-visible{border-bottom-style:solid;background:color-m
   <p class="note" style="margin:0">What the app is, where its numbers come from, what comes next, and the spaces kept for future app information.</p>
   <div class="info">
     <div class="panel">
-      <div class="idt"><svg width="52" height="52" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="230" fill="#0b1f3a"/><g transform="translate(242.5,162.0) scale(3.500)"><g fill="#f6f1e7"><path d="M-10,0 H46 V182 Q46,195 60,200 H-14 Q0,195 0,182 V10 Q0,3 -10,0 Z"/><path d="M40,0 H104 A64,64 0 0 1 104,128 H40 Z"/></g><circle cx="104" cy="64" r="27" fill="#0b1f3a"/><circle cx="104" cy="64" r="46" fill="none" stroke="#c9a24a" stroke-width="7"/></g></svg><div><b>Pipetica</b><small>Version <span id="appVer">3.9</span> · December 2026</small></div></div>
+      <div class="idt"><svg width="52" height="52" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="230" fill="#0b1f3a"/><g transform="translate(242.5,162.0) scale(3.500)"><g fill="#f6f1e7"><path d="M-10,0 H46 V182 Q46,195 60,200 H-14 Q0,195 0,182 V10 Q0,3 -10,0 Z"/><path d="M40,0 H104 A64,64 0 0 1 104,128 H40 Z"/></g><circle cx="104" cy="64" r="27" fill="#0b1f3a"/><circle cx="104" cy="64" r="46" fill="none" stroke="#c9a24a" stroke-width="7"/></g></svg><div><b>Pipetica</b><small>Version <span id="appVer">3.9.1</span> · December 2026</small></div></div>
       <div class="plat"><span>Web</span><span>Android</span><span>iOS</span><span>Works offline</span></div>
       <p class="apkdl" id="apkDl"><a class="btn" href="https://github.com/MJMYAM/MJMYAM.github.io/releases/latest/download/Pipetica.apk" download>Download the Android app (APK)</a><small>Open it on the phone and allow “install unknown apps”. Each new version installs over the last.</small></p>
       <dl class="vals">
@@ -2549,7 +2549,7 @@ function renderWater(){
   $('wMsgW').innerHTML=msg.map(x=>`<li>${esc(x)}</li>`).join('');
   WP=p;drawWater(p);renderWaterXP(p,f);renderHandle(p);wViews();if(typeof renderHub==='function'&&$('favL'))try{renderHub()}catch(e){}
 }
-function drawWater(p){const M=WM[W.m],cx=200,cy=158,R=108,r=R*p.d/p.od,PI=Math.PI;
+function drawWater(p){$('wasvg').setAttribute('viewBox','0 0 400 320');const M=WM[W.m],cx=200,cy=158,R=108,r=R*p.d/p.od,PI=Math.PI;
   const circ=(rr)=>`M${cx-rr} ${cy}a${rr} ${rr} 0 1 0 ${2*rr} 0a${rr} ${rr} 0 1 0 ${-2*rr} 0z`;
   const ar=(x1,y1,x2,y2,c)=>{const a=Math.atan2(y2-y1,x2-x1),h=(x,y,s)=>`M${x} ${y}l${(Math.cos(a+s)*7).toFixed(2)} ${(Math.sin(a+s)*7).toFixed(2)}l${(Math.cos(a-s)*7-Math.cos(a+s)*7).toFixed(2)} ${(Math.sin(a-s)*7-Math.sin(a+s)*7).toFixed(2)}z`;
     return`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="1.5"/><path d="${h(x1,y1,.4)}${h(x2,y2,PI+.4)}" fill="${c}"/>`};
@@ -2643,37 +2643,77 @@ function renderGRP(){const g=GT[W.gt]||(W.gt='up',GT.up);
   $('wMsgW').innerHTML=msg.map(x=>`<li>${esc(x)}</li>`).join('');
   WP=null;drawGRP(def);renderGRPXP(g,def);renderHandle(null);wViews()}
 /* buried GRP section, to scale: native soil, trench, bedding, compacted pipe zone to 300 mm over the crown, backfill.
-   A deep cover is shortened with a break line so the pipe stays readable; the deflected shape is a dashed outline, ×5. */
-function drawGRP(def){const DN=W.dn,t=Math.max(5,.016*DN),OD=(DN+2*t)/1000,R=OD/2,bed=.15,pz=.3,cl=Math.max(.2,.3*OD),Wb=OD+2*cl;
-  const Hd=Math.min(W.H,Math.max(2.4*OD,.5)),cut=Hd<W.H-.01,gy=74,bot=304;
-  const tot=Hd+OD+bed+.12,k=Math.min((bot-gy)/tot,200/(Wb+.3*tot));
-  const cx=200,crown=gy+Hd*k,cy=crown+R*k,inv=cy+R*k,tb=inv+bed*k,Rp=R*k,hw=Wb/2*k,sl=.12*k*(tb-gy)/k;
+   The drawing takes the shape of its panel. A deep cover is shortened with break lines; the deflected shape is dashed, ×5.
+   A magnified slice shows how the wall is built (GRP-UP: liner, glass, sand core, glass, top coat; GRE: liner, filament-wound glass, top coat). */
+let GRPdef=null;
+function drawGRP(def){if(def==null)def=GRPdef;if(def==null)return;GRPdef=def;
+  const el=$('wvSec'),cw=el&&el.clientWidth,ch=el&&el.clientHeight,V=400,H0=cw>50&&ch>50?Math.round(Math.min(600,Math.max(300,V*ch/cw))):340;
+  const up=W.gt==='up',DN=W.dn,t=Math.max(5,.016*DN),OD=(DN+2*t)/1000,R=OD/2,bed=.15,pz=.3,cl=Math.max(.2,.3*OD),Wb=OD+2*cl;
+  const f1=n=>n.toFixed(1),tall=H0>=430,legH=H0>=380?58:38,gy=H0>=380?56:44,brT=Math.min(64,Math.max(46,(H0-300)/5)),bot=H0-legH-(H0>=380?30:36)-(tall?2*brT+44:0),wB=tall?320:200;
+  /* show as much cover as the space allows, then cut the rest with break lines */
+  const HdMin=Math.min(W.H,Math.max(2.2*OD,.6));let Hd=HdMin,k=0;
+  for(let i=0;i<3;i++){const tot=Hd+OD+bed;k=Math.min((bot-gy)/tot,wB/(Wb+.24*tot));Hd=Math.min(W.H,Math.max(HdMin,(bot-gy)/k-OD-bed))}
+  const cut=Hd<W.H-.01,tot=Hd+OD+bed;k=Math.min((bot-gy)/tot,wB/(Wb+.24*tot));
+  const cx=tall?200:168,crown=gy+Hd*k,cy=crown+R*k,inv=cy+R*k,tb=inv+bed*k,Rp=R*k,hw=Wb/2*k,sl=.12*(tb-gy);
   const xl0=cx-hw-sl,xr0=cx+hw+sl,xl1=cx-hw,xr1=cx+hw,xAt=(y,l)=>l?xl0+(xl1-xl0)*(y-gy)/(tb-gy):xr0+(xr1-xr0)*(y-gy)/(tb-gy),pzy=Math.max(gy,crown-pz*k);
-  const box=(x,y,txt,a,c,fs=12)=>{const w=txt.length*fs*.56+10,x0=a==='end'?x-w+5:a==='middle'?x-w/2:x-5;return `<rect x="${x0.toFixed(1)}" y="${(y-fs).toFixed(1)}" width="${w.toFixed(1)}" height="${(fs+7).toFixed(1)}" rx="4" fill="#061428" fill-opacity=".78"/>`+svgText(x,y,txt,a,c,`style="font-size:${fs}px"`)};
-  const ar=(x,y1,y2,c)=>`<line x1="${x}" y1="${y1.toFixed(1)}" x2="${x}" y2="${(y2-7).toFixed(1)}" stroke="${c}" stroke-width="2"/><path d="M${x} ${y2.toFixed(1)}l-5-8h10z" fill="${c}"/>`;
-  const dc=def>5?'#ff9a8a':def>3?'#ffd27a':'#9fe0b0';
-  let s=`<defs><pattern id="gsoil" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#0d2440"/><line x1="0" y1="0" x2="0" y2="10" stroke="#24456e" stroke-width="2"/></pattern><pattern id="gfill" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#132b49"/><circle cx="2" cy="2" r="1" fill="#3f6189"/><circle cx="6.5" cy="6.5" r="1" fill="#3f6189"/></pattern><pattern id="gpz" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#1a3a60"/><circle cx="1.5" cy="1.5" r="1" fill="#6f95c4"/><circle cx="4.5" cy="4.5" r="1" fill="#6f95c4"/></pattern><radialGradient id="gwg" cx="50%" cy="38%" r="65%"><stop offset="0" stop-color="#4b97ee" stop-opacity=".6"/><stop offset="1" stop-color="#1b4f9a" stop-opacity=".45"/></radialGradient></defs>`;
-  s+=`<rect x="14" y="${gy}" width="372" height="${bot+12-gy}" fill="url(#gsoil)"/>`;
-  s+=`<path d="M${xl0.toFixed(1)} ${gy}H${xr0.toFixed(1)}L${xr1.toFixed(1)} ${tb.toFixed(1)}H${xl1.toFixed(1)}Z" fill="url(#gfill)"/>`;
-  s+=`<path d="M${xAt(pzy,1).toFixed(1)} ${pzy.toFixed(1)}H${xAt(pzy,0).toFixed(1)}L${xr1.toFixed(1)} ${tb.toFixed(1)}H${xl1.toFixed(1)}Z" fill="url(#gpz)"/>`;
-  s+=`<rect x="${xl1.toFixed(1)}" y="${inv.toFixed(1)}" width="${(2*hw).toFixed(1)}" height="${(tb-inv).toFixed(1)}" fill="#2c5585"/>`;
-  s+=`<path d="M${xl0.toFixed(1)} ${gy}L${xl1.toFixed(1)} ${tb.toFixed(1)}H${xr1.toFixed(1)}L${xr0.toFixed(1)} ${gy}" fill="none" stroke="#5f80a8" stroke-width="1"/>`;
-  s+=`<line x1="14" y1="${gy}" x2="386" y2="${gy}" stroke="#eaf2fc" stroke-width="1.5"/>`;
-  if(cut){const yb=(gy+pzy)/2,a=xl0-14,b=xr0+14;s+=`<path d="M${a} ${yb-5}L${cx-12} ${yb-5}l6-7l6 14l6-7L${b} ${yb-5}V${yb+5}L${cx+12} ${yb+5}l-6 7l-6-14l-6 7L${a} ${yb+5}Z" fill="#061428" stroke="#eaf2fc" stroke-width="1"/>`}
-  const wpx=Math.max(1.6,t/1000*k);
-  s+=`<circle cx="${cx}" cy="${cy.toFixed(1)}" r="${(Rp-wpx/2).toFixed(1)}" fill="url(#gwg)" stroke="#c9b27a" stroke-width="${wpx.toFixed(1)}"/>`;
-  const q=Math.min(.35,5*def/100);if(q>.002)s+=`<ellipse cx="${cx}" cy="${(cy+Rp*q).toFixed(1)}" rx="${(Rp*(1+.9*q)).toFixed(1)}" ry="${(Rp*(1-q)).toFixed(1)}" fill="none" stroke="${dc}" stroke-width="1.6" stroke-dasharray="5 3"/>`;
-  if(crown-gy>40){const ys=cut?(gy+pzy)/2+16:gy+12,ye=crown-6;if(ye-ys>18)for(const dx of[-.45,0,.45])s+=ar(cx+dx*Rp,ys,ye,'#ffb020')}
-  const xd=Math.min(xr0+22,350);
-  s+=`<line x1="${xd}" y1="${gy}" x2="${xd}" y2="${crown.toFixed(1)}" stroke="#ffd27a" stroke-width="1.5"/><path d="M${xd} ${gy}l-4 8h8zM${xd} ${crown.toFixed(1)}l-4-8h8z" fill="#ffd27a"/><line x1="${(cx+4).toFixed(1)}" y1="${crown.toFixed(1)}" x2="${xd+8}" y2="${crown.toFixed(1)}" stroke="#ffd27a" stroke-width=".8" stroke-dasharray="3 3"/>`;
-  s+=box(xd+8,(gy+crown)/2+5,`H ${fx(W.H,1)} m`,'start','#ffd27a',13);
-  const fs=Rp>34?13:11;if(Rp>22)s+=svgText(cx,cy+(Rp>34?0:4),`DN ${DN}`,'middle','#eaf2fc',`style="font-size:${fs}px"`)+(Rp>34?svgText(cx,cy+16,`${fx(W.v,1)} m/s`,'middle','#8db8ff','style="font-size:11px"'):'');
-  else s+=box(cx+Rp+10,cy+4,`DN ${DN}`,'start','#eaf2fc',11);
-  const lab=[['Native soil',gy+18,'#a9c0dc']];if(pzy-gy>30)lab.push(['Backfill',cut?(gy+pzy)/2-10:(gy+pzy)/2+4,'#a9c0dc']);
-  lab.push(['Pipe zone, compacted',Math.min(cy,(pzy+inv)/2)+4,'#cfe0f5']);lab.push([`Bedding ${bed*1000} mm`,Math.min(tb+2,bot-14),'#cfe0f5']);
-  let ly=0;for(const[tx,y,c]of lab){const yy=Math.max(y,ly+19);ly=yy;s+=box(22,yy,tx,'start',c,11)}
-  s+=box(22,bot+8,`Deflection ${fx(def,1)}%`,'start',dc,12)+box(378,bot+8,q>.002?'dashed: deflected shape ×5':'no visible deflection','end','#a9c0dc',11);
-  $('wasvg').innerHTML=s}
+  const box=(x,y,txt,a,c,fs=12)=>{const w=txt.length*fs*.56+10,x0=a==='end'?x-w+5:a==='middle'?x-w/2:x-5;return `<rect x="${f1(x0)}" y="${f1(y-fs)}" width="${f1(w)}" height="${f1(fs+7)}" rx="4" fill="#061428" fill-opacity=".8"/>`+svgText(x,y,txt,a,c,`style="font-size:${fs}px"`)};
+  const dc=def>5?'#ff9a8a':def>3?'#ffd27a':'#9fe0b0',GL='#c9b27a';
+  let s=`<defs><pattern id="gsoil" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="12" height="12" fill="#0d2440"/><line x1="0" y1="0" x2="0" y2="12" stroke="#1f3f66" stroke-width="1.4"/></pattern>
+    <pattern id="gfill" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#142e4f"/><circle cx="2.5" cy="2.5" r="1" fill="#3c5e88"/><circle cx="7.5" cy="7" r=".8" fill="#3c5e88"/></pattern>
+    <pattern id="gpz" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#1c4069"/><circle cx="1.5" cy="1.5" r=".9" fill="#7fa5d4"/><circle cx="4.5" cy="4.5" r=".9" fill="#7fa5d4"/></pattern>
+    <pattern id="gbed" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#2a5687"/><circle cx="2.5" cy="2.5" r=".8" fill="#a9c6ea"/></pattern>
+    <pattern id="gglass" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(55)"><rect width="4" height="4" fill="#b89d5e"/><line x1="0" y1="0" x2="0" y2="4" stroke="#e8d7a6" stroke-width="1"/></pattern>
+    <pattern id="gsand" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#8a7a55"/><circle cx="1.3" cy="1.4" r=".7" fill="#d8c898"/><circle cx="3.8" cy="3.6" r=".6" fill="#d8c898"/></pattern>
+    <radialGradient id="gwg" cx="50%" cy="38%" r="65%"><stop offset="0" stop-color="#4b97ee" stop-opacity=".65"/><stop offset="1" stop-color="#1b4f9a" stop-opacity=".5"/></radialGradient>
+    <clipPath id="gbub"><circle cx="0" cy="0" r="1"/></clipPath></defs>`;
+  /* ground, trench, zones */
+  s+=`<rect x="10" y="${gy}" width="380" height="${f1(tb+14-gy)}" fill="url(#gsoil)"/>`;
+  s+=`<path d="M${f1(xl0)} ${gy}H${f1(xr0)}L${f1(xr1)} ${f1(tb)}H${f1(xl1)}Z" fill="url(#gfill)"/>`;
+  s+=`<path d="M${f1(xAt(pzy,1))} ${f1(pzy)}H${f1(xAt(pzy,0))}L${f1(xr1)} ${f1(inv)}H${f1(xl1)}Z" fill="url(#gpz)"/>`;
+  s+=`<rect x="${f1(xl1)}" y="${f1(inv)}" width="${f1(2*hw)}" height="${f1(tb-inv)}" fill="url(#gbed)"/>`;
+  s+=`<line x1="${f1(xAt(pzy,1))}" y1="${f1(pzy)}" x2="${f1(xAt(pzy,0))}" y2="${f1(pzy)}" stroke="#7fa5d4" stroke-width=".8" stroke-dasharray="4 3"/><line x1="${f1(xl1)}" y1="${f1(inv)}" x2="${f1(xr1)}" y2="${f1(inv)}" stroke="#a9c6ea" stroke-width=".8" stroke-dasharray="4 3"/>`;
+  s+=`<path d="M${f1(xl0)} ${gy}L${f1(xl1)} ${f1(tb)}H${f1(xr1)}L${f1(xr0)} ${gy}" fill="none" stroke="#8fb0d8" stroke-width="1.2"/>`;
+  /* ground line with the usual ticks */
+  s+=`<line x1="10" y1="${gy}" x2="390" y2="${gy}" stroke="#eaf2fc" stroke-width="1.6"/>`;
+  for(let x=14;x<388;x+=9)if(x<xl0-3||x>xr0+3)s+=`<line x1="${x}" y1="${gy}" x2="${x-5}" y2="${gy+6}" stroke="#eaf2fc" stroke-width=".9"/>`;
+  /* break lines when the cover is shortened */
+  if(cut){const yb=(gy+pzy)/2,a=xl0-10,b=xr0+10,w=(y)=>{let d=`M${f1(a)} ${f1(y)}`;for(let x=a;x<b;x+=12)d+=`q3 -4 6 0t6 0`;return d};
+    s+=`<path d="${w(yb-4)}V${f1(yb+4)}H${f1(a)}Z" fill="#0a1d34"/><path d="${w(yb-4)}M${f1(a)} ${f1(yb+4)}${w(yb+4).slice(w(yb+4).indexOf('q'))}" fill="none" stroke="#eaf2fc" stroke-width="1"/>`;
+    s+=box(xr0+14,yb+4,'cover shortened','start','#a9c0dc',10)}
+  /* soil load on the crown */
+  {const ys=cut?(gy+pzy)/2+14:gy+12,ye=crown-5;if(ye-ys>22){const n=5,x0=cx-Rp*.8,x1=cx+Rp*.8;
+    s+=`<line x1="${f1(x0)}" y1="${f1(ys)}" x2="${f1(x1)}" y2="${f1(ys)}" stroke="#ffb020" stroke-width="1.6"/>`;
+    for(let i=0;i<n;i++){const x=x0+(x1-x0)*i/(n-1);s+=`<line x1="${f1(x)}" y1="${f1(ys)}" x2="${f1(x)}" y2="${f1(ye-6)}" stroke="#ffb020" stroke-width="1.4"/><path d="M${f1(x)} ${f1(ye)}l-3.5-7h7z" fill="#ffb020"/>`}
+    s+=box(cx,ys-6,`q = ${fx(18.8*W.H,1)} kPa`,'middle','#ffd27a',10.5)}}
+  /* the pipe: wall to scale, medium inside, deflected shape */
+  const wpx=Math.max(2.2,t/1000*k);
+  s+=`<circle cx="${cx}" cy="${f1(cy)}" r="${f1(Rp-wpx)}" fill="url(#gwg)"/><circle cx="${cx}" cy="${f1(cy)}" r="${f1(Rp-wpx/2)}" fill="none" stroke="${GL}" stroke-width="${f1(wpx)}"/><circle cx="${cx}" cy="${f1(cy)}" r="${f1(Rp)}" fill="none" stroke="#0a1a2e" stroke-width=".6"/>`;
+  const q=Math.min(.35,5*def/100);if(q>.002)s+=`<ellipse cx="${cx}" cy="${f1(cy+Rp*q)}" rx="${f1(Rp*(1+.9*q))}" ry="${f1(Rp*(1-q))}" fill="none" stroke="${dc}" stroke-width="1.5" stroke-dasharray="5 3"/>`;
+  s+=`<line x1="${f1(cx-Rp-6)}" y1="${f1(cy)}" x2="${f1(cx+Rp+6)}" y2="${f1(cy)}" stroke="#8fb0d8" stroke-width=".6" stroke-dasharray="8 3 2 3"/><line x1="${cx}" y1="${f1(cy-Rp-6)}" x2="${cx}" y2="${f1(cy+Rp+6)}" stroke="#8fb0d8" stroke-width=".6" stroke-dasharray="8 3 2 3"/>`;
+  if(Rp>30)s+=box(cx,cy+(Rp>44?-8:4),`DN ${DN}`,'middle','#eaf2fc',Rp>44?12:10.5)+(Rp>44?svgText(cx,cy+12,`${fx(W.v,1)} m/s`,'middle','#8db8ff','style="font-size:10.5px"'):'');
+  /* dimensions: cover on the left, trench width under the bedding */
+  {const xd=Math.max(20,xl0-16);s+=`<line x1="${xd}" y1="${gy}" x2="${xd}" y2="${f1(crown)}" stroke="#ffd27a" stroke-width="1.2"/><path d="M${xd} ${gy}l-3.5 7h7zM${xd} ${f1(crown)}l-3.5-7h7z" fill="#ffd27a"/><line x1="${xd-4}" y1="${f1(crown)}" x2="${f1(cx-4)}" y2="${f1(crown)}" stroke="#ffd27a" stroke-width=".7" stroke-dasharray="3 3"/>`;
+    s+=box(xd+6,(gy+crown)/2+5,`H ${fx(W.H,1)} m`,'start','#ffd27a',12);
+    const yw=tb+10;s+=`<line x1="${f1(xl1)}" y1="${f1(tb+2)}" x2="${f1(xl1)}" y2="${f1(yw+4)}" stroke="#cfe0f5" stroke-width=".7"/><line x1="${f1(xr1)}" y1="${f1(tb+2)}" x2="${f1(xr1)}" y2="${f1(yw+4)}" stroke="#cfe0f5" stroke-width=".7"/><line x1="${f1(xl1)}" y1="${f1(yw)}" x2="${f1(xr1)}" y2="${f1(yw)}" stroke="#cfe0f5" stroke-width="1"/><path d="M${f1(xl1)} ${f1(yw)}l6-3v6zM${f1(xr1)} ${f1(yw)}l-6-3v6z" fill="#cfe0f5"/>`;
+    s+=box(cx,yw+15,`trench ${fx(Wb,2)} m`,'middle','#cfe0f5',10.5)}
+  /* magnified wall slice, on the right, with a leader to the pipe wall */
+  {const br=tall?brT:Math.min(56,Math.max(40,(H0-160)/6)),bx=tall?300:390-br-6,by=tall?tb+40+br:Math.min(Math.max(cy-10,gy+br+26),bot-br),a=tall?.5:-.6,px=cx+Rp*Math.cos(a),py=cy+Rp*Math.sin(a);
+    const L=up?[['top coat',.08,'#d9c79a'],['glass',.24,'url(#gglass)'],['sand core',.3,'url(#gsand)'],['glass',.24,'url(#gglass)'],['liner',.14,'#efe3c0']]:[['top coat',.1,'#d9c79a'],['wound glass',.72,'url(#gglass)'],['liner',.18,'#efe3c0']];
+    const ws=br*1.25,y0=by-ws/2;let yy=y0,band='';
+    band+=`<rect x="${f1(bx-br)}" y="${f1(by-br)}" width="${f1(2*br)}" height="${f1(y0-by+br)}" fill="url(#gpz)"/>`;
+    for(const[n,f,c]of L){const h=ws*f;band+=`<rect x="${f1(bx-br)}" y="${f1(yy)}" width="${f1(2*br)}" height="${f1(h)}" fill="${c}" stroke="#4a3d1e" stroke-width=".4"/>`;if(h>=8)band+=`<text x="${f1(bx)}" y="${f1(yy+h/2+3.2)}" text-anchor="middle" fill="#1d1608" style="font-size:${h>=12?9.5:8}px;font-weight:600">${n}</text>`;yy+=h}
+    band+=`<rect x="${f1(bx-br)}" y="${f1(yy)}" width="${f1(2*br)}" height="${f1(by+br-yy)}" fill="#2f6fbf"/>`+svgText(bx,Math.min(by+br-6,yy+13),'water','middle','#dbe9ff','style="font-size:9px"');
+    const lx=tall?bx-br*Math.cos(.9):bx-br*.98*Math.cos(.35),lyy=tall?by-br*Math.sin(.9):by+br*.98*Math.sin(.35)-br*.6;s+=`<line x1="${f1(px)}" y1="${f1(py)}" x2="${f1(lx)}" y2="${f1(lyy)}" stroke="#eaf2fc" stroke-width=".9"/><circle cx="${f1(px)}" cy="${f1(py)}" r="4" fill="none" stroke="#eaf2fc" stroke-width="1"/>`;
+    s+=`<clipPath id="gbc"><circle cx="${f1(bx)}" cy="${f1(by)}" r="${f1(br)}"/></clipPath><circle cx="${f1(bx)}" cy="${f1(by)}" r="${f1(br+2)}" fill="#061428"/><g clip-path="url(#gbc)">${band}</g><circle cx="${f1(bx)}" cy="${f1(by)}" r="${f1(br)}" fill="none" stroke="#eaf2fc" stroke-width="1.3"/>`;
+    s+=tall?box(bx-br-12,by+4,`wall ${fx(t,1)} mm,`,'end','#cfe0f5',10.5)+box(bx-br-12,by+22,'enlarged','end','#cfe0f5',10.5):box(Math.min(bx,392-((`wall ${fx(t,1)} mm, enlarged`).length*10*.56+10)/2),by-br-8,`wall ${fx(t,1)} mm, enlarged`,'middle','#cfe0f5',10)}
+  /* legend */
+  {const big=H0>=380,ly=H0-legH+4,items=[['url(#gsoil)','Native soil'],['url(#gfill)','Backfill'],['url(#gpz)',big?'Pipe zone, compacted':'Pipe zone'],['url(#gbed)',big?`Bedding ${bed*1000} mm`:'Bedding']],cwid=big?190:95;
+    s+=`<line x1="10" y1="${ly-10}" x2="390" y2="${ly-10}" stroke="#2c4c74" stroke-width="1"/>`;
+    items.forEach(([f,n],i)=>{const x=14+(big?i%2:i)*cwid,y=ly+(big?Math.floor(i/2)*17:0);s+=`<rect x="${x}" y="${y-10}" width="20" height="13" rx="2" fill="${f}" stroke="#8fb0d8" stroke-width=".7"/>`+svgText(x+26,y,n,'start','#cfe0f5','style="font-size:11px"')});
+    const yd=ly+(big?36:18);
+    s+=box(14,Math.min(H0-6,yd+4),`Deflection ${fx(def,1)}%`,'start',dc,12)+box(386,Math.min(H0-6,yd+4),q>.002?'dashed: deflected shape ×5':'no visible deflection','end','#a9c0dc',11)}
+  const sv=$('wasvg');sv.setAttribute('viewBox',`0 0 ${V} ${H0}`);sv.innerHTML=s}
+if('ResizeObserver' in window&&$('wvSec')){let gR=0,gS='';new ResizeObserver(()=>{const e=$('wvSec'),k=e.clientWidth+'x'+e.clientHeight;if(k===gS||W.m!=='grp')return;gS=k;cancelAnimationFrame(gR);gR=requestAnimationFrame(()=>drawGRP())}).observe($('wvSec'))}
 function renderGRPXP(g,def){const li=(a,b,c)=>`<li${c?' class="r"':''}><span>${esc(a)}</span><em>${esc(b)}</em></li>`,q=18.8*W.H,ps=8*W.sn/1000,ss=.061*W.es*1000;
   $('xeSnH').textContent=`Worked example · DN ${W.dn} SN ${W.sn}, ${fx(W.H,1)} m cover`;
   $('xeSn').innerHTML=li('Soil on the crown, q = γ × H',`18.8 kN/m³ × ${fx(W.H,1)} m = ${fx(q,1)} kPa`)+li('Pipe stiffness term, 8 × SN',`8 × ${fx(W.sn/1000,1)} kPa = ${fx(ps,0)} kPa`)+li("Soil term, 0.061 × E′",`0.061 × ${fx(W.es*1000,0)} kPa = ${fx(ss,0)} kPa`)
