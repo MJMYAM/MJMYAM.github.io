@@ -65,6 +65,12 @@
   .btn:disabled{opacity:.55;cursor:default;}
   .note{font-size:10.5px;color:var(--mut);line-height:1.45;flex:1;}
   .note b{color:#fff;}
+  .btn2{background:rgba(255,255,255,.08);color:var(--gold2);border:1px solid rgba(240,194,75,.35);}
+  #st{position:fixed;inset:0;z-index:99;display:none;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:manipulation;}
+  #st.on{display:block;}
+  #stHint{position:absolute;left:50%;bottom:max(24px,env(safe-area-inset-bottom));transform:translateX(-50%);font-family:"Changa";font-weight:700;font-size:13px;
+     color:#fff;background:rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.25);padding:8px 14px;border-radius:20px;white-space:nowrap;transition:opacity .4s;}
+  #stHint.off{opacity:0;}
 </style>
 </head>
 <body>
@@ -101,9 +107,12 @@
 
   <div class="act">
     <button class="btn" id="run">اختبار السرعة</button>
+    <button class="btn btn2" id="scrTest">اختبار الشاشة</button>
     <div class="note" id="note">اضغط لقياس <b>سرعة المعالج</b> (ثانيتين تقريباً).<br>استهلاك المعالج وكرت الشاشة <b>تقديري</b> من المتصفح.</div>
   </div>
 </div>
+
+<div id="st"><div id="stHint"></div></div>
 
 <script>
 (function(){
@@ -310,6 +319,29 @@ function showBench(){
   $("run").textContent="أعد الاختبار";
 }
 showBench();
+
+/* ---------- Screen test: full-screen solid colours to spot dead / flickering pixels ---------- */
+(function(){
+  var C=[["#000000","أسود — ابحث عن نقاط بيضاء أو ملونة"],["#ffffff","أبيض — ابحث عن نقاط سوداء"],["#ff0000","أحمر"],["#00ff00","أخضر"],["#0000ff","أزرق"],["#808080","رمادي — ابحث عن بقع أو ظلال"]];
+  var st=$("st"), hint=$("stHint"), i=0, ht=null;
+  function show(){
+    st.style.background=C[i][0];
+    hint.textContent=(i+1)+"/"+C.length+" · "+C[i][1]+" · اضغط للتالي";
+    hint.classList.remove("off"); clearTimeout(ht);
+    ht=setTimeout(function(){ hint.classList.add("off"); },2500);   // hide the label so it doesn't hide pixels
+  }
+  function close(){
+    st.classList.remove("on"); clearTimeout(ht);
+    if(document.fullscreenElement&&document.exitFullscreen) document.exitFullscreen().catch(function(){});
+  }
+  $("scrTest").onclick=function(){
+    i=0; st.classList.add("on"); show();
+    if(st.requestFullscreen) st.requestFullscreen().catch(function(){});
+  };
+  st.onclick=function(){ if(++i>=C.length) close(); else show(); };
+  document.addEventListener("keydown",function(e){ if(st.classList.contains("on")&&e.key==="Escape") close(); });
+  document.addEventListener("fullscreenchange",function(){ if(!document.fullscreenElement&&st.classList.contains("on")) close(); });
+})();
 
 /* ---------- Overall score ---------- */
 var C=2*Math.PI*43;
