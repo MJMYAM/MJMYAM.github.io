@@ -60,7 +60,7 @@ const BAITADD={
  sheem:{zuri:1.4,yamama:1.3,hasum:1.2,sls:1.4},shamahi:{hasum:1.2,jim:1.1},sikin:{yamama:1.2,hasum:1.2},
  chanad:{zuri:1.2},dhila:{zuri:1.2},khabbat:{zuri:1},safi:{ajeena:1.3},bayah:{ajeena:1.4},meed:{ajeena:1.3}};
 
-/* ---------- الأسماك العشرين ----------
+/* ---------- الأسماك (الأصلية) ----------
    mo: 12 شهر (0..3) · tod:[فجر,نهار,مغرب,ليل] · tide: turn=قبل الوقفة، flow=تيار قوي، high=سجي، slack=وقفة
    dep:[م] · bot:{r صخر,c قطعة/مرجان,w طبعانة,m طين,s رمل} · me:{k خيط,s سنارة,t تشخيط,j جق}
    b: فعالية الييم · lv: كم يحب الحي · w:[عادي,كبير,أقصى] كغ · min: الحد الأدنى سم (القرار 222/2020)
@@ -150,7 +150,6 @@ const FISH=[
 
 /* صيد عرضي محمي: لازم يرجع */
 const PROTECT=[
- {id:'jarjur',n:'جرجور (قرش)',w:[3,15],by:'الثروة السمكية',why:'القرار 222/2020 يمنع صيد القرش (الجرجور) على الهواة'},
  {id:'lakhma',n:'لخمة',w:[2,20],by:'الثروة السمكية',why:'القرار 222/2020 يمنع صيد اللخمة على الهواة'},
  {id:'turtle',n:'حمسة (سلحفاة بحرية)',w:[15,60],by:'البيئة',why:'السلاحف محمية بقانون حماية البيئة 42/2014 والقرار 222/2020'}];
 
@@ -191,7 +190,63 @@ const FISHGEAR={
  naqroor:{z:'b',hk:['1','3/0']},sheem:{z:'m',hk:['2/0','6/0']},shamahi:{z:'b',hk:['4/0','9/0']},zubaidi:{z:'n',hk:['10','6']},
  hamra:{z:'b',hk:['2/0','6/0']},shaari:{z:'b',hk:['1/0','4/0']},chanad:{z:'s',hk:['3/0','8/0']},khabbat:{z:'s',hk:['1/0','3/0']},
  sikin:{z:'m',hk:['5/0','10/0']},dhila:{z:'s',hk:['2/0','6/0']},fasker:{z:'b',hk:['6','1']},garfan:{z:'b',hk:['8','4']},
- anday:{z:'b',hk:['1','3/0']},safi:{z:'n',hk:['12','8']},bayah:{z:'s',hk:['12','8']},meed:{z:'s',hk:['12','10']}};
+ anday:{z:'b',hk:['1','3/0']},safi:{z:'n',hk:['12','8']},bayah:{z:'s',hk:['12','8']},meed:{z:'s',hk:['12','10']},
+ nahhash:{z:'b',hk:['3/0','7/0']},battan:{z:'b',hk:['12','8']},majwa:{z:'b',hk:['12','6']},basi:{z:'b',hk:['8','2']},naysara:{z:'n',hk:['4','1/0']},
+ bartam:{z:'b',hk:['1/0','5/0']},qatu:{z:'b',hk:['2','2/0']},farsh:{z:'b',hk:['1','3/0']},yanam:{z:'b',hk:['1','3/0']},wahar:{z:'b',hk:['1','4/0']},
+ chim:{z:'b',hk:['1','5/0']},jlayjil:{z:'b',hk:['8','2']},hasumf:{z:'b',hk:['10','6']},khawfa:{z:'b',hk:['2','2/0']},imad:{z:'m',hk:['4','1/0']},
+ hamam:{z:'m',hk:['1/0','5/0']},duwailmi:{z:'m',hk:['2/0','6/0']},adhaimi:{z:'m',hk:['4','2/0']},yeryur:{z:'n',hk:['5/0','12/0']},
+ tuna:{z:'s',hk:['3/0','8/0']},amberjack:{z:'m',hk:['5/0','10/0']},qubqub:{z:'b',hk:['8','1']},khathaq:{z:'n',hk:['2','2/0']}};
+/* ---------- الأسماك الجديدة من ملف «أسماك لعبة حداق» (16/12) ----------
+   المصادر: دليل أسماك الكويت (البيئة/IUCN)، KISR، FAO، GBIF، الأنباء، منتديات · est:1 = قيم اللعب تقديرية (موسم/ييمة/سعر)
+   unk:1 = ما تعرفنا على السمكة بالضبط */
+const M0=[1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2];
+FISH.push(
+ {id:'nahhash',n:'نهاش',sci:'Lutjanus sp. (نهّاش)',mo:[2,2,1.6,1.2,.9,.8,.8,.8,1.4,2,2.2,2.2],tod:[1.4,.8,1.4,1],tide:'turn',dep:[12,35],bot:{r:1.5,c:1.6,w:1.8,m:.5,s:.4},me:{k:1,s:.6,j:.8},b:{khthaq:1.4,rob:1.2,yamama:1.4,jim:1.3,meed:1.2},lv:1.3,min:35,kd:3,fi:4,wary:.4,den:1,est:1,
+  say:'«سبيطي الجنوب»',when:'من سبتمبر لمارس · القطع والأرياق الجنوبية (قاروه، العوارض) · خيط 70 وفوق وميدار 5/0'},
+ {id:'battan',n:'بطان',sci:'Crenidens crenidens',mo:M0,tod:[1.3,1,1.3,.6],tide:'any',dep:[0,6],bot:{m:1.4,s:1.1,r:.9,c:.7,w:.8},me:{k:1,s:1},b:{ajeena:1.2,khubz:1.1,rob:1,shreeb:.9},lv:1,min:20,kd:1,fi:1,wary:.6,est:1,
+  say:'',when:'طول السنة · السيف والماية الهادية الطينية · ميدار صغير 12'},
+ {id:'majwa',n:'مجوة',sci:'Diplodus kotschyi',mo:M0,tod:[1.4,1,1.3,.6],tide:'slack',dep:[0,8],bot:{r:1.5,c:1.2,s:.8,m:.7,w:.9},me:{k:1,s:1},b:{shreeb:1.3,rob:1.2,ajeena:1.1},lv:1,min:0,kd:2,fi:1,wary:.7,est:1,
+  say:'',when:'من السيف على الصخر · ميدار صغير 12 · وصلاختها ييمة للهامور'},
+ {id:'basi',n:'باسي',sci:'Nemipterus japonicus',mo:[1.2,1.2,1.3,1.4,1.4,1.3,1.2,1.2,1.3,1.4,1.3,1.2],tod:[1.2,1.2,1.2,.7],tide:'any',dep:[5,40],bot:{m:1.5,s:1.3,r:.6,c:.6,w:.8},me:{k:1,s:.9},b:{rob:1.4,khthaq:1.1,slkmeed:1},lv:1,min:0,kd:.96,fi:1,wary:.3,
+  say:'',when:'الطين والرمل بالغزير · أرخص سمك بالسوق (0.960 د.ك)'},
+ {id:'naysara',n:'نيسرة',sci:'Lutjanus fulviflamma',mo:[1,1,1.1,1.3,1.5,1.5,1.5,1.5,1.4,1.3,1.1,1],tod:[1.3,1,1.3,1],tide:'turn',dep:[2,35],bot:{c:1.5,r:1.4,w:1.3,m:1,s:.7},me:{k:1,s:1,j:.6},b:{rob:1.3,khthaq:1.2,slkmeed:1.2,zuri:1.1},lv:1.2,min:0,kd:1.5,fi:2,wary:.5,est:1,
+  say:'',when:'أكثر نهاش بالخليج · القطع والطين لين 35 م'},
+ {id:'bartam',n:'برطام',sci:'Epinephelus sp. (قروبر)',mo:M0,tod:[1.3,.9,1.3,1],tide:'turn',dep:[5,30],bot:{m:1.4,r:1.3,s:1,c:1.2,w:1.3},me:{k:1,s:.7,j:.6},b:{rob:1.3,khthaq:1.2,meed:1.1,jim:1.1},lv:1.3,min:0,kd:1.7,fi:3,wary:.3,den:1,
+  say:'',when:'الطين والقاع الطيني · من فصيلة الهامور'},
+ {id:'qatu',n:'قطو',sci:'Epinephelus areolatus',mo:M0,tod:[1.3,.9,1.3,1],tide:'turn',dep:[5,40],bot:{r:1.4,w:1.4,s:1.1,c:1.2,m:1},me:{k:1,s:.7,j:.6},b:{rob:1.4,shreeb:1.1,khthaq:1.1},lv:1.2,min:0,kd:1.2,fi:3,wary:.3,den:1,
+  say:'',when:'الحشيش والرمل حول الصخر والشعاب الصناعية · ياكل الربيان والقبقب'},
+ {id:'farsh',n:'فرش',sci:'Diagramma pictum',mo:M0,tod:[1.3,1,1.3,.8],tide:'turn',dep:[3,30],bot:{c:1.5,r:1.4,w:1.2,m:.9,s:.8},me:{k:1,s:.9},b:{rob:1.3,khthaq:1.1,shreeb:1},lv:1,min:0,kd:1.5,fi:3,wary:.5,est:1,
+  say:'',when:'القطع والشعاب بالماية العكرة'},
+ {id:'yanam',n:'ينم',sci:'Plectorhinchus sordidus',mo:M0,tod:[1.3,1,1.3,.8],tide:'slack',dep:[2,25],bot:{r:1.5,w:1.3,c:1.3,m:.8,s:.7},me:{k:1,s:1},b:{shreeb:1.3,rob:1.3,khthaq:1},lv:1.1,min:32,kd:1.8,fi:3,wary:.6,est:1,
+  say:'',when:'الصخر والحشيش 2–25 م · فيلكا وعوهة'},
+ {id:'wahar',n:'وحر',sci:'Platycephalus indicus',mo:M0,tod:[1.3,1.1,1.3,.8],tide:'any',dep:[1,25],bot:{s:1.5,m:1.4,r:.6,c:.6,w:.9},me:{k:1,s:1},b:{rob:1.2,zuri:1.3,slkmeed:1.1,meed:1.1},lv:1.3,min:0,kd:1.2,fi:2,wary:.2,est:1,
+  say:'',when:'يكمن بالرمل والطين قريب · انتبه لشوك راسه'},
+ {id:'chim',n:'چم',sci:'Ariidae (قط البحر)',mo:M0,tod:[1.2,.9,1.3,1.4],tide:'any',dep:[2,30],bot:{m:1.6,s:1.1,r:.6,c:.5,w:.8},me:{k:1,s:1},b:{rob:1.3,masran:1.2,slkmeed:1.2,khthaq:1.1},lv:1,min:0,kd:.5,fi:3,wary:.1,bait:'jim',est:1,
+  say:'«الجم هو الطعم الأفضل للهامور»',when:'الطين · يسرق الييم · الصغير ييمة حية للهامور · شوكه سام'},
+ {id:'jlayjil',n:'جليجل',sci:'Pennahia anea',mo:M0,tod:[1.2,1,1.2,1],tide:'any',dep:[3,25],bot:{m:1.5,s:1.1,r:.6,c:.6,w:.8},me:{k:1,s:1},b:{rob:1.3,slkmeed:1},lv:1,min:0,kd:.8,fi:1,wary:.3,est:1,
+  say:'',when:'الطين · ما لقينا عنه غير دليل البيئة'},
+ {id:'hasumf',n:'حاسوم',sci:'Sillago sihama',mo:M0,tod:[1.4,1.1,1.3,.5],tide:'any',dep:[0,10],bot:{s:1.6,m:1,r:.5,c:.5,w:.7},me:{s:1,k:.8},b:{rob:1.2,shreeb:1.1,ajeena:.9},lv:1,min:0,kd:1.5,fi:1,wary:.6,bait:'hasum',est:1,
+  say:'«في الكويت يسمى حاسوم»',when:'السيف الرملي · والحي ييمة للسمك الكبير'},
+ {id:'khawfa',n:'خوفعة',sci:'Pseudorhombus arsius',mo:M0,tod:[1.3,1,1.3,.9],tide:'any',dep:[1,20],bot:{s:1.5,m:1.4,r:.5,c:.5,w:.8},me:{k:1,s:1},b:{zuri:1.3,rob:1.1,slkmeed:1.1},lv:1.2,min:0,kd:1.8,fi:2,wary:.3,est:1,
+  say:'',when:'سمكة مبطوحة على الرمل والطين قريب'},
+ {id:'imad',n:'عماد',sci:'Platax teira (ما تأكد)',mo:M0,tod:[1.2,1.1,1.2,.7],tide:'any',dep:[5,30],bot:{c:1.5,r:1.3,w:1.4,m:.6,s:.6},me:{k:1,s:1},b:{rob:1.1,ajeena:1,khubz:.9},lv:1,min:0,kd:1,fi:2,wary:.5,est:1,unk:1,
+  say:'',when:'حول القطع والغرق والمنصات'},
+ {id:'hamam',n:'حمام',sci:'Caranx sexfasciatus',mo:[1.6,1.6,1.3,1.6,1.8,1.8,1.6,1.3,1.2,1.2,1.4,1.6],tod:[1.5,1,1.5,.8],tide:'flow',dep:[3,30],bot:{c:1.5,r:1.4,w:1.2,s:.8,m:.6},me:{k:1,s:1,t:1.2,j:1.1},b:{zuri:1.4,sls:1.3,meed:1.2,slkmeed:1.1,fishlure:1.2,lure:1.2,jig:1},lv:1.4,min:0,kd:1,fi:4,wary:.3,surf:1,
+  say:'«الجش حمام كبير»',when:'القطع والجزر (كبر) · ديسمبر لفبراير والجش من أبريل'},
+ {id:'duwailmi',n:'دويلمي',sci:'Sphyraena putnamae',mo:[.6,.6,.8,1.2,2,2.2,2.2,2.2,2,1.6,.8,.6],tod:[1.4,.8,1.5,1.4],tide:'flow',dep:[1,20],bot:{m:1.2,s:1.1,r:1.2,c:1.2,w:1.1},me:{t:1.4,s:1.1,k:.9,j:.8},b:{sls:1.5,zuri:1.3,meed:1.2,fishlure:1.4,lure:1.3,qafsha:1.2},lv:1.4,min:0,kd:1,fi:3,wary:.3,teeth:1,surf:1,est:1,
+  say:'«سلس على سيم 60 سم»',when:'من مايو لأكتوبر · الخيران العكرة وبالليل · يقص: تبيله مسيم'},
+ {id:'adhaimi',n:'عظيمي',sci:'ما تأكد (يمكن Chanos chanos)',mo:M0,tod:[1.2,1.1,1.2,.8],tide:'any',dep:[1,20],bot:{s:1.1,m:1.1,r:1,c:1,w:1},me:{k:1,s:1},b:{ajeena:1.2,khubz:1,rob:.8},lv:1,min:0,kd:1,fi:5,wary:.7,rare:.4,est:1,unk:1,
+  say:'',when:'ما تعرفنا عليه بالضبط: قيمه كلها تقديرية'},
+ {id:'yeryur',n:'يريور (جرجور)',sci:'Carcharhinidae (قرش)',mo:[.6,.6,.8,1,1.4,1.8,1.8,1.8,1.4,1,.8,.6],tod:[1.3,.8,1.3,1.4],tide:'flow',dep:[2,40],bot:{m:1,s:1,r:1,c:1,w:1},me:{k:1,s:.8,t:.5},b:{meed:1.3,yawafa:1.3,slkmeed:1.2,jim:1.2,khthaq:1},lv:1.2,min:0,kd:0,fi:5,wary:.1,teeth:1,rare:.25,
+  prot:1,by:'البيئة',why:'القرار 222/2020 يمنع صيد القرش (اليريور/الجرجور) على الهواة',say:'',when:'يكثر بالصيف قرب بنيدر والجنوب · محمي: لازم يرجع'},
+ {id:'tuna',n:'تونا (قباب)',sci:'Thunnus tonggol',mo:[.4,.4,1,1.6,2,2,1.8,1.6,1.6,1.4,.8,.4],tod:[1.5,1,1.4,.5],tide:'flow',dep:[10,40],bot:{m:1,s:1,r:1,c:1,w:1},me:{t:1.6,j:1.2,s:.6,k:.4},b:{fishlure:1.5,lure:1.4,jig:1.2,sls:1.1,zuri:1.1},lv:1.3,min:0,kd:1.5,fi:5,wary:.5,surf:1,rare:.5,est:1,
+  say:'«التونة موسمها من الربيع للخريف»',when:'برا بالغزير · الربيع لين الخريف · تشخيط وجق'},
+ {id:'amberjack',n:'أمبرجاك',sci:'Seriola dumerili',mo:[.6,.6,.8,1.6,2,2,1.8,1.2,1,.8,.6,.6],tod:[1.4,1,1.4,.6],tide:'flow',dep:[15,40],bot:{c:1.4,w:1.5,r:1.3,m:.5,s:.5},me:{j:1.6,k:.8,s:.6,t:.6},b:{jig:1.5,sls:1.2,zuri:1.2,yamama:1.2,meed:1.1},lv:1.5,min:0,kd:1.5,fi:5,wary:.3,rare:.3,est:1,
+  say:'',when:'الجزر الجنوبية والغرق العميقة · أبريل لين يوليو · بالجق'},
+ {id:'qubqub',n:'قبقب',sci:'Portunus segnis',mo:[.8,.8,1,1.2,1.4,1.6,1.6,1.6,1.4,1.2,1,.8],tod:[1.2,.9,1.3,1.4],tide:'any',dep:[0,15],bot:{m:1.4,s:1.4,r:.8,c:.6,w:1},me:{k:1,s:.7},b:{slkmeed:1.3,masran:1.3,khthaq:1.1,rob:1},lv:.9,min:0,kd:1.5,fi:1,wary:.2,est:1,
+  say:'',when:'يمسك الييمة ويطلع وياها · ينقاس بعرض الصدفة'},
+ {id:'khathaq',n:'خثاق',sci:'Sepia spp.',mo:[1.5,1.8,2,1.8,1.2,.8,.7,.7,.8,1,1.2,1.4],tod:[1.3,1,1.3,1.2],tide:'slack',dep:[2,20],bot:{r:1.3,c:1.3,w:1.4,s:1,m:.8},me:{j:1.3,k:.8,s:.8},b:{rob:1.2,zuri:1.2,jig:1.4,lure:1},lv:1.4,min:0,kd:1.5,fi:1,wary:.4,bait:'khthaq',est:1,
+  say:'',when:'حول فيلكا والصخر · الشتا والربيع · ينقاس بطول جسمه بدون الأذرع'});
 /* ---------- الطول والوزن من ملف «أسماك لعبة حداق» (16/12) ----------
    [أقصر سم, أطول سم, أخف كغ, أثقل كغ] · الوزن يتناسب مع الطول: و = a·ط^b محسوبة من طرفين كل سمكة
    st: اسم السمكة الصغيرة حسب الوزن · meas: وش ينقاس */
@@ -200,6 +255,10 @@ const SIZE={
  shamahi:[25,150,.15,40],shaari:[15,85,.06,10],fasker:[15,50,.06,2.2],anday:[15,65,.07,5],hamra:[20,90,.15,12],
  sheem:[30,150,.2,30],garfan:[10,35,.02,2],safi:[10,30,.015,.5],chanad:[40,180,.4,40],khabbat:[25,80,.1,4],
  sikin:[40,180,.5,65],dhila:[25,120,.1,14],
+ nahhash:[20,90,.15,12],battan:[10,30,.02,.45],majwa:[10,30,.02,.6],basi:[10,30,.01,.35],naysara:[15,45,.05,1.5],bartam:[20,70,.12,6],
+ qatu:[15,50,.05,2],farsh:[15,60,.06,4],yanam:[15,60,.06,4],wahar:[15,70,.02,3],chim:[15,100,.03,10],jlayjil:[10,30,.01,.3],hasumf:[10,30,.008,.25],
+ khawfa:[15,45,.03,1.3],imad:[10,60,.03,5],hamam:[20,70,.1,5],duwailmi:[30,120,.1,9],adhaimi:[20,150,.15,25],yeryur:[40,200,.4,70],
+ tuna:[30,140,.4,35],amberjack:[30,180,.3,80],qubqub:[5,24,.03,.8],khathaq:[5,40,.03,4],
  zubaidi:[10,35,.05,.8],bayah:[15,50,.05,1.2],meed:[8,25,.01,.35]};   // الثلاث الأخيرة مو بملفك: من القائمة القديمة (old)
 const OLDFISH=['zubaidi','bayah','meed'];
 const STAGE={sobaity:[.35,'مزيزي'],hamour:[1.4,'بالول'],naqroor:[1,'طريجعي']};

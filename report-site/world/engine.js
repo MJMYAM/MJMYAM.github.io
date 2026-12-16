@@ -79,6 +79,7 @@ const NEW=()=>({money:400,xp:0,rep:0,car:'salon',trailer:null,boat:null,boatAt:'
  stats:{caught:0,kg:0,released:0,best:{}},seen:{}});
 let S;try{S=Object.assign(NEW(),JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){S=NEW()}
 if(Q.has('fresh'))S=NEW();
+if(S.box)S.box.forEach(c=>{if(c.f=='jarjur')c.f='yeryur'});   // الجرجور صار «يريور» بقائمة الأسماك
 /* ترحيل الحفظ القديم: الميادير والبلد والركب صارت بقياسها الحقيقي */
 if(Object.keys(S.inv).some(k=>/^(hook[SMLX]|s\d+)$/.test(k))||!RIGS.some(r=>r.k==S.set.rig)||hookIx(S.set.hook)<0){const HM={hookS:'6',hookM:'1/0',hookL:'4/0',hookX:'8/0'},SM={s50:'2',s100:'4',s250:'8',s500:'8'},RM={mayta:'balad',thra:'rakT',baa:'rakB',baain:'rakB',allaq:'allaq',kharari:'rakS',dariya:'balad',tafahi:'tafahi',baloona:'tafahi'};
  for(const [o,n] of Object.entries(HM))if(S.inv[o]){S.inv['h_'+n]=(S.inv['h_'+n]||0)+S.inv[o];delete S.inv[o]}
@@ -186,7 +187,7 @@ function chances(ms,sp,set){
   if(W.wind>20)c*=.8;if(W.sea>32){c*=.8}if(W.sea<15)c*=.9;
   if(f.net)why.push('صيده بالغزل، بالخيط نادر');
   out.push({f,c:Math.max(0,c),why,fx})}
- if(!sp.shore&&handM){out.push({f:PROTECT[0],c:.04,why:['محمي'],fx:{}});if(sp.bot=='m'||sp.bot=='s')out.push({f:PROTECT[1],c:.05,why:['محمي'],fx:{}});out.push({f:PROTECT[2],c:.015,why:['محمي'],fx:{}})}
+ if(!sp.shore&&handM){if(sp.bot=='m'||sp.bot=='s')out.push({f:PROTECT[0],c:.05,why:['محمي'],fx:{}});out.push({f:PROTECT[1],c:.015,why:['محمي'],fx:{}})}
  const sum=out.reduce((a,x)=>a+x.c,0);out.forEach(x=>x.p=sum?x.c/sum:0);out.sort((a,b)=>b.c-a.c);
  const rate=cl(.03*sum*(handM&&rg.hooks>1?1.1:1),.006,.25);
  return{list:out,sum,rate,D,cur,kn:cur*KN,need,oz,ratio,label:sum>4?'السمك يضرب بقوة':sum>1.5?'السمك ينبر':sum>.4?'النبر خفيف':'الماية ميتة'}}
