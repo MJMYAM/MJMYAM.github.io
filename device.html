@@ -55,6 +55,7 @@
   .t{background:rgba(255,255,255,.045);border:1px solid rgba(240,194,75,.14);border-radius:12px;padding:8px 10px;min-width:0;}
   .t .k{font-size:10.5px;color:var(--mut);display:flex;align-items:center;gap:5px;}
   .t .v{font-family:"Changa";font-weight:700;font-size:15px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums;}
+  #gpu{direction:ltr;text-align:right;}
   .t .v.na{color:rgba(255,255,255,.35);font-size:13px;}
   .bar{height:4px;border-radius:3px;background:rgba(255,255,255,.08);margin-top:6px;overflow:hidden;}
   .bar i{display:block;height:100%;width:0;border-radius:3px;background:var(--gold);transition:width .6s,background .4s;}
@@ -209,12 +210,19 @@ try{
   var gl=c.getContext("webgl",{antialias:false,preserveDrawingBuffer:false});
   if(!gl){ gauge("Gpu",null,"غير متاح"); na("gpu"); return; }
   var ext=gl.getExtension("WEBGL_debug_renderer_info");
-  var raw=ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER), name=raw;
-  if(/^ANGLE \(/.test(raw)){                         // "ANGLE (Vendor, GPU name (0x…) Direct3D…, driver)"
-    var parts=raw.slice(7,-1).split(/,\s*(?![^(]*\))/);
-    name=(parts[1]||parts[0]).replace(/\s*\(0x[0-9a-fA-F]+\).*$/,"").replace(/\s*Direct3D.*$/,"");
+  var raw=String(ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER)), name=raw;
+  if(/^ANGLE \(.*\)$/.test(raw)){                    // "ANGLE (Vendor, GPU name (0x…) Direct3D…, driver)"
+    var body=raw.slice(7,-1), parts=[], d=0, st=0;
+    for(var k=0;k<body.length;k++){                   // split on commas outside brackets (names can nest them)
+      var ch=body[k];
+      if(ch==="(") d++; else if(ch===")") d--; else if(ch===","&&d===0){ parts.push(body.slice(st,k)); st=k+1; }
+    }
+    parts.push(body.slice(st));
+    name=(parts[1]||parts[0]).trim();
+    var api=name.match(/^(?:Vulkan|OpenGL(?: ES)?)\s[\d.]+\s*\((.*)\)$/); if(api) name=api[1];   // "Vulkan 1.3 (Real GPU)"
+    name=name.replace(/^ANGLE Metal Renderer:\s*/,"").replace(/\s*\(0x[0-9a-fA-F]+\)/g,"").replace(/\s*Direct3D.*$/,"");
   }
-  name=String(name).replace(/\(TM\)|\(R\)|®|™/g,"").replace(/\s+/g," ").trim();
+  name=name.replace(/\(TM\)|\(R\)|®|™/g,"").replace(/\s+/g," ").trim()||raw;
   var gv=$("gpu"); gv.innerHTML=bd(name); gv.title=raw; setBar("gpuBar",100,"var(--gold)");
   function sh(t,src){ var o=gl.createShader(t); gl.shaderSource(o,src); gl.compileShader(o); return o; }
   var pr=gl.createProgram();
@@ -238,12 +246,16 @@ try{
   setInterval(run,1000);
 })();
 
-// RAM
+// RAM: browsers don't expose how much of the device's RAM is in use, so the ring shows how much RAM the device has
+// (navigator.deviceMemory, rounded and capped at 8 GB by the browser) and the label shows what this page uses.
 function ram(){
-  var dm=navigator.deviceMemory, pm=performance.memory, tot=dm?"الجهاز ≈ "+bd(dm+" GB"):"";
-  if(pm && pm.jsHeapSizeLimit){
-    gauge("Ram",pm.usedJSHeapSize/pm.jsHeapSizeLimit*100,"هذه الصفحة "+bd((pm.usedJSHeapSize/1e6).toFixed(0)+" MB"));
-  } else gauge("Ram",null,tot||"غير متاح");
+  var dm=navigator.deviceMemory, pm=performance.memory, r=$("gRam"), v=$("gRamV");
+  var sub=pm&&pm.usedJSHeapSize?"هذه الصفحة "+bd((pm.usedJSHeapSize/1e6).toFixed(0)+" MB"):"";
+  if(dm){
+    v.innerHTML=(dm>=8?"8+":dm)+"<small>GB</small>";
+    r.style.strokeDashoffset=GC*(1-Math.min(1,dm/8)); r.style.stroke="var(--gold)";
+    $("gRamS").innerHTML=sub||"المثبّتة";
+  } else gauge("Ram",null,sub||"غير متاح");
 }
 ram(); setInterval(ram,2000);
 
