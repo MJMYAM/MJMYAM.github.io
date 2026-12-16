@@ -85,6 +85,10 @@ if(Object.keys(S.inv).some(k=>/^(hook[SMLX]|s\d+)$/.test(k))||!RIGS.some(r=>r.k=
  for(const [o,n] of Object.entries(HM))if(S.inv[o]){S.inv['h_'+n]=(S.inv['h_'+n]||0)+S.inv[o];delete S.inv[o]}
  for(const [o,n] of Object.entries(SM))if(S.inv[o]){S.inv['sk_'+n]=(S.inv['sk_'+n]||0)+S.inv[o];delete S.inv[o]}
  S.set.hook=HM[S.set.hook]||S.set.hook;S.set.sink=SM[S.set.sink]||S.set.sink;S.set.rig=RM[S.set.rig]||S.set.rig;S.gv=2}
+/* ترحيل الييم الصناعية القديمة: اللور والسمكة الصغيرة والقفشة صارت ميرور، والجق صار بوزنه وحجمه ولونه */
+{const BM={fishlure_d:'mir_11-sil-3',lure_d:'mir_11-blu-3',qafsha_d:'mir_9-red-3',jig_d:'jig_60-11-sil'};
+ for(const [o,n] of Object.entries(BM))if(S.bait[o]!=null){S.bait[n]=(S.bait[n]||0)+S.bait[o];delete S.bait[o];if(S.set.bait==o)S.set.bait=n}
+ if(S.inv.rod_t&&!Object.keys(S.inv).some(k=>k.startsWith('bd_')))S.inv.bd_M=1}   // عدة التشخيط القديمة كان معها بورد
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 
 /* ---------- مساعدات ---------- */
@@ -133,11 +137,39 @@ function canGo(sp){
  return{ok:true,dist,cost:Math.round(dist*b.fuel),mins:Math.round(dist/b.kt*60)}}
 
 /* ---------- الاحتمالات: وش ينبر الحين ---------- */
-function baitInfo(key){if(!key)return null;const [k,lv]=key.split('_');const b=byId(BAITS,k,'k');return b?{b,k,live:lv=='l'}:null}
+function baitInfo(key){if(!key)return null;const i=key.indexOf('_'),k=key.slice(0,i),lv=key.slice(i+1);const b=byId(BAITS,k,'k');if(!b)return null;
+ const o={b,k,key,live:lv=='l',cut:lv=='c',art:!!b.art};
+ if(k=='mir'){const[sz,col,dv]=lv.split('-');Object.assign(o,{sz:+sz,col,dv:+dv})}
+ else if(k=='jig'){const[g,sz,col]=lv.split('-');Object.assign(o,{g:+g,sz:+sz,col})}
+ else o.sz=lv=='c'?(b.szc||b.sz*.3):b.sz||8;
+ return o}
+/* المخزون: اللي عندك + اللي تقدر تسويه منه (الحي تذبحه ميت، الخثاق تقطّعه، الميدة تصلخها) */
+function baitSrc(key){const bi=baitInfo(key);if(!bi||bi.art)return[];const k=bi.k,b=bi.b;
+ if(bi.cut)return[k+'_d',k+'_l'];if(key.endsWith('_d')&&b.live)return[k+'_l'];if(b.src)return[b.src+'_d',b.src+'_l'];return[]}
+const baitStock=key=>(S.bait[key]||0)+baitSrc(key).reduce((a,x)=>a+(S.bait[x]||0),0);
+function baitTake(key){if(S.bait[key]>0){S.bait[key]--;return 1}for(const x of baitSrc(key))if(S.bait[x]>0){S.bait[x]--;return 1}return 0}
+/* الإضاءة والماية: للّون */
+const clarity=(sp,W)=>sp&&(sp.bot=='m'||W.wind>18)?'m':'c';
+function colorFit(f,col,sp,ms){const W=weather(ms),part=dayPart(ms),c=byId(LCOL,col,'k');if(!c)return 1;const cl0=clarity(sp,W);
+ let v=part==3?c.f.n:part==1?c.f[cl0]:(c.f.l+c.f[cl0])/2;if(f.id=='chanad'&&col==yearColor(kw(ms).y))v*=1.3;return v}
+/* وزن الجق المطلوب (غرام): ~1 غ لكل متر والماية واقفة، ويوصل 4–5 غ/م مع الجرة القوية والهوا (قاعدة الجق المعروفة) */
+function jigNeed(sp,ms){ms=ms||now();const D=baitDepth(sp,'j'),cur=effCur(ms,sp),w=weather(ms).wind;return Math.max(10,D*(1+2.6*cur+.05*Math.max(0,w-8)))}
+/* الصناعي: الحجم واللون والعمق اللي يمشي فيه (أو وزن الجق) */
+function lureRun(sp,set,bi){const D=baitDepth(sp,set.m);if(!bi||!bi.art)return{R:D,D};
+ if(bi.k=='jig')return{R:D,D};const bd=set.m=='t'&&set.board?byId(BOARDS,set.board,'k'):null;
+ const want=(set.m=='t'?bi.dv:bi.dv*.75)+(bd?bd.dv:0);return{R:Math.min(want,D),D,want,hit:want>D+.5}}
+function lureFit(f,bi,sp,set,ms){if(!bi||!bi.art)return null;const L1=f.L?f.L[1]:60,ideal=Math.max(4,L1*.11);
+ const lr=Math.log(bi.sz/ideal),size=Math.max(.3,Math.exp(-lr*lr/(2*(lr<0?.7:.42)**2)));
+ const col=colorFit(f,bi.col,sp,ms);let lay=1,wt=1,ratio=1,need=0;const run=lureRun(sp,set,bi);
+ if(bi.k=='mir'){const R=run.R,D=run.D;
+  lay=f.lay=='s'?(R<=5?1:Math.exp(-(R-5)/4)):f.lay=='u'?(R<2?.75:R<=10?1:Math.exp(-(R-10)/4)):f.lay=='m'?Math.exp(-Math.abs(R-D*.5)/(D*.35+2)):Math.exp(-(D-R)/3);lay=Math.max(.12,lay)}
+ else{need=jigNeed(sp,ms);ratio=bi.g/need;
+  wt=ratio<.6?.3+.6*ratio:ratio<1?.75+.25*(ratio-.6)/.4:ratio>2.5?Math.max(.45,1-.12*(ratio-2.5)):1;lay=f.lay=='s'?.85:1}
+ return{v:size*col*lay*wt,size,col,lay,wt,ratio,need,R:run.R,D:run.D,hit:run.hit,ideal}}
 function effCur(ms,sp){return cl(tideState(ms).cur*(sp?sp.cur:.5)*(tideAmp(ms)/1.4),0,1)}
 function chances(ms,sp,set){
  sp=sp||spot();set=set||S.set;const k=kw(ms),part=dayPart(ms),T=tideState(ms),W=weather(ms),hd=hijriDay(ms),cur=effCur(ms,sp);
- const bi=baitInfo(set.bait),handM=set.m=='k'||set.m=='s',rg=rigOf(set),D=baitDepth(sp,set.m);
+ const bi=baitInfo(set.bait),art=!!(bi&&bi.art),handM=(set.m=='k'||set.m=='s')&&!art,rg=rigOf(set),D=baitDepth(sp,set.m);
  const oz=sinkOz(set),need=sinkNeed(sp,set,ms),ratio=handM&&rg.k!='tafahi'?oz/need:1,hk=hookIx(set.hook);
  const liveOk=bi&&bi.live&&(!atSea()||has('mhaya'));
  const winter=[10,11,0,1,2].includes(k.mo),summer=[4,5,6,7,8,9].includes(k.mo);
@@ -157,12 +189,18 @@ function chances(ms,sp,set){
   const me=f.me[set.m]||0;c*=me;fx.method=me;if(!me)why.push('− ما ينصاد بهالطريقة');
   /* الييمة وحالتها */
   let be=.1;
-  if(set.m=='t'||set.m=='j'){be=bi?(f.b[bi.k]||(bi.b.art?.25:.1)):0}
-  else if(bi){be=f.b[bi.k]||(bi.b.art?.15:.08);
+  if(art){be=f.b[bi.k]||.25;const lf=lureFit(f,bi,sp,set,ms);fx.size=lf.size;fx.color=lf.col;fx.layer=lf.lay;if(bi.k=='jig')fx.wt=lf.wt;be*=lf.v;
+   if(lf.size<.6)why.push(bi.sz<lf.ideal?'− الييمة صغيرة عليه':'− الييمة كبيرة على حلجه');if(lf.col>=1.15)why.push('+ اللون يناسب الماية والضو');else if(lf.col<.85)why.push('− اللون ما يبين بهالماية');
+   if(lf.lay<.5)why.push(bi.k=='mir'?(f.lay=='s'?'− الييمة غاطسة وهو فوق':'− الييمة فوق وهو تحت'):'');if(bi.k=='jig'&&lf.ratio<.6)why.push('− الجق خفيف: ما يوصل القاع');
+   if(set.wire&&has('sim')&&!f.teeth&&f.wary>.5){be*=.8;why.push('− يشوف السيم')}}
+  else if(bi){be=f.b[bi.k]||.08;
    if(bi.live){if(liveOk)be*=f.lv;else be*=.8}else if(bi.b.live&&f.lv>=1.3)be*=.85;
-   if(bi.b.sea=='w')be*=winter?1.2:summer?.85:1;if(bi.b.sea=='s')be*=summer?1.25:.8}
+   if(bi.b.sea=='w')be*=winter?1.2:summer?.85:1;if(bi.b.sea=='s')be*=summer?1.25:.8;
+   if(bi.cut)be*=1.1;                                      // المقطع يفوح ريحته
+   const L1=f.L?f.L[1]:40,big=bi.sz/(.25*L1);if(big>1){const p=Math.exp(-(big-1)*1.2);be*=p;fx.size=p;if(p<.6)why.push('− الييمة كبيرة على حلجه')}}
   else be=0;
   c*=be;fx.bait=be;if(be>=1.4)why.push('+ الييمة غرامه');else if(be>0&&be<.5)why.push('− الييمة ضعيفة له');
+  if(fx.size==null)fx.size=1;
   if(bi&&bi.live&&!liveOk&&f.lv>1.2)why.push('− الحي مات (ما عندك محاياة)');else if(bi&&!bi.live&&bi.b.live&&f.lv>=1.3)why.push('− يبيها حية');else if(bi&&bi.live&&liveOk&&f.lv>=1.3)why.push('+ حية');
   if(handM){
    /* الترديعة */
@@ -198,7 +236,16 @@ function suggest(f,sp,ms){sp=sp||spot();ms=ms||now();const m=f.me.k>=f.me.s||!S.
  const Pbig=3.2*(.6+.15*(f.fi||3))*Math.pow(f.w[1],.67)*1.3;let line=LINES.find(n=>strength(n)>=Pbig)||120;if(f.den||f.teeth&&!rig.wire)line=Math.max(line,70);
  const need=rig.k=='tafahi'?0:sinkNeed(sp,{m,rig:rig.k,line},ms);const sk=rig.k=='tafahi'?null:SINKS.find(z=>z.oz>=need)||SINKS[SINKS.length-1];
  const bait=Object.entries(f.b).filter(([k])=>{const b=byId(BAITS,k,'k');return b&&!b.art}).sort((a,b)=>b[1]-a[1]).slice(0,2).map(([k])=>byId(BAITS,k,'k').n);
- return{m,rig,line,hk:[HOOKS[f.hk[0]].n,HOOKS[f.hk[1]].n],sk,need,bait,D}}
+ return{m,rig,line,hk:[HOOKS[f.hk[0]].n,HOOKS[f.hk[1]].n],sk,need,bait,D,lure:suggestLure(f,sp,ms,line)}}
+/* الصناعي المقترح: للسمك اللي ينصاد بالتشخيط أو الجق */
+function suggestLure(f,sp,ms,line){if(!sp||sp.shore)return null;const t=f.me.t||0,j=f.me.j||0;if(Math.max(t,j)<.9)return null;
+ const m=t>=j?'t':'j',best=a=>a.sort((x,y)=>y.v-x.v)[0];
+ const col=best(LCOL.map(c=>({k:c.k,v:colorFit(f,c.k,sp,ms)}))).k;
+ if(m=='t'){const sz=best(MIR_SZ.map(z=>({k:z,v:-Math.abs(Math.log(z/Math.max(4,(f.L?f.L[1]:60)*.11)))}))).k;
+  const opts=[];for(const d of MIR_DV)for(const b of [null].concat(BOARDS)){const set={m:'t',board:b&&b.k,line};const bi=baitInfo(`mir_${sz}-${col}-${d.k}`);opts.push({d,b,v:lureFit(f,bi,sp,set,ms).v-(b?.001*b.dv:0)})}
+  const o=best(opts);return{m,key:`mir_${sz}-${col}-${o.d.k}`,board:o.b&&o.b.k,txt:`تشخيط: ميرور ${sz} سم ${byId(LCOL,col,'k').n} ${o.d.n}${o.b?' + '+o.b.n:' بدون بورد'}`}}
+ const opts=[];for(const g of JIG_G)for(const z of JIG_SZ[g])opts.push({g,z,v:lureFit(f,baitInfo(`jig_${g}-${z}-${col}`),sp,{m:'j',line},ms).v-g*1e-5});
+ const o=best(opts);return{m,key:`jig_${o.g}-${o.z}-${col}`,txt:`جق: ${o.g} غ · ${o.z} سم · ${byId(LCOL,col,'k').n}`}}
 
 /* ---------- القانون: وش المخالفات الحين ---------- */
 function violations(){const v=[],sp=spot(),ms=now();

@@ -90,8 +90,30 @@ function refresh(){save();renderPlayer();renderTab()}
 const FS={st:'idle'};
 function resetFS(){FS.st='idle';FS.msg='';cancelAnimationFrame(FS.raf)}
 function methodsAvail(){const sp=spot(),o=[];o.push('k');if(S.inv.rod_s)o.push('s');if(atSea()&&sp&&!sp.shore){if(S.inv.rod_t)o.push('t');if(S.inv.rod_j)o.push('j')}return o}
-function baitsAvail(m){const o=[];for(const [k,n] of Object.entries(S.bait)){if(n<=0)continue;const bi=baitInfo(k);if(!bi)continue;if(m=='t'&&!['qafsha','fishlure','lure'].includes(bi.k))continue;if(m=='j'&&bi.k!='jig')continue;if((m=='k'||m=='s')&&bi.k=='qafsha')continue;o.push(k)}return o}
-const baitName=k=>{const bi=baitInfo(k);if(!bi)return'—';const b=bi.b;if(b.art)return b.n;if(bi.live)return b.nl||b.n+' (حي)';return b.nd||(b.live?b.n+' (ميت)':b.n)};
+/* الييم المتوفرة لكل طريقة: الخيط طبيعي بس · السنارة طبيعي وميرور وجق · التشخيط ميرور · الجق جق */
+function baitsAvail(m){const o=[];
+ if(m=='k'||m=='s')for(const b of BAITS.filter(b=>!b.art))for(const lv of ['l','d','c']){if(lv=='l'&&!b.live||lv=='d'&&!b.dead||lv=='c'&&!b.cut)continue;const k=b.k+'_'+lv;if(baitStock(k)>0)o.push(k)}
+ for(const [k,n] of Object.entries(S.bait)){if(n<=0)continue;const bi=baitInfo(k);if(!bi||!bi.art)continue;if(m=='t'&&bi.k!='mir'||m=='j'&&bi.k!='jig'||m=='k')continue;o.push(k)}
+ return o}
+const lureTxt=bi=>bi.k=='mir'?`ميرور ${bi.sz} سم · ${(byId(LCOL,bi.col,'k')||{n:''}).n} · ${(byId(MIR_DV,bi.dv,'k')||{n:''}).n}`:`جق ${bi.g} غ · ${bi.sz} سم · ${(byId(LCOL,bi.col,'k')||{n:''}).n}`;
+const baitName=k=>{const bi=baitInfo(k);if(!bi)return'—';const b=bi.b;if(b.art)return lureTxt(bi);if(bi.live)return b.nl||b.n+' (حي)';if(bi.cut)return b.nc||b.n+' (مقطع)';return b.nd||(b.live?b.n+' (ميت)':b.n)};
+/* رسمة الميرور والجق والبورد بمقاسهم (سم → px) */
+function lureSVG(bi,px){const c=byId(LCOL,bi.col,'k')||LCOL[0],id='g'+Math.random().toString(36).slice(2,7);
+ const tr=(x,y)=>`<g stroke="#8a949a" stroke-width="1.2" fill="none"><path d="M${x} ${y} v5"/><path d="M${x-3} ${y+5} q3 5 6 0 M${x} ${y+5} v4"/></g>`;
+ if(bi.k=='mir'){const L=bi.sz*px,H=L*.24,lip=(.08+bi.dv*.02)*L,ang=bi.dv<=1?62:bi.dv<=3?45:bi.dv<=6?32:22,w=L+lip+10,h=H+lip*Math.sin(ang*Math.PI/180)+16,x0=4,y0=6;
+  const lx=x0+L+lip*Math.cos(ang*Math.PI/180),ly=y0+H*.65+lip*Math.sin(ang*Math.PI/180);
+  return`<svg width="${w.toFixed(0)}" height="${h.toFixed(0)}" viewBox="0 0 ${w.toFixed(1)} ${h.toFixed(1)}" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c.b}"/><stop offset=".55" stop-color="${c.a}"/><stop offset="1" stop-color="${c.a}"/></linearGradient></defs>
+  <path d="M${x0+L*.98} ${y0+H*.62} L${lx} ${ly} L${lx-4} ${ly-3} Z" fill="rgba(220,235,240,.55)" stroke="#9fb3bb"/>
+  <path d="M${x0} ${y0+H*.5} L${x0+L*.12} ${y0+H*.15} Q${x0+L*.6} ${y0-H*.05} ${x0+L} ${y0+H*.45} Q${x0+L*.6} ${y0+H*1.05} ${x0+L*.12} ${y0+H*.85} Z" fill="url(#${id})" stroke="#2b3238" stroke-width=".8"/>
+  <circle cx="${x0+L*.86}" cy="${y0+H*.4}" r="${Math.max(1.6,H*.13)}" fill="#fff" stroke="#222" stroke-width=".6"/><circle cx="${x0+L*.865}" cy="${y0+H*.4}" r="${Math.max(.8,H*.06)}" fill="#111"/>
+  ${tr(x0+L*.62,y0+H*.92)}${tr(x0+L*.18,y0+H*.8)}</svg>`}
+ const L=bi.sz*px,H=Math.max(5,L*.15*Math.sqrt(bi.g/(bi.sz*6))),w=L+14,h=H+24,x0=10,y0=12;
+ return`<svg width="${w.toFixed(0)}" height="${h.toFixed(0)}" viewBox="0 0 ${w.toFixed(1)} ${h.toFixed(1)}" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c.b}"/><stop offset="1" stop-color="${c.a}"/></linearGradient></defs>
+  <path d="M${x0} ${y0+H/2} Q${x0+L*.15} ${y0} ${x0+L*.55} ${y0} Q${x0+L} ${y0+H*.1} ${x0+L} ${y0+H/2} Q${x0+L} ${y0+H*.9} ${x0+L*.55} ${y0+H} Q${x0+L*.15} ${y0+H} ${x0} ${y0+H/2} Z" fill="url(#${id})" stroke="#2b3238" stroke-width=".8"/>
+  <circle cx="${x0+L*.88}" cy="${y0+H*.42}" r="${Math.max(1.4,H*.18)}" fill="#fff" stroke="#222" stroke-width=".5"/>
+  <path d="M${x0+L} ${y0+H/2} h4" stroke="#bbb"/><path d="M${x0+L+4} ${y0+H/2} q-6 6 -2 12 q4 3 6 -2" stroke="#c9ced2" stroke-width="1.3" fill="none"/></svg>`}
+function boardSVG(b){const s=b.k=='S'?.7:b.k=='M'?1:1.35,W=Math.round(70*s),H=Math.round(34*s);
+ return`<svg width="${W+10}" height="${H+10}" viewBox="0 0 ${W+10} ${H+10}" aria-hidden="true"><g transform="translate(5 5) rotate(-12 ${W/2} ${H/2})"><rect x="0" y="${H*.25}" width="${W}" height="${H*.5}" rx="${H*.25}" fill="#e2533b" stroke="#7a2416"/><rect x="${W*.2}" y="${H*.25}" width="${W*.6}" height="${H*.1}" fill="#ffd34d"/><circle cx="${W*.15}" cy="${H/2}" r="2.4" fill="#fff" stroke="#333"/><circle cx="${W*.85}" cy="${H/2}" r="2.4" fill="#fff" stroke="#333"/></g></svg>`}
 /* رسمة الميدار بمقاسه (mm → px) */
 function hookSVG(mm,px,col){const L=mm*px,g=L*.42,w=g+L*.16+6,h=L+6,x=w-g-L*.08-3,y=3+L*.08;
  return`<svg width="${w.toFixed(0)}" height="${h.toFixed(0)}" viewBox="0 0 ${w.toFixed(1)} ${h.toFixed(1)}" aria-hidden="true"><g fill="none" stroke="${col||'#3a4750'}" stroke-width="${Math.max(1.1,L*.045).toFixed(2)}" stroke-linecap="round"><circle cx="${x}" cy="${y}" r="${(L*.06+.8).toFixed(1)}"/><path d="M${x} ${y+L*.07} V${(3+L*.72).toFixed(1)} A${g/2} ${g/2} 0 0 0 ${x+g} ${(3+L*.72).toFixed(1)} V${(3+L*.5).toFixed(1)}"/><path d="M${x+g} ${(3+L*.5).toFixed(1)} l${(-L*.07).toFixed(1)} ${(L*.09).toFixed(1)}"/></g></svg>`}
@@ -112,7 +134,8 @@ function renderFish(){const sp=spot(),st=$('setup');
  $('fishWhere').textContent='الحداقة: '+sp.n;
  const ms=methodsAvail();if(!ms.includes(S.set.m))S.set.m='k';const bs=baitsAvail(S.set.m);if(!bs.includes(S.set.bait))S.set.bait=bs[0]||'';
  if(!S.lines.includes(S.set.line))S.set.line=S.lines[0];
- const handM=S.set.m=='k'||S.set.m=='s';
+ const biS=baitInfo(S.set.bait),art=!!(biS&&biS.art),handM=(S.set.m=='k'||S.set.m=='s')&&!art;
+ const boards=BOARDS.filter(b=>S.inv['bd_'+b.k]>0);if(S.set.board&&!boards.some(b=>b.k==S.set.board))S.set.board='';if(S.set.wire&&!has('sim'))S.set.wire=0;
  const rigs=RIGS.filter(r=>!r.wire||has('sim'));if(!rigs.some(r=>r.k==S.set.rig))S.set.rig='rakT';const rg=rigOf();
  const hooks=HOOKS.filter(h=>S.inv['h_'+h.n]>0);if(!hooks.some(h=>h.n==S.set.hook))S.set.hook=hooks.length?hooks[Math.floor(hooks.length/2)].n:'';
  const sinks=SINKS.filter(z=>S.inv['sk_'+z.k]>0&&z.oz>=rg.sink[0]&&z.oz<=rg.sink[1]);
@@ -123,32 +146,35 @@ function renderFish(){const sp=spot(),st=$('setup');
  const c=chances(now(),sp);
  const hk=byId(HOOKS,S.set.hook,'n');
  st.innerHTML=seg+`<div class="setgrid">`
-  +sel('sB',S.set.m=='t'||S.set.m=='j'?'الييمة الصناعية':'الييمة',bs.length?bs.map(k=>[k,baitName(k)+' ×'+S.bait[k]]):[['','ما عندك']],S.set.bait)
+  +sel('sB',S.set.m=='t'||S.set.m=='j'?'الييمة الصناعية':'الييمة',bs.length?bs.map(k=>[k,baitName(k)+' ×'+baitStock(k)]):[['','ما عندك']],S.set.bait)
+  +(art&&S.set.m=='t'?sel('sD','البورد',[['','بدون بورد']].concat(boards.map(b=>[b.k,`${b.n} · ينزّل ~${b.dv} م`])),S.set.board||''):'')
+  +(art&&has('sim')?sel('sW','القايد',[['0','نايلون'],['1','سيم (للسمك اللي يقص)']],S.set.wire?'1':'0'):'')
   +(handM?sel('sR','الترديعة',rigs.map(r=>[r.k,r.n]),S.set.rig):'')
   +sel('sL','الخيط (نمرة)',S.lines.slice().sort((a,b)=>a-b).map(n=>[n,`${n} · ${(n/100).toFixed(2)} مم · يشيل ${Math.round(strength(n))} كغ`]),S.set.line)
   +(handM?sel('sH','الميدار',hooks.length?hooks.map(h=>[h.n,`${h.n} · ${h.mm} مم ×${S.inv['h_'+h.n]}`]):[['','ما عندك']],S.set.hook):'')
   +(handM?sel('sS','البلد',(rg.k=='tafahi'?[['0','بدون']]:[]).concat(sinks.map(z=>[z.k,ozTxt(z)+' ×'+S.inv['sk_'+z.k]])).concat(sinks.length||rg.k=='tafahi'?[]:[['','ما عندك وزن يناسب']]),S.set.sink):'')
   +`</div>`
   +(handM?`<div class="rigview">${rigSVG(rg)}<div><b>${rg.n}</b><p class="small" style="margin:2px 0 6px">${rg.d}. الييمة ${ZONEN[rg.pos]}${rg.hooks>1?` · ${rg.hooks} ميادير`:''}${rg.wire?' · سيم عند الميدار':''}</p>${hk?(()=>{const px=Math.min(2.6,120/hk.mm);return`<div class="hookbox">${hookSVG(hk.mm,px)}<div class="small"><b>ميدار ${hk.n}</b><br>طوله ~${hk.mm} مم<br>يتحمل ~${Math.round(hk.str)} كغ<div class="ruler"><i style="width:${(10*px).toFixed(1)}px"></i>1 سم</div></div></div>`})():''}</div></div>`:'')
-  +`<div class="cond"><span>العمق عند ييمتك <b>~${fmt(c.D,1)} م</b></span><span>جرة الماية <b>${fmt(c.kn,1)} عقدة</b></span>${handM&&rg.k!='tafahi'?`<span>البلد المطلوب <b>~${fmtOz(c.need).replace('بلد ','رقم ')}</b> · عندك <b>${c.oz?sinkBy(S.set.sink).n:'بدون'}</b> <i class="${c.ratio<.6?'bad':c.ratio>2.4?'warn':'ok'}">${c.ratio<.6?'خفيف':c.ratio<1?'على الحد':c.ratio>2.4?'ثقيل':'مضبوط'}</i></span>`:''}</div>`;
- st.querySelectorAll('select').forEach(el=>el.onchange=()=>{const v=el.value;({sB:()=>S.set.bait=v,sR:()=>S.set.rig=v,sL:()=>S.set.line=+v,sH:()=>S.set.hook=v,sS:()=>S.set.sink=v})[el.id]();save();renderFish()});
+  +(art?(()=>{const px=Math.min(9,150/biS.sz),run=lureRun(sp,S.set,biS),bd=S.set.board&&byId(BOARDS,S.set.board,'k');return`<div class="rigview" style="flex-wrap:wrap"><div class="hookbox" style="flex-direction:column;align-items:flex-start;max-width:100%;overflow:hidden">${lureSVG(biS,px)}<div class="ruler"><i style="width:${px.toFixed(1)}px"></i>1 سم</div></div><div style="min-width:0;flex:1 1 180px"><b>${lureTxt(biS)}</b><p class="small" style="margin:2px 0 6px">${biS.k=='mir'?`${S.set.m=='t'?'ورا الطراد':'ترميها وتلفها'}: تمشي على ~${fmt(run.R,1)} م${bd?` (اللسان ${biS.dv} + ${bd.n} ${bd.dv})`:''} والقاع ~${fmt(run.D,1)} م${run.hit?' · <b>تضرب القاع</b>':''}`:`ينزل للقاع ${fmt(run.D,1)} م وترقّصه`}</p>${bd?`<div class="hookbox">${boardSVG(bd)}<div class="small"><b>${bd.n}</b><br>يبيله خيط ${bd.line} وفوق</div></div>`:''}</div></div>`})():'')
+  +`<div class="cond"><span>العمق عند ييمتك <b>~${fmt(c.D,1)} م</b></span><span>جرة الماية <b>${fmt(c.kn,1)} عقدة</b></span>${art&&biS.k=='jig'?(()=>{const need=jigNeed(sp),r=biS.g/need;return`<span>الجق المطلوب <b>~${Math.round(need/10)*10} غ</b> · عندك <b>${biS.g} غ</b> <i class="${r<.6?'bad':r>3.5?'warn':'ok'}">${r<.6?'خفيف':r<1?'على الحد':r>3.5?'ثقيل':'مضبوط'}</i></span>`})():''}${handM&&rg.k!='tafahi'?`<span>البلد المطلوب <b>~${fmtOz(c.need).replace('بلد ','رقم ')}</b> · عندك <b>${c.oz?sinkBy(S.set.sink).n:'بدون'}</b> <i class="${c.ratio<.6?'bad':c.ratio>2.4?'warn':'ok'}">${c.ratio<.6?'خفيف':c.ratio<1?'على الحد':c.ratio>2.4?'ثقيل':'مضبوط'}</i></span>`:''}</div>`;
+ st.querySelectorAll('select').forEach(el=>el.onchange=()=>{const v=el.value;({sB:()=>S.set.bait=v,sD:()=>S.set.board=v,sW:()=>S.set.wire=+v,sR:()=>S.set.rig=v,sL:()=>S.set.line=+v,sH:()=>S.set.hook=v,sS:()=>S.set.sink=v})[el.id]();save();renderFish()});
  st.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{S.set.m=b.dataset.m;save();renderFish()});
- $('setupNote').innerHTML=(S.set.m=='k'?'الخيط اليدوي: تحس بالنبرة على صبعك وتلحق تشبك أسرع، بس من السيف ما ترميه بعيد. ':S.set.m=='s'?'السنارة: ترمي أبعد من السيف وتوصل الغزير، والقصبة تمتص الضربة، بس النبرة توصلك أخف وما ترمي بلد فوق 5. ':'')+(S.set.m=='t'?'التشخيط: الطراد يمشي 4–6 عقدة والقفشة وراه. ':'')+(S.set.m=='j'?'الجق: نزّله للقاع وارفعه بإيقاع، والضربة على النزلة. ':'')+(baitInfo(S.set.bait)&&baitInfo(S.set.bait).live&&atSea()&&!has('mhaya')?'<b>الييمة الحية بتموت بالطراد بدون محاياة.</b> ':'')+(sp.shore&&!S.lic.lic_hawi?'<b>ما عندك تصريح صيد من الساحل</b> (مجاني من الدكان، والدورية تخالف بدونه). ':'')+(!has('sim')?'المسيم يبيله سيم من الدكان. ':'');
+ $('setupNote').innerHTML=(S.set.m=='k'?'الخيط اليدوي: تحس بالنبرة على صبعك وتلحق تشبك أسرع، بس من السيف ما ترميه بعيد. ':S.set.m=='s'?'السنارة: ترمي أبعد من السيف وتوصل الغزير، والقصبة تمتص الضربة، بس النبرة توصلك أخف وما ترمي بلد فوق 5. ':'')+(S.set.m=='t'?'التشخيط: الطراد يمشي 5–6 عقدة (10–12 كم/س) والميرور وراه. رقم لسانه يحدد كم يغوص، والبورد ينزّله أعمق. والچنعد كل سنة يضرب على لون. ':'')+(S.set.m=='j'?'الجق: نزّله للقاع وارفعه بإيقاع، والضربة على النزلة. وزنه لازم يغلب العمق والماية. ':'')+(S.set.m=='s'&&art?'ترمي الييمة الصناعية وتلفها. ':'')+(baitInfo(S.set.bait)&&baitInfo(S.set.bait).live&&atSea()&&!has('mhaya')?'<b>الييمة الحية بتموت بالطراد بدون محاياة.</b> ':'')+(sp.shore&&!S.lic.lic_hawi?'<b>ما عندك تصريح صيد من الساحل</b> (مجاني من الدكان، والدورية تخالف بدونه). ':'')+(!has('sim')?'المسيم يبيله سيم من الدكان. ':'');
  $('fcTime').textContent=`· ${c.label}`;
  $('fc').innerHTML='<tr><th>السمكة</th><th>الاحتمال</th><th>ليش</th></tr>'+c.list.filter(x=>x.c>0).slice(0,12).map(x=>`<tr><td><b>${x.f.n}</b></td><td class="c"><div class="bar"><i style="width:${Math.max(2,Math.round(x.p*100))}%"></i></div><span class="small">${(x.p*100).toFixed(x.p<.01?1:0)}%</span></td><td class="why">${x.why.slice(0,4).join(' · ')}</td></tr>`).join('')+(c.list.filter(x=>x.c>0).length?'':'<tr><td colspan="3">ما في سمك ينبر على هالعدة هني. غيّر الييمة أو الطريقة.</td></tr>');
  renderGearRead(c,sp);renderStage()}
 /* قراءة العدة لسمكة وحدة: كل عامل وكم يأثر */
 function renderGearRead(c,sp){const box=$('gearRead');if(!box)return;
  if(!S.target||!FISH.some(f=>f.id==S.target))S.target=(c.list.find(x=>x.c>0&&!x.f.by)||{f:FISH[0]}).f.id;
- const f=byId(FISH,S.target),x=c.list.find(y=>y.f.id==f.id)||{fx:{},p:0},handM=S.set.m=='k'||S.set.m=='s',sg=suggest(f,sp);
+ const f=byId(FISH,S.target),x=c.list.find(y=>y.f.id==f.id)||{fx:{},p:0},biS=baitInfo(S.set.bait),art=!!(biS&&biS.art),handM=(S.set.m=='k'||S.set.m=='s')&&!art,sg=suggest(f,sp);
  const ix=FISH.slice().sort((a,b)=>a.n.localeCompare(b.n,'ar'));
  const row=(lab,v,txt)=>{if(v==null)return'';const cls=v>=1.15?'ok':v>=.8?'':v>=.5?'warn':'bad';const w=Math.round(cl(v/1.6,0,1)*100);
   return`<tr><td>${lab}</td><td style="width:84px"><div class="bar ${cls}"><i style="width:${Math.max(3,w)}%"></i></div></td><td class="small">×${fmt(v,2)} ${txt||''}</td></tr>`};
  const hk=hookIx(S.set.hook),lo=f.hk[0],hi=f.hk[1];
  box.innerHTML=`<h3>قراءة العدّة</h3><div class="setgrid" style="grid-template-columns:1fr"><div><label>السمكة اللي تبيها</label><select id="tgt">${ix.map(y=>`<option value="${y.id}" ${y.id==f.id?'selected':''}>${y.n}</option>`).join('')}</select></div></div>
  <p class="small" style="margin:6px 0">نصيبها من كل نبرة الحين: <b>${(x.p*100).toFixed(x.p<.01?1:0)}%</b>. الحسبة كلها من عدتك ومكانك ووقتك، والحظ بس بالأخير.</p>
- <table class="fc">${row('الطريقة',x.fx.method)}${handM?row('الترديعة',x.fx.rig,`${ZONEN[rigOf().pos]} · هي تاكل ${ZONEN[f.z]}`):''}${row('الخيط',x.fx.line,`نمرة ${S.set.line}`)}${handM?row('الميدار',x.fx.hook,`${S.set.hook} · المناسب ${HOOKS[lo].n}–${HOOKS[hi].n}`):''}${handM?row('البلد',x.fx.sink,rigOf().k=='tafahi'?'طفاحي':`رقم ${c.oz?sinkBy(S.set.sink).n:'0'} · يبيله ${fmtOz(c.need).replace('بلد ','رقم ')}`):''}${row('الييمة',x.fx.bait,baitName(S.set.bait))}${row('العمق',x.fx.depth,`ييمتك ~${fmt(c.D,1)} م · هي ${f.dep[0]}–${f.dep[1]} م`)}${row('الماية',x.fx.tide,`جرة ${fmt(c.kn,1)} عقدة`)}</table>
- <div class="note" style="margin-top:8px"><b>العدّة المقترحة لـ${f.n}:</b> ${sg.m=='k'?'الخيط اليدوي':'السنارة'} · ${sg.rig.n} · خيط ${sg.line} · ميدار ${sg.hk[0]}–${sg.hk[1]} · ${sg.sk?`بلد رقم ${sg.sk.n}`:'بدون بلد'} · ${sg.bait.join(' أو ')||'—'}${f.lv>=1.3?' (حية أحسن)':''}</div>`;
+ <table class="fc">${row('الطريقة',x.fx.method)}${handM?row('الترديعة',x.fx.rig,`${ZONEN[rigOf().pos]} · هي تاكل ${ZONEN[f.z]}`):''}${row('الخيط',x.fx.line,`نمرة ${S.set.line}`)}${handM?row('الميدار',x.fx.hook,`${S.set.hook} · المناسب ${HOOKS[lo].n}–${HOOKS[hi].n}`):''}${handM?row('البلد',x.fx.sink,rigOf().k=='tafahi'?'طفاحي':`رقم ${c.oz?sinkBy(S.set.sink).n:'0'} · يبيله ${fmtOz(c.need).replace('بلد ','رقم ')}`):''}${row('الييمة',x.fx.bait,baitName(S.set.bait))}${art?row('حجم الييمة',x.fx.size,`${biS.sz} سم · يناسبها ~${Math.round(Math.max(4,(f.L?f.L[1]:60)*.11))} سم`)+row('اللون',x.fx.color,`${byId(LCOL,biS.col,'k').n} · ${clarity(sp,weather(now()))=='m'?'ماية عكرة':'ماية صافية'} · ${PARTN[dayPart(now())]}`)+(biS.k=='mir'?row('عمق الغوص',x.fx.layer,`تمشي ~${fmt(lureRun(sp,S.set,biS).R,1)} م · هي ${f.lay=='s'?'فوق (0–5 م)':f.lay=='u'?'من 2 لين 10 م':f.lay=='m'?'بنص الماية':'عند القاع'}`):row('وزن الجق',x.fx.wt,`${biS.g} غ`)):(x.fx.size!=null&&x.fx.size<1?row('حجم الييمة',x.fx.size,`${fmt(biS.sz,0)} سم`):'')}${row('العمق',x.fx.depth,`ييمتك ~${fmt(c.D,1)} م · هي ${f.dep[0]}–${f.dep[1]} م`)}${row('الماية',x.fx.tide,`جرة ${fmt(c.kn,1)} عقدة`)}</table>
+ <div class="note" style="margin-top:8px"><b>العدّة المقترحة لـ${f.n}:</b> ${sg.m=='k'?'الخيط اليدوي':'السنارة'} · ${sg.rig.n} · خيط ${sg.line} · ميدار ${sg.hk[0]}–${sg.hk[1]} · ${sg.sk?`بلد رقم ${sg.sk.n}`:'بدون بلد'} · ${sg.bait.join(' أو ')||'—'}${f.lv>=1.3?' (حية أحسن)':''}${sg.lure?`<br><b>أو</b> ${sg.lure.txt}`:''}</div>`;
  $('tgt').onchange=e=>{S.target=e.target.value;save();renderFish()}}
 function renderStage(){const g=$('stage');
  if(FS.st=='idle'){g.innerHTML=`<div class="big">جاهز</div><p style="text-align:center;opacity:.85">${FS.msg||'جهّز عدتك ونزّل الخيط.'}</p><button class="pull" id="drop">نزّل الخيط</button>`;$('drop').onclick=startDrop;return}
@@ -160,26 +186,27 @@ function renderStage(){const g=$('stage');
 function startDrop(){const sp=spot(),set=S.set;if(!sp)return;
  if(!sp.shore&&!atSea())return toast('هذا مكان بحر: تحتاج طرادك بالماية');
  if(sp.shore&&atSea())return toast('أنت بالطراد');
- const bi=baitInfo(set.bait);if(!bi||!S.bait[set.bait])return toast('ما عندك ييمة: من تبويب الييم');
- const handM=set.m=='k'||set.m=='s',rg=rigOf();
+ const bi=baitInfo(set.bait);if(!bi||!baitStock(set.bait))return toast('ما عندك ييمة: من تبويب الييم');
+ const art=bi.art,handM=(set.m=='k'||set.m=='s')&&!art,rg=rigOf();
+ const bd=art&&set.m=='t'&&set.board&&byId(BOARDS,set.board,'k');if(bd&&set.line<bd.line)return toast(`${bd.n} يبيله خيط ${bd.line} وفوق: الخيط ${set.line} ينقطع من جرته`);
  if(handM&&(S.inv['h_'+set.hook]||0)<rg.hooks)return toast(rg.hooks>1?`العلاق يبيله ${rg.hooks} ميادير ${set.hook}: من الدكان`:'خلصت الميادير: من الدكان');
  if(handM&&rg.k!='tafahi'&&!S.inv['sk_'+set.sink])return toast('ما عندك بلد يناسب هالترديعة: من الدكان');
  if(handM&&rg.wire&&!has('sim'))return toast('المسيم يبيله سيم: من الدكان');
  if(atSea()&&weather(now()).wind>boat().maxW)return toast('البحر خشن: ارجع');
  S.fishing=true;const c=chances(now(),sp);FS.c=c;FS.st='wait';FS.t0=performance.now();FS.wait=Math.min(-Math.log(Math.random()+1e-9)/c.rate,95)*1000;FS.note=c.label;
- const rocky=['r','c','w'].includes(sp.bot);FS.snag=handM&&rocky?.006*rg.snag*(c.ratio<.6?1.7:c.ratio>3?1.4:1):0;
+ const rocky=['r','c','w'].includes(sp.bot);FS.snag=handM&&rocky?.006*rg.snag*(c.ratio<.6?1.7:c.ratio>3?1.4:1):art?(bi.k=='mir'?(lureRun(sp,set,bi).hit?(rocky?.02:.006):0):rocky?.004:0):0;
  renderFish();loop()}
 function pick(list){let r=Math.random()*list.reduce((a,x)=>a+x.c,0);for(const x of list){r-=x.c;if(r<=0)return x.f}return list[0].f}
-function useBait(){const k=S.set.bait,bi=baitInfo(k);if(bi&&!bi.b.art)S.bait[k]=Math.max(0,(S.bait[k]||0)-1)}
-function loseRig(art){if(S.set.m=='k'||S.set.m=='s'){const rg=rigOf(),hk='h_'+S.set.hook,sk='sk_'+S.set.sink;S.inv[hk]=Math.max(0,(S.inv[hk]||0)-rg.hooks);if(sinkOz())S.inv[sk]=Math.max(0,(S.inv[sk]||0)-1)}if(art)S.bait[S.set.bait]=Math.max(0,(S.bait[S.set.bait]||0)-1)}
+function useBait(){const k=S.set.bait,bi=baitInfo(k);if(bi&&!bi.art)baitTake(k)}
+function loseRig(art){if((S.set.m=='k'||S.set.m=='s')&&!art){const rg=rigOf(),hk='h_'+S.set.hook,sk='sk_'+S.set.sink;S.inv[hk]=Math.max(0,(S.inv[hk]||0)-rg.hooks);if(sinkOz())S.inv[sk]=Math.max(0,(S.inv[sk]||0)-1)}if(art)S.bait[S.set.bait]=Math.max(0,(S.bait[S.set.bait]||0)-1)}
 function loop(){cancelAnimationFrame(FS.raf);let last=performance.now();
  const step=t=>{const dt=Math.min(.05,(t-last)/1000);last=t;
   if(FS.st=='wait'){const el=(t-FS.t0)/1000;const w=$('wt');if(w)w.textContent=`${FS.note} · ${Math.round(el)} ث`;
-   if(FS.snag&&Math.random()<dt*FS.snag){loseRig(baitInfo(S.set.bait).b.art);useBait();const r=rigOf();return endSession(`علقت الترديعة بالقاع وانقطع الخيط. ${FS.c.ratio<.6?'البلد خفيف والماية دحرجته على الصخر.':r.lead>1?'ركة الباع على الصخر تعلق: الركة الصغيرة أسلم.':FS.c.ratio>3?'البلد الثقيل يغرز بالصخر.':'الصخر ياكل العدة.'}`)}
+   if(FS.snag&&Math.random()<dt*FS.snag){const ab=baitInfo(S.set.bait);loseRig(ab.art);useBait();if(ab.art)return endSession(ab.k=='mir'?`${lureTxt(ab)} ضرب القاع وعلق بالصخر وانقطع. خفّف الغوص أو شيل البورد.`:`الجق علق بالصخر وانقطع.`);const r=rigOf();return endSession(`علقت الترديعة بالقاع وانقطع الخيط. ${FS.c.ratio<.6?'البلد خفيف والماية دحرجته على الصخر.':r.lead>1?'ركة الباع على الصخر تعلق: الركة الصغيرة أسلم.':FS.c.ratio>3?'البلد الثقيل يغرز بالصخر.':'الصخر ياكل العدة.'}`)}
    if(t-FS.t0>FS.wait){if(FS.wait>=95000){useBait();return endSession('ما في نبر. غيّر الييمة أو الترديعة أو المكان، أو انطر الماية.')}
-    FS.f=pick(FS.c.list.filter(x=>x.c>0));FS.st='bite';FS.bt=t;FS.win=(FS.f.wary>.7?.9:1.3)*1000*(S.set.m=='k'?1.25:1)*(FS.c.ratio>3?.8:1);const strong=FS.f.wary<=.7;FS.big=strong?'يضرب!':'ينبر!';FS.cue=S.set.m=='j'?'ثقل على النزلة!':S.set.m=='t'?'القصبة انحنت!':strong?(S.set.m=='k'?'ضربة قوية على صبعك!':'القصبة انحنت!'):(S.set.m=='k'?'نبرة خفيفة على الخيط…':'رأس القصبة يرجف…');
+    FS.f=pick(FS.c.list.filter(x=>x.c>0));FS.st='bite';FS.bt=t;FS.win=(FS.f.wary>.7?.9:1.3)*1000*(S.set.m=='k'?1.25:1)*(FS.c.ratio>3?.8:1);const strong=FS.f.wary<=.7;FS.big=strong?'يضرب!':'ينبر!';FS.cue=S.set.m=='j'?'ثقل على النزلة!':S.set.m=='t'||baitInfo(S.set.bait).art?'القصبة انحنت!':strong?(S.set.m=='k'?'ضربة قوية على صبعك!':'القصبة انحنت!'):(S.set.m=='k'?'نبرة خفيفة على الخيط…':'رأس القصبة يرجف…');
     if(S.set.m=='t'&&Math.random()<.55){return hook()}renderStage()}}
-  else if(FS.st=='bite'){if(t-FS.bt>FS.win){useBait();FS.st='wait';FS.t0=t;FS.wait=Math.min(-Math.log(Math.random()+1e-9)/FS.c.rate,95)*1000;FS.note='سرق الييمة وراح. نزّلنا غيرها';if(!S.bait[S.set.bait])return endSession('سرق الييمة وخلصت ييمتك.');renderStage()}}
+  else if(FS.st=='bite'){if(t-FS.bt>FS.win){useBait();FS.st='wait';FS.t0=t;FS.wait=Math.min(-Math.log(Math.random()+1e-9)/FS.c.rate,95)*1000;FS.note=baitInfo(S.set.bait).art?'ضرب وما شبك. كمّل':'سرق الييمة وراح. نزّلنا غيرها';if(!baitStock(S.set.bait))return endSession('سرق الييمة وخلصت ييمتك.');renderStage()}}
   else if(FS.st=='fight')fightStep(dt);
   if(FS.st!='idle'&&FS.st!='result')FS.raf=requestAnimationFrame(step)};
  FS.raf=requestAnimationFrame(step)}
@@ -187,25 +214,28 @@ function strike(){if(FS.st!='bite')return;hook()}
 /* الحجم: الطول أول، والوزن منه. كل ما قرب من الأقصى صار أندر، والميدار الكبير يطفّش الصغير */
 function sampleSize(f){if(f.by){const w=+(f.w[0]+Math.random()*(f.w[1]-f.w[0])).toFixed(1);return{W:w,L:0}}
  if(!f.L){const w=sampleW0(f);return{W:w,L:Math.round(Math.cbrt(w*1000/(f.a||.012)))}}
- let u0=0;if(f.hk&&(S.set.m=='k'||S.set.m=='s')){const ix=hookIx(S.set.hook),[lo,hi]=f.hk;u0=cl((ix-lo)/Math.max(1,hi-lo),0,1)*.45}
+ let u0=0;const bi=baitInfo(S.set.bait);
+ if(bi&&bi.art)u0=cl(Math.log(bi.sz/(.2*f.L[0]))/Math.log(4),0,1)*.45;           // الييمة الصناعية الكبيرة تجيب الكبير
+ else{if(f.hk&&(S.set.m=='k'||S.set.m=='s')){const ix=hookIx(S.set.hook),[lo,hi]=f.hk;u0=cl((ix-lo)/Math.max(1,hi-lo),0,1)*.45}
+  if(bi&&bi.sz)u0=Math.max(u0,cl(Math.log(bi.sz/(.15*f.L[0]))/Math.log(4),0,1)*.3)}   // والطبيعية الكبيرة بعد
  const r=Math.random(),u=u0+(1-u0)*(1-Math.pow(1-r,1/3.2));             // كثافة تنزل لين الأقصى
  const L=f.L[0]+u*(f.L[1]-f.L[0]);let W=f.la*Math.pow(L,f.lb)*(1+(Math.random()-.5)*.1);W=cl(W,f.W[0],f.W[1]);
  return{L:Math.round(L),W:+W.toFixed(W<1?3:2)}}
 const fishName=(f,W)=>f.stage&&W<f.stage[0]?f.stage[1]:f.n.split(' (')[0];
 function sampleW0(f){let w=Math.sqrt(f.w[0]*f.w[1])*Math.exp((Math.random()+Math.random()+Math.random()-1.5)*.6);return+cl(w,f.w[0]*.3,f.w[2]).toFixed(2)}
 function hook(){const f=FS.f;useBait();const SZ=sampleSize(f),W=SZ.W,k=.6+.15*(f.fi||3),sp=spot();
- const rg=rigOf(),handM=S.set.m=='k'||S.set.m=='s';
- Object.assign(FS,{st:'fight',W,L:SZ.L,P:3.2*k*Math.pow(W,.67),G:strength(S.set.line),rod:S.set.m=='s'?1.12:1,S:1,run:0,ln:Math.max(4,baitDepth(sp,S.set.m)+4+(sp.shore&&S.set.m=='s'?25:0)),slack:0,over:0,hov:0,ft:0,hold:0,cut:0});
- FS.ln0=FS.ln;FS.hs=handM?(byId(HOOKS,S.set.hook,'n')||HOOKS[7]).str:999;FS.teeth=f.teeth&&!(handM&&rg.wire)&&S.set.line<70;FS.den=f.den&&['r','c','w'].includes(sp.bot)?(rg.lead==0?.7:rg.lead>1?1.5:rg.lead<.3?.8:1):0;renderStage()}
+ const rg=rigOf(),bi=baitInfo(S.set.bait),art=!!(bi&&bi.art),handM=(S.set.m=='k'||S.set.m=='s')&&!art;
+ Object.assign(FS,{st:'fight',W,L:SZ.L,P:3.2*k*Math.pow(W,.67),G:strength(S.set.line),rod:S.set.m=='s'?1.12:1,S:1,run:0,ln:S.set.m=='t'?30+lureRun(sp,S.set,bi).R:Math.max(4,baitDepth(sp,S.set.m)+4+(sp.shore&&S.set.m=='s'?25:0)+(art&&S.set.m=='s'?20:0)),slack:0,over:0,hov:0,ft:0,hold:0,cut:0});
+ FS.ln0=FS.ln;FS.hs=handM?(byId(HOOKS,S.set.hook,'n')||HOOKS[7]).str:art?(bi.k=='jig'?6+.12*bi.g:3+1.4*bi.sz):999;FS.teeth=f.teeth&&!(handM&&rg.wire)&&!(art&&S.set.wire)&&S.set.line<70;FS.den=f.den&&['r','c','w'].includes(sp.bot)?(rg.lead==0?.7:rg.lead>1?1.5:rg.lead<.3?.8:1):0;renderStage()}
 function fightStep(dt){const F0=FS;F0.ft+=dt;
  const sz=cl(Math.sqrt(F0.W/3),.3,1.4);if(F0.run>0)F0.run-=dt;else if(F0.S>.15&&Math.random()<dt*(.12+.33*F0.S)*cl(sz,.5,1.2))F0.run=(.5+1.6*Math.random()*F0.S)*cl(sz,.5,1.3);
  const F=F0.P*(.35+.65*F0.S)*(F0.run>0?1.15:1)*(.9+.2*Math.random());let T;
  if(F0.hold){T=F*(F0.run>0?1.25:.9);const reel=S.inv.reel_e&&atSea()?1.5:1;const inr=1.1*reel*(F0.run>0?.15:1)*cl(1-F/(.95*F0.G),.06,1)*(F0.S<.3?1.3:1);F0.ln-=inr*dt;F0.S=Math.max(0,F0.S-dt*.055*(T/F0.P+.3));F0.slack=0}
  else{T=.08*F;if(F0.run>0)F0.ln+=(.8+1.6*F0.S)*sz*dt;else F0.slack+=dt;F0.S=Math.min(1,F0.S+.012*dt)}
- if(F0.teeth&&F0.run>0&&Math.random()<dt*.6)return lost(`${F0.f.n} قص الخيط بأسنانه. تبيله مسيم (ركة أو علاق) أو خيط 70 وفوق.`,1);
+ if(F0.teeth&&F0.run>0&&Math.random()<dt*.6)return lost(`${F0.f.n} قص الخيط بأسنانه. ${baitInfo(S.set.bait).art?'تبيله قايد سيم قدام الييمة (السيم من الدكان)':'تبيله مسيم (ركة أو علاق)'} أو خيط 70 وفوق.`,1);
  if(F0.den&&F0.ft<5&&F0.run>0&&!F0.hold&&Math.random()<dt*1.2*F0.den){if(S.set.line<70)return lost(`لحف بالصخر وخيّش الخيط. لازم تكرب عليه أول ما يشبك، وخيط 70 وفوق${rigOf().lead>1?'، وركة الباع تعطيه مجال: الركة الصغيرة أحسن':''}.`,1);F0.den=0;toast('لحف بالصخر… خيطك ثخين وطلّعته')}
  if(T>F0.G*F0.rod){F0.over+=dt;if(F0.over>.25)return lost(`انقطع الخيط! السمكة شدّت ${Math.round(T)} كغ وخيط ${S.set.line} يشيل ${Math.round(F0.G)}${F0.rod>1?' (والقصبة تمتص شوي)':''}.`,1)}else F0.over=Math.max(0,F0.over-dt);
- if(T>F0.hs){F0.hov+=dt;if(F0.hov>.35&&Math.random()<dt*2)return lost(`الميدار ${S.set.hook} انفتح: يتحمل ~${Math.round(F0.hs)} كغ والسمكة شدّت ${Math.round(T)}. تبيله ميدار أكبر.`,1)}else F0.hov=Math.max(0,F0.hov-dt);
+ if(T>F0.hs){F0.hov+=dt;if(F0.hov>.35&&Math.random()<dt*2)return lost(baitInfo(S.set.bait).art?`ميدار الييمة انفتح: يتحمل ~${Math.round(F0.hs)} كغ والسمكة شدّت ${Math.round(T)}. تبيله ييمة أكبر بميدار أقوى.`:`الميدار ${S.set.hook} انفتح: يتحمل ~${Math.round(F0.hs)} كغ والسمكة شدّت ${Math.round(T)}. تبيله ميدار أكبر.`,1)}else F0.hov=Math.max(0,F0.hov-dt);
  if(F0.slack>3.5&&Math.random()<dt*.35)return lost('الخيط ارتخى وايد وفلتت السمكة.');
  if(F0.ln>F0.ln0+55)return lost('سحبت الخيط كله وقطعته.',1);
  if(F0.ln<=1.2){if(F0.W>3&&!has('yaza')&&Math.random()<.5)return lost('وصلت الطراد وطاحت! السمكة فوق 3 كيلو تبيلها اليزة.');return landed()}
@@ -239,12 +269,32 @@ function renderSpecies(){const k=kw(now()),ms=now();
 
 /* ---------- الييم ---------- */
 function renderBait(){const sp=spot(),T=tideState(now());const canShreeb=sp&&sp.shore&&sp.rocks&&!atSea()&&(T.low||T.h<2.1&&T.d<0);
- $('baitList').innerHTML='<h3>طبيعي</h3>'+BAITS.filter(b=>!b.art).map(baitRow).join('')+'<h3>صناعي</h3>'+BAITS.filter(b=>b.art).map(baitRow).join('')+`<div class="note">الشريب: ${canShreeb?'<button class="btn sm" onclick="collect(\'shreeb\')">اجمع شريب الحين</button> الماية ثابرة والصخر مكشوف.':'ينجمع من الصخر على السيف وقت الثبر بس. روح مكان صخري (الشعب، المسيلة، الفنطاس…) والماية واطية.'}</div>`;
- const fl=FISH;$('baitMatrix').innerHTML='<h3>أي ييمة لأي سمكة</h3><div style="overflow:auto"><table><tr><th></th>'+BAITS.map(b=>`<th style="writing-mode:vertical-rl;font-size:11px">${b.n.split(' (')[0]}</th>`).join('')+'</tr>'+fl.map(f=>`<tr><td><b>${f.n}</b></td>${BAITS.map(b=>{const v=f.b[b.k]||0;return`<td style="background:${v?`rgba(27,138,154,${(v/1.7).toFixed(2)})`:'transparent'};color:${v>1.1?'#fff':'#333'};text-align:center;font-size:11px">${v?v.toFixed(1):''}</td>`}).join('')}</tr>`).join('')+'</table></div><p class="small">الرقم قوة الييمة لهالسمكة (1 = عادي). الحي يرفعها مرة ثانية حسب السمكة، والميت ينقصها للسمك اللي يبي الحي (الهامور والشيمة والسبيطي). المنشوسة تأثيرها تقديري لأن ما لقينا مصدر يوصفها، والبربوج نعرف استخدامه بس ما عرفنا وش هو بالضبط.</p>'}
-function baitRow(b){const own=(S.bait[b.k+'_l']||0)+(S.bait[b.k+'_d']||0);
- const buy=[];if(b.live&&b.pl)buy.push(`<button class="btn sm" onclick="buyBait('${b.k}_l',${b.pl})">حي ×5 · ${b.pl*5}</button>`);if(b.dead&&b.pd!=null)buy.push(`<button class="btn sm alt" onclick="buyBait('${b.k}_d',${b.pd})">${b.art?'حبة':'ميت ×5'} · ${b.art?b.pd:b.pd*5}</button>`);
- return`<div class="item"><div class="nm"><b>${b.n} ${b.ok?'':'<span class="tag warn">يتأكد</span>'}${b.est?'<span class="tag warn">تأثيرها تقديري</span>':''} ${b.live&&b.dead?'<span class="tag">حي أو ميت</span>':b.live?'<span class="tag">حي</span>':''}</b><span>${b.m} · ${b.get}${own?` · عندك ${own}`:''}</span></div><div style="display:flex;gap:4px;flex-wrap:wrap">${b.ok?buy.join(''):''}</div></div>`}
-function buyBait(k,p){const n=k.endsWith('_d')&&baitInfo(k).b.art?1:5,c=p*n;if(S.money<c)return toast('ما تكفي الفلوس');S.money-=c;S.bait[k]=(S.bait[k]||0)+n;refresh();toast(`اشتريت ${baitName(k)} ×${n}`)}
+ S.lb=S.lb||{msz:11,mcol:'sil',mdv:3,jg:60,jsz:11,jcol:'sil'};const lb=S.lb;if(!JIG_SZ[lb.jg].includes(lb.jsz))lb.jsz=JIG_SZ[lb.jg][0];
+ const sel=(id,opts,v)=>`<select id="${id}">${opts.map(o=>`<option value="${o[0]}" ${o[0]==v?'selected':''}>${o[1]}</option>`).join('')}</select>`;
+ const cols=LCOL.map(c=>[c.k,c.n]),mb={k:'mir',sz:lb.msz,col:lb.mcol,dv:lb.mdv},jb={k:'jig',g:lb.jg,sz:lb.jsz,col:lb.jcol};
+ const owned=Object.entries(S.bait).filter(([k,n])=>n>0&&baitInfo(k)&&baitInfo(k).art);
+ $('baitList').innerHTML=`<h3>طبيعي <span class="small">18 ييمة</span></h3>`+BAITS.filter(b=>!b.art).map(baitRow).join('')
+  +`<div class="note">الشريب: ${canShreeb?'<button class="btn sm" onclick="collect(\'shreeb\')">اجمع شريب الحين</button> الماية ثابرة والصخر مكشوف.':'ينجمع من الصخر على السيف وقت الثبر بس. روح مكان صخري (الشعب، المسيلة، الفنطاس…) والماية واطية.'}<br>الحي تقدر تستخدمه ميت، والخثاق تقطّعه، والميدة واليوافة تصلخها: كلها من نفس اللي عندك.</div>`
+  +`<h3 style="margin-top:14px">صناعي <span class="small">الميرور والجق</span></h3>
+  <div class="lurebox"><div><b>الميرور</b><p class="small">${byId(BAITS,'mir','k').m}</p><div class="setgrid"><div><label>الحجم</label>${sel('lmS',MIR_SZ.map(z=>[z,z+' سم']),lb.msz)}</div><div><label>اللون</label>${sel('lmC',cols,lb.mcol)}</div><div><label>الغوص (اللسان)</label>${sel('lmD',MIR_DV.map(d=>[d.k,d.n]),lb.mdv)}</div></div>
+   <div class="lureprev">${lureSVG(mb,Math.min(9,150/lb.msz))}</div><button class="btn sm" onclick="buyLure('mir')">اشتري · ${ROU(mirPrice(lb.msz,lb.mdv))}</button></div>
+  <div><b>الجق</b><p class="small">${byId(BAITS,'jig','k').m}</p><div class="setgrid"><div><label>الوزن</label>${sel('ljG',JIG_G.map(g=>[g,g+' غ']),lb.jg)}</div><div><label>الحجم</label>${sel('ljS',JIG_SZ[lb.jg].map(z=>[z,z+' سم']),lb.jsz)}</div><div><label>اللون</label>${sel('ljC',cols,lb.jcol)}</div></div>
+   <div class="lureprev">${lureSVG(jb,Math.min(9,150/lb.jsz))}</div><button class="btn sm" onclick="buyLure('jig')">اشتري · ${ROU(jigPrice(lb.jg,lb.jsz))}</button></div></div>
+  ${owned.length?`<p class="small" style="margin:8px 0 0"><b>عندك:</b> ${owned.map(([k,n])=>`${baitName(k)} ×${n}`).join(' · ')}</p>`:''}
+  <h3 style="margin-top:14px">أداة التشخيط: البورد</h3><p class="small">ينربط بين الخيط والميرور ويغوص فيه أعمق من لسانه. الكبير ينزّل أكثر بس جرته أقوى ويبيله خيط أثخن.${S.inv.rod_t?'':' <b>يبيله عدة تشخيط من الدكان.</b>'}</p>`
+  +BOARDS.map(b=>`<div class="item"><div class="nm" style="display:flex;gap:8px;align-items:center">${boardSVG(b)}<div><b>${b.n}</b><span>ينزّل الميرور ~${b.dv} م زيادة · خيط ${b.line} وفوق${S.inv['bd_'+b.k]?` · عندك ${S.inv['bd_'+b.k]}`:''}</span></div></div><button class="btn sm" onclick="buyBoard('${b.k}')">${ROU(b.p)}</button></div>`).join('');
+ const bind=(id,f)=>{$(id).onchange=e=>{f(e.target.value);save();renderBait()}};
+ bind('lmS',v=>lb.msz=+v);bind('lmC',v=>lb.mcol=v);bind('lmD',v=>lb.mdv=+v);bind('ljG',v=>{lb.jg=+v;lb.jsz=JIG_SZ[lb.jg][0]});bind('ljS',v=>lb.jsz=+v);bind('ljC',v=>lb.jcol=v);
+ const fl=FISH;$('baitMatrix').innerHTML='<h3>أي ييمة لأي سمكة</h3><div style="overflow:auto"><table><tr><th></th>'+BAITS.map(b=>`<th style="writing-mode:vertical-rl;font-size:11px">${b.n.split(' (')[0]}</th>`).join('')+'</tr>'+fl.map(f=>`<tr><td><b>${f.n}</b></td>${BAITS.map(b=>{const v=f.b[b.k]||0;return`<td style="background:${v?`rgba(27,138,154,${(v/1.7).toFixed(2)})`:'transparent'};color:${v>1.1?'#fff':'#333'};text-align:center;font-size:11px">${v?v.toFixed(1):''}</td>`}).join('')}</tr>`).join('')+'</table></div><p class="small">الرقم قوة الييمة لهالسمكة (1 = عادي). وفوقه: <b>الحالة</b> (الحي يرفعها حسب السمكة، والميت ينقصها للي يبي الحي، والمقطع يفوح ريحته)، و<b>الحجم</b> (الييمة الكبيرة على حلج صغير ما ينبر عليها، والكبيرة تجيب الكبير). وبالصناعي: الحجم واللون (حسب صفاء الماية والضو) وعمق الغوص أو وزن الجق. المنشوسة والألوان تأثيرها تقديري، والبربوج نعرف استخدامه بس ما عرفنا وش هو بالضبط.</p>'}
+function baitRow(b){const own=['l','d','c'].reduce((a,lv)=>a+(S.bait[b.k+'_'+lv]||0),0);
+ const buy=[];if(b.live&&b.pl)buy.push(`<button class="btn sm" onclick="buyBait('${b.k}_l',${b.pl})">${b.nl?b.nl.split(' (')[0]:'حي'} ×5 · ${b.pl*5}</button>`);
+ if(b.dead&&b.pd!=null)buy.push(`<button class="btn sm alt" onclick="buyBait('${b.k}_d',${b.pd})">${b.cut||b.live?'ميت ':''}×5 · ${b.pd*5}</button>`);
+ if(b.cut&&b.pc!=null)buy.push(`<button class="btn sm alt" onclick="buyBait('${b.k}_c',${b.pc})">مقطع ×5 · ${b.pc*5}</button>`);
+ return`<div class="item"><div class="nm"><b>${b.n} ${b.ok?'':'<span class="tag warn">يتأكد</span>'}${b.est?'<span class="tag warn">تأثيرها تقديري</span>':''} <span class="tag">${b.st}</span></b><span>${b.m} · ${b.get}${own?` · عندك ${own}`:''}</span></div><div style="display:flex;gap:4px;flex-wrap:wrap">${b.ok?buy.join(''):''}</div></div>`}
+function buyBait(k,p){const n=5,c=p*n;if(S.money<c)return toast('ما تكفي الفلوس');S.money-=c;S.bait[k]=(S.bait[k]||0)+n;refresh();toast(`اشتريت ${baitName(k)} ×${n}`)}
+function buyLure(t){const lb=S.lb,k=t=='mir'?`mir_${lb.msz}-${lb.mcol}-${lb.mdv}`:`jig_${lb.jg}-${lb.jsz}-${lb.jcol}`,p=t=='mir'?mirPrice(lb.msz,lb.mdv):jigPrice(lb.jg,lb.jsz);
+ if(S.money<p)return toast('ما تكفي الفلوس');S.money-=p;S.bait[k]=(S.bait[k]||0)+1;refresh();toast(`اشتريت ${baitName(k)}`)}
+function buyBoard(k){const b=byId(BOARDS,k,'k');if(S.money<b.p)return toast('ما تكفي الفلوس');S.money-=b.p;S.inv['bd_'+k]=(S.inv['bd_'+k]||0)+1;refresh();toast(`اشتريت ${b.n}`)}
 function collect(k){S.bait.shreeb_l=(S.bait.shreeb_l||0)+6;gainXP(2);refresh();toast('جمعت 6 شريب من الصخر')}
 
 /* ---------- الطراد والمرسى ---------- */
@@ -411,6 +461,16 @@ const DF=[
  ['الاحتمال يقل كل ما قربت السمكة من حجمها الأقصى','انبنى','أكبر 20% من الحجم تطلع أقل من 1 من كل 400، والميدار الكبير يطفّش الصغير'],
  ['استبعاد البزيمي والكاسور والحف','انبنى','ما هم باللعبة'],
  ['التعرّف على الأسماك الجديدة','انبنى (2 تقديري)','18 تأكدت بمصدر · العظيمي والجليجل ما تأكدنا · اليريور قرش محمي بالقرار 222/2020: ينصاد ولازم يرجع']];
+/* جدول الييم ومعدات التشخيط (16 ديسمبر) */
+const DB=[
+ ['18 ييمة طبيعية بحالاتها: حي / ميت / مقطع / مقطعة / مجهز / طبيعي','انبنى','الربيان، الشريب، الخثاق، الزورية، الميدة، اليوافة، السلس، المنشوسة، الحاسوم، النغاقة، البربوج، الجم، اليمامة، صلاخة ميد، صلاخة يوافة، المصير (مصران الدجاج)، العجينة، الخبز'],
+ ['الخثاق حي أو ميت أو مقطع','انبنى','الحي يرفع للهامور والشيمة، والكامل يجيب الأكبر، والمقطع صغير ويفوح: أحسن للنقرور والنويبي والشعري'],
+ ['الحالة من نفس اللي عندك','انبنى','الحي تقدر تستخدمه ميت، والخثاق تقطّعه، والميدة واليوافة تصلخها · الشريب الميت من الحي'],
+ ['الميرور: أحجام وألوان وأعماق غوص','انبنى (اللون تقديري)','6 أحجام (7–18 سم) × 7 ألوان × 6 غوص (1–12 م بأرقام اللسان مثل رابالا 10–40) · مرسوم بمقاسه ولسانه · للتشخيط والرمي بالسنارة · «الچنعدة كل سنة تضرب على لون ميرور»: لون السنة يرفعه ×1.3'],
+ ['الجق: أحجام وألوان وأوزان','انبنى','7 أوزان (20–200 غ) بأحجامها · الوزن لازم يغلب العمق والماية مثل البلد، والخفيف ما يوصل القاع'],
+ ['البورد: أداة تشخيط بأحجام وأعماق','انبنى (العمق تقريبي)','صغير ~3 م، وسط ~6 م، كبير ~10 م زيادة على لسان الميرور · الكبير يبيله خيط أثخن · إذا غاص أكثر من القاع يعلق'],
+ ['الاحتمال حسب نوع الييمة وحجمها وحالتها ومناسبتها','انبنى','الحجم: الكبيرة ما ينبر عليها الصغير وتجيب الكبير · اللون: حسب صفاء الماية والضو · العمق: السمك اللي فوق والي بنص الماية والي عند القاع · كلها تبين بقراءة العدّة'],
+ ['اللور والقفشة طلعت من القائمة','انبنى','اللي عنده منها صار ميرور بنفس اللون تقريباً']];
 /* التعديلات الثمانية (16 ديسمبر) */
 const D8=[
  ['المصطلحات البحرية الكويتية، والرياح بأسمائها، و«ينبر/يضرب» بدال «يعض»','انبنى','الرياح: شمال، بارح، نعشي، كوس، سهيلي (من الجنوب الغربي)، جنوبي، مطلعي، غربي، ياهي · جرة الماية · السجي والثبر والرشة · اكرب عليه · لحف وخيّش'],
@@ -422,7 +482,7 @@ const D8=[
  ['17 ييمة جديدة، والحي والميت يفرق','انبنى (المنشوسة تقديري)','خثاق، زورية، صلاخة ميد، صلاخة يوافة، عجينة، مصير، بربوج، حاسوم، سلس، نغاقة، جم، يمامة، ميدة ميتة، منشوسة'],
  ['الصيد يعتمد على العدة مو على الحظ','انبنى','«قراءة العدّة»: كل عامل ورقمه لسمكتك، والعدة المقترحة لها']];
 function renderDesign(){const T=(rows,h)=>`<table><tr><th>#</th><th>${h}</th><th>الحالة</th><th>كيف</th></tr>`+rows.map((r,i)=>`<tr><td>${i+1}</td><td>${r[0]}</td><td><span class="tag ${/تقديري|يتأكد|تقريبي|نموذج/.test(r[1])?'warn':'ok'}">${r[1]}</span></td><td class="small">${r[2]}</td></tr>`).join('')+'</table>';
- $('design21').innerHTML='<h3>ملف أسماك حداق</h3>'+T(DF,'ملاحظتك')+'<h3 style="margin-top:18px">التعديلات الثمانية</h3>'+T(D8,'التعديل')+'<h3 style="margin-top:18px">التعليمات الـ21</h3>'+T(D21,'تعليمتك')}
+ $('design21').innerHTML='<h3>جدول الييم ومعدات التشخيط</h3>'+T(DB,'البند')+'<h3 style="margin-top:18px">ملف أسماك حداق</h3>'+T(DF,'ملاحظتك')+'<h3 style="margin-top:18px">التعديلات الثمانية</h3>'+T(D8,'التعديل')+'<h3 style="margin-top:18px">التعليمات الـ21</h3>'+T(D21,'تعليمتك')}
 
 /* ---------- تشغيل ---------- */
 $('prev').onchange=e=>{PREV=+e.target.value;tickHeader.force=1;lastMin=-1;tickHeader();renderTab()};

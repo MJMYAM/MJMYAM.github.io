@@ -82,6 +82,7 @@ th{color:var(--muted);font-weight:500;font-size:12.5px}
 .ruler{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted);margin-top:4px}.ruler i{display:inline-block;height:7px;border:1.5px solid var(--muted);border-top:0}
 .cond{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:13px;color:var(--muted)}.cond b{color:var(--ink)}
 .cond i{font-style:normal;font-size:11.5px;border-radius:99px;padding:0 7px;margin-inline-start:4px}.cond i.ok{background:#e6f5ec;color:var(--ok)}.cond i.warn{background:#fdf3dc;color:#8a5d00}.cond i.bad{background:#fde9e5;color:var(--bad)}
+.lurebox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.lurebox>div{background:rgba(27,138,154,.06);border-radius:10px;padding:10px}.lurebox .setgrid{grid-template-columns:minmax(0,1fr)}.lureprev{background:#0f5566;border-radius:8px;padding:8px;margin:8px 0;min-height:60px;display:flex;align-items:center;justify-content:center;overflow:hidden}@media(max-width:700px){.lurebox{grid-template-columns:minmax(0,1fr)}}
 .hookchart{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch}
 .hk{background:#fff;border:1px solid var(--rule);border-radius:10px;padding:6px 4px 4px;min-width:62px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:1px;color:var(--ink);font-family:inherit}
 .hk .hs{flex:1;display:flex;align-items:flex-end;min-height:20px}.hk b{font-size:13.5px;color:var(--teal)}.hk small{font-size:10.5px;color:var(--muted);line-height:1.3}
@@ -188,7 +189,7 @@ footer{color:var(--muted);font-size:12px;padding:20px 0 40px;border-top:1px soli
 
  <section class="tab" id="t-species"><h2>أسماك حداق: 43 سمكة</h2><p class="lede">لكل سمكة شروطها: الموسم، والوقت، والماية، والعمق، والقاع، والطريقة، والييمة، والحد الأدنى للطول بالقرار 222/2020. المربع المحدد هو الشهر الحين.</p><div class="cards" id="species"></div></section>
 
- <section class="tab" id="t-bait"><h2>الييم: طبيعي وصناعي</h2><p class="lede">الحي غالباً يرفع الاحتمال، والفرق يختلف حسب السمكة. الشريب تجمعه بإيدك من الصخر وقت الثبر، والميد تصيده بالخبز وتخليه ييمة حية. وعلى الطراد تحتاج محاياة وإلا يموت الحي.</p><div class="grid2"><div class="card" id="baitList"></div><div class="card" id="baitMatrix"></div></div></section>
+ <section class="tab" id="t-bait"><h2>الييم ومعدات التشخيط</h2><p class="lede">21 خيار: 18 ييمة طبيعية، والميرور والجق، والبورد. الصيد يتغير بنوع الييمة وحجمها وحالتها ومناسبتها للسمكة. الحي غالباً يرفع الاحتمال، وعلى الطراد تحتاج محاياة وإلا يموت.</p><div class="grid2"><div class="card" id="baitList"></div><div class="card" id="baitMatrix"></div></div></section>
 
  <section class="tab" id="t-boat"><h2>الطراد والمرسى</h2><div class="grid2"><div class="card" id="boatFlow"></div><div class="card" id="marinaList"></div></div></section>
 
