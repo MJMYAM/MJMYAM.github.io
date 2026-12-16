@@ -1,0 +1,1531 @@
+{
+ "6479696944": {
+  "country": "cn",
+  "http": "200",
+  "ann": {
+   "提供者": "Ark Game Limited",
+   "大小": "3.5 GB",
+   "类别": "体育",
+   "兼容性": "设备需装有 iOS 12.0 或更高版本。",
+   "语言": "简体中文和英语",
+   "年龄分级": "18+",
+   "App内购买": "是",
+   "版权": "©欢乐钓鱼大师"
+  },
+  "iap_prices": [],
+  "descriptors": [],
+  "chart": []
+ },
+ "1436213906": {
+  "country": "us",
+  "http": "200",
+  "ann": {
+   "Seller": "Lion Studios LLC",
+   "Size": "276.2 MB",
+   "Category": "Simulation",
+   "Compatibility": "Requires iOS 15.0 or later.",
+   "Languages": "English and 7 more",
+   "Age Rating": "13+",
+   "In-App Purchases": "Yes",
+   "Copyright": "© 2020 Lion Studios"
+  },
+  "iap_prices": [
+   "$0.99",
+   "$2.99",
+   "$4.99",
+   "$4.99",
+   "$0.99",
+   "$9.99",
+   "$5.99",
+   "$4.99",
+   "$10.99",
+   "$3.99"
+  ],
+  "descriptors": [
+   "Advertising"
+  ],
+  "chart": []
+ },
+ "1398987473": {
+  "country": "us",
+  "http": "200",
+  "ann": {
+   "Seller": "Kwalee Ltd",
+   "Size": "270.5 MB",
+   "Category": "Casual",
+   "Compatibility": "Requires iOS 15.0 or later.",
+   "Languages": "English and 17 more",
+   "Age Rating": "13+",
+   "In-App Purchases": "Yes",
+   "Copyright": "© (C)Copyright 2018-2026, Kwalee Ltd"
+  },
+  "iap_prices": [
+   "$6.49",
+   "$3.99",
+   "$7.99",
+   "$2.99",
+   "$2.99",
+   "$3.99",
+   "$2.99",
+   "$7.99",
+   "$1.99",
+   "$6.99"
+  ],
+  "descriptors": [
+   "Advertising"
+  ],
+  "chart": []
+ },
+ "1613175018": {
+  "country": "us",
+  "http": "200",
+  "ann": {
+   "Seller": "HOMA GAMES",
+   "Size": "631.2 MB",
+   "Category": "Simulation",
+   "Compatibility": "Requires iOS 15.0 or later.",
+   "Languages": "English",
+   "Age Rating": "4+",
+   "In-App Purchases": "Yes",
+   "Copyright": "© Turquoise Studio"
+  },
+  "iap_prices": [
+   "$2.99",
+   "$5.99",
+   "$9.99",
+   "$2.99",
+   "$3.99",
+   "$19.99",
+   "$19.99",
+   "$4.99",
+   "$9.99",
+   "$4.99"
+  ],
+  "descriptors": [
+   "Advertising"
+  ],
+  "chart": []
+ },
+ "1151811380": {
+  "country": "us",
+  "http": "200",
+  "ann": {
+   "Seller": "Ten Square Games S.A.",
+   "Size": "492.9 MB",
+   "Category": "Simulation",
+   "Compatibility": "Requires iOS 15.0 or later.",
+   "Languages": "English and 27 more",
+   "Age Rating": "13+",
+   "In-App Purchases": "Yes",
+   "Copyright": "© Ten Square Games S.A."
+  },
+  "iap_prices": [
+   "$0.99",
+   "$19.99",
+   "$9.99",
+   "$4.99",
+   "$1.99",
+   "$2.99",
+   "$3.99",
+   "$49.99",
+   "$7.99",
+   "$14.99"
+  ],
+  "descriptors": [
+   "Advertising",
+   "Messaging and Chat",
+   "Simulated Gambling"
+  ],
+  "chart": []
+ },
+ "1556204048": {
+  "country": "us",
+  "http": "200",
+  "ann": {
+   "Seller": "Infinite Dreams",
+   "Size": "676 MB",
+   "Category": "Adventure",
+   "Compatibility": "Requires iOS 15.0 or later.",
+   "Languages": "English and 14 more",
+   "Age Rating": "4+",
+   "In-App Purchases": "Yes",
+   "Copyright": "© Infinite Dreams 2022-2026"
+  },
+  "iap_prices": [
+   "$1.99",
+   "$19.99",
+   "$9.99",
+   "$1.99",
+   "$5.99"
+  ],
+  "descriptors": [
+   "Advertising"
+  ],
+  "chart": []
+ },
+ "6471659176": {
+  "country": "us",
+  "http": "200",
+  "ann": {
+   "Seller": "Ark Game Limited",
+   "Size": "2 GB",
+   "Category": "Casual",
+   "Compatibility": "Requires iOS 13.0 or later.",
+   "Languages": "English and 10 more",
+   "Age Rating": "13+",
+   "In-App Purchases": "Yes",
+   "Copyright": "©Fishing Master"
+  },
+  "iap_prices": [
+   "$4.99",
+   "$9.99",
+   "$19.99",
+   "$0.99",
+   "$1.99",
+   "$14.99",
+   "$49.99",
+   "$99.99",
+   "$8.99",
+   "$27.99"
+  ],
+  "descriptors": [
+   "Advertising",
+   "Messaging and Chat"
+  ],
+  "chart": []
+ },
+ "1556580327": {
+  "country": "us",
+  "http": "200",
+  "ann": {
+   "Seller": "Bandai Namco Entertainment Inc.",
+   "Size": "655.9 MB",
+   "Category": "Casual",
+   "Compatibility": "Requires iOS 13.0 or later.",
+   "Languages": "English and 4 more",
+   "Age Rating": "4+",
+   "In-App Purchases": "Yes",
+   "Copyright": "©Bandai Namco Entertainment Inc. ©Bandai Namco Amusement Inc."
+  },
+  "iap_prices": [
+   "$2.99"
+  ],
+  "descriptors": [
+   "Advertising"
+  ],
+  "chart": []
+ },
+ "1608173176": {
+  "country": "us",
+  "http": "200",
+  "ann": {
+   "Seller": "Whalo Games LTD",
+   "Size": "408.7 MB",
+   "Category": "Casual",
+   "Compatibility": "Requires iOS 15.0 or later.",
+   "Languages": "English",
+   "Age Rating": "18+",
+   "In-App Purchases": "Yes",
+   "Copyright": "© Whalo Games"
+  },
+  "iap_prices": [
+   "$1.99",
+   "$2.99",
+   "$5.99",
+   "$4.99",
+   "$4.99",
+   "$3.99",
+   "$9.99",
+   "$11.99",
+   "$7.99",
+   "$1.99"
+  ],
+  "descriptors": [
+   "Advertising",
+   "Simulated Gambling"
+  ],
+  "chart": []
+ },
+ "6505145935": {
+  "country": "us",
+  "http": "200",
+  "ann": {
+   "Seller": "Ark Game Limited",
+   "Size": "640.4 MB",
+   "Category": "Casual",
+   "Compatibility": "Requires iOS 15.0 or later.",
+   "Languages": "English and 7 more",
+   "Age Rating": "16+",
+   "In-App Purchases": "Yes",
+   "Copyright": "©Fishing Travel"
+  },
+  "iap_prices": [
+   "$4.99",
+   "$1.99",
+   "$2.99",
+   "$9.99",
+   "$14.99",
+   "$6.99",
+   "$5.99",
+   "$11.99",
+   "$19.99",
+   "$3.99"
+  ],
+  "descriptors": [
+   "Advertising",
+   "Messaging and Chat",
+   "Simulated Gambling"
+  ],
+  "chart": []
+ },
+ "1462574213": {
+  "country": "us",
+  "http": "200",
+  "ann": {
+   "Seller": "Diced Pixel, LLC",
+   "Size": "57.3 MB",
+   "Category": "Casual",
+   "Compatibility": "Requires iOS 12.0 or later.",
+   "Languages": "English",
+   "Age Rating": "13+",
+   "Copyright": "© 2019 Diced Pixel, LLC"
+  },
+  "iap_prices": [],
+  "descriptors": [
+   "Advertising",
+   "Simulated Gambling"
+  ],
+  "chart": []
+ },
+ "1524699590": {
+  "country": "us",
+  "http": "200",
+  "ann": {
+   "Seller": "Shallot Games, LLC.",
+   "Size": "344.7 MB",
+   "Category": "Simulation",
+   "Compatibility": "Requires iOS 11.0 or later.",
+   "Languages": "English and 7 more",
+   "Age Rating": "4+",
+   "In-App Purchases": "Yes",
+   "Copyright": "© 2020 Shallot Games, LLC"
+  },
+  "iap_prices": [
+   "$6.99",
+   "$9.99",
+   "$9.99",
+   "$4.99",
+   "$0.99",
+   "$4.99",
+   "$19.99",
+   "$49.99",
+   "$7.99",
+   "$4.99"
+  ],
+  "descriptors": [
+   "Advertising"
+  ],
+  "chart": []
+ },
+ "1542220472": {
+  "country": "us",
+  "http": "200",
+  "ann": {
+   "Seller": "Fishing Planet LLC",
+   "Size": "3.8 GB",
+   "Category": "Simulation",
+   "Compatibility": "Requires iOS 14.0 or later.",
+   "Languages": "English and 12 more",
+   "Age Rating": "4+",
+   "In-App Purchases": "Yes",
+   "Copyright": "© 2022 Fishing Planet LLC."
+  },
+  "iap_prices": [
+   "$2.99",
+   "$5.99",
+   "$7.99",
+   "$1.49",
+   "$14.99",
+   "$19.99",
+   "$2.49",
+   "$9.99",
+   "$9.99",
+   "$14.99"
+  ],
+  "descriptors": [
+   "Advertising"
+  ],
+  "chart": []
+ },
+ "768152194": {
+  "country": "us",
+  "http": "200",
+  "ann": {
+   "Seller": "Ten Square Games S.A.",
+   "Size": "149.7 MB",
+   "Category": "Simulation",
+   "Compatibility": "Requires iOS 15.0 or later.",
+   "Languages": "English and 27 more",
+   "Age Rating": "13+",
+   "In-App Purchases": "Yes",
+   "Copyright": "© Ten Square Games S.A."
+  },
+  "iap_prices": [
+   "$4.99",
+   "$1.99",
+   "$1.99",
+   "$9.99",
+   "$9.99",
+   "$19.99",
+   "$19.99",
+   "$20.99",
+   "$0.99",
+   "$3.99"
+  ],
+  "descriptors": [
+   "Advertising",
+   "Messaging and Chat",
+   "Simulated Gambling"
+  ],
+  "chart": []
+ },
+ "1074731808": {
+  "country": "us",
+  "http": "200",
+  "ann": {
+   "Seller": "MOBIRIX",
+   "Size": "219.9 MB",
+   "Category": "Casual",
+   "Compatibility": "Requires iOS 13.0 or later.",
+   "Languages": "English and 15 more",
+   "Age Rating": "4+",
+   "In-App Purchases": "Yes",
+   "Copyright": "© MOBIRIX"
+  },
+  "iap_prices": [
+   "$1.99",
+   "$4.99",
+   "$9.99",
+   "$1.99",
+   "$19.99",
+   "$9.99",
+   "$29.99",
+   "$49.99",
+   "$2.99",
+   "$99.99"
+  ],
+  "descriptors": [
+   "Advertising"
+  ],
+  "chart": []
+ },
+ "6756007771": {
+  "country": "us",
+  "http": "200",
+  "ann": {
+   "Size": "666.8 MB",
+   "Compatibility": "Requires iOS 15.0 or later.",
+   "Languages": "English and 11 more",
+   "Age Rating": "4+",
+   "Copyright": "© Infinite Dreams 2022-2026"
+  },
+  "iap_prices": [],
+  "descriptors": [],
+  "chart": []
+ },
+ "1224067836": {
+  "country": "us",
+  "http": "200",
+  "ann": {
+   "Seller": "Bloop",
+   "Size": "218.5 MB",
+   "Category": "Casual",
+   "Compatibility": "Requires iOS 9.0 or later.",
+   "Languages": "English",
+   "Age Rating": "4+",
+   "In-App Purchases": "Yes",
+   "Copyright": "© 2018 Bloop"
+  },
+  "iap_prices": [
+   "$4.99",
+   "$2.99",
+   "$2.99",
+   "$1.99",
+   "$2.99",
+   "$2.99",
+   "$7.99",
+   "$2.99",
+   "$4.99",
+   "$1.99"
+  ],
+  "descriptors": [],
+  "chart": []
+ },
+ "694972182": {
+  "country": "us",
+  "http": "200",
+  "ann": {
+   "Seller": "Com2uS Corp.",
+   "Size": "431.3 MB",
+   "Category": "Sports",
+   "Compatibility": "Requires iOS 15.0 or later.",
+   "Languages": "English and 15 more",
+   "Age Rating": "9+",
+   "In-App Purchases": "Yes",
+   "Copyright": "© 2014 Com2uS"
+  },
+  "iap_prices": [
+   "$1.99",
+   "$9.99",
+   "$4.99",
+   "$1.99",
+   "$29.99",
+   "$39.99",
+   "$4.99",
+   "$0.99",
+   "$9.99",
+   "$99.99"
+  ],
+  "descriptors": [
+   "Advertising",
+   "Messaging and Chat"
+  ],
+  "chart": [
+   [
+    "1",
+    "the Appstore for England"
+   ],
+   [
+    "1",
+    "the game category in "
+   ]
+  ]
+ },
+ "1610164691": {
+  "country": "us",
+  "http": "200",
+  "ann": {
+   "Size": "453.7 MB",
+   "Compatibility": "Requires iOS 13.0 or later.",
+   "Languages": "English and 13 more",
+   "Age Rating": "13+",
+   "Copyright": "© Vlambeer"
+  },
+  "iap_prices": [],
+  "descriptors": [],
+  "chart": []
+ },
+ "997811612": {
+  "country": "us",
+  "http": "200",
+  "ann": {
+   "Seller": "Roofdog Games inc.",
+   "Size": "386.9 MB",
+   "Category": "Action",
+   "Compatibility": "Requires iOS 15.0 or later.",
+   "Languages": "English",
+   "Age Rating": "13+",
+   "In-App Purchases": "Yes",
+   "Copyright": "© 2026 Roofdog Games Inc."
+  },
+  "iap_prices": [
+   "$2.99",
+   "$4.99",
+   "$4.99",
+   "$9.99",
+   "$19.99",
+   "$39.99",
+   "$4.99"
+  ],
+  "descriptors": [
+   "Advertising"
+  ],
+  "chart": []
+ },
+ "1407231353": {
+  "country": "us",
+  "http": "200",
+  "ann": {
+   "Seller": "Krono Limited",
+   "Size": "385.9 MB",
+   "Category": "Simulation",
+   "Compatibility": "Requires iOS 15.0 or later.",
+   "Languages": "English",
+   "Age Rating": "4+",
+   "In-App Purchases": "Yes",
+   "Copyright": "© 2026 Krono Limited"
+  },
+  "iap_prices": [
+   "$9.99",
+   "$2.99",
+   "$12.99",
+   "$5.99",
+   "$9.99",
+   "$1.99",
+   "$4.99",
+   "$13.99",
+   "$6.99",
+   "$2.99"
+  ],
+  "descriptors": [],
+  "chart": []
+ },
+ "1441716978": {
+  "country": "us",
+  "http": "200",
+  "ann": {
+   "Seller": "Odencat Inc.",
+   "Size": "77.1 MB",
+   "Category": "Adventure",
+   "Compatibility": "Requires iOS 13.0 or later.",
+   "Languages": "English and 10 more",
+   "Age Rating": "4+",
+   "In-App Purchases": "Yes",
+   "Copyright": "© 2020 Odencat Inc."
+  },
+  "iap_prices": [
+   "$4.99",
+   "$2.99",
+   "$2.99",
+   "$2.99",
+   "$4.99",
+   "$9.99",
+   "$4.99",
+   "$2.99",
+   "$1.99",
+   "$0.99"
+  ],
+  "descriptors": [
+   "Advertising"
+  ],
+  "chart": []
+ },
+ "1316886028": {
+  "country": "us",
+  "http": "200",
+  "ann": {
+   "Seller": "LoadComplete Co., Ltd",
+   "Size": "337.8 MB",
+   "Category": "Action",
+   "Compatibility": "Requires iOS 15.0 or later.",
+   "Languages": "English and 8 more",
+   "Age Rating": "16+",
+   "In-App Purchases": "Yes",
+   "Copyright": "© 2021 LoadComplete Inc."
+  },
+  "iap_prices": [
+   "$4.99",
+   "$2.99",
+   "$9.99",
+   "$4.99",
+   "$9.99",
+   "$4.99",
+   "$0.99",
+   "$1.99",
+   "$49.99",
+   "$29.99"
+  ],
+  "descriptors": [
+   "Advertising",
+   "Unrestricted Web Access"
+  ],
+  "chart": []
+ },
+ "1614822514": {
+  "country": "us",
+  "http": "200",
+  "ann": {
+   "Seller": "HypGames, Inc.",
+   "Size": "447.3 MB",
+   "Category": "Sports",
+   "Compatibility": "Requires iOS 15.0 or later.",
+   "Languages": "English and 6 more",
+   "Age Rating": "9+",
+   "In-App Purchases": "Yes",
+   "Copyright": "© 2024 HypGames"
+  },
+  "iap_prices": [
+   "$19.99",
+   "$4.99",
+   "$24.99",
+   "$9.99",
+   "$9.99",
+   "$1.99",
+   "$9.99",
+   "$12.99",
+   "$19.99",
+   "$3.99"
+  ],
+  "descriptors": [
+   "Advertising"
+  ],
+  "chart": []
+ },
+ "1534396279": {
+  "country": "us",
+  "http": "200",
+  "ann": {
+   "Seller": "MULTICAST GAMES LIMITED",
+   "Size": "276.8 MB",
+   "Category": "Simulation",
+   "Compatibility": "Requires iOS 13.0 or later.",
+   "Languages": "English and 7 more",
+   "Age Rating": "13+",
+   "In-App Purchases": "Yes",
+   "Copyright": "© Multicast Games"
+  },
+  "iap_prices": [
+   "$4.99",
+   "$4.99",
+   "$1.99",
+   "$9.99",
+   "$19.99",
+   "$14.99",
+   "$0.99",
+   "$0.99",
+   "$0.99",
+   "$12.99"
+  ],
+  "descriptors": [
+   "Advertising"
+  ],
+  "chart": []
+ },
+ "1547449177": {
+  "country": "us",
+  "http": "200",
+  "ann": {
+   "Seller": "Anton Tcikunov",
+   "Size": "49.2 MB",
+   "Category": "Sports",
+   "Compatibility": "Requires iOS 15.0 or later.",
+   "Languages": "English",
+   "Age Rating": "4+",
+   "In-App Purchases": "Yes",
+   "Copyright": "© Bird Gate Games"
+  },
+  "iap_prices": [
+   "$1.99",
+   "$1.99",
+   "$1.99",
+   "$7.99",
+   "$12.99",
+   "$12.99",
+   "$12.99"
+  ],
+  "descriptors": [
+   "Advertising"
+  ],
+  "chart": []
+ },
+ "1627676612": {
+  "country": "us",
+  "http": "200",
+  "ann": {
+   "Seller": "Voodoo",
+   "Size": "272.5 MB",
+   "Category": "Sports",
+   "Compatibility": "Requires iOS 14.0 or later.",
+   "Languages": "English and 10 more",
+   "Age Rating": "13+",
+   "In-App Purchases": "Yes",
+   "Copyright": "© OxV Games"
+  },
+  "iap_prices": [
+   "$2.99"
+  ],
+  "descriptors": [
+   "Advertising",
+   "Simulated Gambling"
+  ],
+  "chart": []
+ },
+ "1441761114": {
+  "country": "us",
+  "http": "200",
+  "ann": {
+   "Seller": "EDGE STUDIO LLC",
+   "Size": "681 MB",
+   "Category": "Sports",
+   "Compatibility": "Requires iOS 8.0 or later.",
+   "Languages": "English",
+   "Age Rating": "4+",
+   "In-App Purchases": "Yes",
+   "Copyright": "© Edge Studio"
+  },
+  "iap_prices": [
+   "$1.99",
+   "$1.99",
+   "$3.99",
+   "$9.99",
+   "$2.99",
+   "$6.99"
+  ],
+  "descriptors": [],
+  "chart": []
+ },
+ "595361386": {
+  "country": "us",
+  "http": "200",
+  "ann": {
+   "Seller": "Pro Media Now Inc",
+   "Size": "204.2 MB",
+   "Category": "Sports",
+   "Compatibility": "Requires iOS 8.0 or later.",
+   "Languages": "English",
+   "Age Rating": "4+",
+   "In-App Purchases": "Yes",
+   "Copyright": "© 2018 Pro Media Now Inc"
+  },
+  "iap_prices": [
+   "$2.99",
+   "$5.99",
+   "$9.99",
+   "$0.99",
+   "$29.99",
+   "$99.99"
+  ],
+  "descriptors": [],
+  "chart": []
+ },
+ "1457176367": {
+  "country": "us",
+  "http": "200",
+  "ann": {
+   "Seller": "Nexelon inc.",
+   "Size": "575.2 MB",
+   "Category": "Simulation",
+   "Compatibility": "Requires iOS 15.0 or later.",
+   "Languages": "English and 7 more",
+   "Age Rating": "4+",
+   "In-App Purchases": "Yes",
+   "Copyright": "© 2019 Nexelon inc."
+  },
+  "iap_prices": [],
+  "descriptors": [
+   "Advertising"
+  ],
+  "chart": []
+ },
+ "6757698948": {
+  "country": "us",
+  "http": "200",
+  "ann": {
+   "Seller": "AMOBEAR PTE. LTD",
+   "Size": "406 MB",
+   "Category": "Casual",
+   "Compatibility": "Requires iOS 15.0 or later.",
+   "Languages": "English and Vietnamese",
+   "Age Rating": "13+",
+   "In-App Purchases": "Yes",
+   "Copyright": "© Amobear Game Studio"
+  },
+  "iap_prices": [
+   "$1.99"
+  ],
+  "descriptors": [
+   "Advertising"
+  ],
+  "chart": []
+ },
+ "1344860098": {
+  "country": "us",
+  "http": "200",
+  "ann": {
+   "Seller": "Nexelon inc.",
+   "Size": "358.4 MB",
+   "Category": "Sports",
+   "Compatibility": "Requires iOS 15.0 or later.",
+   "Languages": "English and 17 more",
+   "Age Rating": "4+",
+   "In-App Purchases": "Yes",
+   "Copyright": "© Nexelon inc."
+  },
+  "iap_prices": [
+   "$14.99",
+   "$4.99",
+   "$5.99",
+   "$2.99",
+   "$0.99",
+   "$4.99",
+   "$20.99",
+   "$14.99",
+   "$39.99",
+   "$22.99"
+  ],
+  "descriptors": [
+   "Advertising"
+  ],
+  "chart": []
+ },
+ "6471782615": {
+  "country": "cn",
+  "http": "200",
+  "ann": {
+   "提供者": "旺 周",
+   "大小": "112.8 MB",
+   "类别": "休闲",
+   "兼容性": "设备需装有 iOS 10.0 或更高版本。",
+   "语言": "简体中文和英语",
+   "年龄分级": "4+",
+   "版权": "© 2023 PandaGame Inc"
+  },
+  "iap_prices": [],
+  "descriptors": [],
+  "chart": []
+ },
+ "1550879999": {
+  "country": "us",
+  "http": "200",
+  "ann": {
+   "Seller": "CANVAS, K.K",
+   "Size": "203.1 MB",
+   "Category": "Sports",
+   "Compatibility": "Requires iOS 10.0 or later.",
+   "Languages": "English",
+   "Age Rating": "13+",
+   "In-App Purchases": "Yes",
+   "Copyright": "© Canvas Co., Ltd."
+  },
+  "iap_prices": [
+   "$9.99"
+  ],
+  "descriptors": [
+   "Advertising"
+  ],
+  "chart": []
+ },
+ "1619717984": {
+  "country": "us",
+  "http": "200",
+  "ann": {
+   "Seller": "Buff Studio Co.Ltd.",
+   "Size": "253.1 MB",
+   "Category": "Simulation",
+   "Compatibility": "Requires iOS 15.0 or later.",
+   "Languages": "English and 14 more",
+   "Age Rating": "9+",
+   "In-App Purchases": "Yes",
+   "Copyright": "© 2022 Buff Studio Co.,Ltd."
+  },
+  "iap_prices": [
+   "$13.99",
+   "$0.79",
+   "$16.99",
+   "$2.99",
+   "$2.99",
+   "$2.99",
+   "$2.99",
+   "$4.99",
+   "$4.99",
+   "$7.99"
+  ],
+  "descriptors": [
+   "Advertising"
+  ],
+  "chart": []
+ },
+ "1630289429": {
+  "country": "us",
+  "http": "200",
+  "ann": {
+   "Seller": "QUY NGUYEN KHAC",
+   "Size": "371.3 MB",
+   "Category": "Simulation",
+   "Compatibility": "Requires iOS 12.0 or later.",
+   "Languages": "English",
+   "Age Rating": "4+",
+   "In-App Purchases": "Yes",
+   "Copyright": "© Bao Ngoc Studio"
+  },
+  "iap_prices": [
+   "$2.99",
+   "$7.99",
+   "$0.99",
+   "$18.99",
+   "$2.99",
+   "$38.99",
+   "$2.99",
+   "$179.99",
+   "$94.99"
+  ],
+  "descriptors": [
+   "Advertising"
+  ],
+  "chart": []
+ },
+ "1179594425": {
+  "country": "us",
+  "http": "200",
+  "ann": {
+   "Seller": "Gold Helm Games, LLC",
+   "Size": "127 MB",
+   "Category": "Sports",
+   "Compatibility": "Requires iOS 12.0 or later.",
+   "Languages": "English",
+   "Age Rating": "4+",
+   "In-App Purchases": "Yes",
+   "Copyright": "© 2025 Gold Helm Games, LLC"
+  },
+  "iap_prices": [
+   "$0.99",
+   "$1.99",
+   "$2.99",
+   "$9.99",
+   "$0.99",
+   "$3.99",
+   "$5.99",
+   "$7.99"
+  ],
+  "descriptors": [
+   "Advertising"
+  ],
+  "chart": []
+ },
+ "1658935324": {
+  "country": "cn",
+  "http": "200",
+  "ann": {
+   "大小": "432.7 MB",
+   "类别": "模拟",
+   "兼容性": "设备需装有 iOS 12.0 或更高版本。",
+   "语言": "英语",
+   "年龄分级": "13+",
+   "提供者": "易美(深圳)网络科技发展有限公司",
+   "版权": "© EMAY"
+  },
+  "iap_prices": [],
+  "descriptors": [],
+  "chart": []
+ },
+ "1084506015": {
+  "country": "us",
+  "http": "200",
+  "ann": {
+   "Seller": "Chris Egerter",
+   "Size": "53.3 MB",
+   "Category": "Simulation",
+   "Compatibility": "Requires iOS 12.0 or later.",
+   "Languages": "English",
+   "Age Rating": "4+",
+   "In-App Purchases": "Yes",
+   "Copyright": "© 2021 Rocking Pocket Games"
+  },
+  "iap_prices": [
+   "$2.99"
+  ],
+  "descriptors": [],
+  "chart": []
+ },
+ "532741325": {
+  "country": "us",
+  "http": "200",
+  "ann": {
+   "Seller": "Com2uS Holdings Corporation",
+   "Size": "1.1 GB",
+   "Category": "Sports",
+   "Compatibility": "Requires iOS 12.0 or later.",
+   "Languages": "English and 5 more",
+   "Age Rating": "4+",
+   "In-App Purchases": "Yes",
+   "Copyright": "© Com2uS Holdings Corporation"
+  },
+  "iap_prices": [
+   "$7.99",
+   "$3.99",
+   "$0.99",
+   "$23.99",
+   "$2.99",
+   "$41.99",
+   "$79.99",
+   "$4.99",
+   "$2.99",
+   "$9.99"
+  ],
+  "descriptors": [
+   "Advertising"
+  ],
+  "chart": []
+ },
+ "297063597": {
+  "country": "us",
+  "http": "200",
+  "ann": {
+   "Seller": "Chris Egerter",
+   "Size": "215.1 MB",
+   "Category": "Simulation",
+   "Compatibility": "Requires iOS 8.0 or later.",
+   "Languages": "English",
+   "Age Rating": "4+",
+   "In-App Purchases": "Yes",
+   "Copyright": "© 2016 Rocking Pocket Games"
+  },
+  "iap_prices": [
+   "$0.99",
+   "$0.99",
+   "$0.99",
+   "$0.99",
+   "$0.99"
+  ],
+  "descriptors": [],
+  "chart": []
+ },
+ "465588102": {
+  "country": "jp",
+  "http": "200",
+  "ann": {
+   "販売元": "GREE, Inc",
+   "サイズ": "50.3 MB",
+   "カテゴリ": "スポーツ",
+   "互換性": "iOS 13.0以降が必要です。",
+   "言語": "日本語と英語",
+   "年齢制限": "4+",
+   "アプリ内購入": "あり",
+   "著作権": "© GREE, Inc."
+  },
+  "iap_prices": [],
+  "descriptors": [],
+  "chart": []
+ },
+ "1118896213": {
+  "country": "jp",
+  "http": "200",
+  "ann": {
+   "販売元": "BTD STUDIO Co.,ltd.",
+   "サイズ": "66 MB",
+   "カテゴリ": "スポーツ",
+   "互換性": "iOS 15.0以降が必要です。",
+   "年齢制限": "4+",
+   "アプリ内購入": "あり",
+   "著作権": "© BTD STUDIO"
+  },
+  "iap_prices": [],
+  "descriptors": [],
+  "chart": []
+ },
+ "6758493031": {
+  "country": "cn",
+  "http": "200",
+  "ann": {
+   "大小": "953.2 MB",
+   "类别": "卡牌",
+   "兼容性": "设备需装有 iOS 12.0 或更高版本。",
+   "语言": "英语",
+   "年龄分级": "13+",
+   "App内购买": "是",
+   "提供者": "海南易多量科技有限公司",
+   "版权": "©️楚新钓"
+  },
+  "iap_prices": [],
+  "descriptors": [],
+  "chart": []
+ },
+ "1670600381": {
+  "country": "us",
+  "http": "200",
+  "ann": {
+   "Seller": "Doodle Mobile Limited",
+   "Size": "151 MB",
+   "Category": "Simulation",
+   "Compatibility": "Requires iOS 12.0 or later.",
+   "Languages": "English",
+   "Age Rating": "4+",
+   "In-App Purchases": "Yes",
+   "Copyright": "© 2021 Doodle Mobile Inc."
+  },
+  "iap_prices": [
+   "$0.99",
+   "$4.99",
+   "$9.99",
+   "$19.99",
+   "$9.99",
+   "$9.99",
+   "$19.99",
+   "$9.99",
+   "$19.99",
+   "$4.99"
+  ],
+  "descriptors": [
+   "Advertising"
+  ],
+  "chart": []
+ },
+ "338734939": {
+  "country": "us",
+  "http": "200",
+  "ann": {
+   "Seller": "Chris Egerter",
+   "Size": "115.6 MB",
+   "Category": "Sports",
+   "Compatibility": "Requires iOS 8.0 or later.",
+   "Languages": "English",
+   "Age Rating": "4+",
+   "In-App Purchases": "Yes",
+   "Copyright": "© 2022 Rocking Pocket Games"
+  },
+  "iap_prices": [
+   "$0.99",
+   "$0.99",
+   "$0.99",
+   "$0.99"
+  ],
+  "descriptors": [],
+  "chart": []
+ },
+ "1454313096": {
+  "country": "us",
+  "http": "200",
+  "ann": {
+   "Seller": "Metamoki Inc.",
+   "Size": "316.4 MB",
+   "Category": "Simulation",
+   "Compatibility": "Requires iOS 15.0 or later.",
+   "Languages": "English and 7 more",
+   "Age Rating": "9+",
+   "In-App Purchases": "Yes",
+   "Copyright": "© Metamoki, Inc"
+  },
+  "iap_prices": [
+   "$4.99",
+   "$4.99",
+   "$9.99",
+   "$1.99",
+   "$4.99",
+   "$4.99",
+   "$19.99",
+   "$2.99",
+   "$4.99",
+   "$4.99"
+  ],
+  "descriptors": [
+   "Advertising"
+  ],
+  "chart": []
+ },
+ "1589814385": {
+  "country": "us",
+  "http": "200",
+  "ann": {
+   "Seller": "Ramzan Arif",
+   "Size": "76.8 MB",
+   "Category": "Adventure",
+   "Compatibility": "Requires iOS 11.0 or later.",
+   "Languages": "English",
+   "Age Rating": "4+",
+   "In-App Purchases": "Yes",
+   "Copyright": "Copyright © 2021 Giant Fish. All rights reserved"
+  },
+  "iap_prices": [
+   "$3.99",
+   "$1.99",
+   "$7.99",
+   "$14.99",
+   "$2.99",
+   "$11.99",
+   "$19.99",
+   "$7.99"
+  ],
+  "descriptors": [],
+  "chart": []
+ },
+ "1305812881": {
+  "country": "us",
+  "http": "200",
+  "ann": {
+   "Seller": "ULTIMATE GAMES S A",
+   "Size": "565.8 MB",
+   "Category": "Simulation",
+   "Compatibility": "Requires iOS 9.0 or later.",
+   "Languages": "English",
+   "Age Rating": "4+",
+   "In-App Purchases": "Yes",
+   "Copyright": "© 2017 Ultimate Games S.A"
+  },
+  "iap_prices": [
+   "$5.99",
+   "$0.99",
+   "$2.99",
+   "$10.99",
+   "$15.99",
+   "$0.99",
+   "$3.99",
+   "$69.99",
+   "$33.99"
+  ],
+  "descriptors": [],
+  "chart": []
+ },
+ "6449223341": {
+  "country": "us",
+  "http": "200",
+  "ann": {
+   "Seller": "HYPER GAMES LTD",
+   "Size": "248.1 MB",
+   "Category": "Casual",
+   "Compatibility": "Requires iOS 16.0 or later.",
+   "Languages": "English and 7 more",
+   "Age Rating": "4+",
+   "In-App Purchases": "Yes",
+   "Copyright": "© OVIVO Games"
+  },
+  "iap_prices": [
+   "$7.00",
+   "$6.00",
+   "$6.00"
+  ],
+  "descriptors": [
+   "Advertising"
+  ],
+  "chart": []
+ },
+ "6825665662": {
+  "country": "us",
+  "http": "200",
+  "ann": {
+   "Seller": "Bader Alazmi",
+   "Size": "521.2 MB",
+   "Category": "Simulation",
+   "Compatibility": "Requires iOS 15.0 or later.",
+   "Languages": "English",
+   "Age Rating": "9+",
+   "In-App Purchases": "Yes",
+   "Copyright": "© 2026 Bader Alkhatlan"
+  },
+  "iap_prices": [
+   "$0.99",
+   "$9.99",
+   "$1.99",
+   "$0.99",
+   "$4.99",
+   "$2.49",
+   "$2.49",
+   "$4.99",
+   "$4.99",
+   "$9.99"
+  ],
+  "descriptors": [
+   "Messaging and Chat"
+  ],
+  "chart": []
+ },
+ "6838561498": {
+  "country": "us",
+  "http": "200",
+  "ann": {
+   "Seller": "SOVIE, K.K.",
+   "Size": "1.6 GB",
+   "Category": "Sports",
+   "Compatibility": "Requires iOS 15.0 or later.",
+   "Languages": "English and 3 more",
+   "Age Rating": "13+",
+   "In-App Purchases": "Yes",
+   "Copyright": "© 2026 SOVIE, K.K."
+  },
+  "iap_prices": [
+   "$19.99",
+   "$5.99",
+   "$0.49",
+   "$2.99"
+  ],
+  "descriptors": [
+   "Messaging and Chat"
+  ],
+  "chart": []
+ },
+ "6753876221": {
+  "country": "us",
+  "http": "200",
+  "ann": {
+   "Seller": "SKYLOFT YAZILIM BILISIM VE TICARET ANONIM SIRKETI",
+   "Size": "405 MB",
+   "Category": "Simulation",
+   "Compatibility": "Requires iOS 15.0 or later.",
+   "Languages": "English and 32 more",
+   "Age Rating": "13+",
+   "In-App Purchases": "Yes",
+   "Copyright": "© Skyloft Yazılım Bilişim ve Ticaret A.Ş."
+  },
+  "iap_prices": [
+   "$3.99",
+   "$10.99",
+   "$7.99",
+   "$6.99",
+   "$4.99",
+   "$4.99",
+   "$9.99",
+   "$2.99",
+   "$9.99",
+   "$1.99"
+  ],
+  "descriptors": [
+   "Advertising",
+   "Messaging and Chat"
+  ],
+  "chart": []
+ },
+ "393477933": {
+  "country": "us",
+  "http": "200",
+  "ann": {
+   "Seller": "pascal inc.",
+   "Size": "29.5 MB",
+   "Category": "Simulation",
+   "Compatibility": "Requires iOS 13.0 or later.",
+   "Languages": "English and Japanese",
+   "Age Rating": "4+",
+   "In-App Purchases": "Yes",
+   "Copyright": "© 2010 Pascal Inc."
+  },
+  "iap_prices": [
+   "$1.99",
+   "$0.99",
+   "$0.99",
+   "$0.99",
+   "$0.99",
+   "$0.99",
+   "$0.99",
+   "$1.99",
+   "$4.99",
+   "$0.99"
+  ],
+  "descriptors": [
+   "Advertising"
+  ],
+  "chart": []
+ },
+ "1204721850": {
+  "country": "us",
+  "http": "200",
+  "ann": {
+   "Seller": "pascal inc.",
+   "Size": "238.9 MB",
+   "Category": "Sports",
+   "Compatibility": "Requires iOS 15.0 or later.",
+   "Languages": "English and Japanese",
+   "Age Rating": "4+",
+   "In-App Purchases": "Yes",
+   "Copyright": "© 2017 Pascal Inc."
+  },
+  "iap_prices": [
+   "$2.99",
+   "$2.99",
+   "$0.99",
+   "$8.99",
+   "$4.99",
+   "$25.99",
+   "$49.99"
+  ],
+  "descriptors": [
+   "Advertising"
+  ],
+  "chart": []
+ },
+ "6816434413": {
+  "country": "us",
+  "http": "200",
+  "ann": {
+   "Seller": "Aleksandr Shumilov",
+   "Size": "386.7 MB",
+   "Category": "Simulation",
+   "Compatibility": "Requires iOS 15.0 or later.",
+   "Languages": "English and Russian",
+   "Age Rating": "4+",
+   "Copyright": "© 2026 Shum Games"
+  },
+  "iap_prices": [],
+  "descriptors": [],
+  "chart": []
+ },
+ "6796811310": {
+  "country": "us",
+  "http": "200",
+  "ann": {
+   "Seller": "Symbiot Development OU",
+   "Size": "261.7 MB",
+   "Category": "Adventure",
+   "Compatibility": "Requires iOS 16.4 or later.",
+   "Languages": "English and 15 more",
+   "Age Rating": "13+",
+   "In-App Purchases": "Yes",
+   "Copyright": "© 2026 Symbiot Development OÜ"
+  },
+  "iap_prices": [
+   "$9.99",
+   "$39.99",
+   "$4.99",
+   "$1.99",
+   "$6.99"
+  ],
+  "descriptors": [
+   "Messaging and Chat"
+  ],
+  "chart": []
+ },
+ "6444871157": {
+  "country": "us",
+  "http": "200",
+  "ann": {
+   "Seller": "Hakan Nehir",
+   "Size": "118.2 MB",
+   "Category": "Simulation",
+   "Compatibility": "Requires iOS 12.0 or later.",
+   "Languages": "English",
+   "Age Rating": "13+",
+   "Copyright": "© 2022 Hakan Nehir"
+  },
+  "iap_prices": [],
+  "descriptors": [
+   "Advertising"
+  ],
+  "chart": []
+ },
+ "1415594891": {
+  "country": "us",
+  "http": "200",
+  "ann": {
+   "Seller": "Janne Olkkonen",
+   "Size": "182.9 MB",
+   "Category": "Sports",
+   "Compatibility": "Requires iOS 12.0 or later.",
+   "Languages": "English and Finnish",
+   "Age Rating": "4+",
+   "In-App Purchases": "Yes",
+   "Copyright": "© Procyon Products"
+  },
+  "iap_prices": [
+   "$4.99"
+  ],
+  "descriptors": [],
+  "chart": []
+ },
+ "6502436718": {
+  "country": "us",
+  "http": "200",
+  "ann": {
+   "Seller": "CYBERJOY LIMITED",
+   "Size": "395.8 MB",
+   "Category": "Simulation",
+   "Compatibility": "Requires iOS 13.0 or later.",
+   "Languages": "English and 7 more",
+   "Age Rating": "9+",
+   "In-App Purchases": "Yes",
+   "Copyright": "© CyberJoy Games"
+  },
+  "iap_prices": [
+   "$2.99",
+   "$4.99",
+   "$4.99",
+   "$9.99",
+   "$1.99",
+   "$1.99",
+   "$2.99",
+   "$4.99",
+   "$4.99",
+   "$4.99"
+  ],
+  "descriptors": [
+   "Advertising"
+  ],
+  "chart": []
+ }
+}
