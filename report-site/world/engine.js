@@ -44,7 +44,7 @@ function tideH(ms){const age=moonAge(ms),el=2*Math.PI*age/SYN;const amp=1.25+.45
 function tideAmp(ms){const el=2*Math.PI*moonAge(ms)/SYN;return 1.25+.45*Math.cos(2*el)}
 function tideState(ms){const h=tideH(ms),d=tideH(ms+6e5)-tideH(ms-6e5),amp=tideAmp(ms);
  const cur=cl(Math.abs(d)/(amp*2*Math.PI/12.42/3),0,1);
- let st=cur<.25?(h>2.1?'سجي (وقفة الماية عالية)':'ثبر (وقفة الماية واطية)'):d>0?'الماية داخلة (مد)':'الماية طالعة (جزر)';
+ let st=cur<.25?(h>2.1?'وقفة الماية بالسجي':'وقفة الماية بالثبر'):d>0?(h<2.1-.3*amp?'رشة الماية (أول السجي)':'السجي: الماية داخلة'):'الثبر: الماية طالعة';
  const kind=amp>1.5?'حمل':amp<1.0?'فساد':'بين الحمل والفساد';
  return{h,d,cur,st,kind,amp,high:h>2.1+.55*amp,low:h<2.1-.55*amp,slack:cur<.25}}
 function nextTides(ms){const out=[];let pd=tideH(ms+3e5)-tideH(ms-3e5);for(let t=ms+36e4;t<ms+26*3600e3&&out.length<4;t+=36e4){const d=tideH(t+3e5)-tideH(t-3e5);if(pd>0&&d<=0)out.push(['سجي',t,tideH(t)]);if(pd<0&&d>=0)out.push(['ثبر',t,tideH(t)]);pd=d}return out}
@@ -59,22 +59,31 @@ function tali(ms){const k=kw(ms);const doy=(y,m,d)=>Date.UTC(y,m-1,d);const toda
 /* ---------- الجو: متوسطات شهرية + تذبذب يومي ثابت لكل تاريخ (تقريبي) ---------- */
 function hash(...a){let h=2166136261;for(const c of a.join('|')){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return((h>>>0)%100000)/100000}
 function lerpM(arr,k){const f=(k.d-15)/30,i=k.mo,j=(i+(f>=0?1:11))%12;return arr[i]+(arr[j]-arr[i])*Math.abs(f)}
+/* أسماء الرياح عند البحارة بالكويت ومن وين تهب (KUNA 2112850 وبيتونة) */
+const WFROM={'شمال':'من الشمال الغربي، بارد وناشف','بارح':'شمال الصيف الحار (مايو–يوليو)','نعشي':'من الشمال الشرقي، بارد ويجيب المطر','كوس':'من الجنوب الشرقي، رطب ويرفع الموج','سهيلي':'من الجنوب الغربي، دافي ويسبق الشمال','جنوبي':'من الجنوب، يجيب ضباب الصبح','مطلعي':'من مطلع الشمس (الشرق)','غربي':'من الغرب، نسمة الليل','ياهي':'من الشمال، خفيف'};
 function weather(ms){const k=kw(ms),r1=hash(k.y,k.mo,k.d,'w'),r2=hash(k.y,k.mo,k.d,'d'),r3=hash(k.y,k.mo,k.d,'r');
  const aft=Math.max(0,Math.sin(Math.PI*(k.hr-9)/10));const wind=WINDM[k.mo]*(.45+1.15*r1)*(1+.35*aft);
- const spring=[2,3,4,9,10].includes(k.mo);const dir=spring&&r2<.3?'كوس (جنوب شرقي)':r2<.8?'شمال (شمالي غربي)':'سهيلي (جنوبي)';
+ const WT=[[11,0,1],[[ 'شمال',.55],['نعشي',.15],['جنوبي',.1],['سهيلي',.08],['كوس',.07],['غربي',.05]]],SP=[[2,3,4],[['شمال',.45],['كوس',.25],['سهيلي',.1],['مطلعي',.1],['غربي',.1]]],SU=[[5,6,7],[[k.mo<7?'بارح':'شمال',.65],['كوس',.25],['غربي',.1]]],AU=[[8,9,10],[['شمال',.5],['كوس',.2],['مطلعي',.15],['ياهي',.15]]];
+ const tbl=[WT,SP,SU,AU].find(x=>x[0].includes(k.mo))[1];let acc=0,dir=tbl[0][0];for(const [n,p] of tbl){acc+=p;if(r2<acc){dir=n;break}}
+ if(dir=='ياهي'&&r1>.5)dir='شمال';
  const A=[5,6,6,7,7,7,7,7,7,6,5,5][k.mo];const air=lerpM(AIRT,k)+A*Math.cos(2*Math.PI*(k.hr-14.5)/24);const sea=lerpM(SEAT,k);
  const sky=[4,5,6].includes(k.mo)&&wind>18?'غبار':[10,11,0,1,2].includes(k.mo)&&r3<.1?'مطر':r3<.25&&[11,0,1,2].includes(k.mo)?'غيم':'صحو';
- const state=wind<8?'رهو (هادي)':wind<14?'خفيف':wind<20?'مرتفع':'خشن';return{wind,dir,air,sea,sky,state}}
+ const state=wind<8?'رهو (هادي)':wind<14?'خفيف':wind<20?'مرتفع':'خشن';return{wind,dir,from:WFROM[dir],air,sea,sky,state}}
 
 /* ---------- الحالة (تنحفظ بالجهاز) ---------- */
 const KEY='hadaq-world-v1';
 const NEW=()=>({money:400,xp:0,rep:0,car:'salon',trailer:null,boat:null,boatAt:'none',marina:null,berth:null,loc:'shaab',
- inv:{hookS:3,hookM:3,s50:2,s100:2},lines:[35],dev:{},lic:{},bait:{khubz_d:6,rob_d:8},box:[],log:[],fines:[],gift:0,impFee:0,
+ inv:{'h_4':5,'h_1/0':5,'sk_1':3,'sk_2':3},lines:[35],dev:{},lic:{},bait:{khubz_d:6,rob_d:8},box:[],log:[],fines:[],gift:0,impFee:0,
  ch:{name:'بو سالم',h:172,wt:78,build:1,face:0,skin:1,hair:1,beard:2,body:'dish_w',head:'ghutra',over:'nover'},
- wear:{dish_w:1,wzar:1,ghutra:1,qahfiya:1,none:1,nover:1},set:{m:'k',bait:'rob_d',rig:'thra',line:35,sink:'s100',hook:'hookM'},
+ wear:{dish_w:1,wzar:1,ghutra:1,qahfiya:1,none:1,nover:1},set:{m:'k',bait:'rob_d',rig:'rakT',line:35,sink:'2',hook:'1/0'},gv:2,
  stats:{caught:0,kg:0,released:0,best:{}},seen:{}});
 let S;try{S=Object.assign(NEW(),JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){S=NEW()}
 if(Q.has('fresh'))S=NEW();
+/* ترحيل الحفظ القديم: الميادير والبلد والركب صارت بقياسها الحقيقي */
+if(Object.keys(S.inv).some(k=>/^(hook[SMLX]|s\d+)$/.test(k))||!RIGS.some(r=>r.k==S.set.rig)||hookIx(S.set.hook)<0){const HM={hookS:'6',hookM:'1/0',hookL:'4/0',hookX:'8/0'},SM={s50:'2',s100:'4',s250:'8',s500:'8'},RM={mayta:'balad',thra:'rakT',baa:'rakB',baain:'rakB',allaq:'allaq',kharari:'rakS',dariya:'balad',tafahi:'tafahi',baloona:'tafahi'};
+ for(const [o,n] of Object.entries(HM))if(S.inv[o]){S.inv['h_'+n]=(S.inv['h_'+n]||0)+S.inv[o];delete S.inv[o]}
+ for(const [o,n] of Object.entries(SM))if(S.inv[o]){S.inv['sk_'+n]=(S.inv['sk_'+n]||0)+S.inv[o];delete S.inv[o]}
+ S.set.hook=HM[S.set.hook]||S.set.hook;S.set.sink=SM[S.set.sink]||S.set.sink;S.set.rig=RM[S.set.rig]||S.set.rig;S.gv=2}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 
 /* ---------- مساعدات ---------- */
@@ -88,11 +97,25 @@ const car=()=>byId(CARS,S.car,'k');
 const spot=()=>byId(SPOTS,S.loc);
 const marina=()=>S.marina?byId(MARINAS,S.marina):null;
 const has=k=>!!(S.inv[k]||S.dev[k]||S.lic[k]);
-const strength=n=>65*(n/100)**2;              // كغ
+const strength=n=>54*(n/100)**2;              // كغ · 0.50 مم ≈ 13.5 كغ (ديكاثلون الكويت 13.9)
 const vis=n=>cl(1.15-n/150,.35,1);
-const SINKCAP={s50:.2,s100:.45,s250:.75,s500:1};
-const HOOKC={hookS:0,hookM:1,hookL:2,hookX:3};
-const fishClass=w=>w<.6?0:w<2?1:w<6?2:3;
+const KN=2.2;                                   // التيار 1 = 2.2 عقدة تقريباً
+const rigOf=set=>byId(RIGS,(set||S.set).rig,'k')||RIGS[1];
+const sinkOz=set=>{set=set||S.set;const r=rigOf(set);if(r.k=='tafahi'&&(!set.sink||set.sink=='0'))return 0;const s=sinkBy(set.sink);return s?s.oz:0};
+/* عمق الييمة: بالطراد وسط عمق المكان، ومن السيف حسب كم ترمي (السنارة توصل أبعد من الخيط باليد) */
+function baitDepth(sp,m){if(!sp)return 0;const[a,b]=sp.dep;if(!sp.shore)return(a+b)/2;return m=='s'?b:m=='k'?a+.35*(b-a):(a+b)/2}
+/* كم بلد تحتاج الحين (أونصة): سحب الماية على الخيط = ثخنه × العمق × التيار² */
+function sinkNeed(sp,set,ms){set=set||S.set;const r=rigOf(set),cur=effCur(ms||now(),sp),D=baitDepth(sp,set.m),dia=set.line/100;
+ return .25+.55*dia*Math.max(1,D)*cur*cur*(r.drag||1)*(sp&&sp.shore&&set.m=='s'?1.3:1)}
+/* الترديعة لهالسمكة */
+function rigFit(f,r,D){let z=(ZONEFIT[f.z]||ZONEFIT.b)[r.pos];if(D<3)z=Math.sqrt(z);   // بالضحل الأماكن تتقارب
+ const nat=1+(r.nat-.5)*(f.wary-.2)*1.2;
+ const den=f.den?(r.lead==0?1:r.lead<1?1.1:.85):1;              // الهامور: الركة القصيرة تخليك تكرب عليه قبل لا يلحف
+ const wire=r.wire?(f.teeth?1.15:1-.5*f.wary):1;
+ const hooks=r.hooks>1?(f.w[1]<1.5?1.25:1.05):1;
+ return{v:z*nat*wire*hooks*den,z,nat,wire}}
+/* الميدار لهالسمكة */
+function hookFit(f,ix){const[lo,hi]=f.hk;if(ix>hi)return Math.exp(-.55*(ix-hi));if(ix<lo)return Math.min(1.15,1+.04*(lo-ix));return 1}
 function nm(a,b){const r=R,dLat=r(b.lat-a.lat),dLon=r(b.lon-a.lon);const x=Math.sin(dLat/2)**2+Math.cos(r(a.lat))*Math.cos(r(b.lat))*Math.sin(dLon/2)**2;return 2*3440.065*Math.asin(Math.sqrt(x))}
 const atSea=()=>S.boatAt=='water';
 const isNight=ms=>{const h=kw(ms).hr;return h<6||h>=18};
@@ -108,43 +131,73 @@ function canGo(sp){
  if(weather(now()).wind>b.maxW)return{ok:false,why:'البحر خشن على طرادك الحين'};
  return{ok:true,dist,cost:Math.round(dist*b.fuel),mins:Math.round(dist/b.kt*60)}}
 
-/* ---------- الاحتمالات: وش يعض الحين ---------- */
+/* ---------- الاحتمالات: وش ينبر الحين ---------- */
 function baitInfo(key){if(!key)return null;const [k,lv]=key.split('_');const b=byId(BAITS,k,'k');return b?{b,k,live:lv=='l'}:null}
 function effCur(ms,sp){return cl(tideState(ms).cur*(sp?sp.cur:.5)*(tideAmp(ms)/1.4),0,1)}
 function chances(ms,sp,set){
  sp=sp||spot();set=set||S.set;const k=kw(ms),part=dayPart(ms),T=tideState(ms),W=weather(ms),hd=hijriDay(ms),cur=effCur(ms,sp);
- const bi=baitInfo(set.bait),rg=byId(RIGS,set.rig,'k'),bottom=rg&&rg.bot&&(set.m=='k'||set.m=='s');
+ const bi=baitInfo(set.bait),handM=set.m=='k'||set.m=='s',rg=rigOf(set),D=baitDepth(sp,set.m);
+ const oz=sinkOz(set),need=sinkNeed(sp,set,ms),ratio=handM&&rg.k!='tafahi'?oz/need:1,hk=hookIx(set.hook);
  const liveOk=bi&&bi.live&&(!atSea()||has('mhaya'));
  const winter=[10,11,0,1,2].includes(k.mo),summer=[4,5,6,7,8,9].includes(k.mo);
  const out=[];
- for(const f of FISH){const why=[];let c=(f.rare||1);
+ for(const f of FISH){const why=[],fx={};let c=(f.rare||1);
+  /* الطبيعة: الموسم والوقت والماية والقمر */
   const mo=f.mo[k.mo]/1.5;c*=mo;if(mo>=1.4)why.push('+ موسمه');else if(mo<.6)why.push('− مو موسمه');
   const td=f.tod[part];c*=td;if(td>=1.4)why.push('+ '+PARTN[part]);else if(td<.6)why.push('− '+PARTN[part]);
   let tf=1;if(f.tide=='turn')tf=T.cur<.35?1.4:T.cur>.75?.8:1;else if(f.tide=='slack')tf=T.slack?1.4:T.cur>.7?.7:1;else if(f.tide=='flow')tf=cur>.55?1.6:cur<.25?.7:1.1;else if(f.tide=='high')tf=T.high?1.5:T.low?.6:.9;
-  c*=tf;if(tf>=1.4)why.push('+ الماية تناسبه');else if(tf<.8)why.push('− الماية ما تناسبه');
+  c*=tf;fx.tide=tf;if(tf>=1.4)why.push('+ الماية تناسبه');else if(tf<.8)why.push('− الماية ما تناسبه');
   if(f.moon&&hd>=13&&hd<=15){c*=1.4;why.push('+ 13–15 بالشهر العربي')}
-  const ov=sp.dep[1]>=f.dep[0]&&sp.dep[0]<=f.dep[1];if(!ov){c*=.12;why.push('− العمق مو عمقه')}
+  /* العمق: وين توصل ييمتك */
+  const off=D<f.dep[0]?f.dep[0]-D:D>f.dep[1]?D-f.dep[1]:0,df=off?Math.max(.06,Math.exp(-off/2.5)):1;c*=df;fx.depth=df;
+  if(df<.5)why.push(D<f.dep[0]?(sp.shore&&set.m=='k'?'− الخيط باليد ما يوصل عمقه: السنارة ترمي أبعد':'− الماية ضحلة عليه'):'− أعمق من مكانه');
   const bt=f.bot[sp.bot]||.5;c*=bt;if(bt>=1.4)why.push('+ قاعه');else if(bt<.6)why.push('− القاع مو له');
-  const me=f.me[set.m]||0;if(!me){c=0}c*=me;
+  /* الطريقة */
+  const me=f.me[set.m]||0;c*=me;fx.method=me;if(!me)why.push('− ما ينصاد بهالطريقة');
+  /* الييمة وحالتها */
   let be=.1;
   if(set.m=='t'||set.m=='j'){be=bi?(f.b[bi.k]||(bi.b.art?.25:.1)):0}
-  else if(bi){be=f.b[bi.k]||(bi.b.art?.15:.08);if(liveOk)be*=f.lv;if(bi.k=='rob')be*=winter?1.2:summer?.85:1;if(bi.k=='shreeb')be*=summer?1.25:.8;if(bi.k=='masran')be*=winter?1.2:.9;}
+  else if(bi){be=f.b[bi.k]||(bi.b.art?.15:.08);
+   if(bi.live){if(liveOk)be*=f.lv;else be*=.8}else if(bi.b.live&&f.lv>=1.3)be*=.85;
+   if(bi.b.sea=='w')be*=winter?1.2:summer?.85:1;if(bi.b.sea=='s')be*=summer?1.25:.8}
   else be=0;
-  c*=be;if(be>=1.4)why.push('+ الييمة غرامه');else if(be>0&&be<.5)why.push('− الييمة ضعيفة له');if(bi&&bi.live&&!liveOk&&f.lv>1.2)why.push('− الحي مات (ما عندك محاياة)');
-  if(set.m=='k'||set.m=='s'){const rf=(RIGFIT[f.rig]||{})[set.rig]||1;c*=rf;if(rf>=1.3)why.push('+ الركة تناسبه');else if(rf<.6)why.push('− الركة ما تناسبه')}
-  const lv=1-f.wary*(1-vis(set.line));c*=lv;if(lv<.75)why.push('− الخيط ثخين عليه');
-  if(bottom&&f.rig!='float'){const cap=SINKCAP[set.sink]||.45;if(cap<cur-.15){c*=.45;why.push('− البلد خفيف على التيار')}else if(cap>cur+.5&&f.wary>.6){c*=.8;why.push('− البلد ثقيل')}}
-  if(set.m=='k'||set.m=='s'){const hc=HOOKC[set.hook]??1,fc=fishClass(f.w[0]);if(hc>fc+1){c*=.4;why.push('− الميدار كبير عليه')}}
+  c*=be;fx.bait=be;if(be>=1.4)why.push('+ الييمة غرامه');else if(be>0&&be<.5)why.push('− الييمة ضعيفة له');
+  if(bi&&bi.live&&!liveOk&&f.lv>1.2)why.push('− الحي مات (ما عندك محاياة)');else if(bi&&!bi.live&&bi.b.live&&f.lv>=1.3)why.push('− يبيها حية');else if(bi&&bi.live&&liveOk&&f.lv>=1.3)why.push('+ حية');
+  if(handM){
+   /* الترديعة */
+   const rf=rigFit(f,rg,D);c*=rf.v;fx.rig=rf.v;
+   if(rf.z<.6)why.push(`− الترديعة ${ZONEN[rg.pos]} وهو ياكل ${ZONEN[f.z]}`);else if(rf.v>=1.3)why.push('+ الترديعة تناسبه');
+   if(rf.nat<.85)why.push('− يبيله ترديعة أطول');if(rg.wire&&!f.teeth&&f.wary>.5)why.push('− يشوف السيم');
+   /* الميدار */
+   const hf=hookFit(f,hk);c*=hf;fx.hook=hf;if(hf<.6)why.push(`− الميدار ${set.hook} كبير على حلجه`);
+   /* البلد */
+   let sf=1;
+   if(rg.k=='tafahi'){if(f.z=='b'&&cur>.5)sf=.6}
+   else if(ratio<.6){sf=f.z=='b'||f.z=='n'?.3+.6*ratio:.9;if(sf<.8)why.push(`− البلد خفيف: الماية شالت الييمة (تبيله ~${fmtOz(need)})`)}
+   else if(ratio<1)sf=.85+.15*(ratio-.6)/.4;
+   else if(ratio>2.4){sf=1-.3*f.wary*Math.min(1,(ratio-2.4)/3);if(sf<.9)why.push('− البلد ثقيل: الحذر يحس فيه')}
+   if(set.m=='s'&&oz>5){sf*=.7;if(!why.some(w=>w.includes('القصبة')))why.push('− القصبة ما ترمي هالبلد')}
+   c*=sf;fx.sink=sf}
+  /* الخيط: الثخين يبين للحذر */
+  const lv=1-f.wary*(1-vis(set.line));c*=lv;fx.line=lv;if(lv<.75)why.push(`− خيط ${set.line} ثخين عليه`);
   if(sp.fav.includes(f.id)){c*=1.8;why.push('+ معروف بهالمكان')}
   if(S.dev.fish3&&atSea()){c*=f.surf&&set.m=='t'?1.4:1.3}else if(S.dev.fish2&&atSea())c*=1.12;else if(S.dev.fish1&&atSea())c*=1.03;
   if(sp.mk&&!(S.dev.gps1||S.dev.gps2||S.dev.gps3)){c*=.5;why.push('− بدون قارمن ما لقيت القطعة بالضبط')}
   if(W.wind>20)c*=.8;if(W.sea>32){c*=.8}if(W.sea<15)c*=.9;
   if(f.net)why.push('صيده بالغزل، بالخيط نادر');
-  out.push({f,c:Math.max(0,c),why})}
- if(!sp.shore&&(set.m=='k'||set.m=='s')){out.push({f:PROTECT[0],c:.04,why:['محمي']});if(sp.bot=='m'||sp.bot=='s')out.push({f:PROTECT[1],c:.05,why:['محمي']});out.push({f:PROTECT[2],c:.015,why:['محمي']})}
+  out.push({f,c:Math.max(0,c),why,fx})}
+ if(!sp.shore&&handM){out.push({f:PROTECT[0],c:.04,why:['محمي'],fx:{}});if(sp.bot=='m'||sp.bot=='s')out.push({f:PROTECT[1],c:.05,why:['محمي'],fx:{}});out.push({f:PROTECT[2],c:.015,why:['محمي'],fx:{}})}
  const sum=out.reduce((a,x)=>a+x.c,0);out.forEach(x=>x.p=sum?x.c/sum:0);out.sort((a,b)=>b.c-a.c);
- const rate=cl(.03*sum,.006,.25);
- return{list:out,sum,rate,label:sum>4?'العض قوي':sum>1.5?'العض وسط':sum>.4?'العض ضعيف':'الماية ميتة'}}
+ const rate=cl(.03*sum*(handM&&rg.hooks>1?1.1:1),.006,.25);
+ return{list:out,sum,rate,D,cur,kn:cur*KN,need,oz,ratio,label:sum>4?'السمك يضرب بقوة':sum>1.5?'السمك ينبر':sum>.4?'النبر خفيف':'الماية ميتة'}}
+const fmtOz=x=>{const s=SINKS.find(z=>z.oz>=x)||SINKS[SINKS.length-1];return'بلد '+s.n};
+/* العدة المقترحة لسمكة: أحسن ترديعة وميدار وخيط وبلد وييمة */
+function suggest(f,sp,ms){sp=sp||spot();ms=ms||now();const m=f.me.k>=f.me.s||!S.inv.rod_s?'k':'s',D=baitDepth(sp,m);
+ const rig=RIGS.filter(r=>!r.wire||f.teeth).map(r=>({r,v:rigFit(f,r,D).v*(f.teeth&&!r.wire?.7:1)})).sort((a,b)=>b.v-a.v)[0].r;
+ const Pbig=3.2*(.6+.15*(f.fi||3))*Math.pow(f.w[1],.67)*1.3;let line=LINES.find(n=>strength(n)>=Pbig)||120;if(f.den||f.teeth&&!rig.wire)line=Math.max(line,70);
+ const need=rig.k=='tafahi'?0:sinkNeed(sp,{m,rig:rig.k,line},ms);const sk=rig.k=='tafahi'?null:SINKS.find(z=>z.oz>=need)||SINKS[SINKS.length-1];
+ const bait=Object.entries(f.b).filter(([k])=>{const b=byId(BAITS,k,'k');return b&&!b.art}).sort((a,b)=>b[1]-a[1]).slice(0,2).map(([k])=>byId(BAITS,k,'k').n);
+ return{m,rig,line,hk:[HOOKS[f.hk[0]].n,HOOKS[f.hk[1]].n],sk,need,bait,D}}
 
 /* ---------- القانون: وش المخالفات الحين ---------- */
 function violations(){const v=[],sp=spot(),ms=now();

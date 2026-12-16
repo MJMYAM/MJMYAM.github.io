@@ -56,7 +56,7 @@ nav.tabs button{background:#fff;border:1px solid var(--rule);border-radius:99px;
 nav.tabs button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
 section.tab{display:none;padding:14px 0 30px}section.tab.on{display:block}
 .grid2{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px}
-@media (max-width:900px){.grid2{grid-template-columns:1fr}}
+@media (max-width:900px){.grid2{grid-template-columns:minmax(0,1fr)}}
 .card{background:#fff;border:1px solid var(--rule);border-radius:14px;padding:12px 14px}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
 table{border-collapse:collapse;width:100%;font-size:13.5px}
@@ -70,7 +70,21 @@ th{color:var(--muted);font-weight:500;font-size:12.5px}
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted);margin:8px 2px}
 .legend i{display:inline-block;width:11px;height:11px;border-radius:50%;vertical-align:-1px;margin-left:4px}
 /* الحداقة */
-.setup{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
+.setup{display:block}.setgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
+.seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px;margin:0 0 10px}
+.seg button{background:#fff;border:1.5px solid var(--rule);border-radius:12px;padding:8px 10px;text-align:right;color:var(--ink);min-height:44px}
+.seg button b{display:block;font-size:15px;color:var(--teal)}.seg button span{display:block;font-size:11.5px;color:var(--muted);line-height:1.4}
+.seg button.on{border-color:var(--teal);background:#e8f3f4;box-shadow:inset 0 0 0 1px var(--teal)}
+.rigview{display:flex;gap:12px;align-items:flex-start;margin-top:10px;background:#f4f8f8;border:1px solid #dbe8e8;border-radius:12px;padding:8px}
+.rigsvg{border-radius:9px;flex:0 0 auto}
+.hookbox{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap}.hookbox svg{background:#fff;border-radius:8px;border:1px solid var(--rule)}
+.ruler{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted);margin-top:4px}.ruler i{display:inline-block;height:7px;border:1.5px solid var(--muted);border-top:0}
+.cond{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:13px;color:var(--muted)}.cond b{color:var(--ink)}
+.cond i{font-style:normal;font-size:11.5px;border-radius:99px;padding:0 7px;margin-inline-start:4px}.cond i.ok{background:#e6f5ec;color:var(--ok)}.cond i.warn{background:#fdf3dc;color:#8a5d00}.cond i.bad{background:#fde9e5;color:var(--bad)}
+.hookchart{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch}
+.hk{background:#fff;border:1px solid var(--rule);border-radius:10px;padding:6px 4px 4px;min-width:62px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:1px;color:var(--ink);font-family:inherit}
+.hk .hs{flex:1;display:flex;align-items:flex-end;min-height:20px}.hk b{font-size:13.5px;color:var(--teal)}.hk small{font-size:10.5px;color:var(--muted);line-height:1.3}
+.hk.own{border-color:var(--teal2);background:#eef7f7}.hk:disabled{opacity:.5}
 .setup label{font-size:12.5px;color:var(--muted);display:block}
 .setup select{width:100%;font-family:inherit;font-size:14px;padding:5px;border-radius:8px;border:1px solid var(--rule);background:#fff}
 .stage{background:linear-gradient(#0d3d4a,#082a33);color:#fff;border-radius:16px;padding:14px;min-height:250px;position:relative;user-select:none;-webkit-user-select:none;touch-action:manipulation}
@@ -81,7 +95,7 @@ th{color:var(--muted);font-weight:500;font-size:12.5px}
 .meter b{position:absolute;top:-2px;bottom:-2px;width:3px;background:#fff}
 .pull{display:block;width:100%;margin-top:10px;padding:16px;font-size:20px;border-radius:14px;border:0;background:var(--coral);color:#fff;font-weight:700;touch-action:none}
 .pull.on{background:#b9482a;transform:scale(.99)}
-.fc td.c{width:110px}.bar{height:8px;border-radius:9px;background:#eee;overflow:hidden}.bar i{display:block;height:100%;background:var(--teal2)}
+.fc td.c{width:110px}.bar{height:8px;border-radius:9px;background:#eee;overflow:hidden}.bar i{display:block;height:100%;background:var(--teal2)}.bar.ok i{background:var(--ok)}.bar.warn i{background:var(--warn)}.bar.bad i{background:var(--bad)}
 .why{font-size:12px;color:var(--muted)}
 .ccard{background:#fff;color:var(--ink);border-radius:14px;padding:12px;margin-top:10px}
 /* السمك */
@@ -167,7 +181,7 @@ footer{color:var(--muted);font-size:12px;padding:20px 0 40px;border-top:1px soli
     <div class="card"><h2 id="fishWhere">الحداقة</h2><div class="setup" id="setup"></div><p class="small" id="setupNote"></p></div>
     <div class="stage" id="stage" style="margin-top:12px"></div>
    </div>
-   <div class="card"><h3>وش يعض الحين؟ <span class="small" id="fcTime"></span></h3><table class="fc" id="fc"></table><p class="small">الاحتمال من كل عضة، محسوب من: الشهر، الوقت، الماية، القمر، العمق، القاع، الطريقة، الييمة، الركة، ثخن الخيط، البلد، الجهاز.</p></div>
+   <div><div class="card"><h3>وش ينبر الحين؟ <span class="small" id="fcTime"></span></h3><table class="fc" id="fc"></table><p class="small">نصيب كل سمكة من كل نبرة، محسوب من: الشهر، الوقت، الماية وجرتها، القمر، عمق ييمتك، القاع، الطريقة، الترديعة، الخيط، الميدار، البلد، الييمة وحالتها، والجهاز.</p></div><div class="card" id="gearRead" style="margin-top:12px"></div></div>
   </div>
  </section>
 
