@@ -222,6 +222,8 @@ function chances(ms,sp,set){
   /* الخيط: الثخين يبين للحذر */
   const lv=1-f.wary*(1-vis(set.line));c*=lv;fx.line=lv;if(lv<.75)why.push(`− خيط ${set.line} ثخين عليه`);
   if(sp.fav.includes(f.id)){c*=1.8;why.push('+ معروف بهالمكان')}
+  const mb=markBoost(f,sp);if(mb>1){c*=mb;why.push(curMark().f==f.id?'+ علامتك: صدته هني قبل':'+ أنت على علامتك فوق القاع')}
+  const sb=shoalBoost(f,sp,ms,set);if(sb){c*=sb.k;why.push(`+ ${shoalName(sb.x)} عليه`+(sb.k<2?' (بس هو فوق وييمتك تحت)':''))}
   if(S.dev.fish3&&atSea()){c*=f.surf&&set.m=='t'?1.4:1.3}else if(S.dev.fish2&&atSea())c*=1.12;else if(S.dev.fish1&&atSea())c*=1.03;
   if(sp.mk&&!(S.dev.gps1||S.dev.gps2||S.dev.gps3)){c*=.5;why.push('− بدون قارمن ما لقيت القطعة بالضبط')}
   if(W.wind>20)c*=.8;if(W.sea>32){c*=.8}if(W.sea<15)c*=.9;

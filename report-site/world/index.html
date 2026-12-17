@@ -173,9 +173,10 @@ footer{color:var(--muted);font-size:12px;padding:20px 0 40px;border-top:1px soli
   <div class="grid2">
    <div>
     <div class="mapbox"><svg id="map" role="img" aria-label="خريطة مياه الكويت"></svg></div>
-    <div class="legend"><span><i style="background:#c9a46a"></i>سيف</span><span><i style="background:#1b8a9a"></i>بالطراد</span><span><i style="background:#aaa"></i>مقفول (يبيله طراد أو رتبة أو مدى)</span><span><i style="background:#c23b2a"></i>محظور</span><span><i style="background:#14262b;border-radius:2px"></i>مرسى / مسنة</span><span>الخطوط الحمرا: مناطق منع التواجد (1907/2024) · البرتقالي: الجون المسكّر لقوارب النزهة</span></div>
+    <div class="legend"><span><i style="background:#c9a46a"></i>سيف</span><span><i style="background:#1b8a9a"></i>بالطراد</span><span><i style="background:#f2c14e;transform:rotate(45deg);border-radius:1px"></i>علاماتك</span><span><i style="background:#fff;border:1px dashed #0b4a5a"></i>طيور أو ماية تفور</span><span><i style="background:#aaa"></i>مقفول (يبيله طراد أو رتبة أو مدى)</span><span><i style="background:#c23b2a"></i>محظور</span><span><i style="background:#14262b;border-radius:2px"></i>مرسى / مسنة</span><span>الخطوط الحمرا: مناطق منع التواجد (1907/2024) · البرتقالي: الجون المسكّر لقوارب النزهة</span></div>
    </div>
-   <div id="spotPanel" class="card"></div>
+   <div><div id="spotPanel" class="card"></div>
+   <div id="marks" class="card" style="margin-top:12px"></div></div>
   </div>
  </section>
 
@@ -186,7 +187,7 @@ footer{color:var(--muted);font-size:12px;padding:20px 0 40px;border-top:1px soli
     <canvas id="scene" class="scene" aria-label="مشهد الحداقة: البحر والطراد والخيط"></canvas>
     <div class="stage" id="stage" style="margin-top:12px"></div>
    </div>
-   <div><div class="card" id="daily" style="margin-bottom:12px"></div><div class="card"><h3>وش ينبر الحين؟ <span class="small" id="fcTime"></span></h3><table class="fc" id="fc"></table><p class="small">نصيب كل سمكة من كل نبرة، محسوب من: الشهر، الوقت، الماية وجرتها، القمر، عمق ييمتك، القاع، الطريقة، الترديعة، الخيط، الميدار، البلد، الييمة وحالتها، والجهاز.</p></div><div class="card" id="gearRead" style="margin-top:12px"></div></div>
+   <div><div class="card" id="trip" style="margin-bottom:12px"></div><div class="card" id="daily" style="margin-bottom:12px"></div><div class="card"><h3>وش ينبر الحين؟ <span class="small" id="fcTime"></span></h3><table class="fc" id="fc"></table><p class="small">نصيب كل سمكة من كل نبرة، محسوب من: الشهر، الوقت، الماية وجرتها، القمر، عمق ييمتك، القاع، الطريقة، الترديعة، الخيط، الميدار، البلد، الييمة وحالتها، والجهاز.</p></div><div class="card" id="gearRead" style="margin-top:12px"></div></div>
   </div>
  </section>
 
@@ -581,11 +582,11 @@ const MARINAS=[
 
 /* ---------- الطراريد والسيارات ---------- */
 const BOATS=[
- {k:'b16',n:'طراد 16 قدم',ft:16,price:2500,kt:22,range:16,fuel:1.2,tow:1,wt:1.1,maxW:16,rank:0,m:'ينسحب بالتريله · للقريب'},
- {k:'b21',n:'طراد 21 قدم',ft:21,price:7000,kt:28,range:30,fuel:2,tow:1,wt:2.2,maxW:20,rank:1,m:'ينسحب بجيب · يوصل فيلكا'},
- {k:'b26',n:'طراد 26 قدم',ft:26,price:16000,kt:32,range:50,fuel:3.2,tow:0,maxW:24,rank:2,m:'يبيله مرسى · يوصل كبر'},
- {k:'b32',n:'طراد 32 قدم',ft:32,price:35000,kt:34,range:80,fuel:4.5,tow:0,maxW:28,rank:3,m:'يبيله مرسى · قاروه وأم المرادم'},
- {k:'b40',n:'لنش صيد 40 قدم',ft:40,price:80000,kt:30,range:120,fuel:7,tow:0,maxW:32,rank:5,m:'للقبطان · أبعد مكان وبأي جو'}];
+ {k:'b16',n:'طراد 16 قدم',ft:16,price:2500,kt:22,range:16,fuel:1.2,tow:1,wt:1.1,maxW:16,ice:40,rank:0,m:'ينسحب بالتريله · للقريب'},
+ {k:'b21',n:'طراد 21 قدم',ft:21,price:7000,kt:28,range:30,fuel:2,tow:1,wt:2.2,maxW:20,ice:70,rank:1,m:'ينسحب بجيب · يوصل فيلكا'},
+ {k:'b26',n:'طراد 26 قدم',ft:26,price:16000,kt:32,range:50,fuel:3.2,tow:0,maxW:24,ice:110,rank:2,m:'يبيله مرسى · يوصل كبر'},
+ {k:'b32',n:'طراد 32 قدم',ft:32,price:35000,kt:34,range:80,fuel:4.5,tow:0,maxW:28,ice:160,rank:3,m:'يبيله مرسى · قاروه وأم المرادم'},
+ {k:'b40',n:'لنش صيد 40 قدم',ft:40,price:80000,kt:30,range:120,fuel:7,tow:0,maxW:32,ice:300,rank:5,m:'للقبطان · أبعد مكان وبأي جو'}];
 const CARS=[
  {k:'salon',n:'سيارة صالون',tow:0,price:0,m:'ما تسحب'},
  {k:'wanet',n:'وانيت',tow:1.6,price:1800,m:'يسحب لين 1.6 طن'},
@@ -602,7 +603,7 @@ const SHOP=[
  {k:'yaza',c:'gear',n:'اليزة (شبكة رفع)',p:90,m:'بدونها السمكة فوق 3 كيلو تطيح عند الطراد'},
  {k:'sim',c:'gear',n:'سيم (كيبل)',p:30,m:'شرط للمسيم: الچنعد والخباط أسنانهم تقص النايلون'},
  {k:'mhaya',c:'gear',n:'محاياة (حوض ييم حي)',p:150,m:'بدونها الييمة الحية تموت بالطراد'},
- {k:'sahhara',c:'gear',n:'سحّارة ثلج',p:60,m:'السمك يبقى طازج ويرتفع سعره'},
+ {k:'sahhara',c:'gear',n:'سحّارة ثلج',p:60,m:'تشيل 25 كغ بالبر وكل حمولة الطراد بالبحر · والثلج يبقي السمك طازج'},
  // الأجهزة
  {k:'gps1',c:'dev',n:'قارمن يدوي',p:350,m:'يحفظ المواقع (الماركات) ويوصلك للقطعة',fit:0},
  {k:'gps2',c:'dev',n:'قارمن شاشة 7 إنش',p:900,rank:1,m:'مواقع + طرق + خريطة أعماق',fit:16},
@@ -873,6 +874,8 @@ function chances(ms,sp,set){
   /* الخيط: الثخين يبين للحذر */
   const lv=1-f.wary*(1-vis(set.line));c*=lv;fx.line=lv;if(lv<.75)why.push(`− خيط ${set.line} ثخين عليه`);
   if(sp.fav.includes(f.id)){c*=1.8;why.push('+ معروف بهالمكان')}
+  const mb=markBoost(f,sp);if(mb>1){c*=mb;why.push(curMark().f==f.id?'+ علامتك: صدته هني قبل':'+ أنت على علامتك فوق القاع')}
+  const sb=shoalBoost(f,sp,ms,set);if(sb){c*=sb.k;why.push(`+ ${shoalName(sb.x)} عليه`+(sb.k<2?' (بس هو فوق وييمتك تحت)':''))}
   if(S.dev.fish3&&atSea()){c*=f.surf&&set.m=='t'?1.4:1.3}else if(S.dev.fish2&&atSea())c*=1.12;else if(S.dev.fish1&&atSea())c*=1.03;
   if(sp.mk&&!(S.dev.gps1||S.dev.gps2||S.dev.gps3)){c*=.5;why.push('− بدون قارمن ما لقيت القطعة بالضبط')}
   if(W.wind>20)c*=.8;if(W.sea>32){c*=.8}if(W.sea<15)c*=.9;
@@ -1020,6 +1023,11 @@ function drawScene(t){const cv=$('scene');if(!cv)return;const sp=spot();
  // دواير على الماية وقت النبرة، ورشاش وقت ما تطلع
  if(SC.twitch>.3){g.strokeStyle='rgba(255,255,255,'+(SC.twitch*.8)+')';g.beginPath();g.ellipse(ex,sy,8+(.6-SC.twitch)*30,2+(.6-SC.twitch)*5,0,0,7);g.stroke()}
  SC.splash=SC.splash.filter(p=>(p.l-=.016)>0);for(const p of SC.splash){p.x+=p.vx;p.y+=p.vy;p.vy+=.25;g.fillStyle='rgba(235,250,255,'+p.l+')';g.fillRect(p.x,p.y,2.4,2.4)}
+ // تجمّع السمك: طيور تغوص والماية تفور فوق الييم الصغير
+ const shx=sea&&shoalsAt(ms).find(z=>z.sp.id==sp.id);
+ if(shx){const cx=Wc*.64;if(shx.kind=='birds'){g.strokeStyle='#26302f';g.lineWidth=1.3;for(let i=0;i<8;i++){const ph=t*1.2+i*1.7,bx2=cx+Math.sin(ph*.6+i)*70,dv=((ph*.35+i*.13)%1),dive=dv>.82,by2=dive?y0-30+(dv-.82)/.18*28:y0-24-Math.cos(ph+i)*9,s2=4.5;g.beginPath();if(dive){g.moveTo(bx2-2,by2-5);g.lineTo(bx2,by2);g.lineTo(bx2+2,by2-5)}else{const fl=Math.sin(t*9+i)*2;g.moveTo(bx2-s2,by2-fl);g.quadraticCurveTo(bx2-s2/2,by2-3,bx2,by2);g.quadraticCurveTo(bx2+s2/2,by2-3,bx2+s2,by2-fl)}g.stroke()}}
+  g.fillStyle='rgba(240,250,255,.85)';for(let i=0;i<18;i++){const xx=cx-70+((i*41.3+t*26)%140),hop=Math.max(0,Math.sin(t*5+i*1.3));g.fillRect(xx,wave(xx)-hop*5,2,2)}
+  g.fillStyle='rgba(220,235,240,.55)';for(let i=0;i<10;i++){const xx=cx-50+((i*29+t*40)%100),yy=y0+6+(i%3)*4+Math.sin(t*3+i)*2;g.fillRect(xx,yy,4,1.4)}}
  // مقياس العمق
  g.fillStyle='rgba(255,255,255,.55)';g.font='10px system-ui';g.textAlign='left';const stp=Dbot>12?5:Dbot>5?2:1;for(let m=stp;m<Dbot;m+=stp){const yy=y0+m*sc;g.fillRect(2,yy,5,1);g.fillText(m+' م',9,yy+3)}
  // صوت: صفير الخيط لما تركض، وطقطقة المكينة لما تكرب
@@ -1047,6 +1055,99 @@ function renderDaily(){const box=$('daily');if(!box)return;const m=dailyMission(
 function shareCatch(){const c=FS.catch;if(!c)return;const f=fishById(c.f),sp=byId(SPOTS,c.spot)||spot(),nm=fishName(f,c.w);
  const txt=`صدت ${nm} ${c.w} كغ${c.cm?` · ${c.cm} سم`:''} ب${sp.n} (${sp.lat.toFixed(3)}، ${sp.lon.toFixed(3)}) · ${baitName(S.set.bait)} · خيط ${S.set.line} — عالم الحداق`;
  if(navigator.share)navigator.share({text:txt}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(txt).then(()=>toast('نسخت الصيدة: الصقها لربعك'),()=>toast(txt,6000));else toast(txt,6000)}
+
+/* =========================================================
+   الرحلة: علاماتي · تجمّع السمك (طيور وفوارة) · السحارة والثلج
+   فكرة «حفظ مكان» و«تجمّع سمچ» و«الخن» من لعبة الجون، مطوّرة بطريقتنا:
+   العلامة بإحداثياتها وتنتسخ لربعك، والتجمّع بموسمه ووقته وجرة الماية مو عشوائي،
+   والسحارة لها سعة بالكيلو وثلج يذوب مع حرارة الجو، وتقدر ترمي أي سمكة.
+   ========================================================= */
+
+/* ---------- علاماتي ---------- */
+const hasGPS=()=>!!(S.dev.gps1||S.dev.gps2||S.dev.gps3);
+const toEn=s=>String(s).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/٫/g,'.');
+const coordTxt=(la,lo)=>`${la.toFixed(4)}، ${lo.toFixed(4)}`;
+const curMark=()=>S.mark?(S.marks||[]).find(m=>m.id==S.mark):null;
+function markHere(fish){if(!hasGPS())return toast('تبيلك قارمن يحفظ العلامة (من الدكان)');const sp=spot();if(!sp)return;
+ S.marks=S.marks||[];if(S.marks.length>=40)return toast('القارمن مليان: امسح علامة قديمة');
+ // مكانك بالضبط: ضمن ~300 م من وسط المحدق
+ const r1=Math.random(),r2=Math.random(),la=sp.lat+(r1-.5)*.006,lo=sp.lon+(r2-.5)*.006;
+ const n=S.marks.filter(m=>m.sp==sp.id).length+1,f=fish&&fishById(fish.f);
+ const m={id:'m'+Date.now().toString(36),n:`${sp.n.split(' (')[0]} ${n}`,lat:+la.toFixed(5),lon:+lo.toFixed(5),sp:sp.id,t:now(),f:f?f.id:'',w:fish?fish.w:0};
+ S.marks.unshift(m);S.mark=m.id;save();toast(`حفظت العلامة «${m.n}» · ${coordTxt(m.lat,m.lon)}`);if(cur=='sea')renderMarks();return m}
+function renameMark(id){const m=S.marks.find(x=>x.id==id);const v=prompt('اسم العلامة',m.n);if(v&&v.trim()){m.n=v.trim().slice(0,30);save();renderMarks()}}
+function delMark(id){S.marks=S.marks.filter(x=>x.id!=id);if(S.mark==id)S.mark=null;save();renderMarks();drawSpots()}
+function markShareTxt(m){const sp=byId(SPOTS,m.sp),f=m.f&&fishById(m.f);return`علامة «${m.n}» ${coordTxt(m.lat,m.lon)} (${sp?sp.n.split(' (')[0]:''})${f?` · صدت فيها ${f.n.split(' (')[0]}${m.w?' '+m.w+' كغ':''}`:''} — عالم الحداق`}
+function shareMark(id){const t=markShareTxt(S.marks.find(x=>x.id==id));if(navigator.share)navigator.share({text:t}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>toast('نسخت العلامة: الصقها لربعك'),()=>toast(t,6000));else toast(t,6000)}
+/* علامة ربعك: أي نص فيه إحداثيتين (عربي أو إنجليزي)، وتنربط بأقرب محدق إذا قريبة */
+function parseMark(txt){const s=toEn(txt),m=s.match(/(2[89]|30)\.(\d{2,6})\s*[،,\s]\s*(4[789])\.(\d{2,6})/);if(!m)return null;
+ const la=+(m[1]+'.'+m[2]),lo=+(m[3]+'.'+m[4]);let best=null,bd=1e9;for(const sp of SPOTS){const d=nm({lat:la,lon:lo},sp);if(d<bd){bd=d;best=sp}}
+ const nmN=(s.match(/«([^»]{1,30})»/)||[])[1];return{lat:la,lon:lo,sp:best,dist:bd,n:nmN}}
+function importMark(){const box=$('mkIn');const p=parseMark(box.value);if(!p)return toast('ما لقيت إحداثيات: لازم مثل 29.1234، 48.5678');
+ if(p.dist>2.5)return toast(`العلامة بعيدة ${fmt(p.dist,1)} ميل عن أقرب محدق نعرفه: ما نقدر نوصلها`);
+ S.marks=S.marks||[];S.marks.unshift({id:'m'+Date.now().toString(36),n:p.n||`علامة ربعك عند ${p.sp.n.split(' (')[0]}`,lat:p.lat,lon:p.lon,sp:p.sp.id,t:now(),f:'',w:0,from:1});
+ box.value='';save();renderMarks();drawSpots();toast(`انحفظت علامة ربعك عند ${p.sp.n.split(' (')[0]}`)}
+function goMark(id){const m=S.marks.find(x=>x.id==id);if(!hasGPS())return toast('بدون قارمن ما توصل العلامة بالضبط');
+ if(S.loc==m.sp){S.mark=m.id;save();toast(`أنت على العلامة «${m.n}»`);renderMarks();drawSpots();return}
+ travel(m.sp);if(S.loc==m.sp){S.mark=m.id;save();renderMarks();drawSpots()}}
+/* أثرها: أنت فوق الصخرة بالضبط */
+function markBoost(f,sp){const m=curMark();if(!m||m.sp!=sp.id||!hasGPS())return 1;let k=f.lay=='b'||f.lay=='m'?1.15:1;if(m.f==f.id)k*=1.3;return k}
+function renderMarks(){const box=$('marks');if(!box)return;const L=S.marks||[];
+ box.innerHTML=`<h3>علاماتي <span class="small">${hasGPS()?`${L.length} علامة بالقارمن`:'تبيلك قارمن يحفظها'}</span></h3>
+ ${L.length?L.map(m=>{const sp=byId(SPOTS,m.sp),f=m.f&&fishById(m.f),on=S.mark==m.id&&S.loc==m.sp;return`<div class="item"><div class="nm"><b>${esc(m.n)}${on?' <span class="tag ok">أنت عليها</span>':''}${m.from?' <span class="tag">من ربعك</span>':''}</b><span class="small" dir="ltr" style="unicode-bidi:isolate;display:block;text-align:right">${coordTxt(m.lat,m.lon)}</span><span class="small">${sp?esc(sp.n.split(' (')[0]):''}${f?` · صدت فيها ${f.n.split(' (')[0]}${m.w?' '+m.w+' كغ':''}`:''}</span></div><div style="display:flex;gap:4px;flex-wrap:wrap">${on?'':`<button class="btn sm" onclick="goMark('${m.id}')">روح</button>`}<button class="btn sm alt" onclick="shareMark('${m.id}')">انسخ</button><button class="btn sm alt" onclick="renameMark('${m.id}')">سمّ</button><button class="btn sm alt" onclick="delMark('${m.id}')" aria-label="امسح">✕</button></div></div>`}).join(''):'<p class="small">ما عندك علامات. وأنت بالمحدق اضغط «احفظ علامة هني»، أو بعد ما تصيد سمكة زينة.</p>'}
+ <div style="display:flex;gap:6px;margin-top:8px"><input id="mkIn" placeholder="الصق علامة ربعك: 29.1234، 48.5678" style="flex:1;min-width:0;padding:8px;border:1px solid var(--line,#ccc);border-radius:10px"><button class="btn sm" onclick="importMark()">أضفها</button></div>
+ <p class="small" style="margin:6px 0 0">العلامة مكانك بالضبط فوق الصخرة: سمك القاع يزيد شوي، والسمكة اللي صدتها فيها تزيد أكثر. تبيلها قارمن تحفظها وترجع لها.</p>`}
+
+/* ---------- تجمّع السمك: طيور تغوص وماية تفور ----------
+   يطلع بالفجر والمغرب أكثر، على السمك اللي فوق بموسمه (الچنعد والخباط والضلعة والتونا والحمام)،
+   ويحب جرة الماية. يقعد 20–40 دقيقة ويمشي مع الماية. كل اللاعبين يشوفون نفس التجمّع بنفس الوقت. */
+const SHOAL_F=['chanad','khabbat','dhila','tuna','hamam'];
+const SLOT=1200e3;
+let SHM={k:-1,v:null};
+function shoalsAt(ms){const key=Math.floor(ms/60e3);if(SHM.k==key)return SHM.v;SHM={k:key,v:shoalsCalc(ms)};return SHM.v}
+function shoalsCalc(ms){const out=[],s0=Math.floor(ms/SLOT);
+ const cand=SPOTS.filter(s=>!s.shore&&!s.z&&s.t>=1&&s.dep[1]>=5);
+ for(let s=s0-2;s<=s0;s++){const t0=s*SLOT,part=dayPart(t0+SLOT/2),k=kw(t0);const n=part==0||part==2?3:part==1?1:0;
+  for(let i=0;i<n;i++){const sp=cand[Math.floor(hash('shs',s,i)*cand.length)];
+   const fl=SHOAL_F.map(id=>fishById(id)).filter(f=>f&&f.mo[k.mo]>=1.1&&sp.dep[1]>=f.dep[0]&&(f.tod[part]||1)>=.9);if(!fl.length)continue;
+   const p=.3+.35*effCur(t0,sp)+(part==1?-.1:0);if(hash('shp',s,i)>p)continue;
+   let tw=fl.reduce((a,f)=>a+f.mo[k.mo]*(sp.fav.includes(f.id)?2:1),0),r=hash('shf',s,i)*tw,f=fl[0];for(const x of fl){r-=x.mo[k.mo]*(sp.fav.includes(x.id)?2:1);if(r<=0){f=x;break}}
+   const st=t0+hash('sht',s,i)*SLOT*.8,dur=(20+20*hash('shd',s,i))*60e3;if(ms<st||ms>st+dur)continue;
+   const u=(ms-st)/dur,dx=(hash('shx',s,i)-.5)*.03,dy=(hash('shy',s,i)-.5)*.03,dr=(tideState(ms).d>0?1:-1)*.008*u;
+   out.push({id:s+'-'+i,sp,f,st,end:st+dur,u,kind:['tuna','hamam'].includes(f.id)||hash('shk',s,i)>.6?'boil':'birds',lat:sp.lat+dy+dr,lon:sp.lon+dx+dr*.6})}}
+ return out}
+/* تشوفه إذا قريب: بالطراد ~6 ميل (والرادار ~12)، ومن السيف ~3 */
+function seeRange(){return atSea()?(S.dev.gps3?12:6):3}
+function myPos(){const sp=spot();if(sp)return sp;const m=marina();return m||{lat:29.37,lon:47.98}}
+function visibleShoals(ms){const me=myPos(),R=seeRange();return shoalsAt(ms).map(x=>Object.assign(x,{dist:nm(me,x)})).filter(x=>x.dist<=R||x.sp.id==S.loc)}
+const shoalName=x=>x.kind=='boil'?'الماية تفور':'طيور تغوص';
+function shoalBoost(f,sp,ms,set){if(sp.shore||!atSea())return null;const x=shoalsAt(ms).find(z=>z.sp.id==sp.id&&z.f.id==f.id);if(!x)return null;
+ const bi=baitInfo(set.bait),top=(bi&&bi.art)||rigOf(set).k=='tafahi'||set.m=='t'||set.m=='s';return{k:top?4:1.6,x}}
+
+/* ---------- السحارة والثلج ---------- */
+if(has('sahhara')&&!S.iceEnd)S.iceEnd=now()+12*3600e3;   // اللي عنده سحارة من قبل: معبّاة
+const boxKg=()=>+S.box.reduce((a,c)=>a+c.w,0).toFixed(2);
+function boxCap(){if(!has('sahhara'))return 8;const b=boat();return atSea()&&b?(b.ice||40):25}
+const boxName=()=>has('sahhara')?(atSea()&&boat()?'سحارة الطراد':'السحارة'):'السطل';
+function iceLeft(ms){ms=ms||now();return has('sahhara')&&S.iceEnd?Math.max(0,(S.iceEnd-ms)/3600e3):0}
+function iceHours(){const a=weather(now()).air;return cl(30-.7*a,6,24)}
+function buyIce(){if(!has('sahhara'))return toast('اشتر سحارة ثلج أول');if(atSea())return toast('الثلج من البر: المرسى أو المحطة');const p=10;if(S.money<p)return toast('ما تكفي الفلوس');
+ S.money-=p;S.iceEnd=now()+iceHours()*3600e3;refresh();toast(`عبيت السحارة ثلج: يكفي ~${Math.round(iceHours())} ساعة بهالحر`)}
+/* الطزاجة: على الثلج تنزل شوي، وبدون ثلج تخرب بسرعة (أسرع بالحر) */
+function fresh(c){const ms=now(),age=Math.max(0,(ms-c.t)/3600e3),end=has('sahhara')&&S.iceEnd?S.iceEnd:0;
+ const on=end>c.t?Math.min(age,(Math.min(ms,end)-c.t)/3600e3):0,off=age-on,heat=cl(weather(ms).air/25,.6,1.8);
+ return cl(1-on*.2/24-off*.2*heat,.3,1)}
+function bagHTML(){const cap=boxCap(),kg=boxKg(),ice=iceLeft();
+ return`<div class="bar ${kg>cap*.85?'warn':''}"><i style="width:${Math.round(cl(kg/cap,0,1)*100)}%"></i></div><p class="small" style="margin:4px 0 8px"><b>${fmt(kg,1)} من ${cap} كغ</b> · ${has('sahhara')?(ice>0?`الثلج يكفي ~${ice<1?Math.round(ice*60)+' دقيقة':Math.round(ice)+' ساعة'}`:'<span class="tag warn">الثلج ذاب</span>'):'<span class="tag warn">بدون ثلج</span>'}</p>`+
+ (S.box.length?S.box.map((c,i)=>{const f=fishById(c.f);return`<div class="item"><div class="nm"><b>${fishName(f,c.w)} · ${c.w} كغ</b><span class="small">طازج ${Math.round(fresh(c)*100)}%${illegal(c)?' · <span class="tag bad">ممنوع</span>':''}</span></div><button class="btn sm alt" data-dump="${i}" onclick="bagDump(${i})">ارمها</button></div>`}).join(''):'<p class="small">فاضية.</p>')}
+function openBag(msg){alertBox(`${boxName()}`,(msg?`<p>${msg}</p>`:'')+bagHTML(),[['سكّر','']]);$('alert').querySelectorAll('[data-dump]').forEach(el=>el.onclick=()=>bagDump(+el.dataset.dump))}
+function bagDump(i){const c=S.box[i];S.box.splice(i,1);save();renderPlayer();if(cur=='market')renderMarket();renderTrip();openBag(`رميت ${fishById(c.f).n.split(' (')[0]}.`)}
+/* بطاقة الرحلة بتبويب الحداق: السحارة والتجمّعات القريبة */
+function renderTrip(){const box=$('trip');if(!box)return;const ms=now(),sh=visibleShoals(ms),sp=spot();
+ box.innerHTML=`<h3>${boxName()} <button class="btn sm alt" style="float:left" onclick="openBag()">افتحها</button></h3>${bagHTML().replace(/<div class="item">[\s\S]*$/,'')}
+ ${has('sahhara')&&iceLeft()<2&&!atSea()?`<button class="btn sm" onclick="buyIce()">عبّ ثلج (10 روبية)</button>`:''}
+ <h3 style="margin-top:12px">تجمّع السمك ${sh.length?'':'<span class="small">ما شفت شي</span>'}</h3>
+ ${sh.length?sh.map(x=>{const here=x.sp.id==S.loc;return`<div class="item"><div class="nm"><b>${shoalName(x)}: ${x.f.n.split(' (')[0]}${here?' <span class="tag ok">عندك</span>':''}</b><span class="small">${esc(x.sp.n.split(' (')[0])}${here?'':` · ${fmt(x.dist,1)} ميل`} · يخلص ~${hhmm(kw(x.end).hr)}</span></div>${here?'':`<button class="btn sm" onclick="travel('${x.sp.id}')">الحقه</button>`}</div>`}).join(''):`<p class="small">${atSea()?'تطلع الطيور وتفور الماية بالفجر والمغرب أكثر، على السمك اللي فوق بموسمه ومع جرة الماية. تشوفها لين ~'+seeRange()+' ميل'+(S.dev.gps3?' بالرادار':'')+'.':'من البر ما تشوف إلا القريب. اطلع بالطراد.'}</p>`}`}
 
 /* ===================== الواجهة ===================== */
 let toastT;function toast(m,ms=3200){const t=$('toast');t.innerHTML=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),ms)}
@@ -1115,6 +1216,8 @@ function drawSpots(){const g=$('spotsG');if(!g)return;let h='';const b=boat();
  for(const s of SPOTS){const[x,y]=PJ(s.lon,s.lat),g2=canGo(s);const col=s.z?'#c23b2a':s.shore?'#c9a46a':g2.ok?'#1b8a9a':'#a7a7a7';const here=S.loc==s.id,sel=SEL==s.id;
   h+=`<g class="spot" data-s="${s.id}"><circle cx="${x}" cy="${y}" r="${sel?9:6.5}" fill="${col}" stroke="${here?'#f2c14e':'#fff'}" stroke-width="${here?4:1.6}"/>${s.z?`<path d="M${x-3},${y-3}L${x+3},${y+3}M${x+3},${y-3}L${x-3},${y+3}" stroke="#fff" stroke-width="1.6"/>`:''}<title>${esc(s.n)}</title></g>`;
   if(sel||here)h+=`<text x="${x}" y="${y-12}" font-size="13" font-weight="700" fill="#0b4a5a" text-anchor="middle">${esc(s.n.split(' (')[0])}</text>`}
+ for(const x of visibleShoals(now())){const[x0,y0]=PJ(x.lon,x.lat);h+=`<g class="spot shoal" data-s="${x.sp.id}" transform="translate(${x0},${y0}) scale(1.7)"><circle r="10" fill="rgba(255,255,255,.75)" stroke="#0b4a5a" stroke-width="1" stroke-dasharray="2 2"/>${x.kind=='birds'?'<path d="M-7,-1q3.5,-4 7,0q3.5,-4 7,0M-4,5q2,-3 4,0q2,-3 4,0" fill="none" stroke="#14262b" stroke-width="1.5"/>':'<path d="M-6,3l2,-6l2,4l2,-7l2,6l2,-4" fill="none" stroke="#14262b" stroke-width="1.5"/>'}<title>${shoalName(x)}: ${esc(x.f.n)}</title></g>`}
+ for(const m of S.marks||[]){const[x0,y0]=PJ(m.lon,m.lat);h+=`<g class="spot" data-s="${m.sp}"><path d="M${x0},${y0-6}L${x0+5},${y0}L${x0},${y0+6}L${x0-5},${y0}Z" fill="#f2c14e" stroke="${S.mark==m.id?'#c23b2a':'#14262b'}" stroke-width="1.4"/><title>${esc(m.n)}</title></g>`}
  g.innerHTML=h;g.querySelectorAll('.spot').forEach(el=>el.onclick=()=>{SEL=el.dataset.s||('@'+el.dataset.m);drawSpots();renderSpot()})}
 function renderSpot(){const p=$('spotPanel');const id=SEL||S.loc;
  if(id&&id[0]=='@'){const m=byId(MARINAS,id.slice(1)),T=tideState(now());p.innerHTML=`<h2>${esc(m.n)}</h2><p>${m.ramp?'<span class="tag">مسنة إنزال</span> ':''}${m.berth?'<span class="tag">مرسى بالإيجار</span>':''}</p><p>${esc(m.m)}</p><dl class="kv"><dt>رسوم الإنزال</dt><dd>${m.fee?ROU(m.fee):'مجاني'}</dd><dt>إيجار المرسى</dt><dd>${m.berth?ROU(m.bfee)+' / 30 يوم':'—'}</dd><dt>الماية المطلوبة للإنزال</dt><dd>${m.ramp?m.minT+' م (الحين '+T.h.toFixed(1)+' م)':'—'}</dd><dt>أكبر طراد</dt><dd>${m.maxFt} قدم</dd></dl><p><button class="btn" onclick="go('boat')">الطراد والمرسى</button></p><p class="small">رسوم المراسي ومستوى الماية المطلوب تقديرية للعب (~). الموجود رسمياً: خدمة تأجير مراسي من مؤسسة الموانئ ومشروع مراسي الفنطاس.</p>`;return}
@@ -1124,16 +1227,17 @@ function renderSpot(){const p=$('spotPanel');const id=SEL||S.loc;
  <p>${s.shore?'<span class="tag">سيف</span>':'<span class="tag">بالطراد</span>'} <span class="tag">${['السيف','قريب','فيلكا والوسط','كبر والجنوب','قاروه وأم المرادم'][s.t]}</span> ${s.z?`<span class="tag bad">${s.z=='cg'?'خفر السواحل: منع تواجد':s.z=='bay'?'الثروة السمكية: ممنوع لقوارب النزهة':'البيئة: ممنوع الصيد'}</span>`:'<span class="tag ok">مسموح</span>'} ${s.mk?'<span class="tag">قطعة: تحتاج قارمن</span>':''}</p>
  ${s.z?`<div class="note">${esc(s.zn)}. تقدر تروح، بس إذا لزمتك دورية فيه غرامة${s.z!='cg'||!s.shore?' وحجز':''}.</div>`:''}${s.note?`<p class="small">${esc(s.note)}</p>`:''}
  <dl class="kv"><dt>العمق</dt><dd>${s.dep[0]}–${s.dep[1]} م</dd><dt>القاع</dt><dd>${BOTN[s.bot]}</dd><dt>التيار الحين</dt><dd>${Math.round(effCur(ms,s)*100)}%</dd>${g.ok&&g.dist?`<dt>المسافة</dt><dd>${fmt(g.dist,1)} ميل · ${g.mins} دقيقة · ديزل ${ROU(g.cost)}</dd>`:''}<dt>الحين</dt><dd>${c.label} (${METHODS[set.m].n})</dd></dl>
+ ${shoalsAt(ms).filter(x=>x.sp.id==s.id&&(x.sp.id==S.loc||visibleShoals(ms).some(v=>v.id==x.id))).map(x=>`<div class="note"><b>${shoalName(x)}</b> على ${x.f.n.split(' (')[0]} هني الحين، يخلص ~${hhmm(kw(x.end).hr)}. الييمة اللي فوق (ميرور، جق، طفاحي، تشخيط) تلحقه.</div>`).join('')}
  <h3>وش ينبر الحين هني</h3><table>${top.map(x=>`<tr><td><b>${x.f.n}</b></td><td style="width:90px"><div class="bar"><i style="width:${Math.round(x.p*100)}%"></i></div></td><td class="small">${Math.round(x.p*100)}%</td></tr>`).join('')||'<tr><td class="small">ما في شي يعض بهالعدة</td></tr>'}</table>
- <p style="margin-top:10px">${S.loc==s.id?`<button class="btn" onclick="go('fish')">احدق هني</button>`:g.ok?`<button class="btn" onclick="travel('${s.id}')">${s.shore?'روح بالسيارة':'روح بالطراد'}</button>`:`<span class="tag lock">${esc(g.why)}</span>`}</p>`}
-function travel(id){const s=byId(SPOTS,id),g=canGo(s);if(!g.ok)return toast(g.why);if(g.cost){if(S.money<g.cost)return toast('ما عندك فلوس ديزل');S.money-=g.cost}
- S.loc=id;S.fishing=false;resetFS();save();toast(s.shore?`وصلت ${s.n} بالسيارة`:`وصلت ${s.n} · ${fmt(g.dist,1)} ميل`);renderPlayer();drawSpots();renderSpot();if(s.z)patrolRoll(.45)}
+ <p style="margin-top:10px">${S.loc==s.id?`<button class="btn" onclick="go('fish')">احدق هني</button> <button class="btn alt" onclick="markHere()">احفظ علامة هني</button>`:g.ok?`<button class="btn" onclick="travel('${s.id}')">${s.shore?'روح بالسيارة':'روح بالطراد'}</button>`:`<span class="tag lock">${esc(g.why)}</span>`}</p>`}
+function travel(id){const s=byId(SPOTS,id),g=canGo(s);if(S.loc==id){if(cur!='sea')go('fish');return}if(!g.ok)return toast(g.why);if(g.cost){if(S.money<g.cost)return toast('ما عندك فلوس ديزل');S.money-=g.cost}
+ S.loc=id;S.mark=null;if(cur=='fish')renderTrip();S.fishing=false;resetFS();save();toast(s.shore?`وصلت ${s.n} بالسيارة`:`وصلت ${s.n} · ${fmt(g.dist,1)} ميل`);renderPlayer();drawSpots();renderSpot();if(s.z)patrolRoll(.45)}
 
 /* ---------- التبويبات ---------- */
 let cur='sea';
 function go(t){cur=t;document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t==t));document.querySelectorAll('section.tab').forEach(s=>s.classList.toggle('on',s.id=='t-'+t));renderTab()}
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.t)};
-function renderTab(){({sea:()=>{drawSpots();renderSpot()},fish:renderFish,species:renderSpecies,bait:renderBait,boat:renderBoat,shop:renderShop,market:renderMarket,char:renderChar,law:renderLaw,design:renderDesign})[cur]()}
+function renderTab(){({sea:()=>{drawSpots();renderSpot();renderMarks()},fish:()=>{renderFish();renderTrip()},species:renderSpecies,bait:renderBait,boat:renderBoat,shop:renderShop,market:renderMarket,char:renderChar,law:renderLaw,design:renderDesign})[cur]()}
 function refresh(){save();renderPlayer();renderTab()}
 
 /* ---------- الحداقة ---------- */
@@ -1296,7 +1400,7 @@ function fightStep(dt){const F0=FS;F0.ft+=dt;
 function lost(msg,cut){if(cut){sfx('snap');buzz(120)}if(cut)loseRig(baitInfo(S.set.bait)&&baitInfo(S.set.bait).b.art);FS.st='result';FS.html=`<div class="big">راحت</div><p style="text-align:center">${msg}</p><button class="pull" id="again">نزّل مرة ثانية</button>`;renderStage();$('again').onclick=()=>{resetFS();renderFish();startDrop()};save();renderPlayer()}
 function landed(){const f=FS.f,W=FS.W,cm=FS.L||Math.round(Math.cbrt(W*1000/(f.a||.012))),nm=fishName(f,W),ml=f.meas||'الطول';FS.st='result';sceneSplash();buzz([30,30,30]);
  const AL=albumAdd(f,W,cm)||{},shr=`<button class="btn alt" id="share" title="شارك الصيدة مع ربعك">شارك العلامة</button>`;
- if(f.by||f.prot){FS.catch={f:f.id,w:W,cm,t:now(),prot:1,spot:S.loc};FS.html=`<div class="ccard"><h3 style="margin:0">${nm} · ${W} كغ${cm?` · ${cm} سم`:''}</h3><p>${esc(f.why)}. لازم ترجّعها البحر.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="rel">رجّعها للبحر</button><button class="btn red" id="keep">خذها (مخالفة)</button>${shr}</div></div>`;renderStage();$('share').onclick=shareCatch;$('rel').onclick=()=>{gainXP(15);S.stats.released++;dailyHit('rel',f);endSession(`رجّعت ${nm} للبحر. هذا الصح (+15 خبرة).`)};$('keep').onclick=()=>{S.box.push(FS.catch);save();endSession(`خليت ${nm} بالسحارة. إذا فتشوك: ${f.by||'البيئة'}.`);patrolRoll(.5)};return}
+ if(f.by||f.prot){FS.catch={f:f.id,w:W,cm,t:now(),prot:1,spot:S.loc};FS.html=`<div class="ccard"><h3 style="margin:0">${nm} · ${W} كغ${cm?` · ${cm} سم`:''}</h3><p>${esc(f.why)}. لازم ترجّعها البحر.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="rel">رجّعها للبحر</button><button class="btn red" id="keep">خذها (مخالفة)</button>${shr}</div></div>`;renderStage();$('share').onclick=shareCatch;$('rel').onclick=()=>{gainXP(15);S.stats.released++;dailyHit('rel',f);endSession(`رجّعت ${nm} للبحر. هذا الصح (+15 خبرة).`)};$('keep').onclick=()=>{if(S.box.length&&boxKg()+W>boxCap())return openBag(`${boxName()} ما تشيل ${W} كغ زيادة: ارمِ شي أو رجّعها.`);S.box.push(FS.catch);save();endSession(`خليت ${nm} بالسحارة. إذا فتشوك: ${f.by||'البيئة'}.`);patrolRoll(.5)};return}
  const closed=inSeason(f,now()),small=f.min&&cm<f.min,price=W*f.kd*10;
  FS.catch={f:f.id,w:W,cm,t:now(),closed:closed?1:0,spot:S.loc};
  const xp=Math.round(W*(f.fi||2)*6+5),big=f.W&&W>=f.W[1]*.8;
@@ -1304,9 +1408,9 @@ function landed(){const f=FS.f,W=FS.W,cm=FS.L||Math.round(Math.cbrt(W*1000/(f.a|
  FS.html=`<div class="ccard"><h3 style="margin:0;font-family:var(--display);font-size:22px">${nm}${big?' <span class="tag warm">نادرة بهالحجم</span>':''}${AL.first?' <span class="tag ok">أول مرة تصيدها</span>':''}${AL.rec?' <span class="tag warm">رقمك القياسي الجديد</span>':''}</h3><p class="small" style="margin:0">${nm!=f.n.split(' (')[0]?`${f.n.split(' (')[0]} صغير · `:''}${f.sci}</p>
  <dl class="kv" style="margin:8px 0"><dt>الوزن</dt><dd><b>${W} كغ</b></dd><dt>${ml}</dt><dd><b>${cm} سم</b> · ${f.min?`الحد الأدنى ${f.min} سم ${small?'<span class="tag bad">صغيرة</span>':'<span class="tag ok">قانونية</span>'}`:'ما لها حد أدنى بالقرار'}</dd>${f.L?`<dt>حجمها</dt><dd>من ${f.L[0]} لين ${f.L[1]} سم · ${f.W[0]}–${f.W[1]} كغ</dd>`:''}<dt>القتال</dt><dd>${Math.round(FS.ft)} ثانية</dd><dt>تقريباً بالسوق</dt><dd>${f.kd?ROU(price):'ما تنباع'}</dd><dt>الخبرة</dt><dd>+${small?0:xp}</dd></dl>
  ${closed?`<div class="note">${nm} بموسم الحظر: لازم يرجع.</div>`:''}${small?`<div class="note">صغيرة على الحد القانوني: رجّعها (القرار 222/2020).</div>`:''}<p class="small">${f.say||''}</p>
- <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ${small||closed?'red':''}" id="keep">خلّها بالسحارة</button><button class="btn alt" id="rel">رجّعها للبحر</button>${bb?`<button class="btn alt" id="asbait">خلّها ييمة${bForm=='_l'?' حية':''}</button>`:''}${shr}</div></div>`;
- renderStage();$('share').onclick=shareCatch;
- $('keep').onclick=()=>{S.box.push(FS.catch);if(!small&&!closed){gainXP(xp);dailyHit('land',f,W)}S.stats.caught++;S.stats.kg+=W;if(!S.stats.best[f.id]||S.stats.best[f.id]<W)S.stats.best[f.id]=W;endSession(`${nm} ${W} كغ بالسحارة.`);if(small||closed)patrolRoll(.12)};
+ <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ${small||closed?'red':''}" id="keep">خلّها بالسحارة</button><button class="btn alt" id="rel">رجّعها للبحر</button>${bb?`<button class="btn alt" id="asbait">خلّها ييمة${bForm=='_l'?' حية':''}</button>`:''}${shr}${hasGPS()?'<button class="btn alt" id="mkc">احفظ العلامة</button>':''}</div><p class="small" style="margin:6px 0 0">${boxName()}: ${fmt(boxKg(),1)} من ${boxCap()} كغ</p></div>`;
+ renderStage();$('share').onclick=shareCatch;if($('mkc'))$('mkc').onclick=()=>{if(markHere(FS.catch))$('mkc').remove()};
+ $('keep').onclick=()=>{if(S.box.length&&boxKg()+W>boxCap())return openBag(`${boxName()} ما تشيل ${W} كغ زيادة (${fmt(boxKg(),1)} من ${boxCap()}): ارمِ شي أو رجّعها.`);S.box.push(FS.catch);if(!small&&!closed){gainXP(xp);dailyHit('land',f,W)}S.stats.caught++;S.stats.kg+=W;if(!S.stats.best[f.id]||S.stats.best[f.id]<W)S.stats.best[f.id]=W;endSession(`${nm} ${W} كغ بالسحارة.`);if(small||closed)patrolRoll(.12)};
  $('rel').onclick=()=>{gainXP(small||closed?10:4);S.stats.released++;dailyHit('land',f,W);dailyHit('rel',f);endSession(`رجّعت ${nm} للبحر.`)};
  if(bb)$('asbait').onclick=()=>{dailyHit('land',f,W);const k=bk+bForm;S.bait[k]=(S.bait[k]||0)+1;gainXP(2);endSession(`صار عندك ${baitName(k)} ييمة.`)}}
 function endSession(msg){FS.st='idle';FS.msg=msg;S.fishing=false;cancelAnimationFrame(FS.raf);save();renderPlayer();if(cur=='fish')renderFish()}
@@ -1396,8 +1500,8 @@ function pay(c){if(S.money<c){toast('ما تكفي الفلوس');return false}S
 function buy(k,early){const it=SHOP.find(x=>x.k==k),l=lockInfo(it);if(l.lock&&!early)return toast(l.t);const b=boat();
  if(it.c=='dev'&&it.fit&&(!b||b.ft<it.fit))return toast(`يبيله طراد ${it.fit} قدم وفوق`);
  const p=early?Math.round(it.p*1.6):it.p;if(!pay(p))return;
- if(it.c=='dev')S.dev[k]=1;else if(it.c=='lic')S.lic[k]=1;else S.inv[k]=1;
- refresh();toast('اشتريت '+it.n)}
+ if(it.c=='dev')S.dev[k]=1;else if(it.c=='lic')S.lic[k]=1;else S.inv[k]=1;if(k=='sahhara')S.iceEnd=now()+iceHours()*3600e3;
+ refresh();toast('اشتريت '+it.n+(k=='sahhara'?' ومعها ثلج':''))}
 function buyHook(n){const h=byId(HOOKS,n,'n');if(h.rank>rank())return toast('برتبة سكوني');if(!pay(h.p))return;S.inv['h_'+n]=(S.inv['h_'+n]||0)+5;refresh();toast(`باكيت ميادير ${n} ×5`)}
 function buySink(k){const z=sinkBy(k);if(z.rank>rank())return toast('برتبة سكوني');if(!pay(z.p))return;S.inv['sk_'+k]=(S.inv['sk_'+k]||0)+3;refresh();toast(`بلد رقم ${z.n} ×3`)}
 function buyLine(n){if(!pay(5+Math.round(n*.4)))return;S.lines.push(n);refresh();toast(`بكرة خيط ${n}`)}
@@ -1411,11 +1515,10 @@ function openIAP(){go('shop');setTimeout(()=>$('shopB').lastElementChild.scrollI
 
 /* ---------- سوق السمك ---------- */
 const marketOpen=ms=>{const h=kw(ms).hr;return(h>=5&&h<12)||(h>=16&&h<21)};
-function fresh(c){const age=(now()-c.t)/3600e3;return has('sahhara')?Math.max(.8,1-age/24*.2):Math.max(.4,1-age/3*.6)}
 function priceOf(c){const f=fishById(c.f),k=kw(now());return c.w*f.kd*10*(.85+.3*hash(k.y,k.mo,k.d,f.id))*fresh(c)}
 function illegal(c){const f=fishById(c.f);return c.prot||c.closed||(f.min&&c.cm<f.min)}
 function renderMarket(){const open=marketOpen(now());
- $('box').innerHTML=`<h3>السحارة ${has('sahhara')?'(فيها ثلج)':'<span class="tag warn">بدون ثلج: السمك يخرب بسرعة</span>'}</h3>`+(S.box.length?S.box.map((c,i)=>{const f=fishById(c.f),bad=illegal(c);return`<div class="item"><div class="nm"><b>${f.n} · ${c.w} كغ · ${c.cm} سم ${bad?'<span class="tag bad">ممنوع</span>':''}</b><span>طازج ${Math.round(fresh(c)*100)}% · ${bad?'ما ينباع ولا ينهدى':'تقريباً '+fmt(Math.round(priceOf(c)))+' روبية'}</span></div><div style="display:flex;gap:4px">${bad?`<button class="btn sm alt" onclick="dump(${i})">ارمها</button>`:`<button class="btn sm" onclick="sell(${i})" ${open&&S.lic.lic_pro?'':'disabled'}>بيع</button><button class="btn sm alt" onclick="gift(${i})">للديوانية</button>`}</div></div>`}).join(''):'<p class="small">السحارة فاضية. روح احدق.</p>')+
+ $('box').innerHTML=`<h3>${boxName()} ${has('sahhara')?'':'<span class="tag warn">بدون ثلج: السمك يخرب بسرعة</span>'}</h3>${bagHTML().replace(/<div class="item">[\s\S]*$/,'').replace('<p class="small">فاضية.</p>','')}${has('sahhara')&&!atSea()?`<p><button class="btn sm" onclick="buyIce()">عبّ ثلج (10 روبية)</button></p>`:''}`+(S.box.length?S.box.map((c,i)=>{const f=fishById(c.f),bad=illegal(c);return`<div class="item"><div class="nm"><b>${f.n} · ${c.w} كغ · ${c.cm} سم ${bad?'<span class="tag bad">ممنوع</span>':''}</b><span>طازج ${Math.round(fresh(c)*100)}% · ${bad?'ما ينباع ولا ينهدى':'تقريباً '+fmt(Math.round(priceOf(c)))+' روبية'}</span></div><div style="display:flex;gap:4px">${bad?`<button class="btn sm alt" onclick="dump(${i})">ارمها</button>`:`<button class="btn sm" onclick="sell(${i})" ${open&&S.lic.lic_pro?'':'disabled'}>بيع</button><button class="btn sm alt" onclick="gift(${i})">للديوانية</button>`}</div></div>`}).join(''):'<p class="small">السحارة فاضية. روح احدق.</p>')+
  `<div class="note">${S.lic.lic_pro?'عندك رخصة صياد: تقدر تبيع.':'البيع يبيله <b>رخصة صياد</b> (برتبة سكوني): القرار 222/2020 يمنع الهاوي من بيع صيده. قبلها اهدِ صيدك للديوانية: تاخذ خبرة وسمعة.'} السوق ${open?'<b>فاتح الحين</b>':'<b>مسكّر</b>'} (الصبح 5–12 والعصر 4–9، تقريبي).</div>`;
  const k=kw(now());$('prices').innerHTML='<h3>أسعار سوق السمك اليوم (للكيلو)</h3><table><tr><th>السمكة</th><th>الحين</th><th>متوسط</th></tr>'+FISH.map(f=>{const v=f.kd*10*(.85+.3*hash(k.y,k.mo,k.d,f.id));return`<tr><td>${f.n}</td><td><b>${fmt(Math.round(v))}</b></td><td class="small">${f.kd} د.ك</td></tr>`}).join('')+'</table><p class="small">السعر يتغير كل يوم حسب الوارد. المتوسطات من مزاد 2019 ومنشورات بيع (روبية لعب = 10 أضعاف الدينار للكيلو).</p>'+`<h3>الديوانية</h3><p>هديت ${S.gift} سمكة · سمعتك ${S.rep}</p>`}
 function sell(i){const c=S.box[i];if(!S.lic.lic_pro)return toast('تبيلك رخصة صياد');if(!marketOpen(now()))return toast('السوق مسكّر');const v=Math.round(priceOf(c));S.money+=v;S.box.splice(i,1);gainXP(2);refresh();toast(`بعت ${fishById(c.f).n} ب${fmt(v)} روبية`)}
@@ -1526,6 +1629,11 @@ const DB=[
  ['البورد: أداة تشخيط بأحجام وأعماق','انبنى (العمق تقريبي)','صغير ~3 م، وسط ~6 م، كبير ~10 م زيادة على لسان الميرور · الكبير يبيله خيط أثخن · إذا غاص أكثر من القاع يعلق'],
  ['الاحتمال حسب نوع الييمة وحجمها وحالتها ومناسبتها','انبنى','الحجم: الكبيرة ما ينبر عليها الصغير وتجيب الكبير · اللون: حسب صفاء الماية والضو · العمق: السمك اللي فوق والي بنص الماية والي عند القاع · كلها تبين بقراءة العدّة'],
  ['اللور والقفشة طلعت من القائمة','انبنى','اللي عنده منها صار ميرور بنفس اللون تقريباً']];
+/* من فكرة الجون (17 ديسمبر): ثلاث أفكار مطورة بطريقتنا */
+const DJ=[
+ ['علاماتي: تحفظ محدقك وتنسخ علامة ربعك','انبنى','بالقارمن تحفظ مكانك بالضبط بإحداثياته (من زر «احفظ علامة هني» أو بعد ما تصيد) وتسميها · تنسخها لربعك، وتلصق علامتهم بالأرقام العربية أو الإنجليزية وتنربط بأقرب محدق · وأنت عليها سمك القاع يزيد شوي، والسمكة اللي صدتها فيها تزيد أكثر · مكان «حفظ مكان» بالجون، وطلب الإحداثيات بالأرقام اللي ما انسوى عندهم'],
+ ['تجمّع السمك: طيور تغوص والماية تفور','انبنى (التوقيت تقريبي)','يطلع على الچنعد والخباط والضلعة والتونا والحمام بموسمهم، بالفجر والمغرب أكثر، ويحب جرة الماية · يقعد 20–40 دقيقة ويمشي مع الماية · تشوفه لين 6 أميال بالطراد (12 بالرادار) و3 من السيف · على الخريطة وبالمشهد · بالييمة اللي فوق يضرب أكثر بأربع مرات · مو عشوائي مثل الجون: نفس التجمّع لكل اللاعبين بنفس الوقت'],
+ ['السحارة لها سعة وثلج وتقدر ترمي','انبنى','السطل 8 كغ · السحارة 25 بالبر، وبالطراد من 40 (16 قدم) لين 300 (لنش 40) · الثلج يكفي 6–24 ساعة حسب حرارة الجو، وبعده السمك يخرب أسرع بالحر · إذا امتلت تفتحها وترمي اللي ما تبيه أو ترجّع السمكة · بدال مصادرة الدورية بالجون: الحد هني حجم السحارة مو قانون مخترع']];
 /* من الألعاب للعبتنا (17 ديسمبر): نقاط قوتهم مطورة، ونقاط ضعفهم متجنبة */
 const DG=[
  ['بحر حي بدل الأزرار (Dredge وBarents يزيفون الماية بذكاء)','انبنى','مشهد مرسوم فوق المسرح: السما حسب الفجر والنهار والمغرب والليل والقمر، والموج حسب الريح، والماية الكويتية العكرة، والقاع حسب نوعه (صخر، مرجان، غارق، طين، رمل) · الطراد يتمايل وله انعكاس، والنوخذة بالغترة، وعلى السيف تشوفه واقف'],
@@ -1554,7 +1662,7 @@ const D8=[
  ['17 ييمة جديدة، والحي والميت يفرق','انبنى (المنشوسة تقديري)','خثاق، زورية، صلاخة ميد، صلاخة يوافة، عجينة، مصير، بربوج، حاسوم، سلس، نغاقة، جم، يمامة، ميدة ميتة، منشوسة'],
  ['الصيد يعتمد على العدة مو على الحظ','انبنى','«قراءة العدّة»: كل عامل ورقمه لسمكتك، والعدة المقترحة لها']];
 function renderDesign(){const T=(rows,h)=>`<table><tr><th>#</th><th>${h}</th><th>الحالة</th><th>كيف</th></tr>`+rows.map((r,i)=>`<tr><td>${i+1}</td><td>${r[0]}</td><td><span class="tag ${/تقديري|يتأكد|تقريبي|نموذج/.test(r[1])?'warn':'ok'}">${r[1]}</span></td><td class="small">${r[2]}</td></tr>`).join('')+'</table>';
- $('design21').innerHTML='<h3>من الألعاب للعبتنا</h3>'+T(DG,'نقطة القوة أو الضعف')+'<h3 style="margin-top:18px">جدول الييم ومعدات التشخيط</h3>'+T(DB,'البند')+'<h3 style="margin-top:18px">ملف أسماك حداق</h3>'+T(DF,'ملاحظتك')+'<h3 style="margin-top:18px">التعديلات الثمانية</h3>'+T(D8,'التعديل')+'<h3 style="margin-top:18px">التعليمات الـ21</h3>'+T(D21,'تعليمتك')}
+ $('design21').innerHTML='<h3>من فكرة الجون</h3>'+T(DJ,'الفكرة')+'<h3 style="margin-top:18px">من الألعاب للعبتنا</h3>'+T(DG,'نقطة القوة أو الضعف')+'<h3 style="margin-top:18px">جدول الييم ومعدات التشخيط</h3>'+T(DB,'البند')+'<h3 style="margin-top:18px">ملف أسماك حداق</h3>'+T(DF,'ملاحظتك')+'<h3 style="margin-top:18px">التعديلات الثمانية</h3>'+T(D8,'التعديل')+'<h3 style="margin-top:18px">التعليمات الـ21</h3>'+T(D21,'تعليمتك')}
 
 /* ---------- تشغيل ---------- */
 $('prev').onchange=e=>{PREV=+e.target.value;tickHeader.force=1;lastMin=-1;tickHeader();renderTab()};

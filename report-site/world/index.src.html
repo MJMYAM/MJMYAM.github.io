@@ -173,9 +173,10 @@ footer{color:var(--muted);font-size:12px;padding:20px 0 40px;border-top:1px soli
   <div class="grid2">
    <div>
     <div class="mapbox"><svg id="map" role="img" aria-label="خريطة مياه الكويت"></svg></div>
-    <div class="legend"><span><i style="background:#c9a46a"></i>سيف</span><span><i style="background:#1b8a9a"></i>بالطراد</span><span><i style="background:#aaa"></i>مقفول (يبيله طراد أو رتبة أو مدى)</span><span><i style="background:#c23b2a"></i>محظور</span><span><i style="background:#14262b;border-radius:2px"></i>مرسى / مسنة</span><span>الخطوط الحمرا: مناطق منع التواجد (1907/2024) · البرتقالي: الجون المسكّر لقوارب النزهة</span></div>
+    <div class="legend"><span><i style="background:#c9a46a"></i>سيف</span><span><i style="background:#1b8a9a"></i>بالطراد</span><span><i style="background:#f2c14e;transform:rotate(45deg);border-radius:1px"></i>علاماتك</span><span><i style="background:#fff;border:1px dashed #0b4a5a"></i>طيور أو ماية تفور</span><span><i style="background:#aaa"></i>مقفول (يبيله طراد أو رتبة أو مدى)</span><span><i style="background:#c23b2a"></i>محظور</span><span><i style="background:#14262b;border-radius:2px"></i>مرسى / مسنة</span><span>الخطوط الحمرا: مناطق منع التواجد (1907/2024) · البرتقالي: الجون المسكّر لقوارب النزهة</span></div>
    </div>
-   <div id="spotPanel" class="card"></div>
+   <div><div id="spotPanel" class="card"></div>
+   <div id="marks" class="card" style="margin-top:12px"></div></div>
   </div>
  </section>
 
@@ -186,7 +187,7 @@ footer{color:var(--muted);font-size:12px;padding:20px 0 40px;border-top:1px soli
     <canvas id="scene" class="scene" aria-label="مشهد الحداقة: البحر والطراد والخيط"></canvas>
     <div class="stage" id="stage" style="margin-top:12px"></div>
    </div>
-   <div><div class="card" id="daily" style="margin-bottom:12px"></div><div class="card"><h3>وش ينبر الحين؟ <span class="small" id="fcTime"></span></h3><table class="fc" id="fc"></table><p class="small">نصيب كل سمكة من كل نبرة، محسوب من: الشهر، الوقت، الماية وجرتها، القمر، عمق ييمتك، القاع، الطريقة، الترديعة، الخيط، الميدار، البلد، الييمة وحالتها، والجهاز.</p></div><div class="card" id="gearRead" style="margin-top:12px"></div></div>
+   <div><div class="card" id="trip" style="margin-bottom:12px"></div><div class="card" id="daily" style="margin-bottom:12px"></div><div class="card"><h3>وش ينبر الحين؟ <span class="small" id="fcTime"></span></h3><table class="fc" id="fc"></table><p class="small">نصيب كل سمكة من كل نبرة، محسوب من: الشهر، الوقت، الماية وجرتها، القمر، عمق ييمتك، القاع، الطريقة، الترديعة، الخيط، الميدار، البلد، الييمة وحالتها، والجهاز.</p></div><div class="card" id="gearRead" style="margin-top:12px"></div></div>
   </div>
  </section>
 

@@ -109,6 +109,11 @@ function drawScene(t){const cv=$('scene');if(!cv)return;const sp=spot();
  // دواير على الماية وقت النبرة، ورشاش وقت ما تطلع
  if(SC.twitch>.3){g.strokeStyle='rgba(255,255,255,'+(SC.twitch*.8)+')';g.beginPath();g.ellipse(ex,sy,8+(.6-SC.twitch)*30,2+(.6-SC.twitch)*5,0,0,7);g.stroke()}
  SC.splash=SC.splash.filter(p=>(p.l-=.016)>0);for(const p of SC.splash){p.x+=p.vx;p.y+=p.vy;p.vy+=.25;g.fillStyle='rgba(235,250,255,'+p.l+')';g.fillRect(p.x,p.y,2.4,2.4)}
+ // تجمّع السمك: طيور تغوص والماية تفور فوق الييم الصغير
+ const shx=sea&&shoalsAt(ms).find(z=>z.sp.id==sp.id);
+ if(shx){const cx=Wc*.64;if(shx.kind=='birds'){g.strokeStyle='#26302f';g.lineWidth=1.3;for(let i=0;i<8;i++){const ph=t*1.2+i*1.7,bx2=cx+Math.sin(ph*.6+i)*70,dv=((ph*.35+i*.13)%1),dive=dv>.82,by2=dive?y0-30+(dv-.82)/.18*28:y0-24-Math.cos(ph+i)*9,s2=4.5;g.beginPath();if(dive){g.moveTo(bx2-2,by2-5);g.lineTo(bx2,by2);g.lineTo(bx2+2,by2-5)}else{const fl=Math.sin(t*9+i)*2;g.moveTo(bx2-s2,by2-fl);g.quadraticCurveTo(bx2-s2/2,by2-3,bx2,by2);g.quadraticCurveTo(bx2+s2/2,by2-3,bx2+s2,by2-fl)}g.stroke()}}
+  g.fillStyle='rgba(240,250,255,.85)';for(let i=0;i<18;i++){const xx=cx-70+((i*41.3+t*26)%140),hop=Math.max(0,Math.sin(t*5+i*1.3));g.fillRect(xx,wave(xx)-hop*5,2,2)}
+  g.fillStyle='rgba(220,235,240,.55)';for(let i=0;i<10;i++){const xx=cx-50+((i*29+t*40)%100),yy=y0+6+(i%3)*4+Math.sin(t*3+i)*2;g.fillRect(xx,yy,4,1.4)}}
  // مقياس العمق
  g.fillStyle='rgba(255,255,255,.55)';g.font='10px system-ui';g.textAlign='left';const stp=Dbot>12?5:Dbot>5?2:1;for(let m=stp;m<Dbot;m+=stp){const yy=y0+m*sc;g.fillRect(2,yy,5,1);g.fillText(m+' م',9,yy+3)}
  // صوت: صفير الخيط لما تركض، وطقطقة المكينة لما تكرب
