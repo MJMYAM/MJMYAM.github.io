@@ -392,18 +392,21 @@ export function hotView(c2){const v=new View(c2,.9,.7,.5,.85,1.04),M=partMats();
     const bodyG=cs([disc(yV0,yV0+ft,O,0),disc(yV1-ft,yV1,O,0),lathe(bulge(yV0+ft*.8,yV1-ft*.8,rbi*1.35,Rv,20,.55),'y',96),
         cylX(hb*1.05,-(Rv+2.4*rbi),0,yc,0,64),cylX(hb*1.35,-(Rv+2.4*rbi)-ft*.9,-(Rv+2.4*rbi),yc,0,64)],
       [cylY(rbi,yV0-1,yV1+1,0,0,96),(()=>{const x0=-(Rv+2.4*rbi)+Math.min(ft*.5,rbi*.3),x1=rbi*.6;return box([(x0+x1)/2,yc,0],[(x1-x0)/2,hb*.42,rbi*1.04])})()]);
-    add(G,bodyG,MV);
+    const V=new Group();G.add(V);
+    add(V,bodyG,MV);
     const xb=-(Rv+2.4*rbi)-ft*.9,ys=yc,yk=Math.max(40,rbi*1.2);
-    add(G,merge([box([xb-yk/2,ys,hb*.85],[yk/2,hb*.12,hb*.12]),box([xb-yk/2,ys,-hb*.85],[yk/2,hb*.12,hb*.12]),cylX(hb*.16,xb-yk-8,xb,ys,0,24)]),MV);
-    add(G,cylX(Math.max(4,hb*.08),xb-yk-8-rbi*2.2,xb-yk-8,ys,0,16),MH);
+    add(V,merge([box([xb-yk/2,ys,hb*.85],[yk/2,hb*.12,hb*.12]),box([xb-yk/2,ys,-hb*.85],[yk/2,hb*.12,hb*.12]),cylX(hb*.16,xb-yk-8,xb,ys,0,24)]),MV);
+    add(V,cylX(Math.max(4,hb*.08),xb-yk-8-rbi*2.2,xb-yk-8,ys,0,16),MH);
     const hw=Math.max(O*.7,90),xw=xb-yk-8-rbi*1.6;
-    add(G,merge([new TorusGeometry(hw,Math.max(5,hw*.07),12,48).rotateY(PI/2).translate(xw,ys,0),
+    add(V,merge([new TorusGeometry(hw,Math.max(5,hw*.07),12,48).rotateY(PI/2).translate(xw,ys,0),
       ...[0,1,2].map(i=>box([0,0,0],[Math.max(3,hw*.04),hw,Math.max(3,hw*.05)]).rotateX(i*PI/3).translate(xw,ys,0)),cylX(hw*.18,xw-12,xw+12,ys,0,24)]),MG);
-    studs(G,f,yF-ft,yV0+ft);
+    studs(V,f,yF-ft,yV0+ft);
     /* gate slides along x inside the bonnet */
-    const gate=add(G,box([0,0,0],[rbi*1.08,hb*.38,rbi*1.02]),MC);gate.position.set(0,yc,0);
+    const gate=add(V,box([0,0,0],[rbi*1.08,hb*.38,rbi*1.02]),MC);gate.position.set(0,yc,0);
     /* adapter spool and machine: one group, lifted on before the test and off at the end */
     mach=new Group();G.add(mach);
+    /* test cap: a blind flange on the branch while the fitting is pressure-tested */
+    const cap=add(G,disc(yF+g,yF+g+ft,O,0),M.forged);cap.visible=false;
     gk(yV1,mach);const yA0=yV1+g,Ha=Math.max(.7*s.Db,110),yA1=yA0+Ha,ra=Math.max(f.X/2,rbi+8);
     add(mach,csg([disc(yA0,yA0+ft,O,0),disc(yA1-ft,yA1,O,0),cylY(ra,yA0,yA1,0,0,96)],[cylY(rbi,yA0-1,yA1+1,0,0,96)]),M.forged);
     /* bleed valve on the adapter */
@@ -429,15 +432,17 @@ export function hotView(c2){const v=new View(c2,.9,.7,.5,.85,1.04),M=partMats();
     const rp=Math.max(4,.07*r);add(spin,lathe([[-lp,0],[-lp+rp*1.6,rp],[Lc,rp],[Lc,0]],'y',32),MH);
     const cp=new Group();G.add(cp);
     const coup=add(cp,csg([pipeG],[],cylY(r-wc,0,ro+20,0,0,96)),MK);
-    G.userData={ro,ri,eS,T:s.T,lp,Lc,yc,rbi,Rv,coup,cp,gate:null,lift:Math.max(.55*(yG0+gb-yV1),200)};
+    G.userData={ro,ri,eS,T:s.T,lp,Lc,yc,rbi,Rv,coup,cp,gate:null,V,cap,vlift:(yV1-yF)*1.3+Math.max(80,.4*O),lift:Math.max(.55*(yG0+gb-yV1),200)};
     const b=new Box3().setFromObject(G),k=4/Math.max(1,b.getSize(new Vector3()).length());G.scale.setScalar(k);
     G.updateMatrixWorld(true);const bb=new Box3().setFromObject(G),c=bb.getCenter(new Vector3());c.y=0;G.position.sub(c);G.updateMatrixWorld(true);
     v.root.add(G);v.fit(new Box3().setFromObject(G));v.ok=true;G.userData.gate=gate;setU(U)}
   /* u runs the page's hot tap timeline (S.tl): machine on, valve opens, test, lower, pilot, cut, coupon free, retract, valve closes, bleed, machine off */
   function setU(u){if(!G)return;const d=G.userData,rel=d.ro-d.T;U=u;
-    const t=S&&S.tl?S.tl(u):{m:0,g:1,free:u>=.66,e:()=>d.eS};
-    const e=t.e(d.eS,d.ro+d.lp,d.ro,rel);
-    mach.position.y=t.m*d.lift;
+    const t=Object.assign({vo:0,w:[0,0],ftest:0},S&&S.tl?S.tl(u):{m:0,g:1,free:u>=.66,e:()=>d.eS});
+    const e=t.e(d.eS,d.ro+d.lp,d.ro,rel),vy=t.vo*d.vlift;
+    d.V.position.y=vy;d.V.visible=t.vo<1;mach.position.y=t.m*d.lift+vy;mach.visible=t.vo===0;
+    d.cap.visible=t.ftest>0;
+    const hw=Math.max(t.w[0],t.w[1]);if(M.weld.emissive){M.weld.emissive.set('#ff7a1a');M.weld.emissiveIntensity=hw*3}
     mv.children[0].position.y=e;mv.children[0].rotation.y=u*90;
     const free=t.free;d.cp.position.y=free?e-rel+t.m*d.lift:0;
     d.coup.material.emissiveIntensity=free?.6:0;d.coup.material.color.set(free?'#ffb020':'#5d6670');

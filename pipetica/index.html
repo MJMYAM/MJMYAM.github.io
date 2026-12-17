@@ -178,6 +178,11 @@ header.top{background:var(--card);padding-top:env(safe-area-inset-top,0px)}
 .h4{font:600 12px var(--fh);letter-spacing:.07em;text-transform:uppercase;color:var(--mute);margin:0 0 10px}
 .addrow{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-top:22px}
 .jl{margin-top:16px}
+.wps{margin-top:22px}.wps .row{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}
+.wps dl{display:grid;grid-template-columns:minmax(9em,max-content) minmax(0,1fr);gap:7px 18px;margin:14px 0 0;font-size:14px}
+.wps dt{color:var(--mute)}.wps dd{margin:0}.wps table td,.wps table th{white-space:nowrap;text-align:left}
+.wps .wxs{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.wps .wxs span{font-size:13px;padding:6px 10px;border-radius:6px;background:var(--soft)}.wps .wxs b{font-variant-numeric:tabular-nums}
+@media(max-width:600px){.wps dl{grid-template-columns:minmax(0,1fr)}.wps dt{margin-top:6px}}
 .jl table td,.jl table th{white-space:nowrap}
 .jl td:nth-child(2),.jl td:nth-child(3){text-align:left}
 .jl tfoot td{font-weight:700;border-top:2px solid var(--ink);border-bottom:0}
@@ -1378,6 +1383,7 @@ abbr.gl:hover,abbr.gl:focus-visible{border-bottom-style:solid;background:color-m
         <label class="chk" for="wPre"><input type="checkbox" id="wPre"> <span data-t="wPre">Preheat the joint</span></label>
         <label><span data-t="wN">Number of joints</span><input class="inp" id="wN" type="number" min="1" max="9999" step="1" inputmode="numeric"></label>
         <label><span data-t="wWH">Welders · hours per shift</span><span style="display:flex;gap:8px"><input class="inp" id="wW" type="number" min="1" max="99" step="1" inputmode="numeric" aria-label="Welders" data-ta="wW"><input class="inp" id="wHs" type="number" min="1" max="24" step="0.5" inputmode="decimal" aria-label="Hours per shift" data-ta="wHs"></span></label>
+        <label><span data-t="wX">Welder experience, years</span><input class="inp" id="wX" type="number" min="0" max="40" step="1" inputmode="numeric"></label>
       </div>
       <div class="tiles sm wres" aria-live="polite">
         <div class="tile hero"><small data-t="wTot">Time per joint</small><div class="fig-n" id="wTot"></div></div>
@@ -1391,6 +1397,7 @@ abbr.gl:hover,abbr.gl:focus-visible{border-bottom-style:solid;background:color-m
     <div><h3 class="h4" data-t="brkH">Time per joint, step by step</h3><div class="brk" id="wBrk"></div></div>
     <div><h3 class="h4" data-t="msgH">What to watch</h3><ul class="wmsg" id="wMsg"></ul></div>
   </div>
+  <div class="panel wps" id="wps" aria-live="polite"></div>
   <div class="addrow"><button type="button" class="btn pri" id="wAdd" data-t="wAdd">+ Add to joint list</button><span class="note" style="margin:0" data-t="wAddN">Collect every joint of a job, then copy the list to Excel.</span></div>
   <div class="jl" id="jl"></div>
   <details class="asm panel"><summary data-t="asm">Assumptions and method</summary>
@@ -1766,7 +1773,7 @@ abbr.gl:hover,abbr.gl:focus-visible{border-bottom-style:solid;background:color-m
       <div class="vview" id="hxvDw"><svg id="htSvg" viewBox="0 0 400 470" role="img" aria-label="Section across the run pipe at the branch, drawn to scale"></svg></div>
       <div class="vview p3w" id="hxv3d" hidden><canvas id="ht3c" class="p3c htp3" tabindex="0" role="img" aria-label="3D model of a hot tap"></canvas><p class="v3h">Drag to turn · pinch or Ctrl + wheel to zoom</p>
         <div class="vbar"><button type="button" class="btn" id="ht3Cut" aria-pressed="true">Cut away</button><button type="button" class="btn" id="ht3Reset">Reset view</button></div></div>
-      <div class="htplay"><button type="button" class="btn" id="htPlay" aria-pressed="false">Play the cut</button><input type="range" id="htU" min="0" max="1000" step="1" value="650" aria-label="Where the cut is"><span id="htStg" aria-live="polite"></span></div>
+      <div class="htplay"><button type="button" class="btn" id="htPlay" aria-pressed="false">Play the job</button><input type="range" id="htU" min="0" max="1000" step="1" value="720" aria-label="Where the cut is"><span id="htStg" aria-live="polite"></span></div>
       <p class="vhow">Pipe, fitting, flange, cutter and travel are to scale; the valve and machine bodies are typical proportions.</p>
     </div>
     <div class="panel"><h3 class="pkh" style="margin-top:0">Checks before you cut</h3><ul class="htck" id="htCk"></ul></div>
@@ -1874,7 +1881,7 @@ abbr.gl:hover,abbr.gl:focus-visible{border-bottom-style:solid;background:color-m
   <p class="note" style="margin:0">What the app is, where its numbers come from, what comes next, and the spaces kept for future app information.</p>
   <div class="info">
     <div class="panel">
-      <div class="idt"><svg width="52" height="52" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="230" fill="#0b1f3a"/><g transform="translate(242.5,162.0) scale(3.500)"><g fill="#f6f1e7"><path d="M-10,0 H46 V182 Q46,195 60,200 H-14 Q0,195 0,182 V10 Q0,3 -10,0 Z"/><path d="M40,0 H104 A64,64 0 0 1 104,128 H40 Z"/></g><circle cx="104" cy="64" r="27" fill="#0b1f3a"/><circle cx="104" cy="64" r="46" fill="none" stroke="#c9a24a" stroke-width="7"/></g></svg><div><b>Pipetica</b><small>Version <span id="appVer">3.9.2</span> · December 2026</small></div></div>
+      <div class="idt"><svg width="52" height="52" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="230" fill="#0b1f3a"/><g transform="translate(242.5,162.0) scale(3.500)"><g fill="#f6f1e7"><path d="M-10,0 H46 V182 Q46,195 60,200 H-14 Q0,195 0,182 V10 Q0,3 -10,0 Z"/><path d="M40,0 H104 A64,64 0 0 1 104,128 H40 Z"/></g><circle cx="104" cy="64" r="27" fill="#0b1f3a"/><circle cx="104" cy="64" r="46" fill="none" stroke="#c9a24a" stroke-width="7"/></g></svg><div><b>Pipetica</b><small>Version <span id="appVer">3.9.3</span> · December 2026</small></div></div>
       <div class="plat"><span>Web</span><span>Android</span><span>iOS</span><span>Works offline</span></div>
       <p class="apkdl" id="apkDl"><a class="btn" href="https://github.com/MJMYAM/MJMYAM.github.io/releases/latest/download/Pipetica.apk" download>Download the Android app (APK)</a><small>Open it on the phone and allow “install unknown apps”. Each new version installs over the last.</small></p>
       <dl class="vals">
@@ -2020,7 +2027,7 @@ wIntro:"Butt-weld two pipes of this size with different walls. The joint prep fo
 copyW:'Copy weld estimate',wcap:'Weld depth {d} · {n} passes · OD flush',
 wT:'Joint profile: Sch {a} {wa} to Sch {b} {wb}',wTt:', thicker end tapered 1:4',
 wA:'Pipe A schedule',wB:'Pipe B schedule',wP:'Welding process',wTap:'Wall mismatch',tAuto:'Taper if over 1.6 mm',tAlw:'Always taper',tNev:'Never taper',
-wPre:'Preheat the joint',wN:'Number of joints',wWH:'Welders · hours per shift',wW:'Welders',wHs:'Hours per shift',
+wPre:'Preheat the joint',wN:'Number of joints',wWH:'Welders · hours per shift',wW:'Welders',wHs:'Hours per shift',wX:'Welder experience, years',
 wTot:'Time per joint',wDia:'Per inch-dia',wAllL:v=>`${v.n} joint${v.n>1?'s':''}, welder-hours`,
 wCmp:v=>`That is about ${v.s} shift${v.sv>=1.05||v.sv<.95?'s':''} of ${v.h} h for ${v.w} welder${v.w>1?'s':''}. For comparison: Sch ${v.a} to Sch ${v.a} takes ${v.ta}, Sch ${v.b} to Sch ${v.b} takes ${v.tb}. Weld metal ${v.km} per joint; filler to buy about ${v.f}.`,
 proc0:'GTAW root + SMAW fill and cap',proc1:'GTAW (TIG) all passes',proc2:'SMAW (stick) all passes',proc3:'GTAW root + FCAW fill and cap',
@@ -2074,7 +2081,7 @@ tValues:'Values copied',tTable:'Table copied, paste into Excel',tWeld:'Weld esti
 const $=id=>document.getElementById(id);
 const store={get(k,d){try{const v=localStorage.getItem('bw_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('bw_'+k,JSON.stringify(v))}catch(e){}}};
 const t=(k,v={})=>{const x=I.en[k];if(x==null)return k;return typeof x==='function'?x(v):x.replace(/\{(\w+)\}/g,(m,n)=>v[n]!=null?v[n]:m)};
-const S={i:8,s:'STD',u:'mm',m:0,pk:'313',pg:3,plc:2,pT:20,pe2:1,v:'t',f:'',wb:'XS',wp:0,wtap:'auto',pre:false,wn:1,ww:1,whs:8,of:35,ps:null,pe:1,pc:0,shop:null};
+const S={i:8,s:'STD',u:'mm',m:0,pk:'313',pg:3,plc:2,pT:20,pe2:1,v:'t',f:'',wb:'XS',wp:0,wtap:'auto',pre:false,wx:10,wn:1,ww:1,whs:8,of:35,ps:null,pe:1,pc:0,shop:null};
 Object.assign(S,store.get('s',{}));S.v='t';S.f='';
 const fromHash=()=>{const m=location.hash.match(/^#([\d_-]+)in-sch([0-9a-z]+)$/i);if(!m)return;const n=m[1].replace('_','/');const i=P.findIndex(p=>p[0]===n);if(i<0)return;S.i=i;const s=m[2].toUpperCase();if(P[i][4][s])S.s=s};
 fromHash();
@@ -2147,7 +2154,7 @@ const roSec=new ResizeObserver(drawSection);roSec.observe($('sec'));
 const SHOP0={bv0:4,bv1:.8,tp0:8,tp1:1.2,fu0:10,fu1:1,ph0:10,ph1:1,fn0:5,fn1:.3,vG:70,vGr:60,vS:140,vF:220};
 S.shop=Object.assign({},SHOP0,S.shop||{});
 let JL=store.get('jl',[]);if(!Array.isArray(JL))JL=[];JL=JL.filter(j=>j&&!j.v);
-const save=()=>{store.set('s',{i:S.i,s:S.s,u:S.u,m:S.m,wb:S.wb,wp:S.wp,wtap:S.wtap,pre:S.pre,wn:S.wn,ww:S.ww,whs:S.whs,of:S.of,ps:S.ps,pe:S.pe,pc:S.pc,pk:S.pk,pg:S.pg,plc:S.plc,pT:S.pT,pe2:S.pe2,shop:S.shop});store.set('jl',JL)};
+const save=()=>{store.set('s',{i:S.i,s:S.s,u:S.u,m:S.m,wb:S.wb,wp:S.wp,wtap:S.wtap,pre:S.pre,wx:S.wx,wn:S.wn,ww:S.ww,whs:S.whs,of:S.of,ps:S.ps,pe:S.pe,pc:S.pc,pk:S.pk,pg:S.pg,plc:S.plc,pT:S.pT,pe2:S.pe2,shop:S.shop});store.set('jl',JL)};
 function render(){
   const p=P[S.i],L=U().L;if(!p[4][S.s])S.s=pickSch(p,S.s);
   const d=derive(p,S.s),g=d.g,u=U();
@@ -2247,7 +2254,9 @@ function layers(h0,t,land,a,bw){
   }
   return out;
 }
-function weld(p,sA,sB,wp=S.wp){
+/* welder experience: time factor 1.0 at 10 years; about +37 % at 1 year, +18 % at 3, -2 % at 20 (setup and arc both) */
+const xpM=y=>1+.55*(Math.exp(-Math.max(0,y)/3)-Math.exp(-10/3));
+function weld(p,sA,sB,wp=S.wp,wx=S.wx){
   const SH=S.shop;
   const D=p[3],tA=mmT(p[4][sA]),tB=mmT(p[4][sB]),tmin=Math.min(tA,tB),tmax=Math.max(tA,tB),dt=Math.round((tmax-tmin)*100)/100,N=npsIn(p);
   const taper=dt>0&&(S.wtap==='always'||(S.wtap==='auto'&&dt>1.6));
@@ -2265,8 +2274,9 @@ function weld(p,sA,sB,wp=S.wp){
   const area=gT+capA,kg=area*C*MAT[S.m][0]*1e-9,share=gArea(hHot,t,land)/area;
   const filler=kg*share/R.e+kg*(1-share)/F.e;
   const steps=[['stBevel',2*(SH.bv0+SH.bv1*N),0],['stTaper',taper?(SH.tp0+SH.tp1*N)*Math.max(1,dt/4):0,0],['stFit',SH.fu0+SH.fu1*N,0],['stPre',S.pre?SH.ph0+SH.ph1*N:0,0],
-    [nHot?'stRootHot':'stRoot',arcRoot/of,1,{p:R.n}],['stFill',arcFill/of,1,{n:nFill+nCap,p:F.n}],['stFinal',SH.fn0+SH.fn1*N,0]];
-  return{tA,tB,tmin,tmax,dt,taper,t,land,N,steps,tot:steps.reduce((a,x)=>a+x[1],0),kg,filler,passes,arc:arcRoot+arcFill,of,tl:taper?dt*4:0,top}}
+    [nHot?'stRootHot':'stRoot',arcRoot/of,1,{p:R.n}],['stFill',arcFill/of,1,{n:nFill+nCap,p:F.n}],['stFinal',SH.fn0+SH.fn1*N,0]],xm=xpM(wx==null?10:wx);
+  for(const x of steps)if(x[0]!=='stPre')x[1]*=xm;
+  return{tA,tB,tmin,tmax,dt,taper,t,land,N,steps,tot:steps.reduce((a,x)=>a+x[1],0),kg,filler,passes,arc:arcRoot+arcFill,of,tl:taper?dt*4:0,top,xm,pr,nFill,nCap,nHot}}
 let WR=null;
 /* every welding time is shown in hours (decimal hours, as estimates and man-hour sheets use); the model itself runs in minutes */
 const hrsN=m=>{const h=Math.max(.01,m/60);return fx(h,h<10?2:h<100?1:0)};
@@ -2282,7 +2292,7 @@ function renderWeld(){
   const opts=list.map(s=>`<option value="${s}">${s} · ${fmtT(geo(p,s).T)} ${L}</option>`).join('');
   $('wA').innerHTML=opts;$('wB').innerHTML=opts;$('wA').value=S.s;$('wB').value=S.wb;
   $('wP').value=S.wp;$('wTap').value=S.wtap;$('wPre').checked=S.pre;
-  for(const[id,k]of[['wN','wn'],['wW','ww'],['wHs','whs'],['wOF','of']])if(document.activeElement!==$(id))$(id).value=S[k];
+  for(const[id,k]of[['wN','wn'],['wW','ww'],['wHs','whs'],['wX','wx'],['wOF','of']])if(document.activeElement!==$(id))$(id).value=S[k];
   const r=WR=weld(p,S.s,S.wb),a=weld(p,S.s,S.s),b=weld(p,S.wb,S.wb),thick=r.tA>=r.tB?S.s:S.wb;
   $('wH').textContent=t('wH',{n:p[0],a:S.s,b:S.wb});
   $('wTot').innerHTML=fmtMin(r.tot);$('wDia').innerHTML=nu(fx(r.tot/60/r.N,2),t('uH'));
@@ -2308,7 +2318,49 @@ function renderWeld(){
   animSync();
   drawWeld();
   renderXP();
+  renderWPS(p,r);
 }
+/* weld sheet: a typical WPS summary for the joint on screen; the qualified WPS of the job governs */
+const WPF=[
+  {n:'Carbon steel',p:'P-No. 1',G:'ER70S-6',S:'E7018',F:'E71T-1C',gas:'',pur:'Not needed',ip:315,ss:0},
+  {n:'Stainless 304L',p:'P-No. 8',G:'ER308L',S:'E308L-16',F:'E308LT1-1',gas:'',pur:'Argon back purge, O₂ under 0.1 % (or by tint chart) until the hot pass is done',ip:175,ss:1},
+  {n:'Stainless 316L',p:'P-No. 8',G:'ER316L',S:'E316L-16',F:'E316LT1-1',gas:'',pur:'Argon back purge, O₂ under 0.1 % (or by tint chart) until the hot pass is done',ip:175,ss:1},
+  {n:'Duplex 2205',p:'P-No. 10H',G:'ER2209',S:'E2209-16',F:'E2209T1-1',gas:'',pur:'Argon (or Ar + 2 % N₂) back purge, O₂ under 0.1 %',ip:150,ss:2},
+  {n:'Cr-Mo P11 (P22)',p:'P-No. 4 (5A)',G:'ER80S-B2 (P22: ER90S-B3)',S:'E8018-B2 (P22: E9018-B3)',F:'E81T1-B2 (P22: E91T1-B3)',gas:'',pur:'Argon purge for a GTAW root is good practice',ip:315,ss:3}];
+const WPP={G:{root:['2.4 mm rod · 2.4 mm tungsten','70–110 A DCEN','10–13 V','50–80 mm/min'],fill:['2.4 or 3.2 mm rod','90–140 A DCEN','11–14 V','60–100 mm/min']},
+  S:{root:['2.5 mm','60–90 A DCEP','20–24 V','60–100 mm/min'],fill:['3.2 mm','90–130 A DCEP','21–25 V','100–160 mm/min'],big:['4.0 mm','130–170 A DCEP','22–26 V','120–200 mm/min']},
+  F:{root:['1.2 mm wire','140–180 A DCEP','22–25 V','150–250 mm/min'],fill:['1.2 mm wire','160–220 A DCEP','24–27 V','200–350 mm/min']}};
+function wpsData(p,r){
+  const m=WPF[S.m]||WPF[0],pr=r.pr,t=r.t,ss=m.ss,fil=k=>m[k];
+  const pre=ss===0?(t>25?'79 °C minimum (wall over 25 mm)':'10 °C minimum; dry the joint, 50–100 °C when cold or damp'):
+    ss===3?'P11: 120 °C minimum · P22: 177 °C minimum, held through welding':'None (10 °C minimum, joint dry)';
+  const pw=ss===0?(t>19?'Yes: 595–650 °C, 1 h per 25 mm, 1 h minimum (wall over 19 mm)':'Not required (wall 19 mm or under)'):
+    ss===3?'P11: 650–705 °C · P22: 705–760 °C, 1 h per 25 mm (thin-wall exemptions per code)':'Not required';
+  const gas=k=>k==='G'?'Argon 99.99 %, 8–12 L/min':k==='F'?(ss===0?'75 % Ar / 25 % CO₂ (or 100 % CO₂), 18–22 L/min':'75 % Ar / 25 % CO₂, 18–22 L/min'):'None (flux-shielded); keep E7018-type rods in a 120 °C oven';
+  const shield=[...new Set(pr.map(gas))].join(' · ');
+  const groove=`Single V, 37.5° ± 2.5° bevel${t>22?', compound 10° above 19 mm (B16.25)':''} · root face ${fx(r.land,1)} mm · root gap 2.4 mm`;
+  const big=pr[1]==='S'&&t>10;
+  const row=(k,proc,n,pass)=>{const w=WPP[proc][pass]||WPP[proc].fill;return{k,n,proc:PR[proc].n,fil:fil(proc),d:w[0],a:w[1],v:w[2],s:w[3]}};
+  const rows=[row('Root',pr[0],1,'root')];
+  if(r.nHot)rows.push(row('Hot pass',pr[1],1,'fill'));
+  if(r.nFill)rows.push(row('Fill',pr[1],r.nFill,big?'big':'fill'));
+  rows.push(row('Cap',pr[1],r.nCap,'fill'));
+  const insp=['VT of every pass, then the finished weld',ss===1||ss===2?'PMI of filler and base metal':'',ss===2?'Ferrite check: 30–65 % in the weld and HAZ':'',ss===3?'Hardness after PWHT: P11 ≤ 225 HB, P22 ≤ 241 HB':'','RT or UT as the spec asks (B31.3 normal service: 5 % random)'].filter(Boolean);
+  return{m,rows,kv:[['Joint',`Butt weld NPS ${p[0]}, OD ${fx(p[3],1)} mm, Sch ${S.s} to Sch ${S.wb}, weld thickness ${fx(t,2)} mm`],
+    ['Base metal',`${(MAT[S.m]||MAT[0])[2]} (${m.p})`],['Process',PROCS[S.wp]],['Groove',groove],
+    ['Filler',[...new Set(pr)].map(k=>`${PR[k].n}: ${fil(k)}`).join(' · ')],['Shielding gas',shield],['Back purge',m.pur],
+    ['Preheat',pre],['Interpass, max',`${m.ip} °C`],['PWHT',pw],['Position',`Pipe fixed: 6G / 5G (uphill) or rolled 1G`],['Inspection',insp.join(' · ')]]}}
+function renderWPS(p,r){
+  const box=$('wps');if(!box)return;const d=wpsData(p,r),xs=[2,5,10,20],here=xs.includes(S.wx)?xs:[...xs,S.wx].sort((a,b)=>a-b);
+  const tm=here.map(y=>({y,m:weld(p,S.s,S.wb,S.wp,y).tot}));
+  box.innerHTML=`<div class="row"><h3 class="sub" style="margin:0">Weld sheet for this joint · typical WPS summary</h3><button type="button" class="btn" id="wpsCopy">Copy the sheet</button></div>
+  <dl>${d.kv.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
+  <div class="scroll" style="margin-top:14px"><table><caption>Passes, ${r.passes.length} in all</caption><thead><tr><th scope="col">Pass</th><th scope="col">Beads</th><th scope="col">Process</th><th scope="col">Filler</th><th scope="col">Size</th><th scope="col">Current</th><th scope="col">Volts</th><th scope="col">Travel</th></tr></thead><tbody>
+  ${d.rows.map(x=>`<tr><th scope="row">${esc(x.k)}</th><td>${x.n}</td><td>${x.proc}</td><td>${esc(x.fil)}</td><td>${esc(x.d)}</td><td>${esc(x.a)}</td><td>${esc(x.v)}</td><td>${esc(x.s)}</td></tr>`).join('')}</tbody></table></div>
+  <h3 class="h4" style="margin-top:16px">Time per joint by welder experience</h3>
+  <div class="wxs">${tm.map(o=>`<span${o.y===S.wx?' style="outline:2px solid var(--heat)"':''}>${o.y} yr${o.y===1?'':'s'}: <b>${txtMin(o.m)}</b></span>`).join('')}</div>
+  <p class="note">With ${S.wx} year${S.wx===1?'':'s'} of experience: ${txtMin(r.tot)} per joint (${Math.abs(r.xm-1)<.005?'the base time':`${r.xm>=1?'+':''}${fx((r.xm-1)*100,0)} % on the 10-year time`}). Settings are typical starting ranges; the job's qualified WPS and PQR (ASME IX) govern.</p>`;
+  $('wpsCopy').onclick=()=>copy([`Weld sheet · NPS ${p[0]} Sch ${S.s} to Sch ${S.wb}`,...d.kv.map(([k,v])=>`${k}: ${v}`),'',['Pass','Beads','Process','Filler','Size','Current','Volts','Travel'].join('\t'),...d.rows.map(x=>[x.k,x.n,x.proc,x.fil,x.d,x.a,x.v,x.s].join('\t')),'',`Time per joint, ${S.wx} years experience: ${txtMin(r.tot)}`].join('\n'),'Weld sheet copied')}
 const BC={root:'#b4410f',hot:'#d0561a',cap:'#ffb347'};
 function drawWeld(){
   const svg=$('wsvg'),Wd=svg.clientWidth,H=svg.clientHeight,r=WR;if(!Wd||!H||!r)return;
@@ -2467,7 +2519,7 @@ $('wB').onchange=e=>{S.wb=e.target.value;renderWeld();save()};
 $('wP').onchange=e=>{S.wp=+e.target.value;renderWeld();save()};
 $('wTap').onchange=e=>{S.wtap=e.target.value;renderWeld();save()};
 $('wPre').onchange=e=>{S.pre=e.target.checked;renderWeld();save()};
-for(const[id,k,lo,hi]of[['wN','wn',1,9999],['wW','ww',1,99],['wHs','whs',1,24],['wOF','of',10,90]])$(id).oninput=e=>{const v=parseFloat(e.target.value);if(!isFinite(v))return;S[k]=Math.min(hi,Math.max(lo,k==='whs'?v:Math.round(v)));renderWeld();if(k!=='of')renderJL();save()};
+for(const[id,k,lo,hi]of[['wN','wn',1,9999],['wW','ww',1,99],['wHs','whs',1,24],['wX','wx',0,40],['wOF','of',10,90]])$(id).oninput=e=>{const v=parseFloat(e.target.value);if(!isFinite(v))return;S[k]=Math.min(hi,Math.max(lo,k==='whs'?v:Math.round(v)));renderWeld();if(k!=='of')renderJL();save()};
 window.addEventListener('hashchange',()=>{fromHash();render()});
 document.addEventListener('keydown',e=>{if(e.target.matches('input,select,textarea')||e.target.closest('table'))return;if(e.key==='ArrowRight')$('next').click();else if(e.key==='ArrowLeft')$('prev').click()});
 
@@ -4150,14 +4202,18 @@ function htChecks(o){const c=[],md=HT.md,w=o.t;
   c.push(['warn','After closing the valve, bleed the machine and watch the gauge for a few minutes. If the pressure climbs, the gate is not holding (often a chip on the seat): do not unbolt.']);
   return c}
 /* hot tap timeline, shared by the drawing and the 3D model. u 0..1:
-   0 valve on, closed · .05-.13 machine on · .13-.17 open the valve · .17-.27 test the stack, bleed it off · .27-.30 purge ·
+   0-.2 the fitting: fit-up, weld one side then the other on the live line (the flow cools each weld fast), inspect and test, valve on.
+   Then v = (u - .2) / .8 runs the tap: 0 valve on, closed · .05-.13 machine on · .13-.17 open the valve · .17-.27 test the stack, bleed it off · .27-.30 purge ·
    .30-.38 lower to touch · .38-.45 pilot · .45-.63 cut · .63 coupon free · .67-.78 retract · .78-.84 close · .84-.89 bleed · .89-.97 machine off */
-const HTA={u:.65,play:false,raf:0,t:0,o:null};
-const HTSTG=[[0,'The fitting is welded, inspected and tested. The valve is bolted on, closed'],[.05,'Bolt the adapter and the tapping machine onto the valve'],[.13,'Open the valve fully'],[.17,'Pressure-test the machine, valve and fitting together, then bleed the test off'],[.27,'Purge the air out of the machine (nitrogen on gas lines)'],[.30,'Lower the cutter through the open valve until it touches the pipe. Zero the travel scale'],[.38,'The pilot drill goes through the crown first. Line pressure fills the machine'],[.45,'The hole cutter cuts through the pipe wall at a steady feed'],[.63,'The coupon is free, held on the pilot by its latch. The scale shows the full travel'],[.67,'Retract the cutter and coupon fully above the valve gate'],[.78,'Close the valve'],[.84,'Bleed the machine to zero and watch the gauge: it must stay at zero, so the valve is holding'],[.89,'Unbolt the machine and lift it off. The coupon comes out with it'],[.97,'Done: count the coupon and latch. The valve stays on for the new branch']];
-function htTL(u){const c=x=>Math.min(1,Math.max(0,x)),L=(a,b)=>c((u-a)/(b-a)),l=(a,b,t)=>a+(b-a)*t;
-  return{m:u<.5?1-L(.05,.13):L(.89,.97),g:u<.5?L(.13,.17):1-L(.78,.84),free:u>=.63,
-    test:u>=.17&&u<.27?1-L(.24,.27):0,live:u<.42?0:u<.84?1:1-L(.84,.89),below:u>=.42,
-    e:(R,Tp,Ro,rel)=>u<.30?R:u<.38?l(R,Tp,L(.30,.38)):u<.45?l(Tp,Ro,L(.38,.45)):u<.63?l(Ro,rel,L(.45,.63)):u<.67?rel:u<.78?l(rel,R,L(.67,.78)):R}}
+const HTP=.2,HTA={u:0.72,play:false,raf:0,t:0,o:null};
+const HTSTG=[[0, "Fit up the fitting on the live pipe. Keep the flow steady and the pressure inside the procedure limit"], [0.04, "Weld the first side on the live line. The flowing product pulls heat out of the weld, so it cools fast"], [0.085, "Weld the second side. Fast cooling can leave the weld hard and cracked: low-hydrogen rods and enough heat input"], [0.13, "Let the welds cool, inspect them (VT, MT or UT) and pressure-test the fitting with a test cap"], [0.17, "Bolt the valve onto the branch flange, closed"], [0.2, "The valve is on, closed. The fitting is welded, inspected and tested"], [0.24, "Bolt the adapter and the tapping machine onto the valve"], [0.304, "Open the valve fully"], [0.336, "Pressure-test the machine, valve and fitting together, then bleed the test off"], [0.416, "Purge the air out of the machine (nitrogen on gas lines)"], [0.44, "Lower the cutter through the open valve until it touches the pipe. Zero the travel scale"], [0.504, "The pilot drill goes through the crown first. Line pressure fills the machine"], [0.56, "The hole cutter cuts through the pipe wall at a steady feed"], [0.704, "The coupon is free, held on the pilot by its latch. The scale shows the full travel"], [0.736, "Retract the cutter and coupon fully above the valve gate"], [0.824, "Close the valve"], [0.872, "Bleed the machine to zero and watch the gauge: it must stay at zero, so the valve is holding"], [0.912, "Unbolt the machine and lift it off. The coupon comes out with it"], [0.976, "Done: count the coupon and latch. The valve stays on for the new branch"]];
+/* weld heat on each side of the fitting: up while it is welded, then a fast fall as the flow carries the heat away */
+const htHeat=(u,a,b)=>u<a?0:u<b?.82+.18*Math.sin((u-a)*900):Math.exp(-(u-b)/.012);
+function htTL(u){const c=x=>Math.min(1,Math.max(0,x)),v=c((u-HTP)/(1-HTP)),Lu=(a,b)=>c((u-a)/(b-a)),L=(a,b)=>c((v-a)/(b-a)),l=(a,b,t)=>a+(b-a)*t;
+  return{v,vo:u<HTP?1-Lu(.17,HTP):0,w:[htHeat(u,.04,.085),htHeat(u,.085,.13)],arc:u>=.04&&u<.13?(u<.085?0:1):-1,cool:u>=.04&&u<.15,ftest:u>=.135&&u<.17?1-Lu(.162,.17):0,
+    m:v<.5?1-L(.05,.13):L(.89,.97),g:v<.5?L(.13,.17):1-L(.78,.84),free:v>=.63,
+    test:v>=.17&&v<.27?1-L(.24,.27):0,live:v<.42?0:v<.84?1:1-L(.84,.89),below:v>=.42,
+    e:(R,Tp,Ro,rel)=>v<.30?R:v<.38?l(R,Tp,L(.30,.38)):v<.45?l(Tp,Ro,L(.38,.45)):v<.63?l(Ro,rel,L(.45,.63)):v<.67?rel:v<.78?l(rel,R,L(.67,.78)):R}}
 const htStg=u=>{let s=HTSTG[0];for(const x of HTSTG)if(u>=x[0]-1e-9)s=x;return s};
 function htTools(o){return{Lp:Math.min(50,Math.max(12,.25*o.d)),Lc:Math.max(.55*o.d,45),wc:Math.max(2.5,Math.min(8,.05*o.d))}}
 /* branch flange class: the lowest B16.5 class (Group 1.1) rated for the line pressure at the line temperature; Class 300 when no pressure is given */
@@ -4174,10 +4230,10 @@ function htDraw(o,u){if(u==null)u=HTA.u;HTA.o=o;const W0=400,H0=470,cx=180,tee=H
     hF=yNm+(F?F.Y+F.rfh:0),Hv=Math.max(F?.55*F.O:0,1.2*o.dB,70),gt=Math.max(.16*Hv,10),hG=hF+3+Hv/2,hR=hG+gt/2+tl.Lp+8,need=Rsm+hR+tl.Lc+1.4*tl.wc+30;
   const k=Math.min(250/(1.55*o.D),(H0-70)/need),Ro=o.Ro*k,Ri=o.Ri*k,r=o.r*k,cy=H0-48-Rsm*k,crown=cy-Ro,f2=n=>n.toFixed(1),Rb=o.Db/2*k,rb=o.dB/2*k,ts=tsm*k,Rs=Rsm*k,yRel=cy-Math.sqrt(o.Ri*o.Ri-o.r*o.r)*k;
   const e=TL.e(hR,o.Ro+tl.Lp,o.Ro,o.Ro-o.T),yE=cy-e*k,free=TL.free,dy=free?(yRel-yE)*-1:0;
-  const yg=cy-hG*k,gh=gt*k,yv0=cy-(hF+3)*k,yv1=cy-(hF+3+Hv)*k,Wv=F?F.O/2*k:Rb*1.6,rm=Math.max(rb,r+tl.wc*k)+2,mo=TL.m*(yg+12);
+  const yg=cy-hG*k,gh=gt*k,yv0=cy-(hF+3)*k,yv1=cy-(hF+3+Hv)*k,Wv=F?F.O/2*k:Rb*1.6,rm=Math.max(rb,r+tl.wc*k)+2,vof=TL.vo*(yv0+12),mo=TL.m*(yg+12)+vof;
   const box=(x,y,txt,a,c,fs=12)=>{const w=txt.length*fs*.56+10,x0=a==='end'?x-w+5:a==='middle'?x-w/2:x-5;return `<rect x="${f2(x0)}" y="${f2(y-fs)}" width="${f2(w)}" height="${f2(fs+7)}" rx="4" fill="#061428" fill-opacity=".82"/>`+svgText(x,y,txt,a,c,`style="font-size:${fs}px"`)};
   const hp=(id,ang,bg,ln,sp=5)=>`<pattern id="${id}" width="${sp}" height="${sp}" patternUnits="userSpaceOnUse" patternTransform="rotate(${ang})"><rect width="${sp}" height="${sp}" fill="${bg}"/><line x1="0" y1="0" x2="0" y2="${sp}" stroke="${ln}" stroke-width="1"/></pattern>`;
-  let s=`<defs>${hp('htpW',45,'#3b5878','#9fb6d2')}${hp('htpS',-45,'#4a5f7a','#c3d2e4',4.5)}${hp('htpF',45,'#56677e','#d5dfeb',4)}${hp('htpC',-45,'#c9d3df','#6f7f93',3.5)}${hp('htpK',45,'#ffb020','#7a4a00',4)}${hp('htpM',45,'#9a7414','#f2c64a',4.5)}${hp('htpV',-45,'#2f4b70','#8fb0d8',4.5)}
+  let s=`<defs>${hp('htpW',45,'#3b5878','#9fb6d2')}${hp('htpS',-45,'#4a5f7a','#c3d2e4',4.5)}${hp('htpF',45,'#56677e','#d5dfeb',4)}${hp('htpC',-45,'#c9d3df','#6f7f93',3.5)}${hp('htpK',45,'#ffb020','#7a4a00',4)}${hp('htpM',45,'#9a7414','#f2c64a',4.5)}<radialGradient id="htGlow"><stop offset="0" stop-color="#fff4c2"/><stop offset=".35" stop-color="#ffb020" stop-opacity=".9"/><stop offset="1" stop-color="#ff5a1a" stop-opacity="0"/></radialGradient><linearGradient id="htHeatGL" x1="0" x2="1"><stop offset="0" stop-color="#ff8a2a"/><stop offset="1" stop-color="#8fc0ff"/></linearGradient><linearGradient id="htHeatGR" x1="1" x2="0"><stop offset="0" stop-color="#ff8a2a"/><stop offset="1" stop-color="#8fc0ff"/></linearGradient>${hp('htpV',-45,'#2f4b70','#8fb0d8',4.5)}
     <radialGradient id="htw" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#4b97ee" stop-opacity=".5"/><stop offset="1" stop-color="#1b4f9a" stop-opacity=".38"/></radialGradient>
     <linearGradient id="htBar" x1="0" x2="1"><stop offset="0" stop-color="#8d9aaa"/><stop offset=".45" stop-color="#eef3f9"/><stop offset="1" stop-color="#7a8796"/></linearGradient>
     <clipPath id="htClipF"><rect x="0" y="0" width="${W0}" height="${H0}"/></clipPath>
@@ -4196,26 +4252,36 @@ function htDraw(o,u){if(u==null)u=HTA.u;HTA.o=o;const W0=400,H0=470,cx=180,tee=H
   s+=`<g mask="url(#htHole)">${ring(Ro,Ri,'url(#htpW)')}</g>`;
   const yo=x=>cy-Math.sqrt(Math.max(0,o.Ro*o.Ro-x*x))*k,yi=x=>cy-Math.sqrt(Math.max(0,o.Ri*o.Ri-x*x))*k,yS=x=>cy-Math.sqrt(Math.max(0,(Rs/k)**2-x*x))*k;
   /* fitting */
-  const yN=cy-yNm*k;
+  const yN=cy-yNm*k,wpt=[];
   if(tee){s+=ring(Rs,Ro,'url(#htpS)');
-    for(const sg of[-1,1]){const xw=cx+sg*Rs;s+=`<path d="M${f2(xw)} ${f2(cy-ts*.9)}l${f2(sg*ts*.7)} ${f2(ts*.9)}l${f2(-sg*ts*.7)} ${f2(ts*.9)}Z" fill="#2c3036" stroke="#0a1a2e" stroke-width=".6"/>`}
+    for(const sg of[-1,1]){const xw=cx+sg*Rs;wpt.push([xw,cy]);s+=`<path d="M${f2(xw)} ${f2(cy-ts*.9)}l${f2(sg*ts*.7)} ${f2(ts*.9)}l${f2(-sg*ts*.7)} ${f2(ts*.9)}Z" fill="#2c3036" stroke="#0a1a2e" stroke-width=".6"/>`}
     for(const sg of[-1,1]){const x0=cx+sg*rb,x1=cx+sg*Rb,xa=sg*rb/k,xb=sg*Rb/k;s+=`<path d="M${f2(x0)} ${f2(yN)}L${f2(x1)} ${f2(yN)}L${f2(x1)} ${f2(yS(xb))}L${f2(x0)} ${f2(yS(xa))}Z" fill="url(#htpS)" stroke="#0a1a2e" stroke-width=".8"/>`}}
   else if(HT.f==='olet'){const Rw=Math.min(Rb*1.45,Ro*.98);
     for(const sg of[-1,1]){s+=`<path d="M${f2(cx+sg*rb)} ${f2(yN)}L${f2(cx+sg*Rb)} ${f2(yN)}L${f2(cx+sg*Rb*1.12)} ${f2(yN+(yo(Rb/k)-yN)*.35)}L${f2(cx+sg*Rw)} ${f2(yo(Rw/k))}L${f2(cx+sg*rb)} ${f2(yo(rb/k))}Z" fill="url(#htpS)" stroke="#0a1a2e" stroke-width=".8"/>`;
-      const xw=cx+sg*Rw,yw=yo(Rw/k),w=Math.max(3,o.t*k*.7);s+=`<path d="M${f2(xw)} ${f2(yw)}l${f2(sg*w)} ${f2(w*.6)}l${f2(-sg*w)} ${f2(-w*1.4)}Z" fill="#2c3036"/>`}}
+      const xw=cx+sg*Rw,yw=yo(Rw/k),w=Math.max(3,o.t*k*.7);wpt.push([xw+sg*w*.3,yw]);s+=`<path d="M${f2(xw)} ${f2(yw)}l${f2(sg*w)} ${f2(w*.6)}l${f2(-sg*w)} ${f2(-w*1.4)}Z" fill="#2c3036"/>`}}
   else{const tp=Math.max(o.t,6)*k,Rp=Math.min(Rb*1.8,Ro*.98),rp=Ro+tp;
     s+=`<path d="M${f2(cx-Rp)} ${f2(yo(Rp/k))}A${f2(Ro)} ${f2(Ro)} 0 0 1 ${f2(cx+Rp)} ${f2(yo(Rp/k))}L${f2(cx+Rp)} ${f2(cy-Math.sqrt(Math.max(0,rp*rp-Rp*Rp)))}A${f2(rp)} ${f2(rp)} 0 0 0 ${f2(cx-Rp)} ${f2(cy-Math.sqrt(Math.max(0,rp*rp-Rp*Rp)))}Z" fill="url(#htpS)" stroke="#0a1a2e" stroke-width=".8"/>`;
     for(const sg of[-1,1]){const xb=sg*Rb/k,ya=cy-Math.sqrt(Math.max(0,rp*rp-Rb*Rb));s+=`<path d="M${f2(cx+sg*rb)} ${f2(yN)}L${f2(cx+sg*Rb)} ${f2(yN)}L${f2(cx+sg*Rb)} ${f2(ya)}L${f2(cx+sg*rb)} ${f2(yo(rb/k))}Z" fill="url(#htpW)" stroke="#0a1a2e" stroke-width=".8"/>`;
-      const w=Math.max(3,o.tb*k*.8);s+=`<path d="M${f2(cx+sg*Rb)} ${f2(ya)}l${f2(sg*w)} 0l${f2(-sg*w)} ${f2(-w)}Z" fill="#2c3036"/>`}}
+      const w=Math.max(3,o.tb*k*.8);wpt.push([cx+sg*(Rb+w*.3),ya-w*.3]);s+=`<path d="M${f2(cx+sg*Rb)} ${f2(ya)}l${f2(sg*w)} 0l${f2(-sg*w)} ${f2(-w)}Z" fill="#2c3036"/>`}}
   /* weld-neck flange on the branch, valve above */
   if(flg){const F=flg.f,y0=yN,yb=yN-F.Y*k,yf=yb-F.rfh*k,yt=yf,yh=yN-(F.Y-F.tf)*k;
     for(const sg of[-1,1]){const X=sg*F.X/2*k,A=sg*F.Ah/2*k,Od=sg*F.O/2*k,R=sg*F.R/2*k,b=sg*rb;
       s+=`<path d="M${f2(cx+b)} ${f2(y0)}L${f2(cx+A)} ${f2(y0)}L${f2(cx+X)} ${f2(yh)}L${f2(cx+Od)} ${f2(yh)}L${f2(cx+Od)} ${f2(yb+F.rfh*k*0)}L${f2(cx+R)} ${f2(yb)}L${f2(cx+R)} ${f2(yf)}L${f2(cx+b)} ${f2(yf)}Z" fill="url(#htpF)" stroke="#0a1a2e" stroke-width=".8"/>`;
-      const xbo=cx+sg*F.W/2*k,db=F.db*IN*k*.5,yst=yv0-Math.max(4,F.tf*k)-6;s+=`<rect x="${f2(xbo-db)}" y="${f2(yst)}" width="${f2(2*db)}" height="${f2(yh-yst+8)}" fill="#2a2f36" stroke="#0a1a2e" stroke-width=".5"/>`;
+      const xbo=cx+sg*F.W/2*k,db=F.db*IN*k*.5,yst=yv0-Math.max(4,F.tf*k)-6-vof;if(TL.vo<.02)s+=`<rect x="${f2(xbo-db)}" y="${f2(yst)}" width="${f2(2*db)}" height="${f2(yh-yst+8)}" fill="#2a2f36" stroke="#0a1a2e" stroke-width=".5"/>`;
       const w=Math.max(2.5,o.tb*k*.7);s+=`<path d="M${f2(cx+A)} ${f2(y0)}l${f2(sg*w)} 0l${f2(-sg*w*.4)} ${f2(-w)}Z" fill="#2c3036"/>`}
     s+=`<rect x="${f2(cx-F.R/2*k)}" y="${f2(yf-2.2)}" width="${f2(F.R*k)}" height="2.2" fill="#22262c"/>`;
 }
+  /* welding the fitting on the live line: each weld glows, an arc at the one being welded, and the heat runs into the flowing product */
+  if(TL.cool)wpt.forEach(([x,y],i)=>{const h=TL.w[i];if(h<.02)return;const sg=x<cx?-1:1,rr=6+16*h;
+    s+=`<circle cx="${f2(x)}" cy="${f2(y)}" r="${f2(rr)}" fill="url(#htGlow)" opacity="${f2(Math.min(1,h*1.1))}"/>`;
+    if(TL.arc===i)s+=`<circle cx="${f2(x)}" cy="${f2(y)}" r="3.2" fill="#fff"/><path d="M${f2(x)} ${f2(y)}l${f2(sg*9)} -11M${f2(x)} ${f2(y)}l${f2(sg*12)} -4M${f2(x)} ${f2(y)}l${f2(sg*5)} -13" stroke="#ffe7a8" stroke-width="1.1"/>`;
+    /* heat path: weld → wall → product, drawn as arrows pointing into the bore */
+    const ang=Math.atan2(y-cy,x-cx);for(let j=0;j<3;j++){const a=ang+(j-1)*.16,r0=Math.hypot(x-cx,y-cy)-4,r1=Ri*.62;
+      s+=`<path d="M${f2(cx+r0*Math.cos(a))} ${f2(cy+r0*Math.sin(a))}L${f2(cx+r1*Math.cos(a))} ${f2(cy+r1*Math.sin(a))}" stroke="url(#htHeatG${sg>0?'R':'L'})" stroke-width="2.2" stroke-dasharray="5 3" opacity="${f2(Math.min(1,h*1.3))}"/><circle cx="${f2(cx+r1*Math.cos(a))}" cy="${f2(cy+r1*Math.sin(a))}" r="2.4" fill="#8fc0ff" opacity="${f2(Math.min(1,h*1.3))}"/>`}});
+  if(TL.cool)s+=box(cx,cy+Ri*.35,'heat goes into the flow','middle','#8fc0ff',10.5);
+  if(TL.ftest>0&&F){const yfT=cy-hF*k;s+=`<rect x="${f2(cx-rb)}" y="${f2(yfT)}" width="${f2(2*rb)}" height="${f2(yBo-yfT)}" fill="#ffb020" fill-opacity="${f2(.5*TL.ftest)}"/><rect x="${f2(cx-F.O/2*k)}" y="${f2(yfT-Math.max(5,F.tf*k*.8))}" width="${f2(F.O*k)}" height="${f2(Math.max(5,F.tf*k*.8))}" fill="url(#htpF)" stroke="#0a1a2e" stroke-width=".8"/>`+box(cx+F.O/2*k+6,yfT-2,'test cap','start','#cfe0f5',10)}
   /* gate valve (typical proportions): flanged body round the bore, the gate pocket and bonnet out to the left, the gate sliding across */
+  if(TL.vo<1){s+=`<g transform="translate(0 ${f2(-vof)})">`;
   {const ft=Math.max(4,(F?F.tf:20)*k),wb=Wv*.82,bl=2*rb+10,xB=cx-wb,ph=gh+6,wall=Math.max(3,ft*.6);
     for(const sg of[-1,1]){const xa=cx+sg*rb,xo=cx+sg*Wv,xw=cx+sg*wb;
       s+=`<path d="M${f2(xa)} ${f2(yv0)}L${f2(xo)} ${f2(yv0)}L${f2(xo)} ${f2(yv0-ft)}L${f2(xw)} ${f2(yv0-ft)}L${f2(xw)} ${f2(yv1+ft)}L${f2(xo)} ${f2(yv1+ft)}L${f2(xo)} ${f2(yv1)}L${f2(xa)} ${f2(yv1)}Z" fill="url(#htpV)" stroke="#0a1a2e" stroke-width=".8"/>`}
@@ -4224,6 +4290,7 @@ function htDraw(o,u){if(u==null)u=HTA.u;HTA.o=o;const W0=400,H0=470,cx=180,tee=H
     s+=`<rect x="${f2(cx-rb)}" y="${f2(yv0)}" width="${f2(2*rb)}" height="2.2" fill="#22262c"/>`;
     const gx=cx-rb-2-TL.g*(2*rb+4);s+=`<rect x="${f2(gx)}" y="${f2(yg-gh/2)}" width="${f2(2*rb+4)}" height="${f2(gh)}" rx="1.5" fill="url(#htpC)" stroke="#20354e" stroke-width=".8"/>`;
     const vt=`gate valve ${TL.g>.98?'open':TL.g<.02?'closed':TL.g>0?'moving':''}`.trim()+(flg?` · Class ${flg.c}`:'');s+=box(Math.min(cx+Wv+6,W0-6-(vt.length*10.5*.56+10)),yg+4,vt,'start','#cfe0f5',10.5)}
+  s+=`</g>`}
   /* adapter and tapping machine: they come on before the test and go off at the end, with the cutter and the coupon */
   s+=`<g transform="translate(0 ${f2(-mo)})">`;
   {const Ha=Math.max(26,.3*Hv*k),ya=yv1-2,ym=ya-Ha,wa=Wv*.7,wm=rm+Math.max(9,.14*(F?F.O:o.Db)*k),fa=Math.max(4,(F?F.tf:20)*k);
@@ -4249,13 +4316,13 @@ function htDraw(o,u){if(u==null)u=HTA.u;HTA.o=o;const W0=400,H0=470,cx=180,tee=H
   const yl=yTip-pw*2.2;s+=`<path d="M${f2(cx-pw/2)} ${f2(yl)}l${f2(-pw*.8)} ${f2(pw*.9)}M${f2(cx+pw/2)} ${f2(yl)}l${f2(pw*.8)} ${f2(pw*.9)}" stroke="#ffd27a" stroke-width="1.3" fill="none"/>`;
   s+=`</g>`;
   /* pressure in the bore, top left */
-  const pst=TL.test>0?['test pressure','#ffd27a']:TL.live>=1&&!gOpen&&TL.m<.01&&u>=.84?['bled to zero','#cfe0f5']:TL.live>0&&TL.live<1?['bleeding off','#8fc0ff']:TL.live>=1?['line pressure in the machine','#8fc0ff']:TL.m<.01&&u<.84?['no pressure in the machine','#a9c0dc']:null;
+  const pst=TL.cool&&TL.arc>=0?['welding on the live line','#ffb020']:TL.cool?['welds cooling into the flow','#8fc0ff']:TL.ftest>0?['fitting test pressure','#ffd27a']:TL.vo>0?null:TL.test>0?['test pressure','#ffd27a']:TL.live>=1&&!gOpen&&TL.m<.01&&TL.v>=.84?['bled to zero','#cfe0f5']:TL.live>0&&TL.live<1?['bleeding off','#8fc0ff']:TL.live>=1?['line pressure in the machine','#8fc0ff']:TL.m<.01&&TL.v<.84?['no pressure in the machine','#a9c0dc']:null;
   if(pst)s+=box(14,22,pst[0],'start',pst[1],11);
-  /* travel dimension */
-  const xd=Math.min(cx+Math.max(Rs,Rb,flg?flg.f.O/2*k:0)+18,W0-84);
+  /* travel dimension: once the valve is on */
+  if(TL.vo===0){  const xd=Math.min(cx+Math.max(Rs,Rb,flg?flg.f.O/2*k:0)+18,W0-84);
   s+=`<line x1="${f2(cx+r)}" y1="${f2(crown)}" x2="${xd+6}" y2="${f2(crown)}" stroke="#ffd27a" stroke-width=".8" stroke-dasharray="3 3"/><line x1="${f2(cx+r)}" y1="${f2(yRel)}" x2="${xd+6}" y2="${f2(yRel)}" stroke="#ffd27a" stroke-width=".8" stroke-dasharray="3 3"/>`;
   if(yRel-crown>14)s+=`<line x1="${xd}" y1="${f2(crown)}" x2="${xd}" y2="${f2(yRel)}" stroke="#ffd27a" stroke-width="1.5"/><path d="M${xd} ${f2(crown)}l-4 7h8zM${xd} ${f2(yRel)}l-4-7h8z" fill="#ffd27a"/>`;
-  s+=box(xd+10,(crown+yRel)/2+5,`travel ${lenU(o.T)}`,'start','#ffd27a',12);
+  s+=box(xd+10,(crown+yRel)/2+5,`travel ${lenU(o.T)}`,'start','#ffd27a',12);}
   s+=box(cx,Math.min(H0-30,cy+Rs+18),`${nm(o.p)} run · wall ${lenU(o.t)}`,'middle','#cfe0f5',11);
   if(TL.m<.01&&yT>yv1+4)s+=box(cx-r-6,Math.max(16,yT+14),`cutter ${lenU(o.d)}`,'end','#ffd27a',11);
   s+=`</g>`+box(14,H0-10,'hatched: cut section · amber: coupon','start','#a9c0dc',11)+box(W0-12,H0-10,'⊙ flow towards you','end','#a9c0dc',11);
@@ -4314,8 +4381,8 @@ function htStack(){const e=$('htStack');if(!e)return;const cx=165,f2=n=>n.toFixe
 /* play, scrub and the 3D model */
 function htPose(){const u=HTA.u;if(HTA.o&&!HTA.o.bad&&!$('hxvDw').hidden)htDraw(HTA.o,u);
   const v=HT3&&HT3.st.v;if(v&&v.ok&&HT3.st.on){v.setU(u);HT3.kick()}
-  $('htU').value=Math.round(u*1000);const g=htStg(u);$('htStg').textContent=g[1];$('htPlay').textContent=HTA.play?'Pause':HTA.res?'Resume':u>=1?'Play again':'Play the cut';$('htPlay').setAttribute('aria-pressed',HTA.play)}
-function htLoop(t){HTA.raf=0;if(!HTA.play)return;const dt=Math.min(.05,(t-(HTA.t||t))/1000);HTA.t=t;HTA.u=Math.min(1,HTA.u+dt/26);if(HTA.u>=1)HTA.play=false;htPose();if(HTA.play)HTA.raf=requestAnimationFrame(htLoop)}
+  $('htU').value=Math.round(u*1000);const g=htStg(u);$('htStg').textContent=g[1];$('htPlay').textContent=HTA.play?'Pause':HTA.res?'Resume':u>=1?'Play again':'Play the job';$('htPlay').setAttribute('aria-pressed',HTA.play)}
+function htLoop(t){HTA.raf=0;if(!HTA.play)return;const dt=Math.min(.05,(t-(HTA.t||t))/1000);HTA.t=t;HTA.u=Math.min(1,HTA.u+dt/32);if(HTA.u>=1)HTA.play=false;htPose();if(HTA.play)HTA.raf=requestAnimationFrame(htLoop)}
 function htPlay(on){HTA.play=on;if(!on)HTA.res=HTA.u<1;if(on){if(HTA.u>=1||!HTA.res)HTA.u=0;HTA.res=false;HTA.t=0;if(!HTA.raf)HTA.raf=requestAnimationFrame(htLoop)}htPose()}
 const HT3=$('ht3c')?p3Ctl($('ht3c'),()=>{const o=HTA.o||htCalc();if(!o||o.bad)return null;const fl=htFlange(o);if(!fl)return null;const F=fl.f,tl=htTools(o);
     return{D:o.D,t:o.t,Db:o.Db,tb:o.tb,d:o.d,T:o.T,Lp:tl.Lp,f:HT.f,tl:htTL,fl:{O:F.O,tf:F.tf,X:F.X,Ah:F.Ah,Y:F.Y,R:F.R,W:F.W,nb:F.nb,db:F.db*IN,dh:F.dh,rfh:F.rfh}}},
