@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تصور لعبة عالم الحداق</title>
+<meta name="claude:search" content="وثيقة تصور للعبة صيد كويتية بالحداق باليد: الفكرة والأعمدة وحلقة اللعب والعالم والصيد والتقدم والاقتصاد والإحساس واللعب مع الربع وخارطة الطريق. تفتح برسمة بحر الفجر وطراد وحداق وطيور تغوص، وتحتها أقسام بأرقام كبيرة وخطوات. تشبه وثيقة تصميم لعبة (game design document) أو عرض فكرة لعبة.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf7ef,#0b1d22);--ink:light-dark(#14262b,#e9f0ee);--mute:light-dark(#4d5f63,#a9bcbb);--sea:#0d3d4a;--sand:light-dark(#f3e7cf,#13303a);--acc:#e8734f;--line:light-dark(#e4d9c3,#21434c);--card:light-dark(#fff,#102a31)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Reem Kufi","IBM Plex Sans Arabic",sans-serif;line-height:1.15;margin:0}
+h1{font-size:clamp(38px,6vw,56px);color:#fff}
+h2{font-size:clamp(28px,4vw,38px);margin-bottom:10px}
+h3{font-size:20px;margin:0 0 4px}
+p{margin:0 0 12px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+html{scroll-padding-top:64px}
+header{background:var(--sea);color:#f2efe6}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px;align-items:center;padding:34px 0 30px}
+.hero p{font-size:19px;color:#d9e6e3;max-width:34em}
+.hero svg{width:100%;height:auto;display:block;border-radius:18px}
+.lead{font-size:22px!important;color:#fff!important;font-weight:500}
+.next{background:rgba(255,255,255,.08);border-inline-start:4px solid var(--acc);padding:12px 16px;border-radius:10px;margin-top:16px;color:#f2efe6}
+.next b{color:#ffb38f}
+nav{position:static;background:var(--bg);border-bottom:1px solid var(--line)}
+@media(min-width:900px){nav{position:sticky;top:0;z-index:5}}
+.scroll{display:flex;gap:6px;overflow-x:auto;padding:10px 0;white-space:nowrap}
+.scroll a{flex:none;color:var(--ink);text-decoration:none;padding:8px 14px;border-radius:999px;border:1px solid var(--line);font-size:15px;min-height:40px;display:inline-flex;align-items:center}
+.scroll a:hover,.scroll a:focus-visible{background:var(--sea);color:#fff;outline:none}
+section{padding:46px 0;border-bottom:1px solid var(--line)}
+section.band{background:var(--sand)}
+.sub{color:var(--mute);max-width:46em;font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;margin-top:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.card p{color:var(--mute);margin:0;font-size:16px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:14px;margin-top:20px}
+.fig b{display:block;font-family:"Reem Kufi",sans-serif;font-size:44px;line-height:1;color:var(--sea)}
+:root:not([data-theme=light]) .fig b{color:light-dark(var(--sea),#7fd3cf)}
+.fig span{color:var(--mute);font-size:15px}
+.fig.hot b{color:var(--acc)}
+.loops{display:grid;gap:16px;margin-top:18px}
+.loop{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.loop h3 small{font-family:"IBM Plex Sans Arabic";font-weight:400;color:var(--mute);font-size:15px;margin-inline-start:8px}
+.steps{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;padding:0;list-style:none}
+.steps li{background:var(--sand);border-radius:10px;padding:6px 12px;font-size:15px;position:relative}
+.steps li+li::before{content:"←";color:var(--acc);margin-inline-end:8px;font-weight:700}
+.ranks{display:flex;flex-direction:column;gap:6px;margin-top:16px}
+.rk{display:grid;grid-template-columns:7em minmax(0,1fr) 5em;gap:10px;align-items:center;font-size:15px}
+.rk i{display:block;height:14px;border-radius:7px;background:var(--sea)}
+:root:not([data-theme=light]) .rk i{background:light-dark(var(--sea),#3aa6a0)}
+.rk:last-child i{background:var(--acc)}
+.rk em{font-style:normal;color:var(--mute);text-align:left}
+table{width:100%;border-collapse:collapse;margin-top:16px;font-size:16px;background:var(--card);border-radius:14px;overflow:hidden}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+th{background:var(--sea);color:#fff;font-weight:500}
+td:last-child{font-weight:500}
+.road{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin-top:18px}
+.road .card h3{color:var(--acc)}
+.road ul{margin:8px 0 0;padding-inline-start:18px;color:var(--ink);font-size:16px}
+.road li{margin-bottom:4px}
+.tag{display:inline-block;font-size:13px;padding:2px 8px;border-radius:999px;background:var(--sand);color:var(--mute);margin-inline-start:4px;vertical-align:middle}
+.risk td:first-child{font-weight:700}
+footer{padding:26px 0 40px;color:var(--mute);font-size:14px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.hero svg{order:-1}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;color:var(--mute);font-weight:400}.stack td:empty{display:none}.rk{grid-template-columns:5.5em minmax(0,1fr) 4.5em}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.bird{animation:fl 3.2s ease-in-out infinite}.bird:nth-child(2n){animation-duration:2.6s}
+@keyframes fl{50%{transform:translateY(-6px)}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header>
+ <div class="wrap hero">
+  <div>
+   <h1>عالم الحداق</h1>
+   <p class="lead">حداق كويتي حقيقي بجيبك. البحر يمشي على ساعة الكويت، والسمك ينبر بالموسم والماية والعدة، مو بالحظ.</p>
+   <p>لعبة لكل كويتي يحب البحر: اللي يحدق كل أسبوع ويبي يعيشها وهو بالبيت، واللي يبي يتعلم الحداق صح قبل لا يطلع. وهي الوحيدة فيها الحداق باليد: بين 519 لعبة صيد بمتجر أبل و49 بقوقل بلاي، ما لقينا ولا وحدة.</p>
+   <div class="next"><b>الخطوة الجاية:</b> نسهّل أول نص ساعة للمبتدئ، ونطلعها تطبيق للآيفون والأندرويد عشان الاهتزاز والتنبيهات.</div>
+  </div>
+  <svg viewBox="0 0 1200 560" style="direction:ltr" role="img" aria-label="رسمة: طراد عند الفجر والحداق يمسك الخيط بإيده، الخيط نازل لهامور عند القطعة، وطيور تغوص على الچنعد، وجسر جابر بالأفق">
+   <defs>
+    <linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fb9cf"/><stop offset=".75" stop-color="#f1b585"/><stop offset="1" stop-color="#f6c99b"/></linearGradient>
+    <linearGradient id="sw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f8f80"/><stop offset=".45" stop-color="#1f5f62"/><stop offset="1" stop-color="#0a2e35"/></linearGradient>
+    <radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3d6"/><stop offset=".5" stop-color="#ffd39a"/><stop offset="1" stop-color="#ffd39a" stop-opacity="0"/></radialGradient>
+   </defs>
+   <rect width="1200" height="210" fill="url(#sk)"/>
+   <circle cx="300" cy="196" r="70" fill="url(#sun)"/><circle cx="300" cy="200" r="24" fill="#fff0d0"/>
+   <!-- جسر جابر -->
+   <g fill="#6b6f74" opacity=".55"><rect x="0" y="188" width="760" height="4"/></g>
+   <g fill="#6b6f74" opacity=".55" id="piers"></g>
+   <rect x="0" y="206" width="1200" height="354" fill="url(#sw)"/>
+   <path d="M0 210 Q60 204 120 210 T240 210 T360 210 T480 210 T600 210 T720 210 T840 210 T960 210 T1080 210 T1200 210 V218 H0Z" fill="#6aa595" opacity=".6"/>
+   <path d="M230 214 h140 M250 222 h100 M270 230 h60" stroke="#ffe2b8" stroke-width="3" opacity=".7"/>
+   <!-- القاع والقطعة -->
+   <path d="M0 520 Q100 500 200 515 T420 505 Q470 470 520 480 Q560 455 610 478 Q650 470 690 500 T900 512 T1200 505 V560 H0Z" fill="#5c5348"/>
+   <g fill="#c7745a"><circle cx="500" cy="482" r="9"/><circle cx="540" cy="470" r="12" fill="#8f6aa0"/><circle cx="585" cy="478" r="8" fill="#d9a35a"/><circle cx="625" cy="486" r="10"/></g>
+   <!-- الطراد -->
+   <g transform="translate(560 196)">
+    <path d="M-120 2 L130 -6 L104 26 L-100 26 Z" fill="#f4f4f0" stroke="#2c3b40" stroke-width="2"/>
+    <rect x="-96" y="10" width="190" height="5" fill="#1f6fa8"/>
+    <text x="70" y="22" font-size="12" fill="#2c3b40" font-family="IBM Plex Sans Arabic">KW 2418</text>
+    <rect x="-30" y="-30" width="44" height="26" fill="#d9dde0" stroke="#2c3b40" stroke-width="1.5"/><rect x="-24" y="-26" width="32" height="10" fill="#2b4a5a"/>
+    <path d="M-48 -34 h80" stroke="#c9c2b0" stroke-width="5"/><path d="M-44 -34 v30 M28 -34 v30" stroke="#8b8b8b" stroke-width="2"/>
+    <rect x="-118" y="-14" width="18" height="24" fill="#2c2f33"/>
+    <path d="M100 -50 v44" stroke="#555" stroke-width="2"/><path d="M100 -50 h22 l-4 7 4 7 h-22z" fill="#2c8a4a"/><rect x="100" y="-43" width="22" height="5" fill="#fff"/><rect x="100" y="-38" width="22" height="5" fill="#c23b2a"/><path d="M100 -50 v15 l-5 -7z" fill="#111"/>
+    <!-- الحداق بالغترة -->
+    <circle cx="68" cy="-30" r="10" fill="#c9a27a"/><path d="M56 -34 q12 -16 24 0 l4 22 h-32z" fill="#fbfbf8"/><rect x="58" y="-20" width="22" height="20" fill="#f0efe9"/>
+    <path d="M78 -14 L96 -2" stroke="#c9a27a" stroke-width="5" stroke-linecap="round"/>
+   </g>
+   <!-- انعكاس -->
+   <path d="M445 226 h250 l-20 10 h-210z" fill="#ffffff" opacity=".12"/>
+   <!-- الخيط -->
+   <path d="M656 194 Q660 260 640 330 T612 458" fill="none" stroke="#fff" stroke-width="2" opacity=".9"/>
+   <ellipse cx="610" cy="462" rx="5" ry="8" fill="#7b868c"/>
+   <!-- الهامور -->
+   <g transform="translate(700 458)"><ellipse cx="0" cy="0" rx="48" ry="17" fill="#6d5a40"/><path d="M44 0 l26 -16 v32z" fill="#6d5a40"/><path d="M-30 -14 q20 -14 50 -4" fill="#5a4a34"/><circle cx="-32" cy="-4" r="3" fill="#111"/><g fill="#3f3224"><circle cx="-6" cy="-4" r="4"/><circle cx="12" cy="4" r="4"/><circle cx="26" cy="-6" r="3"/><circle cx="-14" cy="7" r="3"/></g></g>
+   <!-- الطيور والماية تفور -->
+   <g stroke="#2a2f2e" stroke-width="3" fill="none" stroke-linecap="round">
+    <path class="bird" d="M940 120 q10 -10 20 0 q10 -10 20 0"/><path class="bird" d="M1010 96 q8 -8 16 0 q8 -8 16 0"/><path class="bird" d="M1060 140 q9 -9 18 0 q9 -9 18 0"/><path class="bird" d="M985 160 q7 -7 14 0 q7 -7 14 0"/>
+    <path d="M1030 176 l6 22 l6 -22"/>
+   </g>
+   <g fill="#f4fbff"><circle cx="1000" cy="208" r="3"/><circle cx="1016" cy="203" r="2.5"/><circle cx="1036" cy="206" r="3.5"/><circle cx="1054" cy="202" r="2.5"/><circle cx="1070" cy="207" r="3"/><circle cx="1088" cy="204" r="2"/></g>
+   <g fill="#c9d7d4" opacity=".8"><path d="M990 246 l28 -4 -6 6z"/><path d="M1040 262 l30 -5 -6 7z"/><path d="M1080 240 l24 -3 -5 5z"/></g>
+   <!-- تسميات بمكانها -->
+   <g font-family="IBM Plex Sans Arabic" font-size="27" fill="#fff" font-weight="500">
+    <text x="760" y="140" fill="#14262b">الحداق باليد</text>
+    <text x="1170" y="76" text-anchor="end" fill="#14262b">طيور تغوص على الچنعد</text>
+    <text x="820" y="440">الهامور عند القطعة</text>
+    <text x="40" y="178" fill="#3e4447" font-size="22">جسر جابر</text>
+    <text x="40" y="300" font-size="22" opacity=".85">البلد والميدار والييمة: كل وحدة تفرق</text>
+   </g>
+  </svg>
+ </div>
+</header>
+
+<nav aria-label="أقسام التصور"><div class="wrap scroll">
+ <a href="#idea">الفكرة</a><a href="#pillars">الأعمدة</a><a href="#loop">حلقة اللعب</a><a href="#world">العالم</a><a href="#fishing">الصيد</a><a href="#progress">التقدم</a><a href="#economy">الاقتصاد والقانون</a><a href="#feel">الإحساس</a><a href="#friends">الربع</a><a href="#money">المال</a><a href="#joon">قدام الجون</a><a href="#road">خارطة الطريق</a><a href="#risks">المخاطر</a>
+</div></nav>
+
+<main>
+<section id="idea"><div class="wrap">
+ <h2>الطلب موجود، والحداق باليد محد سواه</h2>
+ <p class="sub">لعبة «الجون» طلعت بديسمبر 2026 وتصدرت الألعاب المجانية بالكويت. اليوم تقييمها 4.60 من 373، وزاد 75 تقييم بيوم واحد. وأكثر طلب باقي عند لاعبيها: «خيوط حداق» و«الحجم يحكم شنو تصيد».</p>
+ <div class="figs">
+  <div class="fig hot"><b>0</b><span>ألعاب فيها حداق باليد، من كل ألعاب الصيد اللي مسحناها</span></div>
+  <div class="fig"><b>4.60</b><span>تقييم الجون من 373: الكويتيين يبون لعبة بحر</span></div>
+  <div class="fig"><b>519</b><span>لعبة صيد بمتجر أبل بـ26 دولة، و49 بقوقل بلاي</span></div>
+  <div class="fig"><b>1</b><span>لعبة صيد عربية بالمتجر كله: الجون</span></div>
+ </div>
+ <p style="margin-top:18px">اللاعب اللي نبنيها له: <b>الحداق الكويتي</b> اللي يطلع كل أسبوع ويبي يعيشها بالبيت، و<b>الشاب اللي يبي يتعلم</b> قبل لا يطلع مع أبوه أو ربعه، و<b>الخليجي</b> اللي يعرف نفس البحر ونفس السمك.</p>
+</div></section>
+
+<section id="pillars" class="band"><div class="wrap">
+ <h2>خمسة أعمدة ما نتنازل عنها</h2>
+ <p class="sub">أي فكرة جديدة نقيسها على هالخمسة. إذا كسرت وحدة منها ما تدخل اللعبة.</p>
+ <div class="grid">
+  <div class="card"><h3>الصدق</h3><p>مكان حقيقي، وسمك حقيقي بطوله ووزنه، وقانون حقيقي (القرار 222/2020)، ولهجة البحر: ينبر، يضرب، اكرب عليه، السجي والثبر.</p></div>
+  <div class="card"><h3>العدة تفرق، مو الحظ</h3><p>الخيط والميدار والبلد والترديعة والييمة كلها تأثر. «قراءة العدّة» تقول لك وش ناقص لسمكتك ورقمه.</p></div>
+  <div class="card"><h3>الوقت الحقيقي</h3><p>ساعة الكويت بالدقيقة: الفجر والمغرب، والمد والجزر، والقمر، والريح باسمها، والطالع. السمك يتحرك معها.</p></div>
+  <div class="card"><h3>الحداق باليد هو الأساس</h3><p>الخيط على صبعك تحس فيه النبرة، وتشبك وتكرب وتفك إيدك إذا ركضت. والسنارة والتشخيط والجق إضافة.</p></div>
+  <div class="card"><h3>البحر للربع</h3><p>علامات بالإحداثيات تتبادلها، وصيدة تشاركها، والديوانية تنهدى لها. بدون قمار ولا طاقة ولا صناديق حظ.</p></div>
+ </div>
+</div></section>
+
+<section id="loop"><div class="wrap">
+ <h2>ثلاث حلقات: نبرة، وطلعة، وموسم</h2>
+ <p class="sub">اللاعب يرجع لأن كل حلقة تفتح اللي بعدها: النبرة تعلمك العدة، والطلعة تعلمك المكان والوقت، والموسم يعلمك البحر.</p>
+ <div class="loops">
+  <div class="loop"><h3>النبرة <small>نص دقيقة</small></h3><ul class="steps"><li>تنزّل الخيط</li><li>تنطر: الخيط يرجف وتسمع طقة</li><li>تشبك على طول</li><li>تكرب وتفك إيدك إذا ركضت</li><li>الخيط يحمر قبل لا ينقطع</li><li>تطلع السمكة</li></ul></div>
+  <div class="loop"><h3>الطلعة <small>ساعة لعب</small></h3><ul class="steps"><li>تشوف المد والريح</li><li>تجهز العدة والييمة والثلج</li><li>تنزّل الطراد بالمسنة</li><li>تروح محدق أو علامتك أو تلحق الطيور</li><li>تملي السحارة</li><li>ترجّع اللي ما يجوز</li><li>تبيع برخصة أو تهدي الديوانية</li></ul></div>
+  <div class="loop"><h3>الموسم <small>أسابيع</small></h3><ul class="steps"><li>الطالع يتغير</li><li>سمك يدخل وسمك يطلع وسمك ينحظر</li><li>رتبة جديدة</li><li>طراد أكبر يوصل أبعد</li><li>الألبوم يكمل والكؤوس تزيد</li></ul></div>
+ </div>
+</div></section>
+
+<section id="world" class="band"><div class="wrap">
+ <h2>بحر الكويت كله، على ساعته</h2>
+ <div class="figs">
+  <div class="fig"><b>42</b><span>محدق، منها 11 سيف و9 ممنوعة بالقانون</span></div>
+  <div class="fig"><b>6</b><span>مراسي ومسنات: رأس الأرض، الوطية، سوق شرق، السالمية، الفحيحيل، الخيران</span></div>
+  <div class="fig"><b>9</b><span>رياح بأسمائها: شمال، بارح، نعشي، كوس، سهيلي…</span></div>
+  <div class="fig"><b>24/7</b><span>ساعة الكويت الحقيقية: ليل ونهار ومد وقمر وطالع</span></div>
+ </div>
+ <p style="margin-top:18px">لكل محدق عمقه وقاعه (صخر، قطعة، غارق، طين، رمل) وجرة مايته والسمك المعروف فيه. والبعيد ما توصله إلا بطراد يتحمل الريح ويكفيه الديزل، والمسنة ما تنزّل إلا إذا الماية كافية.</p>
+</div></section>
+
+<section id="fishing"><div class="wrap">
+ <h2>العدة الحقيقية، والقتال بالشد</h2>
+ <p class="sub">مو «أثقل من الخيط ينقطع». الشد يتغير مع ركضة السمكة وثخن الخيط والميدار، وأنت اللي تقرر متى تكرب ومتى تفك.</p>
+ <div class="figs">
+  <div class="fig"><b>43</b><span>سمكة بالطول والوزن وأسماء الأحجام (مزيزي، بالول، طريجعي)</span></div>
+  <div class="fig"><b>4</b><span>طرق: الخيط باليد، والسنارة، والتشخيط، والجق</span></div>
+  <div class="fig"><b>20</b><span>ييمة: 18 طبيعية بحالاتها، والميرور والجق</span></div>
+  <div class="fig"><b>8</b><span>ترديعات: من «بلد وميدار» لين «مسيم علاق»</span></div>
+  <div class="fig"><b>26</b><span>ميدار بقياسها، و9 بلد من ربع لين 8</span></div>
+  <div class="fig"><b>25–120</b><span>الخيط بالنمرة: الثخين يشيل، والرفيع يخدع الحذر</span></div>
+ </div>
+</div></section>
+
+<section id="progress" class="band"><div class="wrap">
+ <h2>تتقدم برتب البحر</h2>
+ <p class="sub">الرتب من أسماء بحارة السفينة الكويتية. كل رتبة تفتح محادق أبعد وعدة وطراريد.</p>
+ <div class="ranks" id="ranks"></div>
+ <div class="grid">
+  <div class="card"><h3>الطراريد</h3><p>16 قدم ينسحب بالتريله للقريب، و21 يوصل فيلكا، و26 يوصل كبر، و32 قاروه وأم المرادم، ولنش 40 لأبعد مكان وبأي جو.</p></div>
+  <div class="card"><h3>الألبوم والكؤوس</h3><p>«صدت كذا من 43»، وأكبر وحدة لكل نوع، و«أول مرة تصيدها» و«رقمك القياسي»، وكأس للي توصل 80% من أكبر حجم.</p></div>
+  <div class="card"><h3>مهمة اليوم</h3><p>وحدة كل يوم بتوقيت الكويت من سمك الموسم، وجايزتها ثابتة: 150 روبية و40 خبرة.</p></div>
+  <div class="card"><h3>الرخص والأجهزة</h3><p>رخصة صياد للبيع، والقارمن للعلامات والقطع، والفش فايندر من العمق لين أقواس السمك، والرادار يوسّع شوفتك.</p></div>
+ </div>
+</div></section>
+
+<section id="economy"><div class="wrap">
+ <h2>الفلوس من البحر، والقانون يحكمه</h2>
+ <div class="grid">
+  <div class="card"><h3>السوق</h3><p>سعر كل سمكة بالكيلو يتغير كل يوم، والطازج يجيب أكثر. البيع برخصة صياد بس، لأن الهاوي ما يبيع بالقانون.</p></div>
+  <div class="card"><h3>الديوانية</h3><p>قبل الرخصة تهدي صيدك، وتاخذ خبرة وسمعة. هذا الحداق الكويتي على حقه.</p></div>
+  <div class="card"><h3>السحارة</h3><p>السطل 8 كغ، والسحارة 25 بالبر، وبالطراد من 40 لين 300. والثلج يذوب مع حرارة الجو، فلازم ترجع قبل لا يخرب صيدك.</p></div>
+  <div class="card"><h3>الدوريات</h3><p>تفتش على القوانين الحقيقية: موسم الحظر، والحد الأدنى للطول، والسمك المحمي، والمناطق الممنوعة، والليل. والمخالفة غرامة وحجز.</p></div>
+ </div>
+</div></section>
+
+<section id="feel" class="band"><div class="wrap">
+ <h2>تحس بالبحر، مو تشوف أرقام</h2>
+ <div class="grid">
+  <div class="card"><h3>المشهد</h3><p>السما بوقتها، والموج بقوة الريح، والماية عكرة بلون جون الكويت، والقاع بنوعه. والطراد يتمايل وله انعكاس، والنوخذة بغترته.</p></div>
+  <div class="card"><h3>النبرة بثلاث قنوات</h3><p>الخيط يرجف بالمشهد، وصوت طقة للخفيفة وضربة للقوية، واهتزاز بالأندرويد. والآيفون يحتاج تطبيق.</p></div>
+  <div class="card"><h3>الصوت</h3><p>البحر يعلى مع الريح، والخيط يصفر يوم تركض السمكة، والمكينة تطقطق، والطرطشة يوم تطلع.</p></div>
+  <div class="card"><h3>إيقاع النبر</h3><p>بالعدة الصح ووقت السمك نبرة كل ~7 ثواني، والعادي ~20، والماية الميتة دقايق. الانتظار جزء من الحداق.</p></div>
+ </div>
+</div></section>
+
+<section id="friends"><div class="wrap">
+ <h2>البحر للربع، والعلامة هي الكنز</h2>
+ <p class="sub">بمراجعات الجون، اللاعبين يتبادلون العلامات بلغة البحر: «روحوا يسار الشراع ب٥ صبات مبين الشيم». عندنا هذا صار نظام.</p>
+ <div class="grid">
+  <div class="card"><h3>علاماتي</h3><p>تحفظ مكانك بالضبط بالقارمن وتسميه، وتنسخه لربعك، وتلصق علامتهم بالأرقام العربية أو الإنجليزية. وأنت عليها سمك القاع يزيد.</p></div>
+  <div class="card"><h3>تجمّع السمك</h3><p>طيور تغوص والماية تفور على الچنعد والخباط والضلعة والتونا والحمام، بموسمهم وبالفجر والمغرب. نفس التجمّع لكل اللاعبين بنفس الوقت، فتقدر تقول لربعك «الحقوا».</p></div>
+  <div class="card"><h3>شارك الصيدة</h3><p>السمكة والوزن والطول والمكان بإحداثياته والييمة والخيط، بضغطة.</p></div>
+ </div>
+</div></section>
+
+<section id="money" class="band"><div class="wrap">
+ <h2>مجانية، ونبيع الشكل والراحة بس</h2>
+ <div class="grid">
+  <div class="card"><h3>نبيع</h3><p>شكل الطراد (اللون والرقم والظلة والعلم)، ولبس الحداق، وراحة مثل خانات علامات زيادة. وروبيات للي يبي يختصر.</p></div>
+  <div class="card"><h3>ما نبيع</h3><p>طراد أقوى أو عدة أقوى بفلوس حقيقية بس، ولا صناديق حظ، ولا طاقة تخلص. الصيد بالعدة والمعرفة.</p></div>
+  <div class="card"><h3>نوعد ونلتزم</h3><p>الأسعار داخل اللعبة ثابتة، والحفظ ما يضيع، واللي بصور المتجر هو اللي باللعبة.</p></div>
+ </div>
+</div></section>
+
+<section id="joon"><div class="wrap">
+ <h2>قدام الجون: نكمّل اللي ناقصهم</h2>
+ <p class="sub">الجون فتحت الباب، ونحترم شغلها. بس اللعبتين مختلفتين: الجون رحلة وبيع، وعالم الحداق صيد بالعمق.</p>
+ <table class="stack">
+  <thead><tr><th>البند</th><th>الجون</th><th>عالم الحداق</th></tr></thead>
+  <tbody id="cmp"></tbody>
+ </table>
+</div></section>
+
+<section id="road" class="band"><div class="wrap">
+ <h2>خارطة الطريق</h2>
+ <p class="sub">الأولوية للي يخلي اللاعب يرجع بكرة، بعدين للي يجيب ربعه.</p>
+ <div class="road">
+  <div class="card"><h3>الحين <span class="tag">شغال</span></h3><ul>
+   <li>42 محدق و43 سمكة بالوقت الحقيقي</li><li>الحداق باليد والسنارة والتشخيط والجق</li><li>القتال بالشد والنبر حسب الوقت</li><li>المشهد والصوت والنبرة</li><li>الألبوم والكؤوس ومهمة اليوم</li><li>علاماتي وتجمّع السمك والسحارة</li><li>الدوريات والقوانين الحقيقية</li></ul></div>
+  <div class="card"><h3>الجاي</h3><ul>
+   <li>أول نص ساعة أسهل: وضع المبتدئ والعدة المقترحة بضغطة</li><li>تطبيق آيفون وأندرويد: اهتزاز وتنبيه «السجي بعد ساعة»</li><li>نتأكد من بيانات 18 سمكة تقديرية مع حداقة</li><li>سوق الفحيحيل، وصيانة المكينة، وبوصلة واتجاه الريح</li><li>شكل الطراد: اللون والرقم والظلة والعلم</li><li>تحدي يومي للربع بنتيجة تنسخها</li></ul></div>
+  <div class="card"><h3>بعدها</h3><ul>
+   <li>طلعة الربع أونلاين بطراد واحد، مع الأصدقاء بس، والمايك مطفي من الأساس</li><li>بطولات بالموسم: چنعد الشتا وشعم الصيف</li><li>منظر الصيد ثلاثي الأبعاد للهامور والچنعد</li><li>المد من بيانات رسمية بدال التقريب</li></ul></div>
+ </div>
+</div></section>
+
+<section id="risks"><div class="wrap">
+ <h2>المخاطر وكيف نتعامل معها</h2>
+ <table class="stack risk">
+  <thead><tr><th>الخطر</th><th>ليش مهم</th><th>وش نسوي</th></tr></thead>
+  <tbody>
+   <tr><td>معقدة على المبتدئ</td><td>العدة كثيرة والمصطلحات تخوّف أول مرة</td><td>النوخذة يعلمك، والعدة المقترحة بضغطة، ونفتح العدة شوي شوي مع الرتب</td></tr>
+   <tr><td>بيانات تقديرية</td><td>18 من 43 سمكة موسمها وييمتها تقدير، والحداقة بيلاحظون</td><td>نراجعها مع حداقة ونكتب «تقديري» لين تتأكد</td></tr>
+   <tr><td>الآيفون بدون اهتزاز</td><td>سفاري ما يسمح للصفحات تهز التلفون</td><td>تطبيق يلف اللعبة نفسها</td></tr>
+   <tr><td>اللعبة صفحة ويب</td><td>صعب تنلقى وما تنزل من المتجر</td><td>نطلعها بالمتجرين، ونخلي الويب للتجربة</td></tr>
+   <tr><td>الأونلاين يبي سيرفر وأمان</td><td>عمر اللاعبين يبدأ صغير، وشكاوى الصوت بالجون واضحة</td><td>نأجله، ونبدأ بالعلامات والتحدي بدون سيرفر</td></tr>
+  </tbody>
+ </table>
+</div></section>
+</main>
+<footer><div class="wrap">مبني على اللعبة كما هي اليوم (17 ديسمبر 2026)، وعلى مسح متجر أبل بـ26 دولة وقوقل بلاي، وتحليل الجون نسخة 1.0.10 و89 مراجعة.</div></footer>
+
+<script>
+{
+ const R=[['سيب',0],['سكوني',300],['مجدمي',1000],['نوخذة',2600],['كابتن',6000],['قبطان',12000]];
+ const mx=12000;
+ document.getElementById('ranks').innerHTML=R.map(([n,x])=>`<div class="rk"><b>${n}</b><i style="width:${Math.max(3,x/mx*100)}%"></i><em>${x.toLocaleString('en-US')} خبرة</em></div>`).join('');
+ const C=[
+  ['الفكرة','جولة بوقت: نقعة، صيد، خن، سوق','صيد بالعمق على ساعة الكويت'],
+  ['الحداق باليد','ما فيه، سنارة بس','الأساس'],
+  ['السمك','8 أنواع تقريباً','43 نوع بالطول والوزن'],
+  ['القطع','أثقل من حد الخيط = ينقطع','بالشد وقرارك'],
+  ['رجّعها','ما فيه','دايماً، ولها خبرة'],
+  ['القانون','حد وزن لكل رتبة','القرار 222/2020: الحظر والطول والمحمي'],
+  ['الوقت','نهار بس بالصور','ليل وفجر ومغرب ومد وقمر'],
+  ['الحفظ','سيرفر، والصيد يضيع','على جهازك'],
+  ['الأونلاين','فيه، بصوت عام','بعدين، للأصدقاء بس'],
+  ['الطراد','تسوقه بنفسك','تختار المحدق ويمشي بوقته وديزله']];
+ document.getElementById('cmp').innerHTML=C.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
+ const pg=document.getElementById('piers');let h='';for(let x=10;x<760;x+=38)h+=`<rect x="${x}" y="188" width="3" height="18"/>`;pg.innerHTML=h;
+}
+</script>
+</body>
+</html>
