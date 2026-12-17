@@ -79,6 +79,8 @@ const NEW=()=>({money:400,xp:0,rep:0,car:'salon',trailer:null,boat:null,boatAt:'
  stats:{caught:0,kg:0,released:0,best:{}},seen:{}});
 let S;try{S=Object.assign(NEW(),JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){S=NEW()}
 if(Q.has('fresh'))S=NEW();
+if(!S.album&&S.stats&&S.stats.best&&Object.keys(S.stats.best).length){S.album={};for(const[k,w]of Object.entries(S.stats.best))S.album[k]={n:1,best:w,cm:0,first:0}}   // الألبوم من صيدك القديم
+if(S.stats&&S.stats.caught>0){S.seen=S.seen||{};S.seen.guide=1}
 if(S.box)S.box.forEach(c=>{if(c.f=='jarjur')c.f='yeryur'});   // الجرجور صار «يريور» بقائمة الأسماك
 /* ترحيل الحفظ القديم: الميادير والبلد والركب صارت بقياسها الحقيقي */
 if(Object.keys(S.inv).some(k=>/^(hook[SMLX]|s\d+)$/.test(k))||!RIGS.some(r=>r.k==S.set.rig)||hookIx(S.set.hook)<0){const HM={hookS:'6',hookM:'1/0',hookL:'4/0',hookX:'8/0'},SM={s50:'2',s100:'4',s250:'8',s500:'8'},RM={mayta:'balad',thra:'rakT',baa:'rakB',baain:'rakB',allaq:'allaq',kharari:'rakS',dariya:'balad',tafahi:'tafahi',baloona:'tafahi'};
@@ -227,8 +229,9 @@ function chances(ms,sp,set){
   out.push({f,c:Math.max(0,c),why,fx})}
  if(!sp.shore&&handM){if(sp.bot=='m'||sp.bot=='s')out.push({f:PROTECT[0],c:.05,why:['محمي'],fx:{}});out.push({f:PROTECT[1],c:.015,why:['محمي'],fx:{}})}
  const sum=out.reduce((a,x)=>a+x.c,0);out.forEach(x=>x.p=sum?x.c/sum:0);out.sort((a,b)=>b.c-a.c);
- const rate=cl(.03*sum*(handM&&rg.hooks>1?1.1:1),.006,.25);
- return{list:out,sum,rate,D,cur,kn:cur*KN,need,oz,ratio,label:sum>4?'السمك يضرب بقوة':sum>1.5?'السمك ينبر':sum>.4?'النبر خفيف':'الماية ميتة'}}
+ /* كثر النبر: يتغير فعلاً بالوقت والماية والعدة. الزين ~8 ثواني، العادي ~20، الخفيف دقيقة، والماية الميتة دقايق */
+ const rate=cl(.1*Math.pow(sum/30,1.6)*(handM&&rg.hooks>1?1.1:1),.004,.16);
+ return{list:out,sum,rate,D,cur,kn:cur*KN,need,oz,ratio,label:sum>28?'السمك يضرب بقوة':sum>14?'السمك ينبر':sum>5?'النبر خفيف':'الماية ميتة'}}
 const fmtOz=x=>{const s=SINKS.find(z=>z.oz>=x)||SINKS[SINKS.length-1];return'بلد '+s.n};
 /* العدة المقترحة لسمكة: أحسن ترديعة وميدار وخيط وبلد وييمة */
 function suggest(f,sp,ms){sp=sp||spot();ms=ms||now();const m=f.me.k>=f.me.s||!S.inv.rod_s?'k':'s',D=baitDepth(sp,m);

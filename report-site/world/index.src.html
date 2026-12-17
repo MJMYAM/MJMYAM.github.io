@@ -91,6 +91,8 @@ th{color:var(--muted);font-weight:500;font-size:12.5px}
 .setup select{width:100%;font-family:inherit;font-size:14px;padding:5px;border-radius:8px;border:1px solid var(--rule);background:#fff}
 .stage{background:linear-gradient(#0d3d4a,#082a33);color:#fff;border-radius:16px;padding:14px;min-height:250px;position:relative;user-select:none;-webkit-user-select:none;touch-action:manipulation}
 .stage .big{font-family:var(--display);font-size:24px;text-align:center;margin:6px 0}
+.scene{display:block;width:100%;height:200px;border-radius:16px;margin-top:12px;background:#0d3d4a}
+.snd{position:absolute;top:10px;left:10px;background:rgba(255,255,255,.14);border:0;color:#fff;border-radius:10px;padding:4px 9px;font-size:13px}
 .meter{height:14px;background:rgba(255,255,255,.15);border-radius:9px;overflow:hidden;position:relative;margin:4px 0 8px}
 .meter i{display:block;height:100%;width:0;background:#5ad1a0;transition:width .08s}
 .meter.t i{background:linear-gradient(90deg,#5ad1a0,#f2c14e 70%,#e8734f)}
@@ -181,13 +183,14 @@ footer{color:var(--muted);font-size:12px;padding:20px 0 40px;border-top:1px soli
   <div class="grid2">
    <div>
     <div class="card"><h2 id="fishWhere">الحداقة</h2><div class="setup" id="setup"></div><p class="small" id="setupNote"></p></div>
+    <canvas id="scene" class="scene" aria-label="مشهد الحداقة: البحر والطراد والخيط"></canvas>
     <div class="stage" id="stage" style="margin-top:12px"></div>
    </div>
-   <div><div class="card"><h3>وش ينبر الحين؟ <span class="small" id="fcTime"></span></h3><table class="fc" id="fc"></table><p class="small">نصيب كل سمكة من كل نبرة، محسوب من: الشهر، الوقت، الماية وجرتها، القمر، عمق ييمتك، القاع، الطريقة، الترديعة، الخيط، الميدار، البلد، الييمة وحالتها، والجهاز.</p></div><div class="card" id="gearRead" style="margin-top:12px"></div></div>
+   <div><div class="card" id="daily" style="margin-bottom:12px"></div><div class="card"><h3>وش ينبر الحين؟ <span class="small" id="fcTime"></span></h3><table class="fc" id="fc"></table><p class="small">نصيب كل سمكة من كل نبرة، محسوب من: الشهر، الوقت، الماية وجرتها، القمر، عمق ييمتك، القاع، الطريقة، الترديعة، الخيط، الميدار، البلد، الييمة وحالتها، والجهاز.</p></div><div class="card" id="gearRead" style="margin-top:12px"></div></div>
   </div>
  </section>
 
- <section class="tab" id="t-species"><h2>أسماك حداق: 43 سمكة</h2><p class="lede">لكل سمكة شروطها: الموسم، والوقت، والماية، والعمق، والقاع، والطريقة، والييمة، والحد الأدنى للطول بالقرار 222/2020. المربع المحدد هو الشهر الحين.</p><div class="cards" id="species"></div></section>
+ <section class="tab" id="t-species"><h2>أسماك حداق: 43 سمكة</h2><p class="lede">لكل سمكة شروطها: الموسم، والوقت، والماية، والعمق، والقاع، والطريقة، والييمة، والحد الأدنى للطول بالقرار 222/2020. المربع المحدد هو الشهر الحين.</p><p id="albumHead" style="margin:0 0 10px"></p><div class="cards" id="species"></div></section>
 
  <section class="tab" id="t-bait"><h2>الييم ومعدات التشخيط</h2><p class="lede">21 خيار: 18 ييمة طبيعية، والميرور والجق، والبورد. الصيد يتغير بنوع الييمة وحجمها وحالتها ومناسبتها للسمكة. الحي غالباً يرفع الاحتمال، وعلى الطراد تحتاج محاياة وإلا يموت.</p><div class="grid2"><div class="card" id="baitList"></div><div class="card" id="baitMatrix"></div></div></section>
 
