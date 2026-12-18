@@ -16,6 +16,8 @@ html{background:#dfe5e8}
 @media(prefers-color-scheme:dark){html{background:#070a0c}}
 :root[data-theme=light]{background:#dfe5e8}:root[data-theme=dark]{background:#070a0c}
 html.app,html.app body{background:transparent!important;overflow:hidden}
+html.app.win,html.app.win body{background:#11161b!important}
+html.app.win body{padding:0}html.app.win main{max-width:none;border:0;border-radius:0;box-shadow:none}
 body{margin:0;color:var(--ink);font:14px/1.4 Inter,"IBM Plex Sans Arabic",system-ui,sans-serif;padding:8px;user-select:none;-webkit-user-select:none}
 [hidden]{display:none!important}
 main{max-width:380px;margin:0 auto;border-radius:20px;padding:12px 14px 14px;color-scheme:dark;
@@ -92,6 +94,9 @@ header svg{width:16px;height:16px}
 <script>
 {
 const $=id=>document.getElementById(id);
+const showErr=m=>{ const n=document.getElementById("note"); if(n) n.textContent="خطأ: "+m; };
+addEventListener("error",e=>showErr(e.message||"غير معروف"));
+addEventListener("unhandledrejection",e=>showErr((e.reason&&e.reason.message)||String(e.reason)));
 const K=[["cpu","المعالج"],["gpu","كرت الشاشة"],["ram","الذاكرة"]];
 const R=2*Math.PI*40, S={};
 $("gauges").innerHTML=K.map(([k,n])=>`<div class="g" style="--c:var(--${k})"><div class="ring"><svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="40" fill="none" stroke-width="9"/><circle class="fg" id="r-${k}" cx="50" cy="50" r="40" fill="none" stroke-width="9" stroke="var(--${k})" stroke-dasharray="${R.toFixed(1)}" stroke-dashoffset="${R.toFixed(1)}"/></svg><div class="v"><b id="p-${k}" class="na">—</b></div></div><div class="n"><i></i>${n}</div><div class="d" id="d-${k}">&nbsp;</div></div>`).join("");
@@ -147,8 +152,10 @@ function demo(){
 let d=null, plat="", info={cpu:"",cores:0,gpu:"",vt:0}, trayOn=false, lastTray="";
 const store=(k,v)=>{ try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k,v); }catch(e){} return null; };
 let pin=store("devmon_pin")!=="0", more=store("devmon_more")==="1";
-const W=340, H_S=286, H_L=470;
-const OPTS=()=>({frame:false,transparent:true,alwaysOnTop:pin,resizable:false,maximizable:false,fullscreenable:false,dragHeight:0,width:W,height:H_S});
+const W=340;
+const OPTS=()=>{ const o={frame:false,alwaysOnTop:pin,resizable:false,maximizable:false,fullscreenable:false,dragHeight:0,width:W,height:320};
+  if(plat==="win32") o.backgroundColor="#11161b"; else o.transparent=true;   // transparent windows can come up blank on Windows
+  return o; };
 
 function drawIcon(){
   const c=document.createElement("canvas"); c.width=c.height=256; const x=c.getContext("2d");
@@ -165,11 +172,24 @@ function trayIcon(color){
   x.fillStyle=color; [[4,18],[14,8],[24,13]].forEach(([l,t])=>{ x.beginPath(); x.roundRect(l,t,8,32-t,2); x.fill(); });
   return c.toDataURL("image/png");
 }
-async function applyWindow(){ try{ await d.window.setOptions(OPTS()); }catch(e){} }
+async function applyWindow(force){
+  const want=OPTS();
+  try{
+    const cur=await d.window.getOptions(); const a=(cur&&cur.applied)||{};
+    if(!force && a.frame===false && !!a.alwaysOnTop===want.alwaysOnTop && !!a.transparent===!!want.transparent) return;
+  }catch(e){}
+  let n=0; try{ n=+sessionStorage.getItem("devmon_apply")||0; sessionStorage.setItem("devmon_apply",n+1); }catch(e){}
+  if(n>=3) return;                                    // never loop on reloads
+  try{ await d.window.setOptions(want); }catch(e){ note("ما قدرت أغيّر شكل النافذة: "+e.message); }
+}
+function fit(){                                       // size the window to the card
+  if(!d?.window) return;
+  const h=Math.ceil(document.querySelector("main").getBoundingClientRect().height+(plat==="win32"?0:16));
+  d.window.place({pin:"top_left",width:W,height:h}).catch(()=>{});
+}
 function setMore(v,save){
   more=v; $("procs").hidden=!v; $("more").classList.toggle("on",v);
   if(save) store("devmon_more",v?"1":"0");
-  if(d?.window) d.window.place({pin:"top_left",width:W,height:v?H_L:H_S}).catch(()=>{});
 }
 
 function onTick(){
@@ -182,7 +202,7 @@ function onTick(){
     menu:[{label:"إظهار الويدجت",click:()=>d.window.show()},{label:"فوق كل النوافذ",type:"checkbox",checked:pin,click:togglePin}]
   }).catch(()=>{ trayOn=false; });
 }
-function togglePin(){ pin=!pin; store("devmon_pin",pin?"1":"0"); $("pin").classList.toggle("on",pin); applyWindow(); }
+function togglePin(){ pin=!pin; store("devmon_pin",pin?"1":"0"); $("pin").classList.toggle("on",pin); try{ sessionStorage.removeItem("devmon_apply"); }catch(e){} applyWindow(true); }
 
 const ex=(cmd,t)=>d.childProcess.exec(cmd,{timeout:t||8000}).then(r=>r.stdout||"").catch(()=>"");
 function lines(proc,cb){ let buf=""; proc.stdout.on("data",ch=>{ buf+=ch; let i; while((i=buf.indexOf("\n"))>=0){ const l=buf.slice(0,i).replace(/\r$/,""); buf=buf.slice(i+1); cb(l); } }); }
@@ -195,7 +215,7 @@ function restart(fn){ $("live").classList.add("off"); note("انقطعت الق�
 const PS=String.raw`$ErrorActionPreference='SilentlyContinue'
 $c=Get-CimInstance Win32_Processor|Select-Object -First 1
 $g=(@(Get-CimInstance Win32_VideoController|ForEach-Object{$_.Name}) -join ' / ')
-$vt=0;Get-ItemProperty 'HKLM:\SYSTEM\ControlSet001\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0*'|ForEach-Object{$q=[double]$_.'HardwareInformation.qwMemorySize';if($q -gt $vt){$vt=$q}}
+$vt=0;Get-ItemProperty 'HKLM:\SYSTEM\ControlSet001\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0*'|ForEach-Object{try{$q=[double]$_.'HardwareInformation.qwMemorySize';if($q -gt $vt){$vt=$q}}catch{}}
 [Console]::Out.WriteLine((@{t='i';cpu="$($c.Name)";cores=[int]$c.NumberOfLogicalProcessors;gpu=$g;vt=$vt}|ConvertTo-Json -Compress));[Console]::Out.Flush()
 $n=0
 while($true){
@@ -216,12 +236,16 @@ function enc16(s){ let b=""; for(let i=0;i<s.length;i++){ const c=s.charCodeAt(i
 function runWindows(){
   const p=d.childProcess.spawn("powershell.exe",["-NoProfile","-NonInteractive","-ExecutionPolicy","Bypass","-EncodedCommand",enc16(PS)]);
   lines(p,l=>{ let o; try{ o=JSON.parse(l); }catch(e){ return; }
+    got=true; if(/PowerShell/.test($("note").textContent)) note("");
     if(o.t==="i"){ info.cpu=o.cpu||""; info.cores=o.cores||0; info.gpu=o.gpu||""; info.vt=o.vt||0; foot(); return; }
     push("cpu",o.cpu,coresTxt());
-    push("gpu",o.gpu,o.vu?("VRAM "+gb(o.vu)+(info.vt?" / "+gb(info.vt):"")):"");
+    push("gpu",o.gpu,o.vu?("VRAM "+(o.vu/1073741824).toFixed(1)+(info.vt?"/"+gb(info.vt):" GB")):"");
     if(o.tot) push("ram",(o.tot-o.free)/o.tot*100,gb(o.tot-o.free)+" / "+gb(o.tot));
     if(Array.isArray(o.pr)) procs(o.pr,info.cores);
   });
+  let got=false, errTxt="";
+  p.stderr.on("data",c=>{ errTxt=(errTxt+c).slice(-300); });
+  setTimeout(()=>{ if(!got) note("PowerShell ما رجّع أرقام"+(errTxt?": "+errTxt:"")); },15000);
   p.on("error",e=>note("ما قدرت أشغّل PowerShell: "+e.message));
   p.on("exit",()=>restart(runWindows));
 }
@@ -299,7 +323,9 @@ function gate(s){
 }
 
 (async()=>{
+  note("جارٍ التشغيل…");
   d=await claude.use("desktop");
+  note("");
   if(!d?.fs){
     demo();
     const s=await d?.install?.state?.().catch(()=>"unavailable");
@@ -314,9 +340,10 @@ function gate(s){
     offer(s);
     return;
   }
-  document.documentElement.classList.add("app");
-  d.app.dock.setIcon(drawIcon()).catch(()=>{});
   plat=await d.os.platform().catch(()=>"");
+  document.documentElement.classList.add("app"); if(plat==="win32") document.documentElement.classList.add("win");
+  d.app.dock.setIcon(drawIcon()).catch(()=>{});
+  new ResizeObserver(fit).observe(document.querySelector("main"));
   ["more","pin","min"].forEach(id=>$(id).hidden=false);
   $("pin").classList.toggle("on",pin);
   $("pin").onclick=togglePin; $("min").onclick=()=>d.window.hide().catch(()=>{});
