@@ -88,29 +88,64 @@ public static class DMKmt {
       }
     } finally { Marshal.FreeHGlobal(buf); }
   }
+  // Temperature sits at byte 56 of D3DKMT_ADAPTER_PERFDATA (tenths of a degree C). Newer drivers may want a
+  // larger buffer than the 64-byte struct, so try a few sizes and keep the first one the driver accepts.
+  static readonly int[] Sizes = { 64, 72, 80, 96, 128, 256 };
+  static int goodSize = 0;
+  static double ReadTemp(uint h, IntPtr p, int size, out int status) {
+    for (int i = 0; i < 512; i++) Marshal.WriteByte(p, i, 0);
+    Query q = new Query(); q.hAdapter = h; q.Type = 62; q.pData = p; q.Size = (uint)size;   // 62 = KMTQAITYPE_ADAPTERPERFDATA
+    status = D3DKMTQueryAdapterInfo(ref q);
+    if (status != 0) return -1;
+    return (uint)Marshal.ReadInt32(p, 56) / 10.0;
+  }
   public static double MaxTemp() {
     if (handles == null) Init();
     double best = -1;
-    int sz = Marshal.SizeOf(typeof(PerfData));
-    IntPtr p = Marshal.AllocHGlobal(sz);
+    IntPtr p = Marshal.AllocHGlobal(512);
     try {
       foreach (uint h in handles) {
-        PerfData pd = new PerfData();
-        Marshal.StructureToPtr(pd, p, false);
-        Query q = new Query(); q.hAdapter = h; q.Type = 62; q.pData = p; q.Size = (uint)sz;   // 62 = KMTQAITYPE_ADAPTERPERFDATA
-        if (D3DKMTQueryAdapterInfo(ref q) == 0) {
-          pd = (PerfData)Marshal.PtrToStructure(p, typeof(PerfData));
-          double t = pd.Temperature / 10.0;                                                    // tenths of a degree C
-          if (t > 0 && t < 150 && t > best) best = t;
+        int st;
+        if (goodSize > 0) { double t = ReadTemp(h, p, goodSize, out st); if (t > 0 && t < 150 && t > best) best = t; continue; }
+        foreach (int size in Sizes) {
+          double t = ReadTemp(h, p, size, out st);
+          if (st == 0) { if (t > 0 && t < 150) { goodSize = size; if (t > best) best = t; } break; }
         }
       }
     } finally { Marshal.FreeHGlobal(p); }
     return best;
   }
+  // tries the nearby query types too, so a report shows which one this Windows/driver answers
+  public static string Diag() {
+    System.Text.StringBuilder sb = new System.Text.StringBuilder();
+    try {
+      Enum2 e = new Enum2(); int st = D3DKMTEnumAdapters2(ref e);
+      sb.AppendFormat("enum=0x{0:X} n={1} ", st, e.NumAdapters);
+      if (handles == null) Init();
+      sb.AppendFormat("h={0} size={1}", handles.Length, Marshal.SizeOf(typeof(PerfData)));
+      IntPtr p = Marshal.AllocHGlobal(512);
+      try {
+        foreach (uint h in handles) {
+          sb.AppendFormat(" | {0:X}:", h);
+          foreach (int size in Sizes) { int st2; double tt = ReadTemp(h, p, size, out st2); sb.AppendFormat(" s{0}={1}", size, st2 == 0 ? ("ok" + tt) : st2.ToString("X")); }
+          for (int t = 58; t <= 66; t++) {
+            for (int i = 0; i < 512; i++) Marshal.WriteByte(p, i, 0);
+            Query q = new Query(); q.hAdapter = h; q.Type = t; q.pData = p; q.Size = (uint)Marshal.SizeOf(typeof(PerfData));
+            int r = D3DKMTQueryAdapterInfo(ref q);
+            if (r == 0) { PerfData pd = (PerfData)Marshal.PtrToStructure(p, typeof(PerfData)); sb.AppendFormat(" t{0}=ok(T{1},F{2},P{3})", t, pd.Temperature, pd.FanRPM, pd.Power); }
+            else sb.AppendFormat(" t{0}={1:X}", t, r);
+          }
+        }
+      } finally { Marshal.FreeHGlobal(p); }
+    } catch (Exception ex) { sb.Append(" ex:" + ex.Message); }
+    return sb.ToString();
+  }
 }
 "@
     }
-  } catch {}
+  } catch { $sync.kmtErr = $_.Exception.Message }
+  try { $sync.gdiag = $(if ('DMKmt' -as [type]) { [DMKmt]::Diag() } else { 'no-type' }) } catch { $sync.gdiag = 'diag-failed: ' + $_.Exception.Message }
+  $sync.smi = [string]$smi
   $n = 0
   while ($sync.run) {
     try {
@@ -377,8 +412,14 @@ Set-PinLook
 $menu = New-Object System.Windows.Controls.ContextMenu; $menu.FlowDirection = 'RightToLeft'
 $miAuto = New-Object System.Windows.Controls.MenuItem; $miAuto.Header = 'يشتغل مع تشغيل الجهاز'; $miAuto.IsCheckable = $true; $miAuto.IsChecked = [bool]$cfg.autostart
 $miAuto.Add_Click({ $cfg.autostart = $miAuto.IsChecked; Set-Autostart $cfg.autostart; Save-Cfg })
+$miDiag = New-Object System.Windows.Controls.MenuItem; $miDiag.Header = 'نسخ تشخيص الحرارة'
+$miDiag.Add_Click({
+  $os = Get-CimInstance Win32_OperatingSystem
+  $txt = "DeviceMonitor diag`r`nWindows: $($os.Caption) $($os.Version)`r`nGPU: $($sync.gpuName)`r`nCPU: $($sync.cpuName)`r`nct=$($sync.ct) gt=$($sync.gt) src=$($sync.tsrc)`r`nsmi=$($sync.smi)`r`nkmtErr=$($sync.kmtErr)`r`nkmt: $($sync.gdiag)"
+  try { [System.Windows.Clipboard]::SetText($txt); $ui.Note.Text = 'نسخت التشخيص، الصقه في المحادثة'; $ui.Note.Visibility = 'Visible' } catch {}
+})
 $miClose = New-Object System.Windows.Controls.MenuItem; $miClose.Header = 'إغلاق'; $miClose.Add_Click({ $win.Close() })
-[void]$menu.Items.Add($miAuto); [void]$menu.Items.Add((New-Object System.Windows.Controls.Separator)); [void]$menu.Items.Add($miClose)
+[void]$menu.Items.Add($miAuto); [void]$menu.Items.Add($miDiag); [void]$menu.Items.Add((New-Object System.Windows.Controls.Separator)); [void]$menu.Items.Add($miClose)
 $win.ContextMenu = $menu
 
 $ui.Head.Add_MouseLeftButtonDown({ try { $win.DragMove() } catch {} })
