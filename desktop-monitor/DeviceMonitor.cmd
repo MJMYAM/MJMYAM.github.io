@@ -11,11 +11,33 @@ exit /b
 $ErrorActionPreference = 'SilentlyContinue'
 Add-Type -AssemblyName PresentationFramework, PresentationCore, WindowsBase
 
+# only one widget at a time (startup + a double-click would otherwise open two)
+$mtx = New-Object System.Threading.Mutex($false, 'Local\DeviceMonitorWidget')
+if (-not $mtx.WaitOne(0)) { exit }
+
 $cfgPath = Join-Path $env:APPDATA 'DeviceMonitor.json'
-$cfg = @{ left = $null; top = $null; pin = $true; procs = $true }
+$cfg = @{ left = $null; top = $null; pin = $true; procs = $true; autostart = $true }
 if (Test-Path $cfgPath) {
-  try { $j = Get-Content $cfgPath -Raw | ConvertFrom-Json; foreach ($k in 'left','top','pin','procs') { if ($null -ne $j.$k) { $cfg[$k] = $j.$k } } } catch {}
+  try { $j = Get-Content $cfgPath -Raw | ConvertFrom-Json; foreach ($k in 'left','top','pin','procs','autostart') { if ($null -ne $j.$k) { $cfg[$k] = $j.$k } } } catch {}
 }
+
+# ---------- start with Windows: a fixed copy in %LOCALAPPDATA% + a shortcut in the Startup folder ----------
+$appDir = Join-Path $env:LOCALAPPDATA 'DeviceMonitor'
+$appCopy = Join-Path $appDir 'DeviceMonitor.cmd'
+$lnkPath = Join-Path ([Environment]::GetFolderPath('Startup')) 'DeviceMonitor.lnk'
+function Set-Autostart([bool]$on) {
+  try {
+    if ($on) {
+      New-Item -ItemType Directory -Path $appDir -Force | Out-Null
+      if ($f -and (Test-Path -LiteralPath $f) -and ((Resolve-Path -LiteralPath $f).Path -ne $appCopy)) { Copy-Item -LiteralPath $f -Destination $appCopy -Force }
+      if (Test-Path -LiteralPath $appCopy) {
+        $sc = (New-Object -ComObject WScript.Shell).CreateShortcut($lnkPath)
+        $sc.TargetPath = $appCopy; $sc.WorkingDirectory = $appDir; $sc.WindowStyle = 7; $sc.Description = 'Device Monitor'; $sc.Save()
+      }
+    } else { Remove-Item -LiteralPath $lnkPath -Force }
+  } catch {}
+}
+if ($cfg.autostart) { Set-Autostart $true }
 
 # ---------- background reader (WMI class names are the same in every Windows language) ----------
 $sync = [hashtable]::Synchronized(@{ run = $true; tick = 0; cpu = $null; gpu = $null; memUsed = 0; memTot = 0; vu = 0; vt = 0
@@ -258,13 +280,21 @@ function Update-UI {
 }
 
 # ---------- controls ----------
-function Save-Cfg { try { @{ left = $win.Left; top = $win.Top; pin = $win.Topmost; procs = ($ui.ProcBox.Visibility -eq 'Visible') } | ConvertTo-Json | Set-Content $cfgPath -Encoding UTF8 } catch {} }
+function Save-Cfg { try { @{ left = $win.Left; top = $win.Top; pin = $win.Topmost; procs = ($ui.ProcBox.Visibility -eq 'Visible'); autostart = [bool]$cfg.autostart } | ConvertTo-Json | Set-Content $cfgPath -Encoding UTF8 } catch {} }
 function Set-PinLook { $ui.BPin.Foreground = Brush $(if ($win.Topmost) { $col.Cpu } else { $col.Mut }) }
 function Set-ProcsLook { $ui.BProcs.Foreground = Brush $(if ($ui.ProcBox.Visibility -eq 'Visible') { $col.Cpu } else { $col.Mut }) }
 
 $win.Topmost = [bool]$cfg.pin
 $ui.ProcBox.Visibility = $(if ($cfg.procs) { 'Visible' } else { 'Collapsed' })
 Set-PinLook; Set-ProcsLook
+
+# right-click menu: start with Windows / close
+$menu = New-Object System.Windows.Controls.ContextMenu; $menu.FlowDirection = 'RightToLeft'
+$miAuto = New-Object System.Windows.Controls.MenuItem; $miAuto.Header = 'يشتغل مع تشغيل الجهاز'; $miAuto.IsCheckable = $true; $miAuto.IsChecked = [bool]$cfg.autostart
+$miAuto.Add_Click({ $cfg.autostart = $miAuto.IsChecked; Set-Autostart $cfg.autostart; Save-Cfg })
+$miClose = New-Object System.Windows.Controls.MenuItem; $miClose.Header = 'إغلاق'; $miClose.Add_Click({ $win.Close() })
+[void]$menu.Items.Add($miAuto); [void]$menu.Items.Add((New-Object System.Windows.Controls.Separator)); [void]$menu.Items.Add($miClose)
+$win.ContextMenu = $menu
 
 $ui.Head.Add_MouseLeftButtonDown({ try { $win.DragMove() } catch {} })
 $ui.BClose.Add_Click({ $win.Close() })
@@ -294,3 +324,4 @@ $sync.run = $false
 Start-Sleep -Milliseconds 1200
 try { $bg.EndInvoke($bgHandle) } catch {}
 $bg.Dispose(); $rs.Close()
+try { $mtx.ReleaseMutex() } catch {}
