@@ -110,6 +110,7 @@ function push(k,v,detail){
   p.className=""; p.innerHTML=Math.round(v)+"<small>%</small>";
   r.style.strokeDashoffset=R*(1-v/100); r.style.stroke=v>=90?"var(--hot)":"var(--"+k+")";
   $("live").classList.remove("off");
+  if(!live && d?.fs){ live=true; note(""); }
   draw(); onTick();
 }
 function draw(){
@@ -120,6 +121,7 @@ function draw(){
 const gb=b=>(b/1073741824).toFixed(b>=1e10?0:1)+" GB";
 const mb=b=>b>=1073741824?(b/1073741824).toFixed(1)+" GB":Math.round(b/1048576)+" MB";
 const note=t=>{ $("note").textContent=t||""; };
+let live=false; const step=t=>{ if(!live) note(t); };
 function actions(list){ const a=$("acts"); a.innerHTML=""; list.forEach(([t,f])=>{ const b=document.createElement("button"); b.className="btn"; b.textContent=t; b.onclick=f; a.appendChild(b); }); }
 
 /* processes: list of [name, cpu (per-core %), bytes]; merged by name, top 5 */
@@ -173,13 +175,12 @@ function trayIcon(color){
   return c.toDataURL("image/png");
 }
 async function applyWindow(force){
-  const want=OPTS();
-  try{
-    const cur=await d.window.getOptions(); const a=(cur&&cur.applied)||{};
-    if(!force && a.frame===false && !!a.alwaysOnTop===want.alwaysOnTop && !!a.transparent===!!want.transparent) return;
-  }catch(e){}
-  let n=0; try{ n=+sessionStorage.getItem("devmon_apply")||0; sessionStorage.setItem("devmon_apply",n+1); }catch(e){}
-  if(n>=3) return;                                    // never loop on reloads
+  const want=OPTS(), same=o=>!!o&&o.frame===false&&!!o.alwaysOnTop===want.alwaysOnTop&&!!o.transparent===!!want.transparent;
+  if(!force){ try{ const cur=await d.window.getOptions(); if(same(cur&&cur.applied)||same(cur&&cur.options)) return; }catch(e){} }
+  let g={n:0,t:0}; try{ g=JSON.parse(localStorage.getItem("devmon_apply")||'{"n":0,"t":0}'); }catch(e){}
+  if(Date.now()-g.t>30000) g={n:0,t:Date.now()};
+  if(g.n>=2){ step("تخطيت تغيير شكل النافذة (كان يعيد التحميل)"); return; }
+  g.n++; try{ localStorage.setItem("devmon_apply",JSON.stringify(g)); }catch(e){}
   try{ await d.window.setOptions(want); }catch(e){ note("ما قدرت أغيّر شكل النافذة: "+e.message); }
 }
 function fit(){                                       // size the window to the card
@@ -202,7 +203,7 @@ function onTick(){
     menu:[{label:"إظهار الويدجت",click:()=>d.window.show()},{label:"فوق كل النوافذ",type:"checkbox",checked:pin,click:togglePin}]
   }).catch(()=>{ trayOn=false; });
 }
-function togglePin(){ pin=!pin; store("devmon_pin",pin?"1":"0"); $("pin").classList.toggle("on",pin); try{ sessionStorage.removeItem("devmon_apply"); }catch(e){} applyWindow(true); }
+function togglePin(){ pin=!pin; store("devmon_pin",pin?"1":"0"); $("pin").classList.toggle("on",pin); try{ localStorage.removeItem("devmon_apply"); }catch(e){} applyWindow(true); }
 
 const ex=(cmd,t)=>d.childProcess.exec(cmd,{timeout:t||8000}).then(r=>r.stdout||"").catch(()=>"");
 function lines(proc,cb){ let buf=""; proc.stdout.on("data",ch=>{ buf+=ch; let i; while((i=buf.indexOf("\n"))>=0){ const l=buf.slice(0,i).replace(/\r$/,""); buf=buf.slice(i+1); cb(l); } }); }
@@ -233,8 +234,15 @@ while($true){
  Start-Sleep -Milliseconds 1000
 }`;
 function enc16(s){ let b=""; for(let i=0;i<s.length;i++){ const c=s.charCodeAt(i); b+=String.fromCharCode(c&255,c>>8); } return btoa(b); }
-function runWindows(){
-  const p=d.childProcess.spawn("powershell.exe",["-NoProfile","-NonInteractive","-ExecutionPolicy","Bypass","-EncodedCommand",enc16(PS)]);
+async function runWindows(){
+  step("٢/٣ أجهّز PowerShell…");
+  let args=["-NoProfile","-NonInteractive","-ExecutionPolicy","Bypass"];
+  try{
+    const tmp=(await d.os.tmpdir()).replace(/[\\/]+$/,"")+"\\claude-devmon.ps1";
+    await d.fs.writeFile(tmp,PS,"utf8"); args=args.concat(["-File",tmp]);
+  }catch(e){ args=args.concat(["-EncodedCommand",enc16(PS)]); }
+  step("٣/٣ أشغّل PowerShell وأنتظر أول قراءة…");
+  const p=d.childProcess.spawn("powershell.exe",args);
   lines(p,l=>{ let o; try{ o=JSON.parse(l); }catch(e){ return; }
     got=true; if(/PowerShell/.test($("note").textContent)) note("");
     if(o.t==="i"){ info.cpu=o.cpu||""; info.cores=o.cores||0; info.gpu=o.gpu||""; info.vt=o.vt||0; foot(); return; }
@@ -303,7 +311,7 @@ async function runLinux(){
 }
 
 async function start(){
-  actions([]); note("");
+  actions([]); step("١/٣ الأذونات تمام");
   const st=await d.permissions.state().catch(()=>({}));
   if(st["menu-bar"]==="granted"){ trayOn=true; lastTray=""; onTick(); }
   if(plat==="win32") runWindows(); else if(plat==="darwin") runMac(); else runLinux();
