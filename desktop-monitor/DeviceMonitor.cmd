@@ -16,9 +16,9 @@ $mtx = New-Object System.Threading.Mutex($false, 'Local\DeviceMonitorWidget')
 if (-not $mtx.WaitOne(0)) { exit }
 
 $cfgPath = Join-Path $env:APPDATA 'DeviceMonitor.json'
-$cfg = @{ left = $null; top = $null; pin = $true; autostart = $true }
+$cfg = @{ left = $null; top = $null; pin = $true; autostart = $true; theme = 'dark'; scale = 1.0; opacity = 1.0 }
 if (Test-Path $cfgPath) {
-  try { $j = Get-Content $cfgPath -Raw | ConvertFrom-Json; foreach ($k in 'left','top','pin','autostart') { if ($null -ne $j.$k) { $cfg[$k] = $j.$k } } } catch {}
+  try { $j = Get-Content $cfgPath -Raw | ConvertFrom-Json; foreach ($k in 'left','top','pin','autostart','theme','scale','opacity') { if ($null -ne $j.$k) { $cfg[$k] = $j.$k } } } catch {}
 }
 
 # ---------- start with Windows: a fixed copy in %LOCALAPPDATA% + a shortcut in the Startup folder ----------
@@ -227,50 +227,60 @@ $cleanJob = {
 [xml]$xaml = @'
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="أداء الجهاز" Width="350" SizeToContent="Height" WindowStyle="None" AllowsTransparency="True"
+        Title="أداء الجهاز" SizeToContent="WidthAndHeight" WindowStyle="None" AllowsTransparency="True"
         Background="Transparent" ResizeMode="NoResize" Topmost="True" ShowInTaskbar="True"
         FlowDirection="RightToLeft" FontFamily="Segoe UI" UseLayoutRounding="True">
   <Window.Resources>
+    <SolidColorBrush x:Key="Bg" Color="#11161B"/><SolidColorBrush x:Key="Bd" Color="#2A343B"/>
+    <SolidColorBrush x:Key="Ink" Color="#EEF3F5"/><SolidColorBrush x:Key="Mut" Color="#8B979F"/>
+    <SolidColorBrush x:Key="Track" Color="#1AFFFFFF"/><SolidColorBrush x:Key="Hover" Color="#1FFFFFFF"/>
+    <SolidColorBrush x:Key="Panel" Color="#171E24"/><SolidColorBrush x:Key="PanelBd" Color="#232C33"/>
+    <SolidColorBrush x:Key="BtnBg" Color="#1F7AA7FF"/><SolidColorBrush x:Key="BtnBd" Color="#557AA7FF"/>
+    <SolidColorBrush x:Key="BtnHov" Color="#337AA7FF"/><SolidColorBrush x:Key="BtnInk" Color="#CFE0FF"/>
     <Style x:Key="Ico" TargetType="Button">
       <Setter Property="Width" Value="28"/><Setter Property="Height" Value="28"/><Setter Property="Cursor" Value="Hand"/>
-      <Setter Property="Foreground" Value="#8B979F"/><Setter Property="FontSize" Value="14"/><Setter Property="Margin" Value="2,0,0,0"/>
+      <Setter Property="Foreground" Value="{DynamicResource Mut}"/><Setter Property="FontSize" Value="14"/><Setter Property="Margin" Value="2,0,0,0"/>
       <Setter Property="Template"><Setter.Value>
         <ControlTemplate TargetType="Button">
           <Border x:Name="b" Background="Transparent" CornerRadius="8"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
-          <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="#1FFFFFFF"/></Trigger></ControlTemplate.Triggers>
+          <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="{DynamicResource Hover}"/></Trigger></ControlTemplate.Triggers>
         </ControlTemplate>
       </Setter.Value></Setter>
     </Style>
-    <Style x:Key="Lbl" TargetType="TextBlock"><Setter Property="Foreground" Value="#EEF3F5"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="FontSize" Value="12.5"/><Setter Property="HorizontalAlignment" Value="Center"/></Style>
-    <Style x:Key="Det" TargetType="TextBlock"><Setter Property="Foreground" Value="#8B979F"/><Setter Property="FontSize" Value="10.5"/><Setter Property="HorizontalAlignment" Value="Center"/><Setter Property="TextTrimming" Value="CharacterEllipsis"/><Setter Property="FlowDirection" Value="LeftToRight"/></Style>
-    <Style x:Key="Tmp" TargetType="TextBlock"><Setter Property="Foreground" Value="#8B979F"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="FontSize" Value="11"/><Setter Property="HorizontalAlignment" Value="Center"/><Setter Property="FlowDirection" Value="LeftToRight"/><Setter Property="Margin" Value="0,1,0,0"/></Style>
+    <Style x:Key="Lbl" TargetType="TextBlock"><Setter Property="Foreground" Value="{DynamicResource Ink}"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="FontSize" Value="12.5"/><Setter Property="HorizontalAlignment" Value="Center"/></Style>
+    <Style x:Key="Det" TargetType="TextBlock"><Setter Property="Foreground" Value="{DynamicResource Mut}"/><Setter Property="FontSize" Value="10.5"/><Setter Property="HorizontalAlignment" Value="Center"/><Setter Property="TextTrimming" Value="CharacterEllipsis"/><Setter Property="FlowDirection" Value="LeftToRight"/></Style>
+    <Style x:Key="Tmp" TargetType="TextBlock"><Setter Property="Foreground" Value="{DynamicResource Mut}"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="FontSize" Value="11"/><Setter Property="HorizontalAlignment" Value="Center"/><Setter Property="FlowDirection" Value="LeftToRight"/><Setter Property="Margin" Value="0,1,0,0"/></Style>
     <Style x:Key="Act" TargetType="Button">
       <Setter Property="Cursor" Value="Hand"/><Setter Property="Height" Value="36"/>
       <Setter Property="Template"><Setter.Value>
         <ControlTemplate TargetType="Button">
-          <Border x:Name="b" Background="#1F7AA7FF" BorderBrush="#557AA7FF" BorderThickness="1" CornerRadius="10"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
-          <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="#337AA7FF"/></Trigger></ControlTemplate.Triggers>
+          <Border x:Name="b" Background="{DynamicResource BtnBg}" BorderBrush="{DynamicResource BtnBd}" BorderThickness="1" CornerRadius="10"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+          <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="{DynamicResource BtnHov}"/></Trigger></ControlTemplate.Triggers>
         </ControlTemplate>
       </Setter.Value></Setter>
     </Style>
-    <Style x:Key="Pct" TargetType="TextBlock"><Setter Property="Foreground" Value="#EEF3F5"/><Setter Property="FontWeight" Value="Bold"/><Setter Property="FontSize" Value="20"/><Setter Property="HorizontalAlignment" Value="Center"/><Setter Property="VerticalAlignment" Value="Center"/><Setter Property="FlowDirection" Value="LeftToRight"/></Style>
+    <Style x:Key="Pct" TargetType="TextBlock"><Setter Property="Foreground" Value="{DynamicResource Ink}"/><Setter Property="FontWeight" Value="Bold"/><Setter Property="FontSize" Value="20"/><Setter Property="HorizontalAlignment" Value="Center"/><Setter Property="VerticalAlignment" Value="Center"/><Setter Property="FlowDirection" Value="LeftToRight"/></Style>
+    <Style x:Key="BPc" TargetType="TextBlock"><Setter Property="Foreground" Value="{DynamicResource Ink}"/><Setter Property="FontWeight" Value="Bold"/><Setter Property="FontSize" Value="15"/><Setter Property="VerticalAlignment" Value="Center"/><Setter Property="FlowDirection" Value="LeftToRight"/></Style>
+    <Style x:Key="BTm" TargetType="TextBlock"><Setter Property="Foreground" Value="{DynamicResource Mut}"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="FontSize" Value="11.5"/><Setter Property="VerticalAlignment" Value="Center"/><Setter Property="FlowDirection" Value="LeftToRight"/><Setter Property="Margin" Value="0,0,8,0"/></Style>
+    <Style x:Key="BLb" TargetType="TextBlock"><Setter Property="Foreground" Value="{DynamicResource Ink}"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="FontSize" Value="12.5"/><Setter Property="VerticalAlignment" Value="Center"/></Style>
   </Window.Resources>
-  <Border Margin="8" CornerRadius="16" Background="#11161B" BorderBrush="#2A343B" BorderThickness="1" Padding="14,10,14,12">
-    <Border.Effect><DropShadowEffect BlurRadius="18" ShadowDepth="3" Opacity="0.45"/></Border.Effect>
+  <Border x:Name="Card" Margin="8" CornerRadius="16" Background="{DynamicResource Bg}" BorderBrush="{DynamicResource Bd}" BorderThickness="1" Padding="14,10,14,12">
+    <Border.LayoutTransform><ScaleTransform x:Name="Zoom" ScaleX="1" ScaleY="1"/></Border.LayoutTransform>
     <StackPanel>
       <DockPanel x:Name="Head" Background="Transparent" Margin="0,0,0,8">
         <Button x:Name="BClose" DockPanel.Dock="Right" Style="{StaticResource Ico}" ToolTip="إغلاق" FontFamily="Segoe MDL2 Assets" FontSize="11" Content="&#xE711;"/>
         <Button x:Name="BPin" DockPanel.Dock="Right" Style="{StaticResource Ico}" ToolTip="فوق كل النوافذ" FontFamily="Segoe MDL2 Assets" FontSize="13" Content="&#xE718;"/>
+        <Button x:Name="BMenu" DockPanel.Dock="Right" Style="{StaticResource Ico}" ToolTip="التصميم والحجم والشفافية" FontFamily="Segoe MDL2 Assets" FontSize="13" Content="&#xE790;"/>
         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-          <TextBlock Text="أداء الجهاز" Foreground="#EEF3F5" FontWeight="Bold" FontSize="14"/>
+          <TextBlock Text="أداء الجهاز" Foreground="{DynamicResource Ink}" FontWeight="Bold" FontSize="14"/>
           <Ellipse x:Name="Live" Width="7" Height="7" Fill="#8B979F" Margin="7,2,0,0"/>
         </StackPanel>
       </DockPanel>
 
-      <UniformGrid Columns="3">
+      <UniformGrid x:Name="Rings" Columns="3">
         <StackPanel>
           <Grid Width="84" Height="84" FlowDirection="LeftToRight">
-            <Ellipse Stroke="#1AFFFFFF" StrokeThickness="8" Margin="4"/>
+            <Ellipse Stroke="{DynamicResource Track}" StrokeThickness="8" Margin="4"/>
             <Path x:Name="ArcCpu" Stroke="#3FC6CC" StrokeThickness="8" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
             <StackPanel VerticalAlignment="Center"><TextBlock x:Name="PCpu" Style="{StaticResource Pct}" Text="—"/><TextBlock x:Name="TCpu" Style="{StaticResource Tmp}" Text=""/></StackPanel>
           </Grid>
@@ -279,7 +289,7 @@ $cleanJob = {
         </StackPanel>
         <StackPanel>
           <Grid Width="84" Height="84" FlowDirection="LeftToRight">
-            <Ellipse Stroke="#1AFFFFFF" StrokeThickness="8" Margin="4"/>
+            <Ellipse Stroke="{DynamicResource Track}" StrokeThickness="8" Margin="4"/>
             <Path x:Name="ArcGpu" Stroke="#FF8A5B" StrokeThickness="8" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
             <StackPanel VerticalAlignment="Center"><TextBlock x:Name="PGpu" Style="{StaticResource Pct}" Text="—"/><TextBlock x:Name="TGpu" Style="{StaticResource Tmp}" Text=""/></StackPanel>
           </Grid>
@@ -288,7 +298,7 @@ $cleanJob = {
         </StackPanel>
         <StackPanel>
           <Grid Width="84" Height="84" FlowDirection="LeftToRight">
-            <Ellipse Stroke="#1AFFFFFF" StrokeThickness="8" Margin="4"/>
+            <Ellipse Stroke="{DynamicResource Track}" StrokeThickness="8" Margin="4"/>
             <Path x:Name="ArcRam" Stroke="#7AA7FF" StrokeThickness="8" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
             <TextBlock x:Name="PRam" Style="{StaticResource Pct}" Text="—"/>
           </Grid>
@@ -297,7 +307,48 @@ $cleanJob = {
         </StackPanel>
       </UniformGrid>
 
-      <Border Background="#171E24" BorderBrush="#232C33" BorderThickness="1" CornerRadius="12" Padding="8,8,8,4" Margin="0,12,0,0">
+      <UniformGrid x:Name="Bars" Columns="1" Visibility="Collapsed">
+        <StackPanel Margin="4,3,4,5">
+          <DockPanel>
+            <TextBlock DockPanel.Dock="Left" Style="{StaticResource BLb}" Text="المعالج"/>
+            <TextBlock x:Name="BPCpu" DockPanel.Dock="Right" Style="{StaticResource BPc}" Text="—"/>
+            <TextBlock x:Name="BTCpu" DockPanel.Dock="Right" Style="{StaticResource BTm}" Text=""/>
+            <TextBlock/>
+          </DockPanel>
+          <Grid Height="8" Margin="0,5,0,0">
+            <Border CornerRadius="4" Background="{DynamicResource Track}"/>
+            <Border x:Name="BFCpu" CornerRadius="4" Background="#3FC6CC" RenderTransformOrigin="0,0.5"/>
+          </Grid>
+          <TextBlock x:Name="BDCpu" Style="{StaticResource Det}" HorizontalAlignment="Right" Margin="0,3,0,0" Text=" "/>
+        </StackPanel>
+        <StackPanel Margin="4,3,4,5">
+          <DockPanel>
+            <TextBlock DockPanel.Dock="Left" Style="{StaticResource BLb}" Text="كرت الشاشة"/>
+            <TextBlock x:Name="BPGpu" DockPanel.Dock="Right" Style="{StaticResource BPc}" Text="—"/>
+            <TextBlock x:Name="BTGpu" DockPanel.Dock="Right" Style="{StaticResource BTm}" Text=""/>
+            <TextBlock/>
+          </DockPanel>
+          <Grid Height="8" Margin="0,5,0,0">
+            <Border CornerRadius="4" Background="{DynamicResource Track}"/>
+            <Border x:Name="BFGpu" CornerRadius="4" Background="#FF8A5B" RenderTransformOrigin="0,0.5"/>
+          </Grid>
+          <TextBlock x:Name="BDGpu" Style="{StaticResource Det}" HorizontalAlignment="Right" Margin="0,3,0,0" Text=" "/>
+        </StackPanel>
+        <StackPanel Margin="4,3,4,5">
+          <DockPanel>
+            <TextBlock DockPanel.Dock="Left" Style="{StaticResource BLb}" Text="الذاكرة"/>
+            <TextBlock x:Name="BPRam" DockPanel.Dock="Right" Style="{StaticResource BPc}" Text="—"/>
+            <TextBlock/>
+          </DockPanel>
+          <Grid Height="8" Margin="0,5,0,0">
+            <Border CornerRadius="4" Background="{DynamicResource Track}"/>
+            <Border x:Name="BFRam" CornerRadius="4" Background="#7AA7FF" RenderTransformOrigin="0,0.5"/>
+          </Grid>
+          <TextBlock x:Name="BDRam" Style="{StaticResource Det}" HorizontalAlignment="Right" Margin="0,3,0,0" Text=" "/>
+        </StackPanel>
+      </UniformGrid>
+
+      <Border x:Name="ChartBox" Background="{DynamicResource Panel}" BorderBrush="{DynamicResource PanelBd}" BorderThickness="1" CornerRadius="12" Padding="8,8,8,4" Margin="0,12,0,0">
         <StackPanel>
           <Canvas x:Name="Chart" Height="56" FlowDirection="LeftToRight" ClipToBounds="True">
             <Polyline x:Name="LRam" Stroke="#7AA7FF" StrokeThickness="1.7" StrokeLineJoin="Round"/>
@@ -305,16 +356,16 @@ $cleanJob = {
             <Polyline x:Name="LCpu" Stroke="#3FC6CC" StrokeThickness="1.7" StrokeLineJoin="Round"/>
           </Canvas>
           <DockPanel Margin="0,2,0,0" FlowDirection="LeftToRight">
-            <TextBlock Text="قبل دقيقة" Foreground="#8B979F" FontSize="10" DockPanel.Dock="Left"/>
-            <TextBlock Text="الآن" Foreground="#8B979F" FontSize="10" HorizontalAlignment="Right"/>
+            <TextBlock Text="قبل دقيقة" Foreground="{DynamicResource Mut}" FontSize="10" DockPanel.Dock="Left"/>
+            <TextBlock Text="الآن" Foreground="{DynamicResource Mut}" FontSize="10" HorizontalAlignment="Right"/>
           </DockPanel>
         </StackPanel>
       </Border>
 
       <Button x:Name="BClean" Style="{StaticResource Act}" Margin="0,10,0,0" ToolTip="يطلب من البرامج تفرّغ الذاكرة اللي ما تستخدمها">
-        <TextBlock x:Name="CleanTxt" Text="تنظيف الرام" Foreground="#CFE0FF" FontWeight="SemiBold" FontSize="13"/>
+        <TextBlock x:Name="CleanTxt" Text="تنظيف الرام" Foreground="{DynamicResource BtnInk}" FontWeight="SemiBold" FontSize="13"/>
       </Button>
-      <TextBlock x:Name="Foot" Foreground="#8B979F" FontSize="10.5" HorizontalAlignment="Center" Margin="0,10,0,0" TextTrimming="CharacterEllipsis" FlowDirection="LeftToRight"/>
+      <TextBlock x:Name="Foot" Foreground="{DynamicResource Mut}" FontSize="10.5" HorizontalAlignment="Center" Margin="0,10,0,0" TextTrimming="CharacterEllipsis" FlowDirection="LeftToRight"/>
       <TextBlock x:Name="Note" Foreground="#FF8A5B" FontSize="11" HorizontalAlignment="Center" TextWrapping="Wrap" TextAlignment="Center" Margin="0,6,0,0" Visibility="Collapsed"/>
     </StackPanel>
   </Border>
@@ -323,14 +374,32 @@ $cleanJob = {
 
 $win = [Windows.Markup.XamlReader]::Load((New-Object System.Xml.XmlNodeReader $xaml))
 $ui = @{}
-foreach ($n in 'Head','BClose','BPin','Live','TCpu','TGpu','BClean','CleanTxt','ArcCpu','ArcGpu','ArcRam','PCpu','PGpu','PRam','DCpu','DGpu','DRam',
-               'Chart','LCpu','LGpu','LRam','Foot','Note') { $ui[$n] = $win.FindName($n) }
+foreach ($n in 'Card','Zoom','Head','BClose','BPin','BMenu','Live','TCpu','TGpu','BClean','CleanTxt','ArcCpu','ArcGpu','ArcRam','PCpu','PGpu','PRam','DCpu','DGpu','DRam',
+               'Rings','Bars','BPCpu','BPGpu','BPRam','BTCpu','BTGpu','BFCpu','BFGpu','BFRam','BDCpu','BDGpu','BDRam',
+               'ChartBox','Chart','LCpu','LGpu','LRam','Foot','Note') { $ui[$n] = $win.FindName($n) }
 
 $inv = [Globalization.CultureInfo]::InvariantCulture
 $bc = New-Object System.Windows.Media.BrushConverter
-$col = @{ Cpu = '#3FC6CC'; Gpu = '#FF8A5B'; Ram = '#7AA7FF'; Hot = '#FF5D5D'; Mut = '#8B979F'; Ink = '#EEF3F5' }
+$col = @{ Cpu = '#3FC6CC'; Gpu = '#FF8A5B'; Ram = '#7AA7FF'; Hot = '#FF5D5D'; Warn = '#FFC24B'; Ok = '#4ADE80'; Mut = '#8B979F'; Ink = '#EEF3F5' }
 function Brush($hex) { $bc.ConvertFromString($hex) }
 $hist = @{ Cpu = New-Object System.Collections.Generic.List[double]; Gpu = New-Object System.Collections.Generic.List[double]; Ram = New-Object System.Collections.Generic.List[double] }
+$last = @{ Cpu = $null; Gpu = $null; Ram = $null }
+$lastT = @{ Cpu = $null; Gpu = $null }
+
+# ---------- designs: layout (rings / bars / strip) + colours ----------
+$base = @{ layout = 'rings'; width = 334; radius = 16; glow = $false; shadow = 0.45
+  Bg = '#11161B'; Bd = '#2A343B'; Ink = '#EEF3F5'; Mut = '#8B979F'; Track = '#1AFFFFFF'; Hover = '#1FFFFFFF'; Panel = '#171E24'; PanelBd = '#232C33'
+  Cpu = '#3FC6CC'; Gpu = '#FF8A5B'; Ram = '#7AA7FF'; Hot = '#FF5D5D'; Warn = '#FFC24B'; Ok = '#4ADE80' }
+$themes = [ordered]@{
+  dark  = @{ name = 'داكن (الأصلي)' }
+  light = @{ name = 'فاتح'; shadow = 0.22; Bg = '#FFFFFF'; Bd = '#DCE2E7'; Ink = '#1B232A'; Mut = '#66727B'; Track = '#14000000'; Hover = '#12000000'
+             Panel = '#F3F6F8'; PanelBd = '#E2E7EB'; Cpu = '#0B8A91'; Gpu = '#E0612E'; Ram = '#3B6FE0'; Hot = '#DC2626'; Warn = '#D97706'; Ok = '#16A34A' }
+  neon  = @{ name = 'نيون'; glow = $true; radius = 18; Bg = '#05060A'; Bd = '#5500F0FF'; Ink = '#F2FBFF'; Mut = '#7C8AA0'; Track = '#14FFFFFF'
+             Panel = '#0A0D15'; PanelBd = '#3300F0FF'; Cpu = '#00F0FF'; Gpu = '#FF2BD6'; Ram = '#B4FF39'; Hot = '#FF3B5C'; Ok = '#39FF9C' }
+  glass = @{ name = 'زجاجي (أشرطة)'; layout = 'bars'; width = 300; radius = 20; shadow = 0.3; Bg = '#8C1A2430'; Bd = '#55FFFFFF'; Ink = '#FFFFFF'; Mut = '#D2DBE2'
+             Track = '#2EFFFFFF'; Hover = '#26FFFFFF'; Panel = '#1AFFFFFF'; PanelBd = '#2EFFFFFF'; Cpu = '#62ECF2'; Gpu = '#FFA984'; Ram = '#A3C0FF' }
+  strip = @{ name = 'شريط مختصر'; layout = 'strip'; width = 600; radius = 14; Bg = '#F2101418' }
+}
 
 function Gb([double]$b) { if ($b -ge 1e10) { [string]::Format($inv, '{0:0} GB', $b / 1GB) } else { [string]::Format($inv, '{0:0.0} GB', $b / 1GB) } }
 function Mb([double]$b) { if ($b -ge 1GB) { [string]::Format($inv, '{0:0.0} GB', $b / 1GB) } else { [string]::Format($inv, '{0:0} MB', $b / 1MB) } }
@@ -344,17 +413,31 @@ function Arc([double]$pct) {
   [System.Windows.Media.Geometry]::Parse([string]::Format($inv, 'M {0},{1} A {2},{2} 0 {3} 1 {4:0.##},{5:0.##}', $cx, ($cy - $r), $r, $large, $x, $y))
 }
 
+# draw one metric (ring + bar) from its last value; used on every tick and after a design change
+function Paint-Gauge($k) {
+  $g = $last[$k]; if ($null -eq $g) { return }
+  if ($null -ne $g.d) { $ui["D$k"].Text = $g.d; $ui["BD$k"].Text = $g.d }
+  $p = $ui["P$k"]; $bp = $ui["BP$k"]; $f = $ui["BF$k"]
+  if ($null -eq $g.v) {
+    $p.Text = 'غير متاح'; $p.FontSize = 12; $p.Foreground = Brush $col.Mut; $ui["Arc$k"].Data = $null
+    $bp.Text = 'غير متاح'; $bp.FontSize = 12; $bp.Foreground = Brush $col.Mut
+    $f.RenderTransform = New-Object System.Windows.Media.ScaleTransform(0, 1); return
+  }
+  $v = $g.v; $txt = [string]::Format($inv, '{0:0}%', $v)
+  $c = Brush $(if ($v -ge 90) { $col.Hot } else { $col[$k] })
+  $p.Text = $txt; $p.FontSize = 20; $p.Foreground = Brush $col.Ink
+  $ui["Arc$k"].Data = Arc $v; $ui["Arc$k"].Stroke = $c
+  $bp.Text = $txt; $bp.FontSize = 15; $bp.Foreground = Brush $col.Ink
+  $f.Background = $c; $f.RenderTransform = New-Object System.Windows.Media.ScaleTransform(([math]::Max(0.02, $v / 100)), 1)
+}
 function Set-Gauge($k, $v, $detail) {
-  if ($null -ne $detail) { $ui["D$k"].Text = $detail }
-  if ($null -eq $v) { $ui["P$k"].Text = 'غير متاح'; $ui["P$k"].FontSize = 12; $ui["P$k"].Foreground = Brush $col.Mut; $ui["Arc$k"].Data = $null; return }
-  $v = [math]::Max(0, [math]::Min(100, [double]$v))
-  $ui["P$k"].Text = [string]::Format($inv, '{0:0}%', $v); $ui["P$k"].FontSize = 20; $ui["P$k"].Foreground = Brush $col.Ink
-  $ui["Arc$k"].Data = Arc $v
-  $ui["Arc$k"].Stroke = Brush $(if ($v -ge 90) { $col.Hot } else { $col[$k] })
-  $h = $hist[$k]; $h.Add($v); if ($h.Count -gt 60) { $h.RemoveAt(0) }
+  if ($null -ne $v) { $v = [math]::Max(0, [math]::Min(100, [double]$v)); $h = $hist[$k]; $h.Add($v); if ($h.Count -gt 60) { $h.RemoveAt(0) } }
+  $last[$k] = @{ v = $v; d = $detail }
+  Paint-Gauge $k
 }
 
 function Draw-Chart {
+  if ($ui.ChartBox.Visibility -ne 'Visible') { return }
   $w = $ui.Chart.ActualWidth; if ($w -le 0) { $w = 290 }
   $hgt = 56.0
   foreach ($k in 'Cpu','Gpu','Ram') {
@@ -365,30 +448,87 @@ function Draw-Chart {
   }
 }
 
+function Set-Temp($k, $t) {
+  $lastT[$k] = $t
+  foreach ($tb in $ui["T$k"], $ui["BT$k"]) {
+    if ($null -eq $t) { $tb.Text = ''; continue }
+    $tb.Text = [string]::Format($inv, '{0:0}°C', $t)
+    $tb.Foreground = Brush $(if ($t -ge 85) { $col.Hot } elseif ($t -ge 70) { $col.Warn } else { $col.Ok })
+  }
+}
+
+function Show-Note($text, [int]$sec) { $ui.Note.Text = $text; $ui.Note.Visibility = 'Visible'; $script:noteUntil = (Get-Date).AddSeconds($sec) }
+
+function New-Glow($hex) {
+  $e = New-Object System.Windows.Media.Effects.DropShadowEffect
+  $e.Color = [System.Windows.Media.ColorConverter]::ConvertFromString($hex); $e.ShadowDepth = 0; $e.BlurRadius = 14; $e.Opacity = 0.95; $e
+}
+
+function Apply-Theme($id) {
+  if (-not $themes.Contains($id)) { $id = 'dark' }
+  $script:theme = $id
+  $t = $base.Clone(); foreach ($k in $themes[$id].Keys) { $t[$k] = $themes[$id][$k] }
+  foreach ($k in 'Cpu','Gpu','Ram','Ink','Mut','Hot','Warn','Ok') { $col[$k] = $t[$k] }
+  foreach ($k in 'Bg','Bd','Ink','Mut','Track','Hover','Panel','PanelBd') { $win.Resources[$k] = Brush $t[$k] }
+  $rh = $t.Ram.Substring(1)
+  $win.Resources['BtnBg'] = Brush "#1F$rh"; $win.Resources['BtnBd'] = Brush "#66$rh"; $win.Resources['BtnHov'] = Brush "#38$rh"; $win.Resources['BtnInk'] = Brush $t.Ram
+
+  $L = $t.layout
+  $ui.Rings.Visibility = $(if ($L -eq 'rings') { 'Visible' } else { 'Collapsed' })
+  $ui.Bars.Visibility = $(if ($L -eq 'rings') { 'Collapsed' } else { 'Visible' })
+  $ui.Bars.Columns = $(if ($L -eq 'strip') { 3 } else { 1 })
+  foreach ($n in 'ChartBox','BClean','Foot') { $ui[$n].Visibility = $(if ($L -eq 'strip') { 'Collapsed' } else { 'Visible' }) }
+  $ui.Head.Margin = $(if ($L -eq 'strip') { New-Object System.Windows.Thickness(0, 0, 0, 2) } else { New-Object System.Windows.Thickness(0, 0, 0, 8) })
+  $ui.Card.Padding = $(if ($L -eq 'strip') { New-Object System.Windows.Thickness(12, 6, 12, 8) } else { New-Object System.Windows.Thickness(14, 10, 14, 12) })
+  $ui.Card.Width = $t.width
+  $ui.Card.CornerRadius = New-Object System.Windows.CornerRadius($t.radius)
+  $sh = New-Object System.Windows.Media.Effects.DropShadowEffect; $sh.BlurRadius = 18; $sh.ShadowDepth = 3; $sh.Opacity = $t.shadow
+  if ($t.glow) { $sh.Color = [System.Windows.Media.ColorConverter]::ConvertFromString('#00F0FF'); $sh.ShadowDepth = 0; $sh.BlurRadius = 22; $sh.Opacity = 0.35 }
+  $ui.Card.Effect = $sh
+
+  foreach ($k in 'Cpu','Gpu','Ram') {
+    $ui["L$k"].Stroke = Brush $col[$k]
+    $ui["Arc$k"].Effect = $(if ($t.glow) { New-Glow $col[$k] } else { $null })
+    $ui["BF$k"].Effect = $(if ($t.glow) { New-Glow $col[$k] } else { $null })
+    Paint-Gauge $k
+  }
+  Set-Temp 'Cpu' $lastT.Cpu; Set-Temp 'Gpu' $lastT.Gpu
+  Draw-Chart
+  Set-PinLook
+  Update-Checks
+}
+
+function Set-Scale([double]$s) {
+  $s = [math]::Round([math]::Max(0.6, [math]::Min(2.0, $s)), 2)
+  $cfg.scale = $s; $ui.Zoom.ScaleX = $s; $ui.Zoom.ScaleY = $s
+  Update-Checks
+}
+function Set-Opacity([double]$o) {
+  $o = [math]::Max(0.3, [math]::Min(1.0, $o))
+  $cfg.opacity = $o; $ui.Card.Opacity = $o
+  Update-Checks
+}
+
 $script:lastTick = -1
 $script:startAt = Get-Date
-function Set-Temp($k, $t) {
-  $tb = $ui["T$k"]
-  if ($null -eq $t) { $tb.Text = ''; return }
-  $tb.Text = [string]::Format($inv, '{0:0}°C', $t)
-  $tb.Foreground = Brush $(if ($t -ge 85) { $col.Hot } elseif ($t -ge 70) { '#FFC24B' } else { '#4ADE80' })
-}
 function Update-UI {
+  if ($script:noteUntil -and (Get-Date) -gt $script:noteUntil) { $ui.Note.Visibility = 'Collapsed'; $script:noteUntil = $null }
   if ($script:cleaning -and $sync.clean) {
     $r = $sync.clean; $script:cleaning = $false
-    $ui.CleanTxt.Text = $(if ($r.err) { 'ما قدرت أنظّف' } elseif ($r.freed -ge 50MB) { 'تم ✓  تحرر ' + (Mb $r.freed) } else { 'تم ✓  الذاكرة نظيفة أصلاً' })
+    $msg = $(if ($r.err) { 'ما قدرت أنظّف' } elseif ($r.freed -ge 50MB) { 'تم ✓  تحرر ' + (Mb $r.freed) } else { 'تم ✓  الذاكرة نظيفة أصلاً' })
+    $ui.CleanTxt.Text = $msg
+    if ($ui.BClean.Visibility -ne 'Visible') { Show-Note $msg 5 }
     $script:cleanReset = (Get-Date).AddSeconds(5)
     try { $script:cps.Dispose(); $script:crs.Close() } catch {}
   }
   if ($script:cleanReset -and (Get-Date) -gt $script:cleanReset) { $ui.CleanTxt.Text = 'تنظيف الرام'; $script:cleanReset = $null }
   if ($sync.tick -eq $script:lastTick) {
     if ($script:lastTick -le 0 -and ((Get-Date) - $script:startAt).TotalSeconds -gt 15) {
-      $ui.Note.Text = 'ما وصلت أرقام من ويندوز' + $(if ($sync.err) { ': ' + $sync.err } else { '' }); $ui.Note.Visibility = 'Visible'
+      Show-Note ('ما وصلت أرقام من ويندوز' + $(if ($sync.err) { ': ' + $sync.err } else { '' })) 3
     }
     return
   }
   $script:lastTick = $sync.tick
-  $ui.Note.Visibility = 'Collapsed'
   $ui.Live.Fill = Brush '#4ADE80'
   Set-Gauge 'Cpu' $sync.cpu $(if ($sync.cores) { "$($sync.cores) أنوية" } else { ' ' })
   $vd = ' '
@@ -402,36 +542,77 @@ function Update-UI {
 }
 
 # ---------- controls ----------
-function Save-Cfg { try { @{ left = $win.Left; top = $win.Top; pin = $win.Topmost; autostart = [bool]$cfg.autostart } | ConvertTo-Json | Set-Content $cfgPath -Encoding UTF8 } catch {} }
+function Save-Cfg {
+  try {
+    @{ left = $win.Left; top = $win.Top; pin = $win.Topmost; autostart = [bool]$cfg.autostart
+       theme = $script:theme; scale = [double]$cfg.scale; opacity = [double]$cfg.opacity } | ConvertTo-Json | Set-Content $cfgPath -Encoding UTF8
+  } catch {}
+}
 function Set-PinLook { $ui.BPin.Foreground = Brush $(if ($win.Topmost) { $col.Cpu } else { $col.Mut }) }
+function Start-Clean {
+  if ($script:cleaning) { return }
+  $script:cleaning = $true; $script:cleanReset = $null; $sync.clean = $null
+  $ui.CleanTxt.Text = 'جارٍ التنظيف…'
+  if ($ui.BClean.Visibility -ne 'Visible') { Show-Note 'جارٍ تنظيف الرام…' 30 }
+  $script:crs = [runspacefactory]::CreateRunspace(); $script:crs.Open()
+  $script:cps = [powershell]::Create(); $script:cps.Runspace = $script:crs
+  [void]$script:cps.AddScript($cleanJob).AddArgument($sync); [void]$script:cps.BeginInvoke()
+}
 
-$win.Topmost = [bool]$cfg.pin
-Set-PinLook
-
-# right-click menu: start with Windows / close
+# menu: design / size / transparency / clear RAM / start with Windows / diag / close
+function New-MI($header) { $m = New-Object System.Windows.Controls.MenuItem; $m.Header = $header; $m }
 $menu = New-Object System.Windows.Controls.ContextMenu; $menu.FlowDirection = 'RightToLeft'
-$miAuto = New-Object System.Windows.Controls.MenuItem; $miAuto.Header = 'يشتغل مع تشغيل الجهاز'; $miAuto.IsCheckable = $true; $miAuto.IsChecked = [bool]$cfg.autostart
+
+$miTheme = New-MI 'التصميم'
+foreach ($id in $themes.Keys) {
+  $m = New-MI $themes[$id].name; $m.Tag = $id; $m.IsCheckable = $true
+  $m.Add_Click({ Apply-Theme $this.Tag; Save-Cfg }); [void]$miTheme.Items.Add($m)
+}
+$miSize = New-MI 'الحجم'
+foreach ($s in 0.75, 0.9, 1.0, 1.15, 1.3, 1.5, 1.75) {
+  $m = New-MI ([string]::Format($inv, '{0:0}%', $s * 100)); $m.Tag = [double]$s; $m.IsCheckable = $true
+  $m.Add_Click({ Set-Scale $this.Tag; Save-Cfg }); [void]$miSize.Items.Add($m)
+}
+[void]$miSize.Items.Add((New-Object System.Windows.Controls.Separator))
+$m = New-MI 'أو: Ctrl + عجلة الماوس فوق الويدجت'; $m.IsEnabled = $false; [void]$miSize.Items.Add($m)
+$miOp = New-MI 'الشفافية'
+foreach ($o in 1.0, 0.85, 0.7, 0.5) {
+  $m = New-MI $(if ($o -ge 1) { 'بدون شفافية (100%)' } else { [string]::Format($inv, '{0:0}%', $o * 100) }); $m.Tag = [double]$o; $m.IsCheckable = $true
+  $m.Add_Click({ Set-Opacity $this.Tag; Save-Cfg }); [void]$miOp.Items.Add($m)
+}
+function Update-Checks {
+  foreach ($m in $miTheme.Items) { $m.IsChecked = ($m.Tag -eq $script:theme) }
+  foreach ($m in $miSize.Items) { if ($m -is [System.Windows.Controls.MenuItem] -and $null -ne $m.Tag) { $m.IsChecked = ([math]::Abs($m.Tag - [double]$cfg.scale) -lt 0.001) } }
+  foreach ($m in $miOp.Items) { $m.IsChecked = ([math]::Abs($m.Tag - [double]$cfg.opacity) -lt 0.001) }
+}
+$miClean = New-MI 'تنظيف الرام'; $miClean.Add_Click({ Start-Clean })
+$miAuto = New-MI 'يشتغل مع تشغيل الجهاز'; $miAuto.IsCheckable = $true; $miAuto.IsChecked = [bool]$cfg.autostart
 $miAuto.Add_Click({ $cfg.autostart = $miAuto.IsChecked; Set-Autostart $cfg.autostart; Save-Cfg })
-$miDiag = New-Object System.Windows.Controls.MenuItem; $miDiag.Header = 'نسخ تشخيص الحرارة'
+$miDiag = New-MI 'نسخ تشخيص الحرارة'
 $miDiag.Add_Click({
   $os = Get-CimInstance Win32_OperatingSystem
   $txt = "DeviceMonitor diag`r`nWindows: $($os.Caption) $($os.Version)`r`nGPU: $($sync.gpuName)`r`nCPU: $($sync.cpuName)`r`nct=$($sync.ct) gt=$($sync.gt) src=$($sync.tsrc)`r`nsmi=$($sync.smi)`r`nkmtErr=$($sync.kmtErr)`r`nkmt: $($sync.gdiag)"
-  try { [System.Windows.Clipboard]::SetText($txt); $ui.Note.Text = 'نسخت التشخيص، الصقه في المحادثة'; $ui.Note.Visibility = 'Visible' } catch {}
+  try { [System.Windows.Clipboard]::SetText($txt); Show-Note 'نسخت التشخيص، الصقه في المحادثة' 6 } catch {}
 })
-$miClose = New-Object System.Windows.Controls.MenuItem; $miClose.Header = 'إغلاق'; $miClose.Add_Click({ $win.Close() })
-[void]$menu.Items.Add($miAuto); [void]$menu.Items.Add($miDiag); [void]$menu.Items.Add((New-Object System.Windows.Controls.Separator)); [void]$menu.Items.Add($miClose)
+$miClose = New-MI 'إغلاق'; $miClose.Add_Click({ $win.Close() })
+foreach ($x in $miTheme, $miSize, $miOp, (New-Object System.Windows.Controls.Separator), $miClean, $miAuto, $miDiag, (New-Object System.Windows.Controls.Separator), $miClose) { [void]$menu.Items.Add($x) }
 $win.ContextMenu = $menu
+
+$win.Topmost = [bool]$cfg.pin
+Apply-Theme $cfg.theme
+Set-Scale $cfg.scale
+Set-Opacity $cfg.opacity
 
 $ui.Head.Add_MouseLeftButtonDown({ try { $win.DragMove() } catch {} })
 $ui.BClose.Add_Click({ $win.Close() })
 $ui.BPin.Add_Click({ $win.Topmost = -not $win.Topmost; Set-PinLook; Save-Cfg })
-$ui.BClean.Add_Click({
-  if ($script:cleaning) { return }
-  $script:cleaning = $true; $script:cleanReset = $null; $sync.clean = $null
-  $ui.CleanTxt.Text = 'جارٍ التنظيف…'
-  $script:crs = [runspacefactory]::CreateRunspace(); $script:crs.Open()
-  $script:cps = [powershell]::Create(); $script:cps.Runspace = $script:crs
-  [void]$script:cps.AddScript($cleanJob).AddArgument($sync); [void]$script:cps.BeginInvoke()
+$ui.BMenu.Add_Click({ $menu.PlacementTarget = $ui.BMenu; $menu.Placement = 'Bottom'; $menu.IsOpen = $true })
+$ui.BClean.Add_Click({ Start-Clean })
+$win.Add_PreviewMouseWheel({
+  param($s, $e)
+  if (([System.Windows.Input.Keyboard]::Modifiers -band [System.Windows.Input.ModifierKeys]::Control) -ne 0) {
+    Set-Scale ([double]$cfg.scale + $(if ($e.Delta -gt 0) { 0.05 } else { -0.05 })); Save-Cfg; $e.Handled = $true
+  }
 })
 
 $win.Add_Loaded({
@@ -441,6 +622,14 @@ $win.Add_Loaded({
   } else {
     $win.Left = $wa.Right - $win.ActualWidth - 8; $win.Top = $wa.Bottom - $win.ActualHeight - 8
   }
+  $script:placed = $true
+})
+# keep the widget on screen when a bigger size or the wide strip would push it off the edge
+$win.Add_SizeChanged({
+  if (-not $script:placed) { return }
+  $wa = [System.Windows.SystemParameters]::WorkArea
+  if ($win.Left + $win.ActualWidth -gt $wa.Right) { $win.Left = [math]::Max($wa.Left, $wa.Right - $win.ActualWidth) }
+  if ($win.Top + $win.ActualHeight -gt $wa.Bottom) { $win.Top = [math]::Max($wa.Top, $wa.Bottom - $win.ActualHeight) }
 })
 $win.Add_Closing({ Save-Cfg })
 
