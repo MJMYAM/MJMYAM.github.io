@@ -58,6 +58,59 @@ $worker = {
   } catch { $sync.err = $_.Exception.Message }
   $smi = @((Get-Command nvidia-smi.exe -ErrorAction SilentlyContinue).Source, "$env:SystemRoot\System32\nvidia-smi.exe",
            "$env:ProgramFiles\NVIDIA Corporation\NVSMI\nvidia-smi.exe") | Where-Object { $_ -and (Test-Path -LiteralPath $_) } | Select-Object -First 1
+  # GPU temperature the way Task Manager reads it (D3DKMT adapter perf data, Windows 10 2004+ / 11; any GPU brand, no admin)
+  try {
+    if (-not ('DMKmt' -as [type])) {
+      Add-Type -TypeDefinition @"
+using System; using System.Runtime.InteropServices;
+public static class DMKmt {
+  [StructLayout(LayoutKind.Sequential)] struct AdapterInfo { public uint hAdapter; public uint LuidLow; public int LuidHigh; public uint NumOfSources; public int Precise; }
+  [StructLayout(LayoutKind.Sequential)] struct Enum2 { public uint NumAdapters; public IntPtr pAdapters; }
+  [StructLayout(LayoutKind.Sequential)] struct Query { public uint hAdapter; public int Type; public IntPtr pData; public uint Size; }
+  [StructLayout(LayoutKind.Sequential)] struct PerfData { public uint PhysicalAdapterIndex; public ulong MemoryFrequency; public ulong MaxMemoryFrequency; public ulong MaxMemoryFrequencyOC; public ulong MemoryBandwidth; public ulong PCIEBandwidth; public uint FanRPM; public uint Power; public uint Temperature; public byte PowerStateOverride; }
+  [DllImport("gdi32.dll")] static extern int D3DKMTEnumAdapters2(ref Enum2 e);
+  [DllImport("gdi32.dll")] static extern int D3DKMTQueryAdapterInfo(ref Query q);
+  static uint[] handles;
+  static void Init() {
+    handles = new uint[0];
+    Enum2 e = new Enum2();
+    D3DKMTEnumAdapters2(ref e);
+    if (e.NumAdapters == 0) return;
+    int sz = Marshal.SizeOf(typeof(AdapterInfo));
+    IntPtr buf = Marshal.AllocHGlobal(sz * (int)e.NumAdapters);
+    try {
+      e.pAdapters = buf;
+      if (D3DKMTEnumAdapters2(ref e) != 0) return;
+      handles = new uint[e.NumAdapters];
+      for (int i = 0; i < e.NumAdapters; i++) {
+        AdapterInfo a = (AdapterInfo)Marshal.PtrToStructure(new IntPtr(buf.ToInt64() + i * sz), typeof(AdapterInfo));
+        handles[i] = a.hAdapter;
+      }
+    } finally { Marshal.FreeHGlobal(buf); }
+  }
+  public static double MaxTemp() {
+    if (handles == null) Init();
+    double best = -1;
+    int sz = Marshal.SizeOf(typeof(PerfData));
+    IntPtr p = Marshal.AllocHGlobal(sz);
+    try {
+      foreach (uint h in handles) {
+        PerfData pd = new PerfData();
+        Marshal.StructureToPtr(pd, p, false);
+        Query q = new Query(); q.hAdapter = h; q.Type = 62; q.pData = p; q.Size = (uint)sz;   // 62 = KMTQAITYPE_ADAPTERPERFDATA
+        if (D3DKMTQueryAdapterInfo(ref q) == 0) {
+          pd = (PerfData)Marshal.PtrToStructure(p, typeof(PerfData));
+          double t = pd.Temperature / 10.0;                                                    // tenths of a degree C
+          if (t > 0 && t < 150 && t > best) best = t;
+        }
+      }
+    } finally { Marshal.FreeHGlobal(p); }
+    return best;
+  }
+}
+"@
+    }
+  } catch {}
   $n = 0
   while ($sync.run) {
     try {
@@ -98,6 +151,7 @@ $worker = {
             if ($k -gt 200) { $ct = $k - 273.15; if (-not $src) { $src = 'acpi' } }
           }
         }
+        if ($null -eq $gt -and ('DMKmt' -as [type])) { try { $v = [DMKmt]::MaxTemp(); if ($v -gt 0) { $gt = $v } } catch {} }
         if ($null -eq $gt -and $smi) {
           $o = & $smi --query-gpu=temperature.gpu --format=csv,noheader,nounits 2>$null
           if ($o) { $v = 0.0; if ([double]::TryParse((@($o)[0]).Trim(), [ref]$v)) { $gt = $v } }
