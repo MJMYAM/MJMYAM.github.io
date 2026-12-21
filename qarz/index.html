@@ -125,6 +125,27 @@
     </section>
 
     <section class="card">
+      <h2>كم أدفع عشان أسكّر القرض كامل؟</h2>
+      <div class="slider-head"><span>أبي أسكّره</span><span class="v" id="payLbl"></span></div>
+      <input type="range" id="payAt" min="0" step="1" value="0">
+      <div class="big" id="payBig">
+        <div class="k">ادفع للبنك مرة وحدة</div>
+        <div class="n" id="payAmt"></div>
+        <div class="s" id="paySub"></div>
+      </div>
+      <div class="stats">
+        <div class="stat good"><div class="k">توفر أرباح</div><div class="n" id="paySaved"></div></div>
+        <div class="stat"><div class="k">أقساط ما بتدفعها</div><div class="n" id="payLeft"></div></div>
+      </div>
+      <div style="margin-top:14px">
+        <label for="have">عندي مبلغ (اختياري)</label>
+        <input id="have" type="number" inputmode="decimal" step="1" placeholder="كم عندك؟">
+        <div class="stat hide" id="haveBox" style="margin-top:10px"><div class="n" id="haveMsg" style="font-size:15px;line-height:1.6"></div></div>
+      </div>
+      <p class="hint">المبلغ تقريبي ويمشي على خطتك فوق (الزيادة الشهرية والدفعة المقطوعة). البنك يعطيك الرقم النهائي.</p>
+    </section>
+
+    <section class="card">
       <h2>الرصيد مع الوقت</h2>
       <svg id="chart" viewBox="0 0 340 170" width="100%" role="img" aria-label="رسم الرصيد المتبقي"></svg>
       <div class="legend"><span><i style="background:#B9B2A3"></i>بدون زيادة</span><span><i style="background:var(--mint)"></i>خطتك</span></div>
@@ -159,7 +180,7 @@
   let saved = {};
   try { saved = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e){}
   const hp = new URLSearchParams(location.hash.slice(1));
-  fields.concat(["lump"]).forEach(f => {
+  fields.concat(["lump","have"]).forEach(f => {
     const v = hp.get(f) ?? saved[f];
     if (v != null && v !== "") $(f).value = v;
   });
@@ -167,7 +188,7 @@
 
   function store(){
     const o = {};
-    fields.concat(["lump"]).forEach(f => o[f] = $(f).value);
+    fields.concat(["lump","have"]).forEach(f => o[f] = $(f).value);
     try { localStorage.setItem(KEY, JSON.stringify(o)); } catch(e){}
   }
 
@@ -178,12 +199,13 @@
   function sim(B, P, r, extra, lump, keepPath){
     let b = B - (lump || 0), m = 0, I = 0;
     const path = keepPath ? [Math.max(b,0)] : null;
+    const cum = keepPath ? [0] : null;
     while (b > 0.005 && m < 720){
       const i = b * r; I += i; m++;
       b = b + i - Math.min(P + extra, b + i);
-      if (keepPath) path.push(Math.max(b,0));
+      if (keepPath) { path.push(Math.max(b,0)); cum.push(I); }
     }
-    return {m, I, path};
+    return {m, I, path, cum};
   }
 
   function solveRate(B, T, P){
@@ -296,6 +318,37 @@
     $("interest").innerHTML = kd(res.I);
     chart(base.path, res.path);
 
+    // ---- settle the whole loan in one payment ----
+    const first = addMonths(last, -(n0 - 1));        // month of the next installment
+    const pa = $("payAt");
+    pa.max = Math.max(0, res.m - 1);
+    if (+pa.value > +pa.max) pa.value = pa.max;
+    const k = +pa.value;
+    const when = k => k === 0 ? "الحين" : "بعد قسط " + dateTxt(addMonths(first, k - 1));
+    const payoff = res.path[k];
+    $("payLbl").textContent = k === 0 ? "الحين" : dateTxt(addMonths(first, k - 1));
+    $("payAmt").innerHTML = kd(payoff);
+    $("paySub").textContent = k === 0
+      ? "بدل ما تكمّل الأقساط"
+      : `بعد ما تدفع قسط ${dateTxt(addMonths(first, k - 1))}`;
+    $("paySaved").innerHTML = kd(I0 - res.cum[k]);
+    $("payLeft").textContent = res.m - k;
+
+    const have = num("have");
+    $("haveBox").classList.toggle("hide", !(have > 0));
+    if (have > 0){
+      const box = $("haveBox");
+      if (have >= payoff){
+        box.className = "stat good";
+        $("haveMsg").textContent = `يكفي تسكّر القرض ${when(k)}، ويبقى لك ${fmt(Math.round(have - payoff))} د.ك.`;
+      } else {
+        let j = res.path.findIndex(v => v <= have);
+        box.className = "stat bad";
+        $("haveMsg").textContent = `ينقصك ${fmt(Math.ceil(payoff - have))} د.ك. ` +
+          (j > 0 ? `مبلغك يكفي تسكّر فيه ${when(j)} لو مشيت على خطتك.` : "");
+      }
+    }
+
     // quick comparison table
     const steps = [0, 50, 100, 150, 200, 250, 300].filter(e => e <= room);
     if (room && !steps.includes(room) && room < 300) steps.push(room);
@@ -329,7 +382,7 @@
     const tr = e.target.closest("tr[data-e]"); if (!tr) return;
     $("extra").value = tr.dataset.e; setMode("extra");
   };
-  ["b","t","p","s","last","lump","target","extra"].forEach(id => $(id).addEventListener("input", render));
+  ["b","t","p","s","last","lump","target","extra","payAt","have"].forEach(id => $(id).addEventListener("input", render));
 
   render();
   const filled = !$("app").classList.contains("hide");
