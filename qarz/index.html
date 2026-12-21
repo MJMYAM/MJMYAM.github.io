@@ -50,6 +50,19 @@
   th,td{padding:9px 4px;text-align:center;border-bottom:1px solid var(--line)}
   th{font-size:12px;color:var(--muted);font-weight:500}
   tr.pick td{background:var(--mint-soft);font-weight:600}
+  .bank{border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px;background:#fff}
+  .bank .name{font:inherit;font-size:16px;font-weight:700;border:0;border-bottom:1px dashed var(--line);border-radius:0;padding:4px 0;margin-bottom:12px;width:100%;background:none;color:var(--ink)}
+  .bank .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+  .bank input[type=number]{padding:10px 8px;font-size:15px}
+  .seg{display:flex;gap:6px;margin-top:10px}
+  .seg button{flex:1;font:inherit;font-size:12.5px;border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:7px;cursor:pointer;color:var(--muted)}
+  .seg button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .bank .out{margin-top:12px}
+  .verdict{border-radius:12px;padding:10px 12px;font-size:13.5px;line-height:1.7;margin-top:10px}
+  .verdict.good{background:var(--mint-soft);color:#1B6A45}
+  .verdict.bad{background:var(--coral-soft);color:#A63A1C}
+  .verdict.mid{background:#FBF1DC;color:#7A5410}
+  #cmp td:first-child,#cmp th:first-child{text-align:right;color:var(--muted);font-size:12px}
   tr[data-e]{cursor:pointer}
   .legend{display:flex;gap:16px;font-size:12px;color:var(--muted);margin-top:8px}
   .legend i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-left:6px}
@@ -146,6 +159,17 @@
     </section>
 
     <section class="card">
+      <h2>لو أخذت قرض من بنك ثاني</h2>
+      <p class="hint" style="margin-top:-6px">قرض جديد يسكّر القرض الحالي. عدّل الاسم ونسبة الربح والمبلغ والمدة.</p>
+      <div id="banks"></div>
+      <table id="cmp">
+        <thead><tr><th></th><th>الحالي</th><th id="cmpH1"></th><th id="cmpH2"></th></tr></thead>
+        <tbody id="cmpBody"></tbody>
+      </table>
+      <p class="hint">"الربح الثابت" يعني الربح ينحسب على المبلغ كامل طول المدة، و"المتناقص" ينحسب على الرصيد الباقي. اسأل البنك عن الطريقة اللي يستخدمها وعن أي رسوم.</p>
+    </section>
+
+    <section class="card">
       <h2>الرصيد مع الوقت</h2>
       <svg id="chart" viewBox="0 0 340 170" width="100%" role="img" aria-label="رسم الرصيد المتبقي"></svg>
       <div class="legend"><span><i style="background:#B9B2A3"></i>بدون زيادة</span><span><i style="background:var(--mint)"></i>خطتك</span></div>
@@ -175,6 +199,7 @@
   const KEY = "qarz-v1";
   const fields = ["b","t","p","s","last"];
   let mode = "target";
+  let renderBanks = () => {};
 
   // ---- load saved values: URL hash first, then this device's storage ----
   let saved = {};
@@ -358,6 +383,8 @@
       const pick = Math.abs(e - extra) < 1 ? ' class="pick"' : "";
       return `<tr data-e="${e}"${pick}><td>${fmt(e)}</td><td>${fmt(S - P - e)}</td><td>${end.m}/${end.y}</td><td>${fmt(Math.max(0, I0 - s.I))}</td></tr>`;
     }).join("");
+
+    renderBanks(B, T, P, S, n0, last);
   }
 
   function setMode(m){
@@ -384,8 +411,106 @@
   };
   ["b","t","p","s","last","lump","target","extra","payAt","have"].forEach(id => $(id).addEventListener("input", render));
 
+  // ================= other-bank loan comparison =================
+  const BKEY = "qarz-banks-v1";
+  let banks;
+  try { banks = JSON.parse(localStorage.getItem(BKEY) || "null"); } catch(e){}
+  if (!Array.isArray(banks) || banks.length !== 2) banks = [
+    {name:"البنك الأول", amt:"", rate:"", yrs:"7", type:"dec"},
+    {name:"البنك الثاني", amt:"", rate:"", yrs:"7", type:"dec"}
+  ];
+  const saveBanks = () => { try { localStorage.setItem(BKEY, JSON.stringify(banks)); } catch(e){} };
+
+  $("banks").innerHTML = banks.map((bk, i) => `
+    <div class="bank" data-i="${i}">
+      <input class="name" data-f="name" value="${bk.name.replace(/"/g,"&quot;")}" aria-label="اسم البنك">
+      <div class="grid3">
+        <div><label>نسبة الربح ٪</label><input type="number" inputmode="decimal" step="0.05" data-f="rate" placeholder="مثلاً 5" value="${bk.rate}"></div>
+        <div><label>المبلغ الإجمالي</label><input type="number" inputmode="decimal" step="100" data-f="amt" placeholder="د.ك" value="${bk.amt}"></div>
+        <div><label>المدة (سنوات)</label><input type="number" inputmode="decimal" step="0.5" data-f="yrs" value="${bk.yrs}"></div>
+      </div>
+      <div class="seg">
+        <button type="button" data-type="dec" class="${bk.type==='dec'?'on':''}">ربح متناقص</button>
+        <button type="button" data-type="flat" class="${bk.type==='flat'?'on':''}">ربح ثابت</button>
+      </div>
+      <div class="out"></div>
+    </div>`).join("");
+
+  document.querySelectorAll(".bank").forEach(el => {
+    const i = +el.dataset.i;
+    el.addEventListener("input", e => {
+      const f = e.target.dataset.f; if (!f) return;
+      banks[i][f] = e.target.value; saveBanks(); render();
+    });
+    el.querySelectorAll("[data-type]").forEach(btn => btn.addEventListener("click", () => {
+      banks[i].type = btn.dataset.type; saveBanks();
+      el.querySelectorAll("[data-type]").forEach(b => b.classList.toggle("on", b === btn));
+      render();
+    }));
+  });
+
+  function newLoan(bk){
+    const A = parseFloat(bk.amt), rate = parseFloat(bk.rate), yrs = parseFloat(bk.yrs);
+    if (!(A > 0) || !(rate >= 0) || !(yrs > 0) || bk.rate === "") return null;
+    const n = Math.round(yrs * 12);
+    let pay, profit;
+    if (bk.type === "flat"){
+      profit = A * rate / 100 * yrs;
+      pay = (A + profit) / n;
+    } else {
+      const r = rate / 100 / 12;
+      pay = r === 0 ? A / n : A * r / (1 - Math.pow(1 + r, -n));
+      profit = pay * n - A;
+    }
+    return {A, n, pay, profit, total: A + profit};
+  }
+
+  renderBanks = function(B, T, P, S, n0, last){
+    const now = new Date();
+    const start = addMonths({y: now.getFullYear(), m: now.getMonth() + 1}, 1);
+    const res = banks.map(newLoan);
+    banks.forEach((bk, i) => {
+      const out = document.querySelectorAll(".bank .out")[i];
+      const L = res[i];
+      if (!L){ out.innerHTML = `<div class="hint" style="margin:0">أدخل نسبة الربح والمبلغ والمدة.</div>`; return; }
+      const end = addMonths(start, L.n - 1);
+      const cash = L.A - B;
+      // fair compare: cost of covering the current balance only
+      const coverShare = Math.min(1, B / L.A);
+      const profitOnBalance = L.profit * coverShare;
+      const diff = (T - B) - profitOnBalance;   // + means the new loan costs less profit
+      let v;
+      if (cash < 0){
+        v = `<div class="verdict bad">المبلغ ما يكفي يسكّر قرضك الحالي، ينقصه ${fmt(Math.ceil(-cash))} د.ك.</div>`;
+      } else {
+        const cashTxt = cash >= 1 ? `، ويبقى لك كاش ${fmt(Math.round(cash))} د.ك` : "";
+        v = diff >= 0
+          ? `<div class="verdict good">يسكّر قرضك الحالي${cashTxt}. أرباحه على مبلغ قرضك الحالي أقل بـ ${fmt(Math.round(diff))} د.ك.</div>`
+          : `<div class="verdict ${Math.abs(diff) < 300 ? 'mid' : 'bad'}">يسكّر قرضك الحالي${cashTxt}. بس أرباحه على مبلغ قرضك الحالي أكثر بـ ${fmt(Math.round(-diff))} د.ك.</div>`;
+      }
+      out.innerHTML = `<div class="stats">
+          <div class="stat"><div class="k">القسط الشهري</div><div class="n">${kd(L.pay)}</div></div>
+          <div class="stat"><div class="k">يبقى لك من الراتب</div><div class="n">${kd(S - L.pay)}</div></div>
+          <div class="stat bad"><div class="k">إجمالي الربح</div><div class="n">${kd(L.profit)}</div></div>
+          <div class="stat"><div class="k">الإجمالي اللي بتدفعه</div><div class="n">${kd(L.total)}</div></div>
+        </div>
+        <div class="hint" style="margin-top:8px">${L.n} قسط، من ${dateTxt(start)} لين ${dateTxt(end)}</div>${v}`;
+    });
+
+    $("cmpH1").textContent = banks[0].name || "البنك الأول";
+    $("cmpH2").textContent = banks[1].name || "البنك الثاني";
+    const cell = (L, f) => L ? f(L) : "—";
+    const rows = [
+      ["القسط", fmt(P), ...res.map(L => cell(L, L => fmt(Math.round(L.pay))))],
+      ["ينتهي", `${last.m}/${last.y}`, ...res.map(L => cell(L, L => { const e = addMonths(start, L.n - 1); return e.m + "/" + e.y; }))],
+      ["الأرباح", fmt(Math.round(T - B)), ...res.map(L => cell(L, L => fmt(Math.round(L.profit))))],
+      ["الإجمالي", fmt(Math.round(T)), ...res.map(L => cell(L, L => fmt(Math.round(L.total))))],
+    ];
+    $("cmpBody").innerHTML = rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join("")}</tr>`).join("");
+  };
+
   render();
-  const filled = !$("app").classList.contains("hide");
+  const filled =!$("app").classList.contains("hide");
   setEditing(!filled);
 })();
 </script>
