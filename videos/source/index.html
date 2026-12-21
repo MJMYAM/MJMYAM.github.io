@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="node_modules/@fontsource/tajawal/500.css">
+<link rel="stylesheet" href="node_modules/@fontsource/tajawal/700.css">
+<link rel="stylesheet" href="node_modules/@fontsource/tajawal/800.css">
+<link rel="stylesheet" href="node_modules/@fontsource/changa/600.css">
+<link rel="stylesheet" href="node_modules/@fontsource/changa/800.css">
+<link rel="stylesheet" href="node_modules/@fontsource/jetbrains-mono/500.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#050816}
+:root{--gold:#f0c24b;--gold2:#ffe9b0;--navy:#0a0f24;--ok:#4ade80;--bad:#ff5d5d;--mut:#9aa4c8}
+#stage{position:relative;width:1920px;height:1080px;overflow:hidden;font-family:"Tajawal",sans-serif;color:#fff;
+  background:radial-gradient(1200px 700px at 80% -10%,rgba(240,194,75,.13),transparent 60%),
+             radial-gradient(900px 700px at 0% 110%,rgba(80,120,255,.16),transparent 60%),
+             linear-gradient(160deg,#0f1736 0%,#0a1024 55%,#060a19 100%);}
+.grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:60px 60px;}
+.scene{position:absolute;inset:0;}
+.abs{position:absolute}
+.will{will-change:transform,opacity}
+
+/* ---------- chapter pill / captions / progress ---------- */
+#chap{position:absolute;top:46px;right:70px;padding:12px 26px 10px;border-radius:40px;font-family:"Changa";font-weight:800;font-size:30px;
+  background:rgba(255,93,93,.14);border:2px solid rgba(255,93,93,.55);color:#ffd0d0;display:flex;gap:14px;align-items:center}
+#chap.s{background:rgba(74,222,128,.12);border-color:rgba(74,222,128,.55);color:#c9ffd9}
+#chap.n{background:rgba(240,194,75,.12);border-color:rgba(240,194,75,.55);color:var(--gold2)}
+#chap i{width:14px;height:14px;border-radius:50%;background:currentColor;display:block}
+#cap{position:absolute;left:0;right:0;bottom:62px;display:flex;justify-content:center}
+#capt{max-width:1600px;text-align:center;font-weight:800;font-size:44px;line-height:1.45;padding:14px 38px 10px;border-radius:22px;
+  background:rgba(5,8,22,.78);border:1px solid rgba(240,194,75,.28);box-shadow:0 14px 40px rgba(0,0,0,.45)}
+#capt b{color:var(--gold);unicode-bidi:isolate}
+#capt em{font-style:normal;color:#ff8a8a}
+#capt u{text-decoration:none;color:var(--ok)}
+#prog{position:absolute;left:0;right:0;bottom:0;height:8px;background:rgba(255,255,255,.06)}
+#prog i{position:absolute;right:0;top:0;bottom:0;background:linear-gradient(90deg,#ffe9b0,#f0c24b);display:block}
+.brand{position:absolute;top:52px;left:70px;font-family:"Changa";font-weight:600;font-size:24px;color:rgba(255,255,255,.45);letter-spacing:.5px}
+
+/* ---------- laptop ---------- */
+.lapwrap{position:absolute;left:0;top:0;transform-origin:50% 100%}
+.lap{transform-origin:0 0;width:820px;position:relative}
+.lid{position:relative;margin:0 auto;width:735px;height:440px;border-radius:22px 22px 6px 6px;padding:26px;transform-origin:50% 100%;
+  background:linear-gradient(180deg,#4a4e57,#30333a);box-shadow:inset 0 0 0 2px rgba(255,255,255,.06),0 30px 60px rgba(0,0,0,.5)}
+.lap.new .lid{width:703px;height:410px;padding:10px;border-radius:16px 16px 4px 4px;background:linear-gradient(180deg,#22252c,#111318)}
+.cam{position:absolute;top:10px;left:50%;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#15171b;box-shadow:0 0 0 2px #555}
+.lap.new .cam{top:3px;width:5px;height:5px;box-shadow:none;background:#333}
+.scr{position:relative;width:683px;height:384px;overflow:hidden;border-radius:3px;background:#000}
+.scrin{position:absolute;inset:0}
+.haze{position:absolute;inset:0;pointer-events:none;opacity:0;
+  background:radial-gradient(120% 90% at 50% 0%,rgba(255,255,240,.95),rgba(235,235,225,.75) 60%,rgba(220,220,210,.65));}
+.bleed{position:absolute;inset:0;pointer-events:none;opacity:0;
+  background:radial-gradient(40% 30% at 0% 0%,rgba(255,255,230,.55),transparent),radial-gradient(40% 30% at 100% 100%,rgba(255,255,230,.45),transparent),radial-gradient(40% 30% at 100% 0%,rgba(255,255,230,.35),transparent);}
+.glare{position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.07) 0%,rgba(255,255,255,0) 38%,rgba(255,255,255,0) 100%)}
+.sticker{position:absolute;bottom:4px;right:30px;font-family:"JetBrains Mono";font-size:12px;color:#c8c8c8;opacity:.75;letter-spacing:1px}
+.lap.new .sticker{display:none}
+.base{position:relative;width:820px;height:30px;margin-top:-2px;border-radius:4px 4px 22px 22px;background:linear-gradient(180deg,#5a5e67,#3a3d44 60%,#2a2c31);box-shadow:0 26px 40px rgba(0,0,0,.55)}
+.base::after{content:"";position:absolute;top:0;left:50%;width:140px;height:9px;margin-left:-70px;border-radius:0 0 10px 10px;background:rgba(0,0,0,.35)}
+.lap.new .base{height:20px;background:linear-gradient(180deg,#d7dae0,#a9adb6 60%,#8a8e96)}
+.lap.new .base::after{background:rgba(0,0,0,.18);height:6px}
+.laplabel{position:absolute;left:0;right:0;text-align:center;font-family:"Changa";font-weight:800;font-size:34px}
+
+/* ---------- mock website ---------- */
+.site{position:absolute;inset:0;font-family:"Tajawal";direction:rtl;background:#0d1530;overflow:hidden;color:#fff}
+.site .nav{height:38px;background:#14214a;display:flex;align-items:center;gap:16px;padding:0 16px;font-size:14px;font-weight:700}
+.site .nav .dot{width:12px;height:12px;border-radius:50%;background:var(--gold)}
+.site .nav span{color:#c8d3f5;font-weight:500;font-size:13px}
+.site .nav span:first-of-type{margin-right:auto}
+.site .hero{position:absolute;top:38px;left:0;right:0;height:232px;overflow:hidden;
+  background:radial-gradient(circle at 14% 26%,rgba(255,255,255,.4),transparent 26%),radial-gradient(circle at 30% 95%,rgba(255,255,255,.22),transparent 30%),linear-gradient(135deg,#2f5fc4,#5b8fe9)}
+.site .bgtxt{position:absolute;left:24px;top:22px;font-family:"Changa";font-weight:800;font-size:96px;line-height:1;color:rgba(255,255,255,.55);letter-spacing:2px}
+.site .glass{position:absolute;top:28px;right:26px;width:340px;height:176px;border-radius:16px;padding:16px 20px;
+  background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35)}
+.site .solid{position:absolute;inset:-1px;border-radius:16px;background:linear-gradient(160deg,#060a18,#02040c);box-shadow:0 8px 24px rgba(0,0,0,.6);border:1px solid rgba(240,194,75,.55);opacity:0}
+.site h3{position:relative;font-family:"Changa";font-weight:800;font-size:31px;line-height:1.2}
+.site p{position:relative;font-size:16px;font-weight:500;margin-top:6px;line-height:1.4}
+.site .btn{position:relative;margin-top:14px;display:inline-block;padding:7px 18px 5px;border-radius:10px;font-weight:800;font-size:15px;background:rgba(255,255,255,.25)}
+.site .btn .bs{position:absolute;inset:0;border-radius:10px;background:var(--gold);opacity:0}
+.site .btn .bt{position:relative}
+.site .badge{position:absolute;padding:5px 12px 3px;border-radius:20px;background:#ff3b3b;font-weight:800;font-size:14px;box-shadow:0 4px 12px rgba(0,0,0,.3);white-space:nowrap}
+.site .row{position:absolute;top:284px;left:20px;right:20px;display:flex;gap:14px}
+.site .mini{position:relative;flex:1;height:84px;border-radius:12px;padding:10px 14px;background:linear-gradient(135deg,#4a7fe0,#7ba7f2);overflow:hidden}
+.site .mini .ms{position:absolute;inset:0;background:#070b1c;border:1px solid rgba(240,194,75,.35);border-radius:12px;opacity:0}
+.site .mini b{position:relative;display:block;font-family:"Changa";font-size:26px;line-height:1.1}
+.site .mini span{position:relative;font-size:13px;font-weight:700}
+.olap{position:absolute;border:3px dashed #ff4d4d;border-radius:10px;box-shadow:0 0 0 4px rgba(255,77,77,.18);opacity:0}
+
+/* ---------- scene 1 ---------- */
+.title-xl{font-family:"Changa";font-weight:800;font-size:96px;line-height:1.15}
+.title-xl .w{color:#fff;text-shadow:0 0 30px rgba(255,255,255,.25)}
+.title-xl .g{color:var(--gold)}
+.sub-xl{font-weight:700;font-size:50px;color:#c9d2f2}
+.chips{display:flex;gap:18px;align-items:center}
+.chip{padding:12px 26px 9px;border-radius:30px;font-weight:800;font-size:32px;background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.16)}
+.chip.r{border-color:rgba(255,93,93,.6);color:#ffc4c4;background:rgba(255,93,93,.1)}
+.chip.y{border-color:rgba(240,194,75,.6);color:var(--gold2);background:rgba(240,194,75,.1)}
+.chip.gr{border-color:rgba(74,222,128,.6);color:#c9ffd9;background:rgba(74,222,128,.1)}
+.arrow{font-size:34px;color:var(--mut)}
+
+/* meters */
+.meter{position:absolute;display:flex;align-items:center;gap:16px;padding:12px 26px 9px;border-radius:18px;font-weight:800;font-size:32px;
+  background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.14)}
+.meter b{font-family:"JetBrains Mono";font-size:34px;direction:ltr}
+.meter em{font-style:normal;font-size:34px}
+.meter.ok{border-color:rgba(74,222,128,.6);background:rgba(74,222,128,.1)}
+.meter.ok b,.meter.ok em{color:var(--ok)}
+.meter.bad{border-color:rgba(255,93,93,.65);background:rgba(255,93,93,.12)}
+.meter.bad b,.meter.bad em{color:#ff7a7a}
+
+/* info cards */
+.info{position:absolute;padding:16px 26px 12px;border-radius:18px;background:rgba(10,15,36,.9);border:2px solid rgba(240,194,75,.45);font-weight:800;font-size:30px;white-space:nowrap;box-shadow:0 14px 30px rgba(0,0,0,.4)}
+.info small{display:block;font-weight:500;font-size:22px;color:var(--mut);margin-top:2px}
+
+/* ---------- scene 3 browser ---------- */
+#bw{position:absolute;top:205px;border-radius:18px;overflow:hidden;background:#0d1530;box-shadow:0 40px 80px rgba(0,0,0,.6),0 0 0 2px rgba(255,255,255,.08)}
+#bw .chrome{height:50px;background:#1b2035;display:flex;align-items:center;gap:10px;padding:0 18px;direction:ltr}
+#bw .chrome i{width:14px;height:14px;border-radius:50%;display:block}
+#bw .url{margin-left:20px;flex:1;height:30px;border-radius:15px;background:#0f1324;color:#8a93b8;font-family:"JetBrains Mono";font-size:16px;display:flex;align-items:center;padding:0 16px}
+#bw .page{position:absolute;top:50px;left:0;right:0;bottom:0;overflow:hidden;background:linear-gradient(160deg,#16244f,#0d1530)}
+#bw .pnav{position:absolute;top:0;left:0;right:0;height:60px;background:#14214a;display:flex;align-items:center;padding:0 30px;gap:24px;font-weight:800;font-size:22px}
+#bw .pnav .dot{width:16px;height:16px;border-radius:50%;background:var(--gold)}
+#bw .ptitle{position:absolute;font-family:"Changa";font-weight:800;font-size:58px;line-height:1.15;color:#fff;text-align:right}
+#bw .psub{position:absolute;font-size:26px;font-weight:500;color:#e8edff;line-height:1.45;text-align:right}
+#bw .pbadge{position:absolute;padding:8px 20px 5px;border-radius:30px;background:#ff3b3b;font-weight:800;font-size:24px;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+#bw .pcard{position:absolute;border-radius:18px;padding:22px 26px;background:linear-gradient(135deg,rgba(74,127,224,.92),rgba(123,167,242,.92));box-shadow:0 10px 26px rgba(0,0,0,.35)}
+#bw .pcard b{display:block;font-family:"Changa";font-size:46px;line-height:1.1}
+#bw .pcard span{font-size:22px;font-weight:700}
+.reslabel{position:absolute;top:120px;left:0;right:0;text-align:center}
+.reslabel span{display:inline-block;font-family:"JetBrains Mono";font-weight:500;font-size:30px;padding:8px 22px;border-radius:12px;background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.15);direction:ltr}
+.warn{position:absolute;width:54px;height:54px;border-radius:50%;background:#ff3b3b;color:#fff;font-weight:800;font-size:34px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 6px rgba(255,59,59,.25);opacity:0;font-family:"Changa"}
+
+/* ---------- scene 4 glass ---------- */
+#gbox{position:absolute;left:210px;top:205px;width:1500px;height:650px;border-radius:30px;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.6);
+  background:radial-gradient(circle at 18% 30%,#ff7ab6 0,transparent 26%),radial-gradient(circle at 80% 20%,#ffd36b 0,transparent 24%),radial-gradient(circle at 60% 85%,#5ee0c7 0,transparent 30%),radial-gradient(circle at 35% 75%,#7a8cff 0,transparent 30%),linear-gradient(135deg,#3557c9,#8a5cf0)}
+#gbox .back{position:absolute;color:#fff;font-family:"Changa";font-weight:800;line-height:1;white-space:nowrap}
+#gpanel{position:absolute;left:370px;top:130px;width:760px;height:400px;border-radius:28px;padding:40px 48px;border:2px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14)}
+#gpanel h4{font-family:"Changa";font-weight:800;font-size:60px;line-height:1.15}
+#gpanel p{font-size:32px;font-weight:700;line-height:1.5;margin-top:10px}
+.gstate{position:absolute;top:112px;left:0;right:0;display:flex;justify-content:center}
+
+/* ---------- scene 5 list ---------- */
+.item{position:absolute;right:90px;width:900px;height:100px;border-radius:22px;display:flex;align-items:center;gap:22px;padding:0 26px;
+  background:rgba(255,255,255,.05);border:2px solid rgba(255,255,255,.12)}
+.item .ic{width:64px;height:64px;border-radius:16px;background:rgba(240,194,75,.14);display:flex;align-items:center;justify-content:center;font-size:36px;flex:none}
+.item .tx{flex:1}
+.item .tx b{display:block;font-weight:800;font-size:33px;line-height:1.2}
+.item .tx small{display:block;font-weight:500;font-size:23px;color:var(--mut);line-height:1.3}
+.item .tx small code{font-family:"JetBrains Mono";color:var(--gold2);font-size:21px;direction:ltr;unicode-bidi:isolate}
+.item .ck{width:50px;height:50px;border-radius:50%;border:3px solid rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:30px;color:#0a1024;font-weight:800;flex:none;position:relative}
+.item .ck i{position:absolute;inset:-3px;border-radius:50%;background:var(--ok);display:flex;align-items:center;justify-content:center;font-style:normal}
+
+/* ---------- scene 6 editor ---------- */
+#ed{position:absolute;left:70px;top:140px;width:980px;height:760px;border-radius:22px;background:#0b0f1f;border:2px solid rgba(255,255,255,.1);box-shadow:0 40px 80px rgba(0,0,0,.55);overflow:hidden}
+#ed .bar{height:50px;background:#151a30;display:flex;align-items:center;gap:10px;padding:0 18px;direction:ltr}
+#ed .bar i{width:14px;height:14px;border-radius:50%;display:block}
+#ed .bar span{margin-left:16px;font-family:"JetBrains Mono";font-size:18px;color:#8a93b8}
+#code{direction:ltr;text-align:left;padding:14px 30px;font-family:"JetBrains Mono";font-size:23px;line-height:35px}
+#code .ln{white-space:pre;overflow:hidden;width:0;height:35px;color:#d6dcf5;display:block}
+#code .lbl{direction:rtl;text-align:right;font-family:"Tajawal";font-weight:800;font-size:25px;color:var(--gold);height:44px;line-height:46px;opacity:.2}
+#code .lbl span{display:inline-block;padding:0 14px;border-radius:10px;background:rgba(240,194,75,.1)}
+.sel{color:#f0c24b}.prp{color:#7cc7ff}.val{color:#8ef0a8}.pun{color:#7c84a8}.at{color:#ff8ad8}
+#cursor{position:absolute;width:3px;height:30px;background:var(--gold);opacity:0}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="grid-bg"></div>
+  <div class="brand">شرح مبسّط</div>
+
+  <!-- ===== Scene 1: intro ===== -->
+  <div class="scene" id="s1">
+    <div class="abs" id="s1lap" style="left:130px;top:250px"></div>
+    <div class="abs" style="right:90px;top:250px;width:900px;text-align:right">
+      <div class="title-xl will" id="s1t1"><span class="w">ليش الكتابة البيضاء</span></div>
+      <div class="title-xl will" id="s1t2"><span class="g">تختفي</span> <span class="w">وتتداخل؟</span></div>
+      <div class="sub-xl will" id="s1t3" style="margin-top:18px">في شاشات اللابتوبات القديمة</div>
+      <div class="chips will" id="s1c" style="margin-top:48px">
+        <div class="chip r">المشكلة</div><div class="arrow">←</div><div class="chip y">السبب</div><div class="arrow">←</div><div class="chip gr">الحل</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Scene 2: contrast ===== -->
+  <div class="scene" id="s2">
+    <div class="abs" id="s2new" style="left:1010px;top:200px"></div>
+    <div class="abs" id="s2old" style="left:110px;top:200px"></div>
+    <div class="laplabel will" id="s2ln" style="left:1010px;width:780px;top:122px;right:auto">شاشة جديدة <span style="color:var(--mut);font-size:26px">IPS</span></div>
+    <div class="laplabel will" id="s2lo" style="left:110px;width:780px;top:122px;right:auto">شاشة قديمة <span style="color:var(--mut);font-size:26px">TN · 2013</span></div>
+    <div class="meter ok will" id="s2mn" style="left:1215px;top:760px"><span>التباين</span><b>4.7:1</b><em>✓</em></div>
+    <div class="meter ok will" id="s2mo" style="left:315px;top:760px"><span>التباين</span><b>4.7:1</b><em>✓</em></div>
+    <div class="info will" id="s2i1" style="left:1180px;top:230px">لوحة TN رخيصة<small>ألوانها باهتة</small></div>
+    <div class="info will" id="s2i2" style="left:1180px;top:375px">إضاءة خلفية ضعيفة<small>السواد يصير رمادي</small></div>
+    <div class="info will" id="s2i3" style="left:1180px;top:520px">زاوية النظر<small>الألوان تتغيّر إذا ميّلت</small></div>
+  </div>
+
+  <!-- ===== Scene 3: overlapping layers ===== -->
+  <div class="scene" id="s3">
+    <div class="reslabel"><span id="res1" class="will" style="position:relative">1920 × 1080</span></div>
+    <div class="reslabel"><span id="res2" class="will" style="position:relative;color:#ff9a9a;border-color:rgba(255,93,93,.6);direction:rtl;display:inline-flex;gap:14px;align-items:center"><i style="font-style:normal;font-family:Tajawal;font-weight:800">تكبير 125%</i><i style="font-style:normal">·</i><i style="font-style:normal;direction:ltr;unicode-bidi:isolate">1366 × 768</i></span></div>
+    <div id="bw" class="will">
+      <div class="chrome"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><div class="url">my-site.com/matches</div></div>
+      <div class="page">
+        <div class="pnav"><div class="dot"></div><span>جدول المباريات</span></div>
+        <div class="ptitle" id="pt">النتائج المباشرة</div>
+        <div class="psub" id="ps">تابع نتائج مباريات الليلة لحظة بلحظة مع أهم الأحداث</div>
+        <div class="pcard" id="pc1"><b>2 - 1</b><span>الشوط الأول</span></div>
+        <div class="pcard" id="pc2"><b>0 - 0</b><span>لم تبدأ بعد</span></div>
+        <div class="pcard" id="pc3"><b>3 - 3</b><span>انتهت المباراة</span></div>
+        <div class="pbadge" id="pb">● مباشر الآن</div>
+        <div class="olap" id="ol1"></div><div class="olap" id="ol2"></div><div class="olap" id="ol3"></div>
+        <div class="warn" id="w1">!</div><div class="warn" id="w2">!</div><div class="warn" id="w3">!</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Scene 4: glass / blur ===== -->
+  <div class="scene" id="s4">
+    <div id="gbox" class="will">
+      <div class="back" style="left:60px;top:40px;font-size:210px;opacity:.9">LIVE</div>
+      <div class="back" style="left:520px;top:300px;font-size:150px;opacity:.85">2 - 1</div>
+      <div class="back" style="left:900px;top:70px;font-size:90px;opacity:.85">الشوط الثاني</div>
+      <div class="back" style="left:80px;top:470px;font-size:120px;opacity:.8">78'</div>
+      <div class="back" style="left:980px;top:470px;font-size:100px;opacity:.85">هدف!</div>
+      <div id="gpanel">
+        <h4>ملخّص المباراة</h4>
+        <p>سجّل الفريق الأول هدفه الثاني في الدقيقة 78 بعد هجمة مرتدّة سريعة</p>
+      </div>
+    </div>
+    <div class="gstate"><div class="chip gr will" id="g1" style="position:relative">جهاز حديث: البلور شغّال ✓</div></div>
+    <div class="gstate"><div class="chip r will" id="g2" style="position:relative">جهاز أو متصفح قديم: البلور ما يشتغل ✗</div></div>
+  </div>
+
+  <!-- ===== Scene 5: user fixes ===== -->
+  <div class="scene" id="s5">
+    <div class="abs" id="s5lap" style="left:60px;top:250px"></div>
+    <div class="meter bad will" id="s5m" style="left:250px;top:780px"><span>التباين</span><b>1.4:1</b><em>✗</em></div>
+    <div id="s5items"></div>
+  </div>
+
+  <!-- ===== Scene 6: dev fixes ===== -->
+  <div class="scene" id="s6">
+    <div id="ed" class="will">
+      <div class="bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span>style.css</span></div>
+      <div id="code"></div>
+      <div id="cursor"></div>
+    </div>
+    <div class="abs" id="s6lap" style="left:1110px;top:230px"></div>
+    <div class="laplabel will" id="s6l" style="left:1110px;width:700px;top:170px;right:auto;font-size:30px;color:var(--mut)">نفس الشاشة القديمة</div>
+    <div class="meter bad will" id="s6m" style="left:1300px;top:740px"><span>التباين</span><b>1.4:1</b><em>✗</em></div>
+  </div>
+
+  <!-- ===== Scene 7: before / after ===== -->
+  <div class="scene" id="s7">
+    <div class="abs" id="s7lap" style="left:448px;top:150px"></div>
+    <div class="chip r will" id="l7-lb" style="position:absolute;left:560px;top:780px">✗ قبل</div><div class="chip gr will" id="l7-la" style="position:absolute;left:1220px;top:780px">✓ بعد</div>
+    <div class="abs will" id="s7tag" style="right:90px;top:250px;width:760px;text-align:right">
+      <div class="title-xl" style="font-size:78px"><span class="w">الكتابة واضحة</span></div>
+      <div class="title-xl" style="font-size:78px"><span class="g">على كل الشاشات</span></div>
+      <div style="display:flex;flex-direction:column;gap:18px;margin-top:40px;align-items:flex-start">
+        <div class="chip gr will" id="t1">✓ تباين 4.5:1 أو أعلى</div>
+        <div class="chip gr will" id="t2">✓ خلفية صلبة + ظل للنص الأبيض</div>
+        <div class="chip gr will" id="t3">✓ طبقات مرتبة للشاشات الصغيرة</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="chap"><i></i><span id="chapt"></span></div>
+  <div id="cap"><div id="capt"></div></div>
+  <div id="prog"><i id="pbar"></i></div>
+</div>
+
+<script>
+/* ================== helpers ================== */
+const $=s=>document.querySelector(s);
+const TOTAL=77.5;
+let NOW=0;
+
+function siteHTML(id){
+  return `<div class="site" id="${id}">
+    <div class="nav"><i class="dot"></i><b>جدول المباريات</b><span>الرئيسية</span><span>النتائج</span><span>الفرق</span></div>
+    <div class="hero"><div class="bgtxt">LIVE</div>
+      <div class="glass"><div class="solid"></div>
+        <h3>مباراة الليلة</h3>
+        <p>تبدأ الساعة 9:00 مساءً — تابع النتيجة لحظة بلحظة</p>
+        <div class="btn"><i class="bs"></i><span class="bt">تابع الآن</span></div>
+      </div>
+      <div class="badge">● مباشر</div>
+    </div>
+    <div class="row">
+      <div class="mini"><i class="ms"></i><b>2 - 1</b><span>الشوط الأول</span></div>
+      <div class="mini"><i class="ms"></i><b>0 - 0</b><span>لم تبدأ</span></div>
+      <div class="mini"><i class="ms"></i><b>3 - 3</b><span>انتهت</span></div>
+    </div>
+  </div>`;
+}
+function laptopHTML(id,kind,scale,extraScr=''){
+  return `<div class="lapwrap will" id="${id}"><div class="lap ${kind}" style="transform:scale(${scale});width:${820}px;height:${(kind==='new'?432:472)}px">
+    <div class="lid will" id="${id}-lid"><div class="scr" id="${id}-scr"><div class="scrin">${siteHTML(id+'-site')}${extraScr}</div><div class="bleed"></div><div class="haze"></div><div class="glare"></div></div><div class="cam"></div><span class="sticker">MODEL 2013</span></div>
+    <div class="base"></div></div></div>`;
+}
+const lerp=(a,b,p)=>a+(b-a)*p;
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const EASE={
+  lin:p=>p,
+  io:p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2,
+  o:p=>1-Math.pow(1-p,3),
+  i:p=>p*p*p,
+  back:p=>{const c1=1.6,c3=c1+1;return 1+c3*Math.pow(p-1,3)+c1*Math.pow(p-1,2);},
+};
+function hash(n){const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x);}
+
+/* ================== tween engine ================== */
+const TW=[]; const ELS=new Map(); // el -> {def,fx}
+const TF=new Set(['o','x','y','s','r','rx']);
+function reg(el,def={},fx=null){el=typeof el==='string'?$(el):el;const r=ELS.get(el)||{def:{},fx:null};Object.assign(r.def,def);if(fx)r.fx=fx;ELS.set(el,r);return el;}
+function A(el,t0,d,props,ease='io'){el=typeof el==='string'?$(el):el;if(!el)throw new Error('no el');reg(el);
+  for(const k in props)TW.push({el,k,t0,t1:t0+d,a:props[k][0],b:props[k][1],ease:EASE[ease]});}
+function inn(el,t0,d=.7,dy=40,ease='o'){A(el,t0,d,{o:[0,1],y:[dy,0]},ease);}
+function out(el,t0,d=.5){A(el,t0,d,{o:[1,0]});}
+function seek(t){
+  NOW=t;
+  const vals=new Map();
+  for(const tw of TW){let v=vals.get(tw.el);if(!v){v={};vals.set(tw.el,v);}
+    if(!(tw.k in v)||t>=tw.t0){const p=tw.t1>tw.t0?clamp((t-tw.t0)/(tw.t1-tw.t0)):(t>=tw.t0?1:0);v[tw.k]=lerp(tw.a,tw.b,tw.ease(p));}}
+  for(const [el,r] of ELS){const v=Object.assign({o:1,x:0,y:0,s:1,r:0,rx:0},r.def,vals.get(el)||{});
+    if(vals.has(el)&&Object.keys(vals.get(el)).some(k=>TF.has(k))){
+      el.style.opacity=v.o; el.style.visibility=v.o<=0.002?'hidden':'visible';
+      el.style.transform=`translate(${v.x}px,${v.y}px) ${v.rx?`perspective(1400px) rotateX(${v.rx}deg)`:''} scale(${v.s}) rotate(${v.r}deg)`;
+    }
+    if(r.fx)r.fx(v,el);}
+  updateCaptions(t);
+}
+
+/* ================== builders ================== */
+function siteFx(siteEl){
+  const q=s=>siteEl.querySelector(s),qa=s=>siteEl.querySelectorAll(s);
+  const solid=q('.solid'),txt=qa('.glass h3,.glass p,.mini b,.mini span'),badge=q('.badge'),bs=q('.bs'),bt=q('.bt'),ms=qa('.ms');
+  reg(siteEl,{solid:0,sh:0,lay:0},v=>{
+    solid.style.opacity=v.solid; ms.forEach(m=>m.style.opacity=v.solid); bs.style.opacity=v.solid;
+    bt.style.color=`rgb(${lerp(255,10,v.solid)},${lerp(255,16,v.solid)},${lerp(255,36,v.solid)})`;
+    txt.forEach(e=>e.style.textShadow=v.sh>0?`0 2px 6px rgba(0,0,0,${.8*v.sh}),0 0 1px rgba(0,0,0,${.9*v.sh})`:'none');
+    // broken: badge sits on the title; fixed: top-left of hero
+    badge.style.top=lerp(58,14,v.lay)+'px';
+    badge.style.right=lerp(150,585,v.lay)+'px';
+    const ov=1-v.lay; badge.style.outline=ov>0.02&&v.olap?`3px dashed rgba(255,77,77,${ov*v.olap})`:'none';
+    badge.style.outlineOffset='3px';
+  });
+  return siteEl;
+}
+function scrFx(scr){
+  const inn=scr.querySelector('.scrin'),haze=scr.querySelector('.haze'),bleed=scr.querySelector('.bleed');
+  reg(scr,{bad:0,ang:0,flick:0},v=>{
+    let b=v.bad+v.ang*.55;
+    let fl=0,jx=0;
+    if(v.flick>0){const n=hash(Math.floor(NOW*18));fl=(n>.72?(n-.72)*3.2:0)*v.flick;jx=(hash(Math.floor(NOW*18)+7)-.5)*10*v.flick*(n>.8?1:0);}
+    inn.style.filter=b>0.001||fl>0?`contrast(${1-.5*b}) brightness(${1+.3*b+fl}) saturate(${1-.6*b}) sepia(${.18*v.ang}) hue-rotate(${-10*v.ang}deg) blur(${.55*b}px)`:'none';
+    inn.style.transform=jx?`translateX(${jx}px)`:'none';
+    haze.style.opacity=clamp(.27*b+fl*.4,0,.6);
+    bleed.style.opacity=clamp(b,0,1);
+  });
+}
+function makeLaptop(holder,id,kind,scale){
+  $(holder).innerHTML=laptopHTML(id,kind,scale);
+  siteFx($('#'+id+'-site')); scrFx($('#'+id+'-scr'));
+  return $('#'+id);
+}
+function meterFx(el,def){
+  const b=el.querySelector('b'),em=el.querySelector('em');
+  reg(el,{cr:def},v=>{b.textContent=v.cr.toFixed(1)+':1';const ok=v.cr>=4.5;el.classList.toggle('ok',ok);el.classList.toggle('bad',!ok);em.textContent=ok?'✓':'✗';});
+}
+
+/* ================== captions & chapters ================== */
+const CAPS=[
+ [0.5,6.7,'عندك لابتوب قديم والكتابة <b>البيضاء</b> ما تبين؟ والطبقات <em>راكبة فوق بعض</em>؟'],
+ [7.4,11.9,'نفس الموقع… على الشاشة الجديدة واضح، وعلى القديمة <em>الأبيض يذوب في الخلفية</em>'],
+ [12.1,16.8,'شاشات TN القديمة <b>ألوانها باهتة</b> وتتغيّر مع <b>زاوية النظر</b>'],
+ [17.0,20.7,'التباين ينزل من <u>4.7:1</u> إلى <em>1.4:1</em> — والحد الأدنى المقبول <b>4.5:1</b>'],
+ [21.4,25.9,'أغلب اللابتوبات القديمة دقتها <b dir="ltr">1366×768</b>… ومع تكبير <b>125%</b> المساحة تصغر'],
+ [26.1,32.7,'العناصر المثبّتة بـ <b dir="ltr">position: absolute</b> ما تتحرك… <em>فتركب فوق النص</em>'],
+ [33.4,36.4,'التصاميم الزجاجية تعتمد على <b>backdrop-filter</b> عشان تغبّش اللي وراها'],
+ [36.6,42.7,'الجهاز القديم ما يدعمه… فتطلع <em>حروف بيضاء فوق حروف بيضاء</em>'],
+ [43.4,50.9,'الحل الأول من <b>إعدادات الجهاز</b> نفسه 👇'],
+ [51.1,53.8,'تخفّ المشكلة… بس <b>الحل الأكيد من التصميم نفسه</b>'],
+ [54.4,57.6,'<b>1)</b> حط <b>خلفية صلبة غامقة</b> تحت أي نص أبيض'],
+ [57.8,60.2,'<b>2)</b> أضف <b>ظل خفيف</b> يفصل الحروف عن الخلفية'],
+ [60.4,63.0,'<b>3)</b> سوّ <b>بديل</b> إذا البلور ما يشتغل <b dir="ltr">@supports</b>'],
+ [63.2,66.8,'<b>4)</b> للشاشات الصغيرة: رتّب الطبقات بـ <b>Grid</b> بدل <b>absolute</b>'],
+ [67.4,71.8,'نفس اللابتوب القديم… <em>قبل</em> و<u>بعد</u>'],
+ [72.0,76.8,'<u>تباين عالي</u> + <u>خلفية صلبة</u> + <u>طبقات مرتبة</u> = كتابة واضحة على كل الشاشات'],
+];
+const CHAPS=[
+ [0,6.9,'n','لابتوبات قديمة'],
+ [7,20.9,'p','المشكلة 1: التباين'],
+ [21,32.9,'p','المشكلة 2: طبقات فوق بعض'],
+ [33,42.9,'p','المشكلة 3: الشفافية والبلور'],
+ [43,53.9,'s','الحل 1: إعدادات الجهاز'],
+ [54,66.9,'s','الحل 2: التصميم والكود'],
+ [67,TOTAL,'n','النتيجة'],
+];
+const capt=$('#capt'),cap=$('#cap'),chap=$('#chap'),chapt=$('#chapt'),pbar=$('#pbar');
+let lastCap=-1,lastChap=-1;
+function updateCaptions(t){
+  let ci=CAPS.findIndex(c=>t>=c[0]&&t<=c[1]);
+  if(ci!==lastCap){capt.innerHTML=ci>=0?CAPS[ci][2]:'';lastCap=ci;}
+  if(ci>=0){const c=CAPS[ci];const a=clamp((t-c[0])/.3)*clamp((c[1]-t)/.3);cap.style.opacity=a;cap.style.transform=`translateY(${(1-EASE.o(clamp((t-c[0])/.35)))*20}px)`;}
+  else cap.style.opacity=0;
+  let hi=CHAPS.findIndex(c=>t>=c[0]&&t<=c[1]);
+  if(hi!==lastChap){lastChap=hi;if(hi>=0){chapt.textContent=CHAPS[hi][3];chap.className=CHAPS[hi][2];}}
+  if(hi>=0){const c=CHAPS[hi];const a=clamp((t-c[0]-.2)/.4)*clamp((c[1]-t)/.3);chap.style.opacity=a;chap.style.transform=`translateX(${(1-EASE.o(clamp((t-c[0]-.2)/.5)))*-40}px)`;}
+  else chap.style.opacity=0;
+  pbar.style.width=(t/TOTAL*100)+'%';
+}
+
+/* ================== scenes ================== */
+function sceneWin(id,t0,t1){A(id,t0,.5,{o:[0,1]});A(id,t1-.5,.5,{o:[1,0]});}
+
+/* ---- S1 ---- */
+sceneWin('#s1',0,7.1);
+{
+  const L=makeLaptop('#s1lap','l1','old',1.0);
+  A(L,0.2,1.0,{o:[0,1],y:[120,0],s:[.9,1]},'o');
+  A('#l1-scr',0,0,{bad:[1,1]}); A('#l1-scr',0.9,0,{flick:[0,1.4]});A('#l1-scr',2.2,1.2,{flick:[1.4,0.5]});
+  A('#l1-site',0,0,{olap:[1,1]});
+  reg('#l1-site',{olap:1});
+  inn('#s1t1',1.2,.8,50); inn('#s1t2',1.6,.8,50); inn('#s1t3',2.3,.8,30);
+  inn('#s1c',3.6,.8,30,'back');
+}
+
+/* ---- S2 ---- */
+sceneWin('#s2',7,21.1);
+{
+  const N=makeLaptop('#s2new','l2n','new',1.0), O=makeLaptop('#s2old','l2o','old',1.0);
+  A('#l2n-site',0,0,{lay:[1,1]}); A('#l2o-site',0,0,{lay:[1,1]});
+  A(N,7.2,.9,{o:[0,1],y:[80,0]},'o'); A(O,7.45,.9,{o:[0,1],y:[80,0]},'o');
+  inn('#s2ln',7.6,.6,20); inn('#s2lo',7.8,.6,20);
+  meterFx($('#s2mn'),4.7); meterFx($('#s2mo'),4.7);
+  inn('#s2mn',8.4,.6,20); inn('#s2mo',8.5,.6,20);
+  A('#l2o-scr',9.4,2.6,{bad:[0,1]},'io');
+  A('#s2mo',9.4,2.6,{cr:[4.7,2.1]},'io');
+  // tilt
+  A('#l2o-lid',13.0,1.5,{rx:[0,-16]},'io'); A('#l2o-scr',13.0,1.5,{ang:[0,1]},'io');
+  A('#s2mo',13.0,1.5,{cr:[2.1,1.4]},'io');
+  A('#l2o-lid',15.0,1.4,{rx:[-16,0]},'io'); A('#l2o-scr',15.0,1.4,{ang:[1,.25]},'io');
+  A(N,16.9,.5,{o:[1,0]});A('#s2ln',16.9,.5,{o:[1,0]});inn('#s2i1',17.3,.6,30,'back'); inn('#s2i2',17.8,.6,30,'back'); inn('#s2i3',18.4,.6,30,'back');
+  // highlight meter
+  A('#s2mo',17.0,.3,{s:[1,1.12]},'o');A('#s2mo',17.3,.4,{s:[1.12,1]},'io');
+}
+
+/* ---- S3 ---- */
+sceneWin('#s3',21,33.1);
+{
+  const bw=$('#bw'),pt=$('#pt'),ps=$('#ps'),pb=$('#pb'),pcs=[$('#pc1'),$('#pc2'),$('#pc3')];
+  const ols=[$('#ol1'),$('#ol2'),$('#ol3')],ws=[$('#w1'),$('#w2'),$('#w3')];
+  const W0=1380,H0=700,W1=900,H1=600;
+  function box(e,x,y,w,h){e.style.left=x+'px';e.style.top=y+'px';if(w!=null)e.style.width=w+'px';if(h!=null)e.style.height=h+'px';}
+  reg(bw,{p:0,warn:0},v=>{
+    const p=v.p,W=lerp(W0,W1,p),H=lerp(H0,H1,p);
+    bw.style.width=W+'px';bw.style.height=H+'px';bw.style.left=((1920-W)/2)+'px';
+    // title (anchored right)
+    const tw=lerp(560,520,p); box(pt,W-40-tw,lerp(100,92,p),tw);
+    pt.style.fontSize=lerp(58,64,p)+'px';
+    // subtitle grows to 2 lines and gets pushed down
+    const sw=lerp(900,560,p); box(ps,W-40-sw,lerp(180,170,p),sw);
+    ps.style.fontSize=lerp(26,30,p)+'px';
+    // badge fixed at left:560 (absolute) -> lands on title when narrow
+    box(pb,lerp(600,500,p),lerp(110,106,p));
+    pb.style.fontSize=lerp(24,28,p)+'px';
+    // cards: fixed min width, so they pile up
+    const cw=lerp(400,330,p),ch=lerp(220,230,p),cy=lerp(300,218,p);
+    const gap=lerp(40,-90,p);
+    const total=3*cw+2*gap; const start=W-lerp(70,40,p)-cw;
+    pcs.forEach((c,i)=>{box(c,start-i*(cw+gap),cy+i*lerp(0,26,p),cw,ch);c.style.zIndex=3-i;});
+    // overlap outlines (computed for narrow state)
+    const wv=v.warn, pulse=.65+.35*Math.sin(NOW*9);
+    const a=wv*pulse;
+    box(ols[0],480,88,W-480-30,92);
+    box(ols[1],start-10,cy-10,Math.max(0,-gap)+20,ch+46);
+    box(ols[2],W-40-sw-12,236,sw+24,56);
+    ols.forEach(o=>o.style.opacity=a);
+    const wp=[[470,72],[start-40,cy-34],[W-40-sw-40,236]];
+    ws.forEach((w,i)=>{w.style.left=wp[i][0]+'px';w.style.top=wp[i][1]+'px';const k=clamp(wv*3-i*.9);w.style.opacity=k;w.style.transform=`scale(${EASE.back(k)})`;});
+  });
+  A(bw,21.2,.9,{o:[0,1],y:[60,0]},'o');
+  A('#res1',21.4,.6,{o:[0,1]});A('#res1',23.4,.5,{o:[1,0],y:[0,-20]});
+  A('#res2',23.6,.6,{o:[0,1],y:[20,0]},'o');
+  A(bw,23.5,2.6,{p:[0,1]},'io');
+  A(bw,26.3,1.6,{warn:[0,1]},'lin');
+}
+
+/* ---- S4 ---- */
+sceneWin('#s4',33,43.1);
+{
+  const gp=$('#gpanel');
+  reg(gp,{bl:18},v=>{gp.style.backdropFilter=v.bl>0.05?`blur(${v.bl}px)`:'none';gp.style.background=`rgba(255,255,255,${.06+.08*(v.bl/18)})`;});
+  A('#gbox',33.2,.9,{o:[0,1],s:[.94,1]},'o');
+  A(gp,33.6,.8,{o:[0,1],y:[30,0]},'o');
+  A('#g1',34.0,.5,{o:[0,1],y:[20,0]},'o'); A('#g1',36.3,.4,{o:[1,0]});
+  A('#g2',36.6,.5,{o:[0,1],y:[20,0]},'back');
+  A(gp,36.7,1.6,{bl:[18,0]},'io');
+  A('#gbox',38.6,.25,{x:[0,-8]},'lin');A('#gbox',38.85,.25,{x:[-8,8]},'lin');A('#gbox',39.1,.25,{x:[8,0]},'lin');
+}
+
+/* ---- S5 ---- */
+sceneWin('#s5',43,54.1);
+{
+  const L=makeLaptop('#s5lap','l5','old',.95);
+  A('#l5-site',0,0,{lay:[1,1]});
+  A(L,43.2,.9,{o:[0,1],y:[80,0]},'o');
+  meterFx($('#s5m'),1.4); inn('#s5m',43.6,.6,20);
+  const items=[
+    ['🖥️','الدقة على الأصلية','الإعدادات ← العرض ← (Recommended)'],
+    ['🔍','التكبير 100% أو 125%','وكبّر الصفحة من المتصفح بـ <code>Ctrl +</code>'],
+    ['☀️','ارفع السطوع والتباين','وطفّ وضع توفير البطارية'],
+    ['🔤','شغّل ClearType','اكتب <code>cttune</code> في قائمة ابدأ'],
+    ['🎨','معايرة الألوان','اكتب <code>dccw</code> واضبط الجاما'],
+    ['⚙️','حدّث تعريف كرت الشاشة','والمتصفح لآخر إصدار'],
+  ];
+  const host=$('#s5items');
+  host.innerHTML=items.map((it,i)=>`<div class="item will" id="it${i}" style="top:${150+i*114}px"><div class="ic">${it[0]}</div><div class="tx"><b>${it[1]}</b><small>${it[2]}</small></div><div class="ck"><i class="will" id="ck${i}">✓</i></div></div>`).join('');
+  const bads=[1,.84,.7,.55,.45,.36,.3], crs=[1.4,1.8,2.2,2.7,3.1,3.4,3.6];
+  A('#l5-scr',0,0,{bad:[1,1]});
+  items.forEach((_,i)=>{const t=44.0+i*1.15;
+    A('#it'+i,t,.55,{o:[0,1],x:[-60,0]},'o');
+    A('#ck'+i,t+.45,.4,{o:[0,1],s:[.3,1]},'back');
+    A('#l5-scr',t+.45,.6,{bad:[bads[i],bads[i+1]]},'io');
+    A('#s5m',t+.45,.6,{cr:[crs[i],crs[i+1]]},'io');
+  });
+}
+
+/* ---- S6 ---- */
+sceneWin('#s6',54,67.1);
+{
+  const L=makeLaptop('#s6lap','l6','old',.85);
+  A('#l6-scr',0,0,{bad:[.8,.8]});
+  reg('#l6-site',{olap:1});
+  A(L,54.2,.9,{o:[0,1],y:[80,0]},'o'); inn('#s6l',54.4,.6,20);
+  meterFx($('#s6m'),1.4); inn('#s6m',54.6,.6,20);
+  A('#ed',54.2,.9,{o:[0,1],x:[-60,0]},'o');
+  const P=s=>`<span class="pun">${s}</span>`,S=s=>`<span class="sel">${s}</span>`,R=s=>`<span class="prp">${s}</span>`,V=s=>`<span class="val">${s}</span>`,AT=s=>`<span class="at">${s}</span>`;
+  const steps=[
+    {lbl:'1) خلفية صلبة تحت النص الأبيض',lines:[
+      [S('.card')+' '+P('{'),'.card {'],
+      ['  '+R('background')+P(':')+' '+V('#0a1024')+P(';'),'  background: #0a1024;'],
+      [P('}'),'}']]},
+    {lbl:'2) ظل يفصل الحروف عن الخلفية',lines:[
+      [S('.card h3')+P(',')+' '+S('.card p')+' '+P('{'),'.card h3, .card p {'],
+      ['  '+R('text-shadow')+P(':')+' '+V('0 2px 6px rgb(0 0 0 / .6)')+P(';'),'  text-shadow: 0 2px 6px rgb(0 0 0 / .6);'],
+      [P('}'),'}']]},
+    {lbl:'3) بديل إذا البلور ما يشتغل',lines:[
+      [AT('@supports')+' '+V('not (backdrop-filter: blur(1px))')+' '+P('{'),'@supports not (backdrop-filter: blur(1px)) {'],
+      ['  '+S('.glass')+' '+P('{')+' '+R('background')+P(':')+' '+V('rgb(10 16 36 / .94)')+P('; }'),'  .glass { background: rgb(10 16 36 / .94); }'],
+      [P('}'),'}']]},
+    {lbl:'4) شاشات صغيرة: رتّب الطبقات',lines:[
+      [AT('@media')+' '+V('(max-height: 800px)')+' '+P('{'),'@media (max-height: 800px) {'],
+      ['  '+S('.badge')+' '+P('{')+' '+R('position')+P(':')+' '+V('static')+P('; }'),'  .badge { position: static; }'],
+      ['  '+S('.grid')+'  '+P('{')+' '+R('display')+P(':')+' '+V('grid')+P(';')+' '+R('gap')+P(':')+' '+V('16px')+P('; }'),'  .grid  { display: grid; gap: 16px; }'],
+      [P('}'),'}']]},
+  ];
+  const code=$('#code'); let html='';
+  steps.forEach((s,i)=>{html+=`<div class="lbl" id="lb${i}"><span>${s.lbl}</span></div>`;s.lines.forEach((l,j)=>html+=`<span class="ln" id="ln${i}_${j}">${l[0]}</span>`);});
+  code.innerHTML=html;
+  const T0=[55.2,57.8,60.4,63.2], DUR=[2.0,2.0,2.2,2.6];
+  const cursor=$('#cursor');
+  // typing controller
+  const lineEls=[];steps.forEach((s,i)=>s.lines.forEach((l,j)=>lineEls.push({i,j,el:$(`#ln${i}_${j}`),n:l[1].length})));
+  reg(code,{},()=>{
+    let cur=null;
+    steps.forEach((s,i)=>{
+      const lb=$('#lb'+i); const st=T0[i];
+      lb.style.opacity=NOW<st-.3?.18:lerp(.18,1,clamp((NOW-(st-.3))/.3));
+      const tot=s.lines.reduce((a,l)=>a+l[1].length,0);
+      let typed=Math.floor(clamp((NOW-st)/DUR[i])*tot);
+      s.lines.forEach((l,j)=>{const e=$(`#ln${i}_${j}`);const n=Math.min(l[1].length,Math.max(0,typed));typed-=l[1].length;e.style.width=n+'ch';
+        if(NOW>=st&&NOW<st+DUR[i]+.6&&n>0&&(n<l[1].length||typed<=0&&n===l[1].length)) cur={e,n};});
+    });
+    if(cur){const r=cur.e.getBoundingClientRect(),pr=$('#ed').getBoundingClientRect();cursor.style.left=(r.left-pr.left+r.width+2)+'px';cursor.style.top=(r.top-pr.top+3)+'px';cursor.style.opacity=(Math.floor(NOW*3)%2)?1:.25;}
+    else cursor.style.opacity=0;
+  });
+  const site='#l6-site';
+  const e0=[T0[0]+DUR[0],T0[1]+DUR[1],T0[2]+DUR[2],T0[3]+DUR[3]];
+  A(site,e0[0],.6,{solid:[0,1]},'io'); A('#s6m',e0[0],.6,{cr:[1.4,4.1]},'io');
+  A(site,e0[1],.6,{sh:[0,1]},'io');    A('#s6m',e0[1],.6,{cr:[4.1,6.3]},'io');
+  A('#s6m',e0[2],.6,{cr:[6.3,7.4]},'io');
+  A(site,e0[3]-.2,.8,{lay:[0,1]},'io'); A('#s6m',e0[3],.6,{cr:[7.4,8.9]},'io');
+  [0,1,2,3].forEach(i=>{A('#s6m',e0[i],.2,{s:[1,1.1]},'o');A('#s6m',e0[i]+.2,.3,{s:[1.1,1]},'io');});
+}
+
+/* ---- S7 ---- */
+sceneWin('#s7',67,TOTAL+1);
+{
+  $('#s7lap').innerHTML=laptopHTML('l7','old',1.25,`<div class="after" id="l7-after" style="position:absolute;inset:0">${siteHTML('l7-site2')}</div><div id="l7-div" style="position:absolute;top:0;bottom:0;width:4px;background:#f0c24b;box-shadow:0 0 18px #f0c24b"></div>`);
+  siteFx($('#l7-site')); siteFx($('#l7-site2')); scrFx($('#l7-scr'));
+  A('#l7-scr',0,0,{bad:[.8,.8]});
+  reg('#l7-site',{olap:1});
+  A('#l7-site2',0,0,{solid:[1,1],sh:[1,1],lay:[1,1]});
+  const af=$('#l7-after'),dv=$('#l7-div'),la=$('#l7-la'),lb=$('#l7-lb');
+  A('#l7-lb',67.6,.5,{o:[0,1]});A('#l7-la',67.6,.5,{o:[0,1]});A('#l7-lb',71.8,.4,{o:[1,0]});A('#l7-la',71.8,.4,{o:[1,0]});
+  reg(af,{w:0},v=>{const x=100-v.w;af.style.clipPath=`inset(0 0 0 ${x}%)`;dv.style.left=`calc(${x}% - 2px)`;dv.style.opacity=(v.w>0.5&&v.w<99.5)?1:0;la.style.filter=`saturate(${clamp(v.w/50)})`;lb.style.filter=`saturate(${clamp((100-v.w)/50)})`;la.style.scale=1+.12*clamp(v.w/100);lb.style.scale=1+.12*clamp((100-v.w)/100);});
+  A('#l7',67.2,.9,{o:[0,1],y:[80,0]},'o');
+  A(af,68.2,1.6,{w:[0,55]},'io'); A(af,70.0,.8,{w:[55,30]},'io'); A(af,70.9,1.0,{w:[30,100]},'io');
+  A('#l7',72.0,1.0,{x:[0,-360],s:[1,.78]},'io');
+  A('#s7tag',72.4,.8,{o:[0,1],x:[60,0]},'o');
+  inn('#t1',73.2,.5,20,'back');inn('#t2',73.7,.5,20,'back');inn('#t3',74.2,.5,20,'back');
+}
+// sort tweens by start time for correct override order
+TW.sort((a,b)=>a.t0-b.t0);
+seek(0);
+window.READY=true;
+</script>
+</body>
+</html>
