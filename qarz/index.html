@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1F3A32">
+<title>حاسبة تسكير القرض</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F3EFE6; --card:#FFFDF8; --ink:#1F2A27; --muted:#6B726E; --line:#E3DDD0;
+    --forest:#1F3A32; --mint:#3BA676; --mint-soft:#E3F3EA; --coral:#E0603C; --coral-soft:#FBE7E0;
+    --amber:#D99A2B;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--paper);color:var(--ink);font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+  .wrap{max-width:560px;margin:0 auto;padding:0 16px 48px}
+  header{background:var(--forest);color:#fff;padding:calc(22px + env(safe-area-inset-top)) 20px 26px;border-radius:0 0 26px 26px;margin:0 -16px 18px}
+  header h1{margin:0;font-size:24px;font-weight:700}
+  header p{margin:6px 0 0;opacity:.75;font-size:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px}
+  .card h2{font-size:16px;margin:0 0 14px;font-weight:600;display:flex;justify-content:space-between;align-items:center}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  label{display:block;font-size:12.5px;color:var(--muted);margin-bottom:5px}
+  input[type=number],input[type=month]{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);direction:ltr;text-align:right}
+  input:focus{outline:2px solid var(--mint);border-color:transparent}
+  .hint{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.6}
+  .toggle{background:none;border:0;color:var(--mint);font:inherit;font-size:13px;cursor:pointer;padding:0}
+  .tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--paper);border-radius:14px;padding:4px;margin-bottom:16px}
+  .tabs button{font:inherit;font-size:14px;font-weight:600;border:0;background:none;padding:10px;border-radius:11px;color:var(--muted);cursor:pointer}
+  .tabs button.on{background:var(--forest);color:#fff}
+  .slider-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+  .slider-head .v{font-size:18px;font-weight:700}
+  input[type=range]{width:100%;accent-color:var(--forest);height:28px}
+  .big{background:var(--forest);color:#fff;border-radius:16px;padding:18px;margin:14px 0 12px;text-align:center}
+  .big .k{font-size:13px;opacity:.8}
+  .big .n{font-size:38px;font-weight:700;line-height:1.2;margin:4px 0}
+  .big .s{font-size:13px;opacity:.85}
+  .big.warn{background:var(--coral)}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .stat{background:var(--paper);border-radius:14px;padding:12px}
+  .stat .k{font-size:12px;color:var(--muted)}
+  .stat .n{font-size:18px;font-weight:700;margin-top:2px}
+  .stat.good{background:var(--mint-soft)} .stat.good .n{color:#21794F}
+  .stat.bad{background:var(--coral-soft)} .stat.bad .n{color:#B5401F}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th,td{padding:9px 4px;text-align:center;border-bottom:1px solid var(--line)}
+  th{font-size:12px;color:var(--muted);font-weight:500}
+  tr.pick td{background:var(--mint-soft);font-weight:600}
+  tr[data-e]{cursor:pointer}
+  .legend{display:flex;gap:16px;font-size:12px;color:var(--muted);margin-top:8px}
+  .legend i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-left:6px}
+  .empty{text-align:center;color:var(--muted);padding:10px 0;font-size:14px}
+  .note{font-size:12.5px;color:var(--muted);line-height:1.8}
+  .note b{color:var(--ink)}
+  .hide{display:none}
+  .unit{font-size:.55em;font-weight:500;opacity:.8}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>حاسبة تسكير القرض</h1>
+    <p>كم أدفع زيادة كل شهر عشان أسكّر أسرع؟</p>
+  </header>
+
+  <section class="card" id="dataCard">
+    <h2>بيانات القرض <button class="toggle" id="editBtn" type="button">تعديل</button></h2>
+    <div id="summary" class="hint hide" style="margin-top:0"></div>
+    <div id="fields">
+      <div class="grid">
+        <div><label for="b">المتبقي بدون أرباح</label><input id="b" type="number" inputmode="decimal" step="0.001" placeholder="Remaining without interest"></div>
+        <div><label for="t">المتبقي مع الأرباح</label><input id="t" type="number" inputmode="decimal" step="0.001" placeholder="Total Remaining with Interest"></div>
+        <div><label for="p">القسط الشهري</label><input id="p" type="number" inputmode="decimal" step="0.001" placeholder="Installment Amount"></div>
+        <div><label for="s">الراتب</label><input id="s" type="number" inputmode="decimal" step="1" placeholder="د.ك"></div>
+        <div style="grid-column:1/-1"><label for="last">تاريخ آخر قسط</label><input id="last" type="month"></div>
+      </div>
+      <p class="hint">انسخ الأرقام من صفحة Loan Details في تطبيق البنك. الأرقام تنحفظ في جهازك بس، وما تنرفع لأي مكان.</p>
+    </div>
+  </section>
+
+  <div id="needData" class="card empty">أدخل بيانات القرض فوق عشان تطلع لك الخطة.</div>
+
+  <div id="app" class="hide">
+    <section class="card">
+      <div class="tabs">
+        <button type="button" id="tabTarget" class="on">أبي أسكّر بتاريخ</button>
+        <button type="button" id="tabExtra">لو دفعت زيادة</button>
+      </div>
+
+      <div id="paneTarget">
+        <div class="slider-head"><span>أبي أسكّر القرض في</span><span class="v" id="targetLbl"></span></div>
+        <input type="range" id="target" min="1" step="1">
+        <div class="big" id="targetBig">
+          <div class="k">ادفع زيادة كل شهر</div>
+          <div class="n" id="reqExtra"></div>
+          <div class="s" id="reqTotal"></div>
+        </div>
+      </div>
+
+      <div id="paneExtra" class="hide">
+        <div class="slider-head"><span>الدفعة الإضافية الشهرية</span><span class="v" id="extraLbl"></span></div>
+        <input type="range" id="extra" min="0" step="5">
+        <div class="big" id="extraBig">
+          <div class="k">يتسكّر القرض في</div>
+          <div class="n" id="endDate" style="font-size:32px"></div>
+          <div class="s" id="earlier"></div>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><div class="k">يبقى لك من الراتب</div><div class="n" id="left"></div></div>
+        <div class="stat good"><div class="k">توفير في الأرباح</div><div class="n" id="saved"></div></div>
+        <div class="stat"><div class="k">عدد الأقساط الباقية</div><div class="n" id="months"></div></div>
+        <div class="stat bad"><div class="k">أرباح بتدفعها</div><div class="n" id="interest"></div></div>
+      </div>
+
+      <div style="margin-top:14px">
+        <label for="lump">دفعة مقطوعة الحين (اختياري)</label>
+        <input id="lump" type="number" inputmode="decimal" step="1" placeholder="0">
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>الرصيد مع الوقت</h2>
+      <svg id="chart" viewBox="0 0 340 170" width="100%" role="img" aria-label="رسم الرصيد المتبقي"></svg>
+      <div class="legend"><span><i style="background:#B9B2A3"></i>بدون زيادة</span><span><i style="background:var(--mint)"></i>خطتك</span></div>
+    </section>
+
+    <section class="card">
+      <h2>مقارنة سريعة</h2>
+      <table>
+        <thead><tr><th>زيادة شهرية</th><th>يبقى من الراتب</th><th>التسكير</th><th>التوفير</th></tr></thead>
+        <tbody id="tbl"></tbody>
+      </table>
+      <p class="hint">اضغط على أي سطر عشان تجربه.</p>
+    </section>
+
+    <section class="card note">
+      <b>قبل لا تبدأ:</b> تأكد من البنك إنهم يقبلون السداد الجزئي، وإنهم يخصمون الأرباح غير المستحقة لما تسدد مبكر. اطلب منهم مبلغ السداد المبكر بتاريخ اليوم.<br>
+      <b>ادفع الزيادة للبنك كل شهر</b> ولا تجمعها عندك، عشان الأرباح تنحسب على رصيد أقل.<br>
+      نسبة الربح محسوبة تقريباً من أرقامك (<span id="rate"></span> سنوياً على الرصيد المتناقص)، فالنتائج تقديرية. اعتمد الرقم النهائي من البنك.
+    </section>
+  </div>
+</div>
+
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  const MONTHS = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+  const KEY = "qarz-v1";
+  const fields = ["b","t","p","s","last"];
+  let mode = "target";
+
+  // ---- load saved values: URL hash first, then this device's storage ----
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e){}
+  const hp = new URLSearchParams(location.hash.slice(1));
+  fields.concat(["lump"]).forEach(f => {
+    const v = hp.get(f) ?? saved[f];
+    if (v != null && v !== "") $(f).value = v;
+  });
+  if (hp.toString()) { try { history.replaceState(null, "", location.pathname); } catch(e){} }
+
+  function store(){
+    const o = {};
+    fields.concat(["lump"]).forEach(f => o[f] = $(f).value);
+    try { localStorage.setItem(KEY, JSON.stringify(o)); } catch(e){}
+  }
+
+  const num = id => { const v = parseFloat($(id).value); return isFinite(v) ? v : NaN; };
+  const fmt = (n, d=0) => n.toLocaleString("en-US", {minimumFractionDigits:d, maximumFractionDigits:d});
+  const kd = n => fmt(Math.round(n)) + ' <span class="unit">د.ك</span>';
+
+  function sim(B, P, r, extra, lump, keepPath){
+    let b = B - (lump || 0), m = 0, I = 0;
+    const path = keepPath ? [Math.max(b,0)] : null;
+    while (b > 0.005 && m < 720){
+      const i = b * r; I += i; m++;
+      b = b + i - Math.min(P + extra, b + i);
+      if (keepPath) path.push(Math.max(b,0));
+    }
+    return {m, I, path};
+  }
+
+  function solveRate(B, T, P){
+    const target = T - B;
+    if (target <= 0) return 0;
+    let lo = 0, hi = Math.min(0.05, (P / B) * 0.999);
+    for (let k = 0; k < 80; k++){
+      const mid = (lo + hi) / 2;
+      if (sim(B, P, mid, 0, 0).I < target) lo = mid; else hi = mid;
+    }
+    return (lo + hi) / 2;
+  }
+
+  function addMonths(ym, k){
+    let idx = ym.y * 12 + (ym.m - 1) + k;
+    return {y: Math.floor(idx / 12), m: (idx % 12) + 1};
+  }
+  const dateTxt = ym => MONTHS[ym.m - 1] + " " + ym.y;
+
+  function requiredExtra(B, P, r, lump, targetM){
+    if (sim(B, P, r, 0, lump).m <= targetM) return 0;
+    let lo = 0, hi = B;
+    for (let k = 0; k < 60; k++){
+      const mid = (lo + hi) / 2;
+      if (sim(B, P, r, mid, lump).m <= targetM) hi = mid; else lo = mid;
+    }
+    return Math.ceil(hi);
+  }
+
+  function chart(base, plan){
+    const W = 340, H = 170, L = 6, R = 6, T = 10, Bm = 24;
+    const n = base.length - 1, max = base[0] || 1;
+    const x = i => W - R - (i / n) * (W - L - R);   // RTL: time runs right → left
+    const y = v => T + (1 - v / max) * (H - T - Bm);
+    const line = arr => arr.map((v,i) => x(i).toFixed(1) + "," + y(v).toFixed(1)).join(" ");
+    const last = parseLast();
+    const first = addMonths(last, -(n - 1));
+    let ticks = "";
+    for (let i = 0; i <= n; i++){
+      const d = addMonths(first, i - 1);
+      if (d.m === 1 && i > 0){
+        ticks += `<line x1="${x(i)}" x2="${x(i)}" y1="${T}" y2="${H-Bm}" stroke="#ECE6DA"/>`;
+        ticks += `<text x="${x(i)}" y="${H-8}" font-size="10" fill="#8A8F8B" text-anchor="middle">${String(d.y).slice(2)}</text>`;
+      }
+    }
+    $("chart").innerHTML = ticks +
+      `<line x1="${L}" x2="${W-R}" y1="${H-Bm}" y2="${H-Bm}" stroke="#D8D1C3"/>` +
+      `<polyline points="${line(base)}" fill="none" stroke="#B9B2A3" stroke-width="2" stroke-dasharray="4 3"/>` +
+      `<polygon points="${x(0)},${H-Bm} ${line(plan)} ${x(plan.length-1)},${H-Bm}" fill="#3BA676" opacity=".12"/>` +
+      `<polyline points="${line(plan)}" fill="none" stroke="#3BA676" stroke-width="2.5" stroke-linejoin="round"/>`;
+  }
+
+  function parseLast(){
+    const v = $("last").value;
+    if (/^\d{4}-\d{2}$/.test(v)) { const [y,m] = v.split("-").map(Number); return {y, m}; }
+    return null;
+  }
+
+  function render(){
+    store();
+    const B = num("b"), T = num("t"), P = num("p"), S = num("s"), last = parseLast();
+    const lump = Math.max(0, num("lump") || 0);
+    const ok = B > 0 && T >= B && P > 0 && S > 0 && last;
+    $("app").classList.toggle("hide", !ok);
+    $("needData").classList.toggle("hide", !!ok);
+    if (!ok) return;
+
+    const r = solveRate(B, T, P);
+    const base = sim(B, P, r, 0, 0, true);
+    const n0 = base.m, I0 = base.I;
+    const room = Math.max(0, Math.floor(S - P));
+    $("rate").textContent = fmt(r * 12 * 100, 1) + "٪";
+
+    $("summary").innerHTML = `المتبقي ${fmt(B)} د.ك · القسط ${fmt(P)} د.ك · آخر قسط ${dateTxt(last)} · الراتب ${fmt(S)} د.ك`;
+
+    const ts = $("target"), es = $("extra");
+    ts.max = n0;
+    if (!ts.dataset.init){ ts.value = Math.max(1, Math.round(n0 * 0.6)); ts.dataset.init = 1; }
+    es.max = room;
+    if (!es.dataset.init){ es.value = Math.min(200, room); es.dataset.init = 1; }
+
+    let extra, res;
+    if (mode === "target"){
+      const tm = Math.min(+ts.value, n0);
+      $("targetLbl").textContent = dateTxt(addMonths(last, -(n0 - tm)));
+      extra = requiredExtra(B, P, r, lump, tm);
+      res = sim(B, P, r, extra, lump, true);
+      $("reqExtra").innerHTML = kd(extra);
+      $("reqTotal").textContent = extra > room
+        ? `يعني ${fmt(P + extra)} د.ك شهرياً — أكثر من الباقي من راتبك`
+        : `يعني تدفع ${fmt(P + extra)} د.ك شهرياً للقرض`;
+      $("targetBig").classList.toggle("warn", extra > room);
+    } else {
+      extra = +es.value;
+      $("extraLbl").textContent = fmt(extra) + " د.ك";
+      res = sim(B, P, r, extra, lump, true);
+      $("endDate").textContent = dateTxt(addMonths(last, -(n0 - res.m)));
+      const diff = n0 - res.m;
+      const yy = Math.floor(diff / 12), mm = diff % 12;
+      const yTxt = yy === 0 ? "" : yy === 1 ? "سنة" : yy === 2 ? "سنتين" : yy + " سنوات";
+      const mTxt = mm === 0 ? "" : mm === 1 ? "شهر" : mm === 2 ? "شهرين" : mm + " شهور";
+      $("earlier").textContent = diff > 0
+        ? "قبل الموعد بـ " + [yTxt, mTxt].filter(Boolean).join(" و")
+        : "نفس الموعد الأصلي";
+    }
+
+    $("left").innerHTML = kd(S - P - extra);
+    $("saved").innerHTML = kd(Math.max(0, I0 - res.I));
+    $("months").textContent = res.m;
+    $("interest").innerHTML = kd(res.I);
+    chart(base.path, res.path);
+
+    // quick comparison table
+    const steps = [0, 50, 100, 150, 200, 250, 300].filter(e => e <= room);
+    if (room && !steps.includes(room) && room < 300) steps.push(room);
+    $("tbl").innerHTML = steps.map(e => {
+      const s = sim(B, P, r, e, lump);
+      const end = addMonths(last, -(n0 - s.m));
+      const pick = Math.abs(e - extra) < 1 ? ' class="pick"' : "";
+      return `<tr data-e="${e}"${pick}><td>${fmt(e)}</td><td>${fmt(S - P - e)}</td><td>${end.m}/${end.y}</td><td>${fmt(Math.max(0, I0 - s.I))}</td></tr>`;
+    }).join("");
+  }
+
+  function setMode(m){
+    mode = m;
+    $("tabTarget").classList.toggle("on", m === "target");
+    $("tabExtra").classList.toggle("on", m === "extra");
+    $("paneTarget").classList.toggle("hide", m !== "target");
+    $("paneExtra").classList.toggle("hide", m !== "extra");
+    render();
+  }
+
+  function setEditing(on){
+    $("fields").classList.toggle("hide", !on);
+    $("summary").classList.toggle("hide", on);
+    $("editBtn").textContent = on ? "تم" : "تعديل";
+  }
+
+  $("tabTarget").onclick = () => setMode("target");
+  $("tabExtra").onclick = () => setMode("extra");
+  $("editBtn").onclick = () => setEditing($("fields").classList.contains("hide"));
+  $("tbl").onclick = e => {
+    const tr = e.target.closest("tr[data-e]"); if (!tr) return;
+    $("extra").value = tr.dataset.e; setMode("extra");
+  };
+  ["b","t","p","s","last","lump","target","extra"].forEach(id => $(id).addEventListener("input", render));
+
+  render();
+  const filled = !$("app").classList.contains("hide");
+  setEditing(!filled);
+})();
+</script>
+</body>
+</html>
