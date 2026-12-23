@@ -126,6 +126,10 @@ function flangeProfile(f){const P=[],fr=f.face==='FF'||f.type==='LJ'?0:f.rfh,f0=
   if(f.type==='BL'){P.push([f1,0]);return P}
   if(f.type==='WN'){const tl=Math.min(f.Ah*.12,(ye-f1)*.3);P.push([f1,f.X/2],[ye-tl,f.Ah/2],[ye,f.Ah/2],[ye,bi])}
   else if(f.type==='SW'){P.push([f1,f.X/2],[ye,f.X/2],[ye,f.sb/2],[ye-f.sd,f.sb/2],[ye-f.sd,bi])}
+  else if(f.type==='NF'){/* nipoflange: hub, nipple, weldolet base; the base runs on past ye so the run pipe can cut its saddle */
+    const rn=Math.max(f.Ah/2,bi+Math.max(3,f.t*1.6)),rb=rn*1.45,hb=Math.min(rn*1.3,(ye-f1)*.3),xh=Math.min(f1+Math.max(f.hy-f.tf,8),ye-hb-4),ex=f.nfx||0;
+    P.push([f1,f.X/2],[xh,rn],[ye-hb,rn]);for(let i=1;i<=8;i++){const a=i/8*PI/2;P.push([ye-hb+hb*Math.sin(a),rn+(rb-rn)*(1-Math.cos(a))])}
+    P.push([ye+ex,rb],[ye+ex,bi])}
   else P.push([f1,f.X/2],[ye,f.X/2],[ye,bi]);
   return P}
 export function partView(c2){const v=new View(c2,1.25,.44,.44,.85,1.04),M=partMats();
@@ -157,6 +161,13 @@ export function partView(c2){const v=new View(c2,1.25,.44,.44,.85,1.04),M=partMa
       add(G,lathe(tube(x0,ye+L,ri,ro),'x',96),M.pipe);G.userData.len=ye+L;
       const w=Math.max(2,f.t*.9);add(G,lathe([[ye,ro],[ye+w,ro],[ye,ro+w]],'x',96),M.weld);
       if(f.type==='SO')add(G,lathe([[x0,ri],[x0,ri+w*.0001],[x0,ro],[x0-w*.8,ro]],'x',96),M.weld)}
+    else if(f.type==='NF'){/* a short piece of run pipe, axis across the branch; the base is cut to its saddle */
+      const rb=Math.max(f.Ah/2,f.bore/2+Math.max(3,f.t*1.6))*1.45,Rr=Math.max(O*1.15,rb*3.2),Tr=f.Tr,H=Math.max(O*1.2,rb*2.6),xc=ye+Rr;
+      const ex=rb*rb/(2*Rr)+rb*.12;G.remove(G.children[G.children.length-1]);
+      const pr2=flangeProfile(Object.assign({},f,{nfx:ex}));
+      add(G,csg([csg([lathe(pr2,'x',128,{smooth:20})],hl)],[cylY(Rr,-H-1,H+1,xc,0,128)]),M.forged);
+      add(G,csg([cylY(Rr,-H,H,xc,0,128)],[cylY(Rr-Tr,-H-1,H+1,xc,0,128),cylX(f.bore/2,ye-1,ye+Tr+ex+2,0,0,64)]),M.pipe);
+      add(G,lathe([[ye-Math.max(3,f.t),rb],[ye,rb],[ye,rb+Math.max(3,f.t)]],'x',96),M.weld);G.userData.len=ye+Tr}
     else if(f.type==='LJ'){const st=f.stub;const g2=[[-st.t,ri],[-st.t,st.G/2],[0,st.G/2],[0,ro+1],[st.t,ro],[st.F,ro],[st.F,ri]];
       add(G,lathe(g2,'x',96,{smooth:50}),M.steel);add(G,lathe(tube(st.F,st.F+L,ri,ro),'x',96),M.pipe);bead(G,st.F,ro,Math.max(1.2,f.t*.35),Math.max(2.5,f.t*.8));G.userData.len=st.F+L}}
   return{get ok(){return v.ok},
