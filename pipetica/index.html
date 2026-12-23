@@ -178,6 +178,10 @@ header.top{background:var(--card);padding-top:env(safe-area-inset-top,0px)}
 .h4{font:600 12px var(--fh);letter-spacing:.07em;text-transform:uppercase;color:var(--mute);margin:0 0 10px}
 .addrow{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-top:22px}
 .jl{margin-top:16px}
+.lnr{margin-top:18px}.lnrg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;margin-top:12px;align-items:start}
+.lnrg #lnK{grid-template-columns:repeat(3,minmax(0,1fr))}#lnD svg{display:block;color:var(--ink)}.lnlb{font:600 12px var(--fn,var(--fh));fill:var(--ink)}.lnlb2{font:12px var(--f);fill:currentColor}
+#lnTab td,#lnTab th{text-align:left;white-space:normal;min-width:9em}
+@media(max-width:900px){.lnrg{grid-template-columns:minmax(0,1fr)}}@media(max-width:600px){.lnrg #lnK{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .ctl{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;margin-top:14px}
 .ctl button{display:grid;grid-template-columns:96px minmax(0,1fr);grid-template-rows:auto auto;column-gap:12px;align-items:center;text-align:left;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;min-height:64px}
 .ctl button img{grid-row:1/3;width:96px;height:72px;object-fit:cover;border-radius:6px;background:var(--soft)}
@@ -1817,6 +1821,29 @@ abbr.gl:hover,abbr.gl:focus-visible{border-bottom-style:solid;background:color-m
       <ul class="wmsg" id="ctM" style="margin-top:12px"></ul>
     </div>
   </div>
+  <div class="panel lnr" id="lnr">
+    <h3 class="sub" style="margin:0">Pipe liners for 4 to 12 in lines: HDPE and GRE</h3>
+    <p class="note" style="margin:6px 0 0">A liner is a plastic pipe inside the steel one: the steel carries the pressure, the liner keeps the water or crude off the steel. Common in oilfield water injection, produced-water and effluent lines of 6 and 8 in. Pick the liner and the steel pipe to see the liner to order, the bore left and the flow it carries.</p>
+    <div class="lnrg">
+      <div>
+        <div class="supf" id="lnT" role="group" aria-label="Liner type"></div>
+        <div class="form" style="margin-top:12px">
+          <label><span>Steel pipe</span><select class="sel" id="lnN"></select></label>
+          <label><span>Schedule</span><select class="sel" id="lnS"></select></label>
+          <label class="lnTP"><span>Liner material</span><select class="sel" id="lnM"></select></label>
+          <label class="lnTP"><span>Liner SDR (OD ÷ wall)</span><select class="sel" id="lnSdr"></select></label>
+          <label class="lnGR"><span>GRE liner wall, mm</span><input class="inp" id="lnGw" type="number" min="1" max="10" step="0.1" inputmode="decimal"></label>
+          <label class="lnGR"><span>Grout gap, mm</span><input class="inp" id="lnGg" type="number" min="1" max="10" step="0.5" inputmode="decimal"></label>
+          <label><span>Line length, m</span><input class="inp" id="lnL" type="number" min="1" max="100000" step="10" inputmode="numeric"></label>
+          <label><span>Old steel, Hazen-Williams C</span><select class="sel" id="lnC"><option value="140">140 · new steel</option><option value="120">120 · a few years</option><option value="100">100 · corroded</option><option value="80">80 · badly scaled</option></select></label>
+        </div>
+        <div class="tiles sm" style="margin-top:12px" id="lnK"></div>
+      </div>
+      <div><div id="lnD"></div><figure class="ctph" id="lnPh"><img alt="" width="960" height="720" decoding="async" loading="lazy"><span>AI-generated illustration</span></figure></div>
+    </div>
+    <ul class="wmsg" id="lnMsg" style="margin-top:14px"></ul>
+    <details class="vd" style="margin-top:12px"><summary>Liner types side by side</summary><div class="scroll" style="margin:0 14px 14px"><table id="lnTab"></table></div></details>
+  </div>
   <details class="vd" style="margin-top:18px"><summary>Which coating for which job</summary><div class="scroll" style="margin:0 14px 14px"><table id="ctW"></table></div></details>
   <details class="vd" style="margin-top:12px"><summary>Surface preparation and inspection</summary><ul class="ctp" id="ctP"></ul></details>
   <p class="note">Thicknesses and temperature limits are typical figures from the standards and makers' data sheets; the project coating specification and the product data sheet govern.</p>
@@ -1921,7 +1948,7 @@ abbr.gl:hover,abbr.gl:focus-visible{border-bottom-style:solid;background:color-m
   <p class="note" style="margin:0">What the app is, where its numbers come from, what comes next, and the spaces kept for future app information.</p>
   <div class="info">
     <div class="panel">
-      <div class="idt"><svg width="52" height="52" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="230" fill="#0b1f3a"/><g transform="translate(242.5,162.0) scale(3.500)"><g fill="#f6f1e7"><path d="M-10,0 H46 V182 Q46,195 60,200 H-14 Q0,195 0,182 V10 Q0,3 -10,0 Z"/><path d="M40,0 H104 A64,64 0 0 1 104,128 H40 Z"/></g><circle cx="104" cy="64" r="27" fill="#0b1f3a"/><circle cx="104" cy="64" r="46" fill="none" stroke="#c9a24a" stroke-width="7"/></g></svg><div><b>Pipetica</b><small>Version <span id="appVer">3.9.4</span> · December 2026</small></div></div>
+      <div class="idt"><svg width="52" height="52" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="230" fill="#0b1f3a"/><g transform="translate(242.5,162.0) scale(3.500)"><g fill="#f6f1e7"><path d="M-10,0 H46 V182 Q46,195 60,200 H-14 Q0,195 0,182 V10 Q0,3 -10,0 Z"/><path d="M40,0 H104 A64,64 0 0 1 104,128 H40 Z"/></g><circle cx="104" cy="64" r="27" fill="#0b1f3a"/><circle cx="104" cy="64" r="46" fill="none" stroke="#c9a24a" stroke-width="7"/></g></svg><div><b>Pipetica</b><small>Version <span id="appVer">3.9.5</span> · December 2026</small></div></div>
       <div class="plat"><span>Web</span><span>Android</span><span>iOS</span><span>Works offline</span></div>
       <p class="apkdl" id="apkDl"><a class="btn" href="https://github.com/MJMYAM/MJMYAM.github.io/releases/latest/download/Pipetica.apk" download>Download the Android app (APK)</a><small>Open it on the phone and allow “install unknown apps”. Each new version installs over the last.</small></p>
       <dl class="vals">
@@ -4135,10 +4162,76 @@ if($('secCoat')){
   {const r0=render;render=function(){const r=r0.apply(this,arguments);renderCoat();return r}}
   renderCoat()
   if('ResizeObserver' in window){let nw=null;new ResizeObserver(()=>{const n=$('ctD').clientWidth<520;if(n!==nw){const f=nw!==null;nw=n;if(f)renderCoat()}}).observe($('ctD'))}}
+/* ---------- pipe liners: thermoplastic (tight or loose fit) and grouted GRE inside a steel line ---------- */
+const LNT={
+  tight:{n:'HDPE tight-fit',s:'Swagelining · rolldown · Tite Liner type',img:'liner-pull',fit:'The liner is made 2–5 % bigger than the steel ID, drawn through a die to shrink it, pulled in, then left to grow back hard against the steel: no gap, full pressure on the steel.',
+    sec:'300–1500 m per pull between terminations',ends:'Flanged terminations (liner flared over the flange face) or weld-on connectors that let the steel be girth-welded with the liner inside.'},
+  loose:{n:'HDPE slip lining',s:'Loose fit, rehabilitation',img:'liner-flange',fit:'A smaller liner pushed or pulled into the old line with a gap left round it; the gap may be grouted. Quick for rehabilitation, but the bore shrinks more.',
+    sec:'Up to 1000 m per pull',ends:'Flanged ends; the gap sealed at each end, or grouted.'},
+  gre:{n:'GRE liner, grouted',s:'Glass-reinforced epoxy, joint by joint',img:'liner-gre',fit:'A thin GRE tube slid into each pipe joint and set in a cement grout; each joint is sealed at its ends with a corrosion barrier ring (CBR) or a flared flange face.',
+    sec:'Each pipe joint, 9–12 m',ends:'Corrosion barrier rings at threaded couplings, GRE-faced flanges, or weld-ring inserts at welded joints.'}};
+const LNM={pe100:['HDPE PE100',60,955],pert:['PE-RT',82,940],pa11:['PA11 polyamide',90,1030],pvdf:['PVDF',130,1780]};
+const LNS=Object.assign({t:'tight',n:'6',s:'STD',m:'pe100',sdr:26,gw:null,gg:2.5,L:1000,C:100},store.get('ln',{}));
+const lnSave=()=>store.set('ln',LNS);
+const lnGw=n=>{const x=npsN(n);return x<=4?2:x<=6?2.5:x<=8?3:3.5};
+function lnCalc(){const p=pOf(LNS.n);if(!p[4][LNS.s])LNS.s=p[4].STD?'STD':Object.keys(p[4])[0];const T=mmT(p[4][LNS.s]),OD=p[3],ID=OD-2*T,t=LNS.t;
+  let o,w,b,gap=0,ma,dens,Tmax;
+  if(t==='gre'){w=LNS.gw??lnGw(LNS.n);gap=LNS.gg;o=ID-2*gap;b=o-2*w;dens=1900;Tmax=95;ma='GRE (epoxy + glass)'}
+  else{const M=LNM[LNS.m];ma=M[0];Tmax=M[1];dens=M[2];if(t==='tight'){o=ID*1.03;w=o/LNS.sdr;b=ID-2*w}else{o=ID*.92;w=o/LNS.sdr;b=o-2*w;gap=(ID-o)/2}}
+  const keep=(b/ID)**2,cap=150/LNS.C*(b/ID)**2.63,kg=Math.PI/4*(o*o-(o-2*w)**2)*1e-6*dens,grout=t==='gre'?Math.PI/4*(ID*ID-o*o)*1e-6*LNS.L*1e3:0;
+  return{p,T,OD,ID,o,w,b,gap,keep,cap,kg,grout,ma,Tmax}}
+function lnSvg(r){const S2=260,c=S2/2,k=(S2/2-14)/(r.OD/2),R=v=>f1x(v/2*k),t=LNS.t,lc=t==='gre'?'#d9c27a':LNS.m==='pvdf'?'#e9e9ea':LNS.m==='pa11'?'#e6dcc0':'#2a2b2f';
+  const ring=(ro,ri,fill,extra='')=>`<path d="M${c-ro} ${c}a${ro} ${ro} 0 1 0 ${2*ro} 0a${ro} ${ro} 0 1 0 ${-2*ro} 0ZM${c-ri} ${c}a${ri} ${ri} 0 1 1 ${2*ri} 0a${ri} ${ri} 0 1 1 ${-2*ri} 0Z" fill="${fill}" fill-rule="evenodd" stroke="currentColor" stroke-width=".7" ${extra}/>`;
+  const oSteel=r.OD/2*k,iSteel=r.ID/2*k,lo=(t==='tight'?r.ID:r.o)/2*k,li=r.b/2*k;
+  let s=`<defs><pattern id="lnHt" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#9aa1a8"/><path d="M0 0V6" stroke="#6c737b" stroke-width="1.3"/></pattern></defs>`;
+  s+=ring(oSteel,iSteel,'url(#lnHt)');if(r.gap>0)s+=ring(iSteel,lo,t==='gre'?'#b9b4a8':'none',t==='gre'?'':'stroke-dasharray="2 2"');s+=ring(lo,li,lc);
+  s+=`<circle cx="${c}" cy="${c}" r="${f1x(li)}" fill="color-mix(in srgb,var(--acc) 12%,transparent)"/>`;
+  const lab=(y,txt)=>`<text x="${c}" y="${f1x(y)}" text-anchor="middle" class="lnlb">${esc(txt)}</text>`;
+  s+=lab(c-4,`bore ${fx(r.b,1)} mm`)+lab(c+12,`${fx(r.keep*100,0)} % of the steel bore`);
+  const x2=S2+14,ln=(y,a,txt)=>`<path d="M${f1x(c+a)} ${f1x(y)}H${x2-4}" stroke="currentColor" stroke-width=".6" fill="none"/><text x="${x2}" y="${f1x(y+4)}" class="lnlb2">${esc(txt)}</text>`;
+  s+=ln(c-(oSteel+iSteel)/2*.71,(oSteel+iSteel)/2*.71,`Steel ${fx(r.OD,1)} × ${fx(r.T,2)} mm`);
+  if(r.gap>0)s+=ln(c-(iSteel+lo)/2*.2,(iSteel+lo)/2*.98,t==='gre'?`Grout ${fx(r.gap,1)} mm`:`Gap ${fx(r.gap,1)} mm`);
+  s+=ln(c+(lo+li)/2*.71,(lo+li)/2*.71,`Liner ${fx(r.w,1)} mm wall`);
+  return `<svg viewBox="0 0 ${S2+200} ${S2}" width="100%" role="img" aria-label="Cross-section of an NPS ${LNS.n} steel pipe with a ${esc(LNT[t].n)} liner">${s}</svg>`}
+function renderLnr(){if(!$('lnr'))return;const r=lnCalc(),t=LNS.t,L=LNT[t];
+  $('lnT').innerHTML=Object.entries(LNT).map(([k,v])=>`<button type="button" data-t="${k}" aria-pressed="${k===t}">${esc(v.n)}</button>`).join('');
+  if(!$('lnN').options.length){$('lnN').innerHTML=['3','4','6','8','10','12'].map(n=>{const p=pOf(n);return `<option value="${n}">NPS ${n} · DN ${p[1]} · OD ${fx(p[3],1)} mm</option>`}).join('');
+    $('lnM').innerHTML=Object.entries(LNM).map(([k,v])=>`<option value="${k}">${v[0]} · to ${v[1]} °C</option>`).join('');$('lnSdr').innerHTML=[11,17,21,26,32.5].map(v=>`<option value="${v}">SDR ${v}</option>`).join('')}
+  $('lnS').innerHTML=Object.keys(r.p[4]).map(s=>`<option value="${s}">Sch ${s} · ${fx(mmT(r.p[4][s]),2)} mm</option>`).join('');
+  $('lnN').value=LNS.n;$('lnS').value=LNS.s;$('lnM').value=LNS.m;$('lnSdr').value=String(LNS.sdr);$('lnC').value=String(LNS.C);
+  for(const[id,v]of[['lnGw',LNS.gw??lnGw(LNS.n)],['lnGg',LNS.gg],['lnL',LNS.L]])if(document.activeElement!==$(id))$(id).value=v;
+  document.querySelectorAll('#lnr .lnTP').forEach(e=>e.style.display=t==='gre'?'none':'');document.querySelectorAll('#lnr .lnGR').forEach(e=>e.style.display=t==='gre'?'':'none');
+  const tile=(a,b,u)=>`<div class="tile"><small>${esc(a)}</small><div class="fig-n">${b}<span> ${esc(u)}</span></div></div>`;
+  $('lnK').innerHTML=tile(t==='tight'?'Liner OD to order':'Liner OD',fx(r.o,1),'mm')+tile('Liner wall',fx(r.w,1),'mm')+tile('Bore after lining',fx(r.b,1),'mm')
+    +tile('Flow area kept',fx(r.keep*100,0),'%')+tile('Flow vs old steel',fx(r.cap*100,0),'%')+tile('Liner per metre',fx(r.kg,2),'kg/m');
+  $('lnD').innerHTML=lnSvg(r);
+  const im=$('lnPh').querySelector('img');im.src=`img/coat/${L.img}.webp`;im.alt=`${L.n} (AI-generated illustration)`;
+  const m=[`${L.n}: ${L.fit}`,
+    t==='tight'?`Order the liner at about ${fx(r.o,1)} mm OD (3 % over the ${fx(r.ID,1)} mm steel ID), SDR ${LNS.sdr}: ${fx(r.w,1)} mm wall. After it grows back the bore is ${fx(r.b,1)} mm.`:t==='loose'?`A ${fx(r.o,1)} mm liner leaves a ${fx(r.gap,1)} mm gap round it; bore ${fx(r.b,1)} mm.`:`GRE liner ${fx(r.o,1)} mm OD, ${fx(r.w,1)} mm wall, in ${fx(r.gap,1)} mm of grout: about ${fx(r.grout,0)} L of grout for ${fx(LNS.L,0)} m.`,
+    `Flow at the same pressure drop: ${fx(r.cap*100,0)} % of the bare line at C ${LNS.C}, because the smooth liner (C 150) makes up for the smaller bore.`,
+    `Temperature limit of the ${r.ma} liner: about ${r.Tmax} °C. Above it, choose ${t==='gre'?'another system':LNS.m==='pe100'?'PE-RT, PA11 or PVDF':LNS.m==='pert'?'PA11 or PVDF':LNS.m==='pa11'?'PVDF':'GRE or a CRA line'}.`,
+    `Lengths: ${L.sec}. Ends: ${L.ends}`,
+    t==='gre'?'The steel still carries all the pressure; the grout transfers it. Check the liner and CBR ratings against the test pressure.':'Gas in the fluid (CO₂, H₂S, methane) slowly passes through a thermoplastic liner and collects behind it: fit annulus vents, and depressurise slowly, or the liner can collapse.',
+    `Liner for ${fx(LNS.L,0)} m: about ${fx(r.kg*LNS.L/1000,r.kg*LNS.L<10000?1:0)} t${t==='gre'?' of GRE':''}. Design and installation guidance: NACE SP0304 (thermoplastic liners); the liner maker's procedure governs.`];
+  $('lnMsg').innerHTML=m.map(x=>`<li>${esc(x)}</li>`).join('')}
+if($('lnr')){
+  $('lnTab').innerHTML=`<thead><tr><th scope="col"></th>${Object.values(LNT).map(v=>`<th scope="col">${esc(v.n)}</th>`).join('')}</tr></thead><tbody>`+[
+    ['How it goes in','Shrunk through a die, pulled in, grows back tight','Pulled in smaller, gap left or grouted','Slid into each joint and grouted'],
+    ['Bore left','About 85–92 % of the area','About 75–85 %','About 88–93 %'],
+    ['Temperature','PE100 60 °C · PE-RT 82 · PA11 90 · PVDF 130','Same as the material','To about 95 °C'],
+    ['Best for','New and old water injection, produced and effluent water lines','Quick rehabilitation of old lines','Tubing and lines with very salty or sour water; threaded tubulars'],
+    ['Watch','Gas permeation: vent the annulus','Smaller bore; liner can buckle under vacuum','Each joint needs its CBR or flange seal; brittle if hit']]
+    .map(r=>`<tr><th scope="row">${esc(r[0])}</th>${r.slice(1).map(x=>`<td>${esc(x)}</td>`).join('')}</tr>`).join('')+'</tbody>';
+  $('lnT').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;LNS.t=b.dataset.t;if(LNS.t==='loose'&&LNS.sdr>21)LNS.sdr=17;lnSave();renderLnr()});
+  for(const[id,k,num]of[['lnN','n'],['lnS','s'],['lnM','m'],['lnSdr','sdr',1],['lnC','C',1]])$(id).onchange=e=>{LNS[k]=num?+e.target.value:e.target.value;if(k==='n')LNS.gw=null;lnSave();renderLnr()};
+  for(const[id,k,lo,hi]of[['lnGw','gw',1,10],['lnGg','gg',1,10],['lnL','L',1,1e5]])$(id).oninput=e=>{const v=parseFloat(e.target.value);if(!isFinite(v))return;LNS[k]=Math.min(hi,Math.max(lo,v));lnSave();renderLnr()};
+  {const r0=render;render=function(){const r=r0.apply(this,arguments);renderLnr();return r}}
+  renderLnr()}
 /* search: sizes as 6, 6", 1-1/2, 1 1/2, 1.5, DN150; a schedule; fitting and flange words and classes; section words */
 const KW=[
   [/^(hot|hottap|hot-tap|hottapping|tap|tapping|coupon|cutter|هوت|تاب|تابنق|التابنق)$/,{sec:'secHot'}],
   [/^(coating|coatings|coat|paint|painting|lining|linings|3lpe|3lpp|fbe|galvanized|galvanised|galvanizing|wrap|tape|sleeve|cui|tsa|holiday|تغليف|كوتنج|كوتنق|الكوتنق|الكوتنج|طلاء|دهان|صبغ|تبطين)$/,{sec:'secCoat'}],
+  [/^(liner|liners|swagelining|rolldown|titeliner|بطانة|لاينر|اللاينر)$/,{sec:'secCoat',ln:1}],
   [/^(picker|pick|selector|advisor|choose|recommend|best|اختيار|اختار|افضل|أفضل|بايب)$/,{sec:'secPick'}],
   [/^(supplier|suppliers|vendor|vendors|stockist|stockists|distributor|distributors|مورد|موردين|الموردين|موردو)$/,{sec:'secSup'}],
   [/^(weld|welding|welder|joint|joints|bevel)$/,{sec:'weld'}],[/^(pe|pe100|hdpe)$/,{sec:'secWater',wm:'pe'}],[/^(pp|ppr|pp-r)$/,{sec:'secWater',wm:'pp'}],[/^(pvc|upvc)$/,{sec:'secWater',wm:'pvc'}],[/^(grp|gre|rtrp|frp)$/,{sec:'secWater',wm:'grp'}],[/^water$/,{sec:'secWater'}],
@@ -4172,7 +4265,7 @@ function qParse(q){
     if(kw.sec==='weld')out.push({l:`Weld NPS ${p[0]} · Sch ${sc||S.s} to Sch ${S.wb}`,d:'Welding',go(){S.i=i;if(sc)S.s=sc;render();goSec($('weld'))}});
     out.push({l:`NPS ${p[0]} · DN ${p[1]}${sc?` · Sch ${sc}`:''}`,d:sch&&!sc?`Sch ${sch} is not made in this size`:'Size and wall',go(){S.i=i;if(sc)S.s=sc;render();goSec($('secSize'))}});
     if(!kw.sec)out.push({l:`Values for NPS ${p[0]}${sc?` Sch ${sc}`:''}`,d:'Weights, areas, inertia',go(){S.i=i;if(sc)S.s=sc;render();goSec($('secVals'))}})}
-  else if(kw.sec){out.push({l:kw.wm?`${{pe:'PE100',pp:'PP-R',pvc:'uPVC',grp:'GRP / RTRP'}[kw.wm]} pipes`:(kw.ft?FLT.find(g=>g.k===kw.ft).n+' flanges':kw.ff?'Ring-type joint flanges':kw.fk?FT.find(f=>f.k===kw.fk).n:kw.pk?(kw.pg>=0?`API 5L ${API5L[kw.pg][0]} line pipe, B31.4`:kw.pk==='314'?'B31.4 liquid pipelines':'B31.8 gas pipelines'):kw.cut?'Pipe to cut between two fittings':SECN[kw.sec]),d:'Go to section',go(){if(kw.wm&&kw.wm!==W.m){W.m=kw.wm;W.sdr=0;renderWater()}if(kw.ft)GS.t=kw.ft;if(kw.ff)GS.f=kw.ff;if(cls&&kw.sec==='secFlg')GS.c=cls;if(kw.fk)FS.k=kw.fk;if(kw.pk)S.pk=kw.pk;if(kw.pg>=0)S.pg=kw.pg;gSave();fSave();render();if(kw.cut)$('fdC').open=true;goSec($(kw.cut?'fdC':kw.sec))}})}
+  else if(kw.sec){out.push({l:kw.wm?`${{pe:'PE100',pp:'PP-R',pvc:'uPVC',grp:'GRP / RTRP'}[kw.wm]} pipes`:(kw.ft?FLT.find(g=>g.k===kw.ft).n+' flanges':kw.ff?'Ring-type joint flanges':kw.fk?FT.find(f=>f.k===kw.fk).n:kw.pk?(kw.pg>=0?`API 5L ${API5L[kw.pg][0]} line pipe, B31.4`:kw.pk==='314'?'B31.4 liquid pipelines':'B31.8 gas pipelines'):kw.ln?'Pipe liners: HDPE and GRE':kw.cut?'Pipe to cut between two fittings':SECN[kw.sec]),d:'Go to section',go(){if(kw.wm&&kw.wm!==W.m){W.m=kw.wm;W.sdr=0;renderWater()}if(kw.ft)GS.t=kw.ft;if(kw.ff)GS.f=kw.ff;if(cls&&kw.sec==='secFlg')GS.c=cls;if(kw.fk)FS.k=kw.fk;if(kw.pk)S.pk=kw.pk;if(kw.pg>=0)S.pg=kw.pg;gSave();fSave();render();if(kw.cut)$('fdC').open=true;goSec($(kw.cut?'fdC':kw.ln?'lnr':kw.sec))}})}
   {const qt=q.trim().split(/\s+/).filter(w=>!/^(supplier|suppliers|vendor|vendors|stockist|stockists|distributor|distributors|مورد|موردين|الموردين|موردو)$/i.test(w)).join(' '),nq=nzA(qt);if(qt.length>=2&&!(i>=0)){const mq=spMatch(qt),byName=SUP.map((p,j)=>[p,j]).filter(([p])=>p.nx.includes(nq)),more=SUP.map((p,j)=>[p,j]).filter(([p])=>!p.nx.includes(nq)&&mq(p)),hits=byName.concat(more);
     hits.slice(0,4).forEach(([p,j])=>out.push({l:`${p.short} · ${SPC[p.c]}`,d:`Supplier · ${SPT[p.cat]}`,go(){supOpen(j)}}));
     if(hits.length>4)out.push({l:`All ${hits.length} suppliers for “${qt}”`,d:'Suppliers',go(){Object.assign(SPQ,{q:qt,r:'',c:'',t:'',v:'',o:-1});$('supQ').value=SPQ.q;renderSup();goSec($('secSup'))}})}}
