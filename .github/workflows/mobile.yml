@@ -2,7 +2,12 @@
 #  - On main, the APK is published as a GitHub Release (tag android-v<version>), so anyone can download it
 #    without signing in: https://github.com/MJMYAM/MJMYAM.github.io/releases/latest/download/Pipetica.apk
 #  - On other branches it is kept as the run's "android-apk" artifact.
-#  - The iOS simulator build runs only when started by hand from the Actions tab (Run workflow).
+#  - Google Play: when the repository has the secrets ANDROID_UPLOAD_KEYSTORE_B64, ANDROID_UPLOAD_KEYSTORE_PASSWORD,
+#    ANDROID_UPLOAD_KEY_ALIAS and ANDROID_UPLOAD_KEY_PASSWORD, main also signs the release bundle Pipetica-<version>.aab
+#    and adds it to the release. With PLAY_SERVICE_ACCOUNT_JSON as well, it sends the bundle to Play's internal
+#    testing track as a draft. See mobile/STORE.md.
+#  - iOS runs only when started by hand from the Actions tab (Run workflow): a simulator build, or, when the
+#    App Store Connect secrets are there (APPLE_TEAM_ID, ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8), an upload to TestFlight.
 name: Mobile apps
 on:
   workflow_dispatch:
@@ -14,6 +19,9 @@ jobs:
   android:
     runs-on: ubuntu-latest
     defaults: { run: { working-directory: mobile } }
+    env:
+      KS: ${{ secrets.ANDROID_UPLOAD_KEYSTORE_B64 }}
+      PLAY: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -42,6 +50,35 @@ jobs:
         with:
           name: android-apk
           path: mobile/out/Pipetica-${{ steps.ver.outputs.ver }}.apk
+      # The Play bundle is built on every run, so a broken release build shows up on the pull request.
+      # It is signed with the upload key only when the key is in the repository secrets.
+      - name: Release bundle for Google Play
+        id: aab
+        env:
+          KS_PASS: ${{ secrets.ANDROID_UPLOAD_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_UPLOAD_KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.ANDROID_UPLOAD_KEY_PASSWORD }}
+          VER: ${{ steps.ver.outputs.ver }}
+        run: |
+          if [ -n "$KS" ]; then
+          echo "$KS" | base64 -d > "$RUNNER_TEMP/upload.jks"
+          printf 'storeFile=%s\nstorePassword=%s\nkeyAlias=%s\nkeyPassword=%s\n' "$RUNNER_TEMP/upload.jks" "$KS_PASS" "$KEY_ALIAS" "$KEY_PASS" > android/keystore.properties
+          fi
+          (cd android && ./gradlew bundleRelease --no-daemon)
+          rm -f android/keystore.properties "$RUNNER_TEMP/upload.jks"
+          if [ -n "$KS" ]; then
+            cp android/app/build/outputs/bundle/release/app-release.aab "out/Pipetica-$VER.aab"
+            echo "file=mobile/out/Pipetica-$VER.aab" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Send the bundle to Play internal testing (draft)
+        if: github.ref == 'refs/heads/main' && steps.aab.outputs.file != '' && env.PLAY != ''
+        uses: r0adkll/upload-google-play@v1
+        with:
+          serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          packageName: io.github.mjmyam.borewall
+          releaseFiles: ${{ steps.aab.outputs.file }}
+          track: internal
+          status: draft
       - name: Publish the APK as a release (main only)
         if: github.ref == 'refs/heads/main'
         env:
@@ -52,20 +89,59 @@ jobs:
           NOTES="Pipetica $VER for Android. Download Pipetica.apk, open it on the phone and allow \"install unknown apps\". Built from ${GITHUB_SHA::7}."
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" "out/Pipetica-$VER.apk" out/Pipetica.apk --clobber
+            if [ -f "out/Pipetica-$VER.aab" ]; then gh release upload "$TAG" "out/Pipetica-$VER.aab" --clobber; fi
             gh release edit "$TAG" --notes "$NOTES" --latest
           else
             gh release create "$TAG" "out/Pipetica-$VER.apk" out/Pipetica.apk --title "Pipetica $VER (Android)" --notes "$NOTES" --target "$GITHUB_SHA" --latest
+            if [ -f "out/Pipetica-$VER.aab" ]; then gh release upload "$TAG" "out/Pipetica-$VER.aab" --clobber; fi
           fi
   ios:
     if: github.event_name == 'workflow_dispatch'
     runs-on: macos-latest
     defaults: { run: { working-directory: mobile } }
+    env:
+      TEAM: ${{ secrets.APPLE_TEAM_ID }}
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with: { node-version: 24, cache: npm, cache-dependency-path: mobile/package-lock.json }
       - run: npm ci
       - run: npm run sync
-      - run: xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
-      - uses: actions/upload-artifact@v4
+      - name: Version from the web app
+        id: ver
+        run: |
+          VER=$(grep -o 'id="appVer">[0-9.]*' ../pipetica/index.html | head -1 | cut -d'>' -f2)
+          IFS=. read -r A B C <<< "$VER.0.0"
+          echo "ver=$VER" >> "$GITHUB_OUTPUT"
+          echo "code=$((A*10000 + B*100 + C))" >> "$GITHUB_OUTPUT"
+      - name: Simulator build (no Apple keys)
+        if: env.ASC_KEY_P8 == ''
+        run: xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator -derivedDataPath build MARKETING_VERSION=${{ steps.ver.outputs.ver }} CURRENT_PROJECT_VERSION=${{ steps.ver.outputs.code }} CODE_SIGNING_ALLOWED=NO build
+      - if: env.ASC_KEY_P8 == ''
+        uses: actions/upload-artifact@v4
         with: { name: ios-simulator-app, path: mobile/build/Build/Products/Debug-iphonesimulator/App.app }
+      - name: Archive and upload to TestFlight
+        if: env.ASC_KEY_P8 != ''
+        run: |
+          KEY="$RUNNER_TEMP/AuthKey_$ASC_KEY_ID.p8"
+          printf '%s' "$ASC_KEY_P8" > "$KEY"
+          AUTH=(-allowProvisioningUpdates -authenticationKeyPath "$KEY" -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID")
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' \
+            -archivePath build/App.xcarchive DEVELOPMENT_TEAM="$TEAM" CODE_SIGN_STYLE=Automatic \
+            MARKETING_VERSION=${{ steps.ver.outputs.ver }} CURRENT_PROJECT_VERSION=${{ steps.ver.outputs.code }} "${AUTH[@]}" archive
+          cat > build/ExportOptions.plist <<PLIST
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>destination</key><string>upload</string>
+            <key>teamID</key><string>$TEAM</string>
+            <key>signingStyle</key><string>automatic</string>
+            <key>manageAppVersionAndBuildNumber</key><false/>
+          </dict></plist>
+          PLIST
+          xcodebuild -exportArchive -archivePath build/App.xcarchive -exportOptionsPlist build/ExportOptions.plist -exportPath build/export "${AUTH[@]}"
+          rm -f "$KEY"
