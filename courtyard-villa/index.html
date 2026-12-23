@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Courtyard Villa — from drawing sheet to walkable house</title>
+<meta name="description" content="A scroll-driven architectural walkthrough: one 3D model supplies the ground-floor plan, the section cuts and the materialised rooms of a five-level courtyard villa.">
+<meta name="theme-color" content="#f4f1ea">
+<link rel="preload" href="fonts/bodoni-moda-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/ibm-plex-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#schedule">Skip to the room schedule</a>
+
+<header class="bar" id="bar">
+  <a class="bar__brand" href="#top">Courtyard Villa</a>
+  <p class="bar__sheet" aria-live="polite"><span id="sheetNo">A-101</span><span class="bar__sep" aria-hidden="true">/</span><span id="sheetName">Ground floor plan</span></p>
+  <nav class="sheets" aria-label="Drawing sheets">
+    <span class="sheets__label" id="sheetsLabel">Sheet</span>
+    <ul aria-labelledby="sheetsLabel">
+      <li><button type="button" data-goto="plan-b1" data-level="B1" title="A-100 Basement plan">B1</button></li>
+      <li><button type="button" data-goto="sheet" data-level="GF" title="A-101 Ground floor plan">00</button></li>
+      <li><button type="button" data-goto="plan-1f" data-level="1F" title="A-102 First floor plan">01</button></li>
+      <li><button type="button" data-goto="plan-2f" data-level="2F" title="A-103 Second floor plan">02</button></li>
+      <li><button type="button" data-goto="plan-rf" data-level="RF" title="A-104 Roof plan">RF</button></li>
+    </ul>
+    <a class="sheets__index" href="#schedule">Rooms</a>
+    <button type="button" class="sheets__mode" id="modeToggle" hidden>Stills</button>
+  </nav>
+</header>
+
+<main id="top">
+  <div class="walk" id="walk">
+    <div class="stage" id="stage">
+      <canvas id="gl" aria-hidden="true"></canvas>
+      <div class="grain" aria-hidden="true"></div>
+
+      <div class="masthead" id="masthead">
+        <p class="masthead__kicker"><span id="mastKicker">Sheet A-101 · Ground floor plan · Section at 1.20 m</span></p>
+        <h1 class="masthead__title">Courtyard <em>Villa</em></h1>
+        <p class="masthead__sub">A family house on five levels, drawn as a sheet and then walked through. Twenty-five metres by sixteen, two courts, one stair.</p>
+      </div>
+
+      <dl class="readout" id="readout" aria-hidden="true">
+        <div><dt>Cut</dt><dd id="roCut">+1.65</dd></div>
+        <div><dt>Lens</dt><dd id="roLens">3°</dd></div>
+        <div><dt>Path</dt><dd id="roT">0000</dd></div>
+      </dl>
+      <p class="hint" id="hint" aria-hidden="true">Scroll to stand the sheet up</p>
+
+      <div class="lost" id="lost" hidden role="status">
+        <img id="lostImg" alt="" width="1600" height="900">
+        <p><strong>The graphics context was lost.</strong> The drawing will come back as soon as the browser restores it. <button type="button" id="lostStills">Read with stills</button></p>
+      </div>
+    </div>
+
+    <ol class="chapters" id="chapters" aria-label="Walkthrough chapters"></ol>
+  </div>
+
+  <div class="loader" id="loader" role="status" aria-live="polite">
+    <img src="stills/sheet.jpg" alt="" width="1600" height="900" id="loaderImg">
+    <div class="loader__panel">
+      <p class="loader__k">A-101</p>
+      <p class="loader__t" id="loaderText">Setting out the model…</p>
+      <p class="loader__a" id="loaderActions" hidden>
+        <button type="button" id="keepWaiting">Keep waiting</button>
+        <button type="button" id="useStills">Read with stills</button>
+      </p>
+    </div>
+  </div>
+
+  <div class="notice" id="notice" hidden role="status" aria-live="polite">
+    <p id="noticeText"></p>
+    <p class="notice__a"><button type="button" id="noticeBtn"></button><button type="button" id="noticeClose" aria-label="Dismiss this notice">Dismiss</button></p>
+  </div>
+
+  <nav class="rail" id="rail" aria-label="Chapters"><ol></ol></nav>
+
+  <section class="schedule" id="schedule" aria-labelledby="schedTitle" tabindex="-1">
+    <div class="schedule__in">
+      <p class="eyebrow">A-900</p>
+      <h2 id="schedTitle">Room schedule</h2>
+      <p class="lede">Clear sizes are read from the dimensioned design-development plans. Everything marked <span class="est">est.</span> is an assumption made for this walkthrough and has not been checked on site.</p>
+      <div id="schedTables"></div>
+
+      <h3>Measured and assumed</h3>
+      <div class="cols">
+        <div>
+          <h4>Read from the plans</h4>
+          <ul>
+            <li>Plot 25.00 × 16.00 m and the footprint of every level</li>
+            <li>Wall runs, wall thickness (200 mm) and room sizes</li>
+            <li>Finished floor levels −3.65, +0.45, +5.15, +9.35, +13.55</li>
+            <li>Storey heights 4.10, 4.70, 4.20 and 4.20 m</li>
+            <li>Door and opening positions, stair and lift core</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Assumed for this model <span class="est">est.</span></h4>
+          <ul>
+            <li>Door, window and glazing heights; sill heights</li>
+            <li>Slab thickness (300 mm) and clear ceiling heights</li>
+            <li>All finishes, furniture, planting and joinery</li>
+            <li>Sun direction — the plans give no confirmed north, so no north mark is drawn</li>
+            <li>Roof-level storey height (3.20 m) and parapets</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>Materials</h3>
+      <ul class="swatches" id="matList"></ul>
+
+      <footer class="colophon">
+        <p>An independent interpretation for presentation. Not for construction; verify every dimension on site.</p>
+        <p>Model, drawings and textures are generated in the browser from plan data. No photographs or third-party models are used. Set in Bodoni Moda, Inter and IBM Plex Mono (SIL Open Font License). Rendering by three.js (MIT). Licences are in <a href="LICENSES.txt">LICENSES.txt</a>.</p>
+      </footer>
+    </div>
+  </section>
+</main>
+
+<dialog class="file" id="roomFile" aria-labelledby="fileTitle">
+  <form method="dialog" class="file__in">
+    <p class="eyebrow" id="fileKicker"></p>
+    <h2 id="fileTitle"></h2>
+    <p id="fileText"></p>
+    <dl class="file__facts" id="fileFacts"></dl>
+    <h3>Finishes <span class="est">est.</span></h3>
+    <ul class="swatches" id="fileFinishes"></ul>
+    <p class="file__note">Sizes as drawn on the plans. Heights and finishes are illustrative.</p>
+    <p class="file__a"><button type="submit" value="close" id="fileClose">Close room file</button></p>
+  </form>
+</dialog>
+
+<noscript><p class="noscript">This page builds its drawing with JavaScript. With scripts off, the opening sheet is shown below.</p><img src="stills/sheet.jpg" alt="Ground-floor plan of the villa, drawn in ink on paper." style="width:100%;height:auto"></noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
