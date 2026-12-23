@@ -32,6 +32,8 @@ Pipetica is a piping reference for engineers, inspectors, welders and site crews
 • Suppliers: 385 pipe mills, makers, stockists, valve agents and hot-tapping contractors, and a tab of 48 pipe factories in the Gulf, each with its phone and email.
 • English and Arabic glossary for every abbreviation.
 
+Pipetica is an independent app, made as one person's own effort, not by a company and not sponsored by any supplier.
+
 Figures follow the standards named in the app; the project specification and the maker's data govern.
 
 ### العربية
@@ -48,6 +50,8 @@ Pipetica مرجع للبايبات، يخدم المهندسين والمفتش�
 • بايبات المياه والفايبر: مقاسات وكلاسات ضغط PE100 و PP-R و uPVC و GRP.
 • الموردين: 385 شركة، فيها مصانع بايبات ومصنعين ومخازن ووكلاء صمامات ومقاولين هوت تاب. وفيه تبويب خاص بـ 48 مصنع بايبات بالخليج، وكل شركة مع تلفونها وإيميلها.
 • قاموس بالعربي والإنجليزي لكل اختصار.
+
+التطبيق من جهد شخصي، وما يتبع أي شركة ولا أي مورد.
 
 الأرقام حسب المواصفات المذكورة في التطبيق، والمرجع الأخير هو مواصفة المشروع وبيانات المصنع.
 

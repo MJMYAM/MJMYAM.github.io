@@ -2,6 +2,8 @@
 
 A one-page reference for steel pipe dimensions to **ASME B36.10M** (welded and seamless wrought steel pipe) and **ASME B36.19M** (stainless steel pipe, S schedules), NPS 1/8 to 48.
 
+Pipetica is an independent app, made as one person's own effort (التطبيق من جهد شخصي): it does not belong to a company and is not sponsored by any supplier.
+
 Live: `https://mjmyam.github.io/pipetica/` (the old `/pipe/` address redirects here)
 
 It was written from scratch as an independent alternative to the pipe page at piperef.net. It uses its own code and design. The analysis of that page is in [`PIPEREF-ANALYSIS.md`](PIPEREF-ANALYSIS.md).
