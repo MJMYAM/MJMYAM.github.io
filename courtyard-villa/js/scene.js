@@ -1,6 +1,6 @@
 // Scene: one model that is the plan, the section and the materialised rooms.
 import * as THREE from '../vendor/three.module.min.js';
-import { LEVELS, levelById, ROOMS, SITE_NOTES, PLOT, SECTION, NIGHT_LAMPS } from './data.js';
+import { LEVELS, levelById, ROOMS, SITE_NOTES, PLOT, SECTION, NIGHT_LAMPS, ROW } from './data.js';
 import { buildModel, X, Z } from './geom.js';
 import { buildTexture, TEXTURED, MATERIALS } from './textures.js';
 
@@ -314,34 +314,81 @@ export function createScene({ canvas, tier, planYaw = 0, fontsReady = true }) {
   }
 
   // ink lines
-  const lineMat = new THREE.ShaderMaterial({
-    uniforms: U,
+  const makeLineMat = (fade) => new THREE.ShaderMaterial({
+    uniforms: { ...U, uFade: fade || { value: 1 } },
     transparent: true, depthWrite: false,
     vertexShader: /* glsl */ `
       attribute float aW; attribute float aK;
       varying vec3 vWp; varying float vW; varying float vK;
       void main() { vec4 w = modelMatrix * vec4(position, 1.0); vWp = w.xyz; vW = aW; vK = aK; gl_Position = projectionMatrix * viewMatrix * w; }`,
     fragmentShader: /* glsl */ `
-      uniform vec3 uInk;
+      uniform vec3 uInk; uniform float uFade;
       varying float vW; varying float vK;
       ${REVEAL_GLSL}
       void main() {
         if (vWp.y > uCut + 0.004) discard;
         float m = revealMask(vWp);
-        gl_FragColor = vec4(uInk, vW * mix(1.0, vK, m));
+        gl_FragColor = vec4(uInk, vW * mix(1.0, vK, m) * uFade);
       }`,
   });
-  const makeLines = (p, w, k) => {
+  const lineMat = makeLineMat();
+  const makeLines = (p, w, k, mat = lineMat) => {
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3));
     g.setAttribute('aW', new THREE.Float32BufferAttribute(w, 1));
     g.setAttribute('aK', new THREE.Float32BufferAttribute(k, 1));
-    const l = new THREE.LineSegments(g, lineMat);
+    const l = new THREE.LineSegments(g, mat);
     l.frustumCulled = false;
     l.renderOrder = 3;
     return l;
   };
   house.add(makeLines(lp, lw, lk));
+
+  // ---------------------------------------------------------------- street row
+  // Five fictional neighbours as plain stepped blocks. They exist only for the street chapters
+  // and are never part of the plans, the sections or the room walk.
+  const row = new THREE.Group();
+  row.visible = false;
+  scene.add(row);
+  const massMat = inkify(new THREE.MeshStandardMaterial({
+    color: new THREE.Color().setRGB(0.87, 0.855, 0.83, THREE.SRGBColorSpace), roughness: 0.92,
+    polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1,
+  }));
+  const rowHouses = [];
+  for (const h of ROW.houses) {
+    const v0 = (h.slot - ROW.slot) * ROW.pitch, b = new Builder();
+    const p = [], w = [], k = [];
+    const s3 = (a, c, lw2 = 0.8, kk = 0.2) => { p.push(...a, ...c); w.push(lw2, lw2); k.push(kk, kk); };
+    const box = (u0, a, u1, c, y0, y1) => {
+      const x0 = X(u0), x1 = X(u1), z0 = Z(v0 + a), z1 = Z(v0 + c);
+      b.box(x0, y0, z0, x1, y1, z1);
+      for (const y of [y0, y1]) { s3([x0, y, z0], [x1, y, z0]); s3([x1, y, z0], [x1, y, z1]); s3([x1, y, z1], [x0, y, z1]); s3([x0, y, z1], [x0, y, z0]); }
+      for (const [x, z] of [[x0, z0], [x1, z0], [x1, z1], [x0, z1]]) s3([x, y0, z], [x, y1, z]);
+    };
+    // window outlines drawn on a street-facing face: ink only, no glass
+    const opening = (u, a, c, y0, y1) => {
+      const x = X(u) - 0.02, z0 = Z(v0 + a), z1 = Z(v0 + c);
+      s3([x, y0, z0], [x, y0, z1], 0.5, 0.5); s3([x, y1, z0], [x, y1, z1], 0.5, 0.5);
+      s3([x, y0, z0], [x, y1, z0], 0.5, 0.5); s3([x, y0, z1], [x, y1, z1], 0.5, 0.5);
+      s3([x, y0, (z0 + z1) / 2], [x, y1, (z0 + z1) / 2], 0.35, 0.5);
+    };
+    box(0, 0.12, 0.25, ROW.pitch - 0.12, -0.45, 1.9); // street wall
+    box(2.2, 1.5, 23, 14.5, 0, h.h1);
+    box(3.6, h.up[0], 21, h.up[1], h.h1, h.h2);
+    box(9, h.rr[0], 15, h.rr[1], h.h2, h.h2 + 3.0);
+    if (h.bal) box(1.0, h.bal[0], 2.2, h.bal[1], 4.3, 5.5);
+    const j = (h.slot * 0.7) % 1.2; // a little variety from plot to plot
+    opening(2.2, 2.6 + j, 6.6 + j, 0.5, 3.3); opening(2.2, 9.0 + j, 12.8 + j, 0.5, 3.3);
+    opening(2.2, 3.0 + j, 6.0 + j, 5.6, 7.9); opening(2.2, 9.4 + j, 12.6 + j, 5.6, 7.9);
+    opening(3.6, h.up[0] + 1.6, Math.min(h.up[0] + 5.2, h.up[1] - 1), h.h1 + 1.0, h.h1 + 3.0);
+    // ground line of the plot
+    s3([X(-4), -0.45, Z(v0)], [X(-4), -0.45, Z(v0 + ROW.pitch)], 0.9, 0.9);
+    const mesh = new THREE.Mesh(b.geometry(), massMat);
+    mesh.frustumCulled = false; mesh.castShadow = true; mesh.receiveShadow = true; mesh.customDepthMaterial = depthMat;
+    const fade = { value: 0 };
+    row.add(mesh, makeLines(p, w, k, makeLineMat(fade)));
+    rowHouses.push({ mesh, fade, slot: h.slot, top: h.h2 + 3.0, v: v0 + ROW.pitch / 2 });
+  }
 
   // section caps: one quad per solid, lifted to the cut plane in the vertex shader
   {
@@ -403,23 +450,42 @@ export function createScene({ canvas, tier, planYaw = 0, fontsReady = true }) {
   const sun = new THREE.DirectionalLight(new THREE.Color(1.0, 0.86, 0.68), 3.4);
   // late afternoon from the street side (illustrative orientation); the sun rises on the service
   // side for the last elevation, and stands higher when a materialised plan is read from above
+  // The day runs along an illustrative arc: up behind the row in the morning, over the roofs at
+  // noon, round to the street by late afternoon (the site orientation is not surveyed).
   const sunDir = new THREE.Vector3();
-  let sunKey = '';
-  function setSun(morning, high) {
-    const key = `${morning}|${high.toFixed(2)}`;
+  const SUN_AM = [0.74, 0.30, 0.30], SUN_NOON = [0.05, 1.30, 0.42], SUN_PM = [-0.62, 0.55, 0.56];
+  let sunKey = '', sunReach = 46;
+  function setSun(morning, high, day = 1) {
+    const d = Math.round(day * 240) / 240;
+    const key = `${morning}|${high.toFixed(2)}|${d}|${sunReach}`;
     if (key === sunKey) return false;
     sunKey = key;
-    sunDir.set(morning ? 0.62 : -0.62, 0.55 + 1.5 * high, 0.56 - 0.2 * high).normalize();
-    sun.position.copy(sun.target.position).addScaledVector(sunDir, 46);
+    const a = (1 - d) * (1 - d), b = 2 * d * (1 - d), c = d * d;
+    sunDir.set(a * SUN_AM[0] + b * SUN_NOON[0] + c * SUN_PM[0], a * SUN_AM[1] + b * SUN_NOON[1] + c * SUN_PM[1], a * SUN_AM[2] + b * SUN_NOON[2] + c * SUN_PM[2]);
+    if (morning) sunDir.x = -sunDir.x;
+    sunDir.y += 1.5 * high; sunDir.z -= 0.2 * high;
+    sunDir.normalize();
+    sun.position.copy(sun.target.position).addScaledVector(sunDir, sunReach);
+    return true;
+  }
+  // the shadow frustum covers one plot for the walk and the whole row for the street chapters
+  let wideOn = null;
+  function setShadowWide(on) {
+    if (on === wideOn) return false;
+    wideOn = on;
+    const r = on ? 58 : 21;
+    Object.assign(sun.shadow.camera, { left: -r, right: r, top: r, bottom: -r, near: on ? 10 : 4, far: on ? 215 : 95 });
+    sun.shadow.camera.updateProjectionMatrix();
+    sun.shadow.bias = on ? -0.00035 : -0.0005;
+    sun.shadow.normalBias = on ? 0.09 : 0.035;
+    sunReach = on ? 110 : 46;
     return true;
   }
   sun.target.position.set(0, 4, 0);
-  setSun(0, 0);
   sun.castShadow = true;
   sun.shadow.mapSize.set(tier.shadow, tier.shadow);
-  Object.assign(sun.shadow.camera, { left: -21, right: 21, top: 21, bottom: -21, near: 4, far: 95 });
-  sun.shadow.bias = -0.0005;
-  sun.shadow.normalBias = 0.035;
+  setShadowWide(false);
+  setSun(0, 0);
   scene.add(sun, sun.target);
 
   // shadow catcher on the paper ground
@@ -545,8 +611,40 @@ export function createScene({ canvas, tier, planYaw = 0, fontsReady = true }) {
   }
   setPlanYaw(planYaw);
 
+  // street-row notes stand upright in the façade plane and face the street
+  const upright = (lines, color, v, y) => {
+    const m = textPlane(lines, color);
+    allLabels.pop(); // these do not turn with the plan sheet
+    m.rotation.set(0, -Math.PI / 2, 0);
+    m.position.set(X(-0.6), y, Z(v));
+    return m;
+  };
+  for (const h of rowHouses) {
+    h.label = upright([{ text: 'NEIGHBOUR', em: 0.95, alpha: 0.6, track: 0.2 }, { text: 'ILLUSTRATIVE', em: 0.62, weight: 400, alpha: 0.5, track: 0.16 }], inkRGB, h.v, h.top + 2.1);
+    row.add(h.label);
+  }
+  const mark = new THREE.Group();
+  mark.visible = false;
+  scene.add(mark);
+  const markLine = new THREE.LineBasicMaterial({ color: new THREE.Color().setRGB(...RED, THREE.SRGBColorSpace), transparent: true, opacity: 0, depthTest: false, toneMapped: false });
+  {
+    const q = [], x = X(-0.6), y0 = -0.45, y1 = 19.6, z0 = Z(0), z1 = Z(PLOT.d), c = 1.6, dy = -2.4, tk = 0.45;
+    const L3 = (a, b) => q.push(x, a[0], a[1], x, b[0], b[1]);
+    // corner brackets round the villa's street front
+    L3([y0, z0], [y0 + c, z0]); L3([y0, z0], [y0, z0 + c]); L3([y0, z1], [y0 + c, z1]); L3([y0, z1], [y0, z1 - c]);
+    L3([y1, z0], [y1 - c, z0]); L3([y1, z0], [y1, z0 + c]); L3([y1, z1], [y1 - c, z1]); L3([y1, z1], [y1, z1 - c]);
+    // width dimension below the pavement line
+    L3([dy, z0], [dy, z1]); L3([y0 - 0.5, z0], [dy - 0.6, z0]); L3([y0 - 0.5, z1], [dy - 0.6, z1]);
+    L3([dy - tk, z0 - tk], [dy + tk, z0 + tk]); L3([dy - tk, z1 - tk], [dy + tk, z1 + tk]);
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(q, 3));
+    const l = new THREE.LineSegments(g, markLine);
+    l.frustumCulled = false; l.renderOrder = 7;
+    mark.add(l, upright([{ text: 'THE VILLA', em: 1.15, track: 0.24 }], redRGB, PLOT.d / 2, y1 + 1.5), upright([{ text: '16.00', em: 0.95, track: 0.04 }], redRGB, PLOT.d / 2, dy - 1.1));
+  }
+
   // ---------------------------------------------------------------- frame state
-  let lastCut = null, lastDoor = null, size = { w: 1, h: 1 };
+  let lastCut = null, lastDoor = null, lastRow = -1, size = { w: 1, h: 1 };
   const tmp = new THREE.Vector3();
 
   function resize(w, h, dpr) {
@@ -603,7 +701,22 @@ export function createScene({ canvas, tier, planYaw = 0, fontsReady = true }) {
     }
     door.rotation.y = (s.door || 0) * 1.43;
 
-    const sunMoved = setSun(s.morning || 0, s.planAmt);
+    // street row
+    row.visible = !!s.row;
+    if (row.visible) for (const h of rowHouses) {
+      const a = Math.min(1, Math.max(0, (s.rowDraw || 0) - h.slot));
+      h.fade.value = a; h.mesh.visible = a > 0.02;
+      h.label.visible = a > 0.02; h.label.material.opacity = a * (1 - 0.75 * (s.mark || 0));
+    }
+    const rowKey = row.visible ? rowHouses.filter((h) => h.mesh.visible).length + 1 : 0;
+    if (rowKey !== lastRow) { lastRow = rowKey; renderer.shadowMap.needsUpdate = true; }
+    mark.visible = (s.mark || 0) > 0.01;
+    markLine.opacity = s.mark || 0;
+    for (const m of mark.children) if (m.isMesh) m.material.opacity = s.mark || 0;
+    catcher.material.opacity = (0.2 + 0.12 * (s.row || 0)) * s.shadowAmt;
+
+    const wideMoved = setShadowWide(!!s.wide);
+    const sunMoved = setSun(s.morning || 0, s.planAmt, s.day == null ? 1 : s.day) || wideMoved;
     if (sunMoved || lastCut !== c.cut || lastDoor !== s.door) { renderer.shadowMap.needsUpdate = true; lastCut = c.cut; lastDoor = s.door; }
 
     for (const L of LEVELS) {
@@ -620,7 +733,6 @@ export function createScene({ canvas, tier, planYaw = 0, fontsReady = true }) {
 
     sky.position.copy(camera.position);
     sky.material.uniforms.uAmt.value = s.skyAmt;
-    catcher.material.opacity = 0.2 * s.shadowAmt;
     catcher.visible = s.shadowAmt > 0.01 && c.cut > catcher.position.y;
   }
 

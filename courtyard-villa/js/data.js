@@ -443,3 +443,19 @@ export const SITE_NOTES = [
   { at: [26.15, 8], text: 'SERVICE STREET', rot: -90 },
   { at: [12.5, 17.0], text: 'NEIGHBOUR', rot: 0 },
 ];
+
+// ------------------------------------------------------------------ street row
+// The villa is drawn as the fourth of six 16 m plots. The other five are FICTIONAL context massing:
+// plain stepped blocks invented for the street view, not surveyed or designed buildings.
+// Per neighbour: slot in the row, top of the main block, top of the upper block, the upper block's
+// extent across the plot [v0, v1], the roof room's extent, and the balcony's extent (0 = none).
+export const ROW = {
+  slot: 3, pitch: 16, slots: 6,
+  houses: [
+    { slot: 0, h1: 8.8, h2: 12.6, up: [1.5, 10.2], rr: [4.0, 9.0], bal: [8.6, 14.0] },
+    { slot: 1, h1: 9.4, h2: 13.4, up: [5.6, 14.5], rr: [8.0, 13.0], bal: [2.2, 7.4] },
+    { slot: 2, h1: 8.4, h2: 12.0, up: [1.5, 14.5], rr: [5.5, 10.5], bal: 0 },
+    { slot: 4, h1: 9.0, h2: 12.8, up: [1.5, 9.4], rr: [3.0, 8.0], bal: [9.0, 14.2] },
+    { slot: 5, h1: 8.6, h2: 13.0, up: [6.4, 14.5], rr: [8.4, 13.4], bal: [2.0, 6.8] },
+  ],
+};

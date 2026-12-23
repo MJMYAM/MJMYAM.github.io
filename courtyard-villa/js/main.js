@@ -1,7 +1,7 @@
 // Courtyard Villa — page controller.
 // Everything the canvas shows is a pure function of one number: timeline position t.
 // Scroll sets a target for t; nothing else keeps state, so every move plays backwards too.
-import { LEVELS, levelById, ROOMS, roomById, SECTION, CUT_FULL } from './data.js';
+import { LEVELS, levelById, ROOMS, roomById, SECTION, CUT_FULL, ROW, PLOT } from './data.js';
 import { X, Z } from './geom.js';
 import { buildPath, CHAPTERS, chapterById, schedule, smoothstep } from './path.js';
 import { MATERIALS, swatch, cssColor } from './textures.js';
@@ -233,6 +233,15 @@ function buildReveals() {
     for (const g of group) { g.rmax = R; out.push(g); }
   });
   S.reveals = out;
+  // street wash: one front that runs along the row. It covers the neighbours and only the street
+  // face of the villa, so the rooms behind stay drawn until their own chapters.
+  const rw = S.sched.row, ro = [X(-6), 0, Z(-(ROW.slot + 1) * ROW.pitch - 2)];
+  const far = (ROW.slots - ROW.slot) * ROW.pitch + 4, back = -(ROW.slot + 1) * ROW.pitch;
+  S.rowReveals = [
+    { lo: [X(-9), -2, Z(-0.2)], hi: [X(2.7), 22, Z(PLOT.d + 0.2)] },
+    { lo: [X(-9), -2, Z(back)], hi: [X(PLOT.w + 2), 22, Z(-0.2)] },
+    { lo: [X(-9), -2, Z(PLOT.d + 0.2)], hi: [X(PLOT.w + 2), 22, Z(far)] },
+  ].map((b) => ({ ...b, o: ro, stretch: 1, rmax: Math.hypot(far - back + 4, PLOT.w + 12, 22), t0: rw.wash[0], t1: rw.wash[1] }));
   S.globalReveal = { o: [0, 15, 0.2], lo: [-80, -20, -80], hi: [80, 60, 80], stretch: 1, rmax: 31, t0: S.sched.global[0], t1: S.sched.global[1] };
 }
 
@@ -308,6 +317,11 @@ function stateAt(t, now) {
   const g = S.globalReveal, gp = smoothstep(g.t0, g.t1, t);
   const reveals = [];
   if (gp > 0) reveals.push({ o: g.o, lo: g.lo, hi: g.hi, stretch: 1, r: gp * g.rmax, lamp: 0 });
+  const rw = S.sched.row, rowOn = t > rw.on[0] && t < rw.on[1];
+  if (rowOn && t > rw.wash[0]) {
+    const p = smoothstep(rw.wash[0], rw.wash[1], t);
+    for (const e of S.rowReveals) reveals.push({ o: e.o, lo: e.lo, hi: e.hi, stretch: 1, r: p * e.rmax, lamp: 0 });
+  }
   if (gp < 1) {
     const cur = S.current ? chapterById[S.current].level : 'GF';
     const live = [];
@@ -328,6 +342,13 @@ function stateAt(t, now) {
     street: Math.min(smoothstep(sr[0], sr[1], t), 1 - smoothstep(sr[2], sr[3], t)),
     morning: t > (ng[1] + ng[2]) / 2 ? 1 : 0, // the sun comes up on the other side while it is dark
     door: smoothstep(S.sched.door[0], S.sched.door[1], t),
+    // street row: houses drawn so far (0..6), time of day (0 morning .. 1 late afternoon), plot marker
+    row: rowOn ? 1 : 0,
+    rowDraw: smoothstep(rw.draw[0], rw.draw[1], t) * ROW.slots,
+    day: clamp((t - rw.day[0]) / (rw.day[1] - rw.day[0]), 0, 1),
+    mark: Math.min(smoothstep(rw.mark[0], rw.mark[1], t), 1 - smoothstep(rw.mark[2], rw.mark[3], t)),
+    dial: Math.min(smoothstep(rw.dial[0], rw.dial[1], t), 1 - smoothstep(rw.dial[2], rw.dial[3], t)),
+    wide: t > rw.wide[0] && t < rw.wide[1] ? 1 : 0,
     reveals, planAmt, levelAmt,
     planY: clamp(cam.cut - SECTION, LEVELS[0].y, LEVELS[LEVELS.length - 1].y),
     shift: inset * S.mastPx * 0.5,
@@ -337,7 +358,7 @@ function stateAt(t, now) {
   };
 }
 
-let lastP = -1, lastMast = -1, lastRead = '';
+let lastP = -1, lastMast = -1, lastRead = '', lastDial = '';
 function updateUI(t, st) {
   const P = S.path;
   let active = null, current = P.stops[0].id;
@@ -355,7 +376,7 @@ function updateUI(t, st) {
     railEls[current].setAttribute('aria-current', 'true');
     S.current = current;
     const ch = chapterById[current], L = levelById[ch.level];
-    $('sheetNo').textContent = L.sheet;
+    $('sheetNo').textContent = ch.sheet || L.sheet;
     $('sheetName').textContent = ch.rooms ? `${L.name} · ${ch.title}` : ch.view ? ch.title : `${L.name} plan`;
     for (const b of document.querySelectorAll('.sheets [data-level]')) {
       if (b.dataset.level === ch.level && !ch.view) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
@@ -373,6 +394,17 @@ function updateUI(t, st) {
   if (p !== lastP) { $('bar').style.setProperty('--p', p); lastP = p; }
   const mast = Math.round(st.inset * 100) / 100;
   if (mast !== lastMast) { stage.style.setProperty('--mast', mast); lastMast = mast; }
+  // sun dial: a plain arc from morning to late afternoon (the path is illustrative)
+  const mins = 7 * 60 + Math.round((st.day * 600) / 10) * 10;
+  const dialKey = `${Math.round(st.dial * 50)}|${mins}`;
+  if (dialKey !== lastDial) {
+    lastDial = dialKey;
+    stage.style.setProperty('--sun', (Math.round(st.dial * 50) / 50).toString());
+    const a = Math.PI * (1 - (mins - 420) / 600);
+    $('sunDot').setAttribute('cx', (60 + 50 * Math.cos(a)).toFixed(1));
+    $('sunDot').setAttribute('cy', (58 - 46 * Math.sin(a)).toFixed(1));
+    $('sunTime').textContent = `${String(Math.floor(mins / 60)).padStart(2, '0')}:${String(mins % 60).padStart(2, '0')}`;
+  }
   root.classList.toggle('ended', t > 40);
   const cut = st.cam.cut > CUT_FULL - 0.5 ? 'open' : `${st.cam.cut + 0.45 >= 0 ? '+' : '−'}${Math.abs(st.cam.cut + 0.45).toFixed(2)}`;
   const read = `${cut}|${Math.round(st.cam.fov)}|${Math.round(t)}`;

@@ -1,7 +1,7 @@
 // Camera poses, timeline and chapters. Pure math: shared by the renderer and the clearance test.
 // Pose convention: offset = d * [sin(yaw)cos(pitch), sin(pitch), cos(yaw)cos(pitch)],
 // camera = target + offset, looking at target. Angles in degrees.
-import { levelById, SECTION, CUT_FULL, PLOT } from './data.js';
+import { levelById, SECTION, CUT_FULL, PLOT, ROW } from './data.js';
 import { X, Z } from './geom.js';
 
 const RAD = Math.PI / 180;
@@ -49,7 +49,26 @@ export function buildPath({ aspect = 16 / 9, portrait = false, topInset = 0.22 }
   const startFill = 1 - topInset - 0.06;
   plan(G, { fill: startFill * 0.92, p: { hold: 80, travel: 0, chapter: 'sheet', inset: 1 } });
   orbit([12.5, 8.4, 0.5], -30, 50, 36, 47, { travel: 150 });
-  orbit([1.5, 7.75, 2.4], -90, 12, 44, 12.5, { travel: 120 });
+  // the street: six plots drawn almost flat, a day of sun across them, then the villa's own plot
+  {
+    const fov = 5, v0 = -ROW.slot * ROW.pitch, v1 = (ROW.slots - ROW.slot) * ROW.pitch, mid = (v0 + v1) / 2;
+    const flat = (v, y, frame, o) => orbit([0, v, y], -90, 9, fov, frame / (2 * Math.tan((fov * RAD) / 2)), o);
+    if (portrait) {
+      // a phone shows two and a half plots and walks along the row with the sun
+      const frame = 2.5 * ROW.pitch / (aspect * 0.96), y = 8.5 - frame * 0.1;
+      flat(v0 + 1.2 * ROW.pitch, y, frame, { travel: 150, hold: 100, chapter: 'row' });
+      flat(v1 - 1.2 * ROW.pitch, y, frame, { travel: 190, hold: 100, chapter: 'sun' });
+      const near = 21 / (aspect * 0.96);
+      flat(PLOT.d / 2, 8.5 - near * 0.1, near, { travel: 130, hold: 100, chapter: 'plot' });
+    } else {
+      const frame = Math.max((v1 - v0 + 8) / (aspect * 0.96), 44), y = 8.5 - frame * 0.17;
+      flat(mid, y, frame, { travel: 150, hold: 100, chapter: 'row' });
+      flat(mid + 1, y + frame * 0.02, frame * 0.94, { travel: 170, hold: 100, chapter: 'sun' });
+      const near = Math.max(23 / 0.72, 21 / (aspect * 0.9));
+      flat(PLOT.d / 2 - Math.min(5.5, near * aspect * 0.12), 8.5 - near * 0.04, near, { travel: 130, hold: 100, chapter: 'plot' });
+    }
+  }
+  orbit([1.5, 7.75, 2.4], -90, 12, 44, 12.5, { travel: 150 });
   eye(G, [-2.6, 7.75, 1.6], [4.4, 7.75, 1.8], 50, { travel: 80, hold: 100, chapter: 'threshold' });
   eye(G, [2.2, 7.75, 1.55], [6.6, 7.75, 1.5], 56, { travel: 70 });
   eye(G, [5.6, 7.75, 1.55], [9.6, 7.9, 1.45], 60, { travel: 55, hold: 100, chapter: 'hall' });
@@ -237,6 +256,22 @@ export const CHAPTERS = [
     facts: [['Plot', '25.00 × 16.00 m'], ['Levels', 'B1 · 00 · 01 · 02 · RF'], ['Datum', 'FFL +0.45 = world 0.00']],
   },
   {
+    id: 'row', level: 'GF', view: true, sheet: 'A-200', kicker: 'A-200 · Street elevation', title: 'Six houses on the street',
+    text: 'The villa takes one 16-metre plot in a row of six. It is drawn from its plans. The five neighbours are plain blocks added for context: they are illustrative and not real buildings.',
+    facts: [['Villa plot', '16.00 m wide'], ['Neighbours', 'Fictional massing, not surveyed'], ['Lens', '5°, drawn almost flat']],
+  },
+  {
+    id: 'sun', level: 'GF', view: true, sheet: 'A-200', kicker: 'Street elevation · Morning to late afternoon', title: 'A day of sun',
+    text: 'The sun comes up behind the row, crosses over the roofs and swings round to the street. In the morning the street front stands in its own shade. By late afternoon the light falls straight onto it.',
+    facts: [['Shown', '07:00 to 17:00'], ['Sun path', 'Illustrative: the site orientation is not surveyed']],
+  },
+  {
+    id: 'plot', level: 'GF', view: true, sheet: 'A-200', kicker: 'Street elevation · The plot', title: 'The fourth house',
+    text: 'Sixteen metres of street front: a cream box over a charcoal planter band, and a travertine portal that marks the way in. Scroll on to walk up to the door.',
+    facts: [['Street front', '16.00 m'], ['Plot depth', '25.00 m'], ['Levels', 'Basement, three floors, roof rooms']],
+    finishes: ['stucco', 'travertine', 'render'],
+  },
+  {
     id: 'threshold', level: 'GF', kicker: 'Ground · Street side', title: 'Threshold', rooms: ['g-porch'],
     reveal: { rooms: ['g-porch'], origin: [4.4, 7.7, 1.4], pad: [0.4, 0.6], drop: 0.5 },
     text: 'A recessed porch steps up twice from the street inside a travertine-faced portal. The dark slatted metal leaf turns on an off-centre pivot.',
@@ -358,25 +393,25 @@ export const CHAPTERS = [
     facts: [['Plot', '400 m²'], ['Floor area as drawn', '789.71 m²'], ['Height above street', 'about 16.8 m']],
   },
   {
-    id: 'front-day', level: 'GF', view: true, kicker: 'Street elevation · Afternoon', title: 'Street front',
+    id: 'front-day', level: 'GF', view: true, sheet: 'A-201', kicker: 'Street elevation · Afternoon', title: 'Street front',
     text: 'Three stacked volumes face the street: a cream rendered box with two windows, a charcoal planter band along the balcony, and a travertine-faced portal around the entrance.',
     facts: [['Width', '16.00 m'], ['To roof parapet', 'about 14.5 m above the street (est.)'], ['Light', 'Late afternoon']],
     finishes: ['stucco', 'travertine', 'render', 'steel'],
   },
   {
-    id: 'front-night', level: 'GF', view: true, kicker: 'Street elevation · After dark', title: 'Street front at night',
+    id: 'front-night', level: 'GF', view: true, sheet: 'A-201', kicker: 'Street elevation · After dark', title: 'Street front at night',
     text: 'Low washers graze the travertine and the boundary wall, downlights sit under the overhang, and the rooms glow through black-framed glass.',
     facts: [['Lighting', 'Warm wall washers and soffit downlights'], ['Status', 'Illustrative layout (est.)']],
     finishes: ['stucco', 'travertine', 'render'],
   },
   {
-    id: 'rear-night', level: 'GF', view: true, kicker: 'Service-street elevation · After dark', title: 'Rear at night',
+    id: 'rear-night', level: 'GF', view: true, sheet: 'A-202', kicker: 'Service-street elevation · After dark', title: 'Rear at night',
     text: 'The service side repeats the palette: a cream balcony box, travertine on the upper volume and a charcoal frame that ties the roof to the first floor.',
     facts: [['Lighting', 'Washers along the wall, downlights under the balcony'], ['Status', 'Illustrative layout (est.)']],
     finishes: ['stucco', 'travertine', 'render'],
   },
   {
-    id: 'rear-day', level: 'GF', view: true, kicker: 'Service-street elevation · Daylight', title: 'Rear elevation',
+    id: 'rear-day', level: 'GF', view: true, sheet: 'A-202', kicker: 'Service-street elevation · Daylight', title: 'Rear elevation',
     text: 'An oak door under the balcony is the everyday way in. Ornamental grasses line the foot of the wall on both sides of the steps.',
     facts: [['Width', '16.00 m'], ['Door', 'Oak, 1.10 m wide (est.)']],
     finishes: ['stucco', 'travertine', 'render', 'oak'],
@@ -393,12 +428,24 @@ export const chapterById = Object.fromEntries(CHAPTERS.map((c) => [c.id, c]));
 export function schedule(path) {
   const stop = Object.fromEntries(path.stops.map((s) => [s.id, s]));
   const th = stop.threshold, rf = stop['plan-rf'], ov = stop.overview;
+  const rw = stop.row, sn = stop.sun, pl = stop.plot, hl = stop.hall;
   const fd = stop['front-day'], fn = stop['front-night'], rn = stop['rear-night'], rd = stop['rear-day'];
   return {
     door: [th.t0 + th.hold * 0.25, th.t0 + th.hold * 0.95],
     global: [rf.t0 + 8, ov.t0 + ov.hold * 0.35],
     night: [fd.t1 + 8, fn.t0 - 12, rn.t1 + 8, rd.t0 - 12], // dusk falls, then lifts
     street: [ov.t1, fd.t0 - 40, rd.t1 + 10, rd.t1 + 105], // paving fades in for the elevations only
+    // street row: the houses draw one after another, the sun runs from morning to late afternoon,
+    // the material wash travels along the street with it, then the villa's plot is picked out
+    row: {
+      draw: [rw.t0 - 120, rw.t0 + 15],
+      on: [rw.t0 - 125, hl.t0 + 25],
+      day: [rw.t1 - 25, sn.t1 - 20],
+      wash: [rw.t1 - 5, sn.t0 + 35],
+      mark: [pl.t0 - 45, pl.t0 + 5, pl.t1 + 15, pl.t1 + 70],
+      dial: [rw.t1 - 40, rw.t1 - 10, pl.t0 - 5, pl.t0 + 30],
+      wide: [rw.t0 - 125, th.t0 - 70],
+    },
     stop,
   };
 }
