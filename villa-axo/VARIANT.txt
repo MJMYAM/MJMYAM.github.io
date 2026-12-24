@@ -1,0 +1,29 @@
+Courtyard Villa - exploded axo (villa variant)
+
+This folder applies the "Exploded Axo" sample (Samnang Aing / flat-to-3d, MIT; see LICENSE.txt) to a
+different house. The reference sample itself is kept untouched in its own folders (exploded-axo and
+exploded-axo-fallback); this is a separate version.
+
+Unchanged from the reference (byte-identical):
+  core.js, sketch.css, tiiny.css, LICENSE.txt, vendor/ (three.js r169, MIT; Chakra Petch and
+  IBM Plex Mono, SIL Open Font License - their notices are in vendor/).
+
+Changed from the reference:
+  main.js     one line: the direction is fixed to "v" (const DIR = 'v').
+  index.html  page title; the direction switch shows the single villa direction; a small <style> block
+              (scroll length 1800vh, two rows of stop buttons); the fallback script of the fallback
+              variant (shows the message when WebGL 2 is missing or the tour cannot start).
+
+Removed: dir-a.js, dir-b.js, dir-c.js (the sample house) and recreation-manifest.json (its hashes
+describe the reference, not this variant).
+
+Added for this variant (not part of the reference):
+  dir-v.js       the villa direction: five levels that land in order, labels, radar, stops, plan sheet.
+  villa-data.js  walls, slabs, rooms and furniture of the house, in metres.
+  villa-geom.js  turns that data into boxes, floors and lines.
+  villa-walk.js  the camera walk, as plain data.
+
+About the numbers: wall positions and room sizes follow the plans ("as drawn"). Storey heights,
+openings, sills, finishes and furniture are estimates for illustration - not for construction.
+The page carries no owner name, address or designer title block, makes no network request beyond
+its own files, and has no analytics.
