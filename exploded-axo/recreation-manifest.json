@@ -1,0 +1,156 @@
+{
+  "format": 1,
+  "primary": "index.html",
+  "upstream_commit": "d7b9b69753d3af679535ee56695a05c8d955c3c6",
+  "embedded_files": [
+    {
+      "path": "index.html",
+      "sha256": "91bdbfb8c95115e65c2869089509362e8061f3c59b45b349a186bb15a464f688",
+      "size": 4759
+    },
+    {
+      "path": "tiiny.css",
+      "sha256": "13c7780887d3b0665f6f1e6cffcbad1e721d084be177f32256b1e71c21edceb9",
+      "size": 447
+    },
+    {
+      "path": "LICENSE.txt",
+      "sha256": "e97444b82eda7f938dd5231382a4df0fea053394a3453658edf5fa101257bff0",
+      "size": 1069
+    },
+    {
+      "path": "main.js",
+      "sha256": "c20cdbc833a5f6d6ef99a0b75280c25ab8830f405ad1dffb894aa826464e7ae3",
+      "size": 9153
+    },
+    {
+      "path": "core.js",
+      "sha256": "156252fe0fffab1fbeee1b626597bbf19bf26ebe3fa92e5fa4010dcf68860e3c",
+      "size": 24499
+    },
+    {
+      "path": "dir-a.js",
+      "sha256": "074f20844dd6afa98875de17e16da59ded4c5e205792da746a590da22f8c4475",
+      "size": 38825
+    },
+    {
+      "path": "dir-b.js",
+      "sha256": "db15e4993e968389f25640035b371486f50c73292d80dd60c16deabcf17df34e",
+      "size": 38808
+    },
+    {
+      "path": "dir-c.js",
+      "sha256": "7612de7cdda7343ce66483e74e0833f96820fd5fb2e69bf546145eec99c1a841",
+      "size": 25912
+    },
+    {
+      "path": "sketch.css",
+      "sha256": "1f7a468c011f85afd12785bda012136d9fb9124098aba7aaed8dad1cdfdd96c2",
+      "size": 15813
+    }
+  ],
+  "external_files": [
+    {
+      "path": "vendor/fonts/-F63fjptAgt5VM-kVkqdyU8n1i8q1w.woff2",
+      "url": "https://exploded-house.tiiny.co/vendor/fonts/-F63fjptAgt5VM-kVkqdyU8n1i8q1w.woff2",
+      "sha256": "7ced53420784c93cecccb7c27237594f0e41e5a7990581565f0aef8eda9e9d2f",
+      "size": 14648
+    },
+    {
+      "path": "vendor/fonts/-F6qfjptAgt5VM-kVkqdyU8n3twJwlBFgg.woff2",
+      "url": "https://exploded-house.tiiny.co/vendor/fonts/-F6qfjptAgt5VM-kVkqdyU8n3twJwlBFgg.woff2",
+      "sha256": "6e618344335cc436ffd25deba4f4cb5a60ca6c3a4832e67f236ca43922f74eea",
+      "size": 14904
+    },
+    {
+      "path": "vendor/fonts/-F6qfjptAgt5VM-kVkqdyU8n3vAOwlBFgg.woff2",
+      "url": "https://exploded-house.tiiny.co/vendor/fonts/-F6qfjptAgt5VM-kVkqdyU8n3vAOwlBFgg.woff2",
+      "sha256": "cecb8f0bc58b996a828bc0a23e2814e4acec33f0f531adf565c0248e242061e1",
+      "size": 15588
+    },
+    {
+      "path": "vendor/fonts/Chakra-Petch-OFL.txt",
+      "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/chakrapetch/OFL.txt",
+      "sha256": "13831d02389d917d22fcfa6c79f98f8acbf61d230add0e73a4d4dc5f3bfb9e56",
+      "size": 4396
+    },
+    {
+      "path": "vendor/fonts/IBM-Plex-Mono-OFL.txt",
+      "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/ibmplexmono/OFL.txt",
+      "sha256": "7e6b2818edbd8f6a01ae80641cc8f16a51080d08fb4e532be3a0b6f74adb07da",
+      "size": 4456
+    },
+    {
+      "path": "vendor/fonts/cIflMapbsEk7TDLdtEz1BwkeJI91R5_F.woff2",
+      "url": "https://exploded-house.tiiny.co/vendor/fonts/cIflMapbsEk7TDLdtEz1BwkeJI91R5_F.woff2",
+      "sha256": "ce5095dc1cb200aaa939e38067a0677018d10e9f26ec38cdcf1557ac524fc775",
+      "size": 9900
+    },
+    {
+      "path": "vendor/fonts/cIflMapbsEk7TDLdtEz1BwkeQI51R5_F.woff2",
+      "url": "https://exploded-house.tiiny.co/vendor/fonts/cIflMapbsEk7TDLdtEz1BwkeQI51R5_F.woff2",
+      "sha256": "a5888696e9eb1b4bbbecc8eb3922b8369f49d4bddb72263e033cbd17f399be76",
+      "size": 9968
+    },
+    {
+      "path": "vendor/fonts/cIflMapbsEk7TDLdtEz1BwkebIl1R5_F.woff2",
+      "url": "https://exploded-house.tiiny.co/vendor/fonts/cIflMapbsEk7TDLdtEz1BwkebIl1R5_F.woff2",
+      "sha256": "36ad966cb653de70ba37355c41003b02de8940b2df6cbcd46480a6ad8cadd65d",
+      "size": 9956
+    },
+    {
+      "path": "vendor/fonts/cIfnMapbsEk7TDLdtEz1BwkWmpK9RK_H9AI.woff2",
+      "url": "https://exploded-house.tiiny.co/vendor/fonts/cIfnMapbsEk7TDLdtEz1BwkWmpK9RK_H9AI.woff2",
+      "sha256": "0befe34c63f18393930ab93131c7a0081c0f90e2670f5e17e81fa88196d5ad6f",
+      "size": 10872
+    },
+    {
+      "path": "vendor/fonts/fonts.css",
+      "url": "https://exploded-house.tiiny.co/vendor/fonts/fonts.css",
+      "sha256": "5254ed028d3306b1b9aab106893c66c821bd6b80f42902086370e86bde610240",
+      "size": 2590
+    },
+    {
+      "path": "vendor/three/LICENSE.txt",
+      "url": "https://cdn.jsdelivr.net/npm/three@0.169.0/LICENSE",
+      "sha256": "4c40a1ef62450b857c3b2aaf294936304cd552d965fbcd9d32d4c5bcf4ba4454",
+      "size": 1081
+    },
+    {
+      "path": "vendor/three/addons/geometries/RoundedBoxGeometry.js",
+      "url": "https://exploded-house.tiiny.co/vendor/three/addons/geometries/RoundedBoxGeometry.js",
+      "sha256": "d20aeaf7077c459a8d952d215738d7b44fba028440bb862d84b622a34f0c80bb",
+      "size": 4625
+    },
+    {
+      "path": "vendor/three/addons/lines/LineMaterial.js",
+      "url": "https://exploded-house.tiiny.co/vendor/three/addons/lines/LineMaterial.js",
+      "sha256": "9f947bca9c1413aeb55ebcb9790c9efe7a6db61a8c4bb124672486979c5b06f5",
+      "size": 10959
+    },
+    {
+      "path": "vendor/three/addons/lines/LineSegments2.js",
+      "url": "https://exploded-house.tiiny.co/vendor/three/addons/lines/LineSegments2.js",
+      "sha256": "9dcce823f86d7f00c4faa8c80ea3833fa86bf4957f394a1f64f3b126f6eea661",
+      "size": 9607
+    },
+    {
+      "path": "vendor/three/addons/lines/LineSegmentsGeometry.js",
+      "url": "https://exploded-house.tiiny.co/vendor/three/addons/lines/LineSegmentsGeometry.js",
+      "sha256": "59419cee5eccbaacfab5939871308ee262a63761815f72ff49cbd217fd84fdb7",
+      "size": 4632
+    },
+    {
+      "path": "vendor/three/addons/utils/BufferGeometryUtils.js",
+      "url": "https://exploded-house.tiiny.co/vendor/three/addons/utils/BufferGeometryUtils.js",
+      "sha256": "c25b7930e570e9ec56173cd3b866ec8d2e10016630db3937efb439daf1cedbf6",
+      "size": 31768
+    },
+    {
+      "path": "vendor/three/three.module.js",
+      "url": "https://exploded-house.tiiny.co/vendor/three/three.module.js",
+      "sha256": "f7cee3c7533449a1505cc12cb5128b89e3d4fd3d7ea62b05f9f5464a217472ee",
+      "size": 687458
+    }
+  ]
+}
