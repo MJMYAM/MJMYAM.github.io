@@ -936,6 +936,17 @@ html.site .vals dd{white-space:normal;overflow-wrap:anywhere}
 .road{list-style:none;padding:0!important}
 .road li{display:flex;justify-content:space-between;gap:10px;align-items:baseline;border-bottom:1px dashed var(--line);padding-bottom:6px}
 .tag{flex:none;font:600 12px var(--fh);border:1px solid var(--line);border-radius:4px;padding:1px 7px;color:var(--mute);background:var(--card)}
+.abt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:14px;margin-top:18px;align-items:start}
+.abt h3{font:700 19px/1.25 var(--fh);margin:0 0 8px}.abt p{font-size:15px}
+.dev{margin-top:14px;border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:color-mix(in srgb,var(--acc) 6%,var(--card));display:grid;gap:4px}
+.dev small{font:600 12px var(--fm,var(--f));letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.dev b{font:700 20px/1.2 var(--fh)}.dev b:empty{display:none}.dev .devr{margin:0;font-size:14px;color:var(--mute)}
+.devm{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:16px;margin-top:6px;width:max-content;max-width:100%;overflow-wrap:anywhere}
+.dev .devn{margin:0;font-size:13.5px;color:var(--mute)}
+.stdt{width:100%;border-collapse:collapse;font-size:14px;table-layout:fixed}.stdt th,.stdt td{white-space:normal!important}.stdt th,.stdt td{text-align:left;vertical-align:top;padding:8px 6px;border-top:1px solid var(--line)}
+.stdt tr:first-child th,.stdt tr:first-child td{border-top:0}.stdt th{font-weight:600;width:34%;color:var(--ink)}.stdt td{color:var(--ink);overflow-wrap:anywhere}
+.slot.live{border-style:solid}.copy{margin:14px 0 0;font-size:13px;color:var(--mute);text-align:center}
+@media(max-width:860px){.abt{grid-template-columns:minmax(0,1fr)}.stdt th{width:40%}}
 .slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .slot{border:1.5px dashed var(--bar);border-radius:12px;padding:14px 16px;display:grid;gap:6px;align-content:start;background:color-mix(in srgb,var(--soft) 55%,transparent)}
 .slot b{font:700 17px/1.2 var(--fh)}
@@ -1097,7 +1108,7 @@ p.pkn{font:600 17px/1.4 var(--f)}
 .supf i{width:1px;height:22px;background:var(--line);margin:0 4px}
 .supn{font-size:14px;color:var(--mute);margin:12px 0 0}
 .supl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px;margin-top:10px}
-.spc{background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--sh);padding:13px 15px;display:grid;gap:5px;min-width:0;text-align:left;outline:0}
+.spc{background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--sh);padding:13px 15px;display:grid;gap:5px;align-content:start;min-width:0;text-align:left;outline:0}
 .spc:focus{border-color:var(--acc)}
 .spc.open{grid-column:1/-1;border-color:var(--heat);cursor:default}
 .spt{display:flex;align-items:center;gap:8px;min-width:0}
@@ -1117,6 +1128,11 @@ p.pkn{font:600 17px/1.4 var(--f)}
 .spd dt{color:var(--accInk);font-weight:700}.spd dd{margin:0}
 .spct{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:15px}
 .spct b{color:var(--mute);font-weight:600}
+.spl{font:600 12px var(--f);letter-spacing:.06em;text-transform:uppercase;order:-1}
+.spgr{font:700 21px/1.2 var(--fh);margin:26px 0 0;padding-bottom:6px;border-bottom:2px solid var(--acc);display:flex;align-items:baseline;gap:10px}.spgr b{font:600 13px var(--f);color:var(--mute)}
+.spgc{font:600 16px/1.3 var(--f);margin:16px 0 0;color:var(--ink);display:flex;align-items:center;gap:8px}.spgc b{font-weight:600;font-size:12.5px;color:var(--mute);background:var(--soft);border-radius:99px;padding:1px 8px}
+.spty{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;min-width:0}.spty span{font:600 12.5px var(--f);color:var(--acc);border:1px solid color-mix(in srgb,var(--acc) 40%,transparent);border-radius:99px;padding:1px 9px;white-space:nowrap}
+.spty em{font-style:normal;font-size:13.5px;font-weight:600;color:var(--ink)}
 .spe{grid-column:1/-1;color:var(--mute);padding:24px 0;text-align:center}
 @media(max-width:600px){.spd dl{grid-template-columns:1fr;gap:0}.spd dt{margin-top:8px}.spct{grid-template-columns:1fr;gap:0 8px}.spct b{margin-top:6px}}
 /* abbreviations: dotted underline, tap for the meaning */
@@ -1893,7 +1909,7 @@ abbr.gl:hover,abbr.gl:focus-visible{border-bottom-style:solid;background:color-m
   <div class="supbar"><label class="supq"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5l5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><input id="supQ" type="search" autocomplete="off" placeholder="Company, country or type" aria-label="Search suppliers by name, country or type"></label></div>
   <div class="supf" id="supF" role="group" aria-label="Filter suppliers"></div>
   <p class="supn" id="supN" aria-live="polite"></p>
-  <div class="supl" id="supL"></div>
+  <div id="supL"></div>
   <p class="note">Phone numbers and emails were read from each company's own website in December 2026, and for a few Gulf factories from business directories; check them before you rely on them.</p>
 </div></section>
 <section class="band alt" id="secGame"><div class="wrap">
@@ -1954,25 +1970,32 @@ abbr.gl:hover,abbr.gl:focus-visible{border-bottom-style:solid;background:color-m
   <h2>About Pipetica</h2>
   <p class="glh" style="margin:0 0 8px"><button type="button" data-glall>All abbreviations, explained in English and Arabic</button></p>
   <p class="note" style="margin:0">What the app is, where its numbers come from, what comes next, and the spaces kept for future app information.</p>
+  <div class="abt">
+    <div class="panel abtd">
+      <h3>About the app</h3>
+      <p>Pipetica is a piping reference and calculator for engineers, inspectors, welders and site teams. It puts pipe sizes and schedules, pressure design, fittings and flanges in 2D and 3D, welding, hot tapping, coatings and liners, water and GRP pipes, and a directory of suppliers and Gulf pipe factories in one place, and it works fully offline.</p>
+      <p>Every figure is worked out on the device from the published tables and equations of the standards listed here, for NPS 1/8 to 48, in millimetres or inches.</p>
+      <div class="dev" id="devCard">
+        <small>Developer</small>
+        <b id="devName"></b>
+        <p class="devr">Created and maintained as an independent, personal project.</p>
+        <a class="devm" href="mailto:pipetica.app@gmail.com?subject=Pipetica%20feedback"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="2"/></svg>pipetica.app@gmail.com</a>
+        <p class="devn">For questions, a value that looks wrong, or a feature you would like to see.</p>
+      </div>
+    </div>
+    <div class="panel abts">
+      <h3>Standards and references</h3>
+      <p class="note" style="margin:0 0 8px">The editions in force in 2026. The project specification and the current edition govern.</p>
+      <table class="stdt"><tbody><tr><th scope="row">Pipe dimensions</th><td>ASME B36.10M · ASME B36.19M · API 5L</td></tr><tr><th scope="row">Pressure design</th><td>ASME B31.3 process piping · ASME B31.4 liquid pipelines · ASME B31.8 gas pipelines</td></tr><tr><th scope="row">Butt-weld and forged fittings</th><td>ASME B16.9 · ASME B16.11 · ASME B16.28 · MSS SP-43 · MSS SP-97 (olets)</td></tr><tr><th scope="row">Flanges and gaskets</th><td>ASME B16.5 · ASME B16.47 · ASME B16.20 · ASME B16.21 · EN 1092-1</td></tr><tr><th scope="row">Weld ends and welding</th><td>ASME B16.25 · API 1104</td></tr><tr><th scope="row">Valves and threads</th><td>ASME B16.34 · API 6D · ASME B1.20.1</td></tr><tr><th scope="row">Materials</th><td>ASTM A53 · ASTM A216 · ISO 15156 (sour service)</td></tr><tr><th scope="row">Plastic water pipes</th><td>EN 12201 · ISO 4427 · DIN 8077 / ISO 15874 (PP-R) · ISO 1452 (PVC-U) · EN 805</td></tr><tr><th scope="row">GRP and RTRP</th><td>AWWA C950 · AWWA M45 · ISO 14692 · ISO 10639</td></tr><tr><th scope="row">Coatings and linings</th><td>ISO 21809-1, -2, -3 · DIN 30670 · ISO 12944 · ISO 8501-1 · NACE SP0394 · AWWA C210, C213, C222 · EN 12068 · ISO 1461</td></tr><tr><th scope="row">Pipe liners</th><td>NACE SP0304</td></tr></tbody></table>
+    </div>
+  </div>
   <div class="info">
     <div class="panel">
-      <div class="idt"><svg width="52" height="52" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="230" fill="#0b1f3a"/><g transform="translate(242.5,162.0) scale(3.500)"><g fill="#f6f1e7"><path d="M-10,0 H46 V182 Q46,195 60,200 H-14 Q0,195 0,182 V10 Q0,3 -10,0 Z"/><path d="M40,0 H104 A64,64 0 0 1 104,128 H40 Z"/></g><circle cx="104" cy="64" r="27" fill="#0b1f3a"/><circle cx="104" cy="64" r="46" fill="none" stroke="#c9a24a" stroke-width="7"/></g></svg><div><b>Pipetica</b><small>Version <span id="appVer">3.9.6</span> · December 2026</small></div></div>
+      <div class="idt"><svg width="52" height="52" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="230" fill="#0b1f3a"/><g transform="translate(242.5,162.0) scale(3.500)"><g fill="#f6f1e7"><path d="M-10,0 H46 V182 Q46,195 60,200 H-14 Q0,195 0,182 V10 Q0,3 -10,0 Z"/><path d="M40,0 H104 A64,64 0 0 1 104,128 H40 Z"/></g><circle cx="104" cy="64" r="27" fill="#0b1f3a"/><circle cx="104" cy="64" r="46" fill="none" stroke="#c9a24a" stroke-width="7"/></g></svg><div><b>Pipetica</b><small>Version <span id="appVer">3.9.7</span> · December 2026</small></div></div>
       <div class="plat"><span>Web</span><span>Android</span><span>iOS</span><span>Works offline</span></div>
       <p class="own">Pipetica is an independent app, made as one person's own effort: it does not belong to a company and is not sponsored by any supplier or standards body.<span dir="rtl" lang="ar">التطبيق من جهد شخصي، وما يتبع أي شركة ولا أي مورد.</span></p>
       <p class="apkdl" id="apkDl"><a class="btn" href="https://github.com/MJMYAM/MJMYAM.github.io/releases/latest/download/Pipetica.apk" download>Download the Android app (APK)</a><small>Open it on the phone and allow “install unknown apps”. Each new version installs over the last.</small></p>
       <p class="note" style="margin:8px 0 0"><a href="privacy.html">Privacy policy</a>: Pipetica collects no personal data.</p>
-      <dl class="vals">
-        <div><dt>Pipe data</dt><dd>ASME B36.10M / B36.19M</dd></div>
-        <div><dt>Pressure</dt><dd>ASME B31.3 eq. (3a)</dd></div>
-        <div><dt>Weld prep</dt><dd>ASME B16.25</dd></div>
-        <div><dt>Sizes</dt><dd>NPS 1/8 to 48 · 15 schedules</dd></div>
-        <div><dt>Water pipes</dt><dd>EN 12201 · DIN 8077 · ISO 1452</dd></div>
-        <div><dt>GRP / RTRP</dt><dd>AWWA C950 · ISO 14692</dd></div>
-        <div><dt>Fittings</dt><dd>ASME B16.9 · B16.28</dd></div>
-        <div><dt>Flanges</dt><dd>ASME B16.5 · B16.20 · B16.21</dd></div>
-        <div><dt>Pipelines</dt><dd>ASME B31.4 · B31.8 · API 5L</dd></div>
-        <div><dt>Units</dt><dd>mm or inch</dd></div>
-      </dl>
     </div>
     <div class="panel">
       <h3>What it does</h3>
@@ -2007,11 +2030,12 @@ abbr.gl:hover,abbr.gl:focus-visible{border-bottom-style:solid;background:color-m
   <div class="sloth"><h3>Reserved for future app information</h3><p class="note" style="margin:0">These spaces are kept in the layout; their content arrives with later releases.</p></div>
   <div class="slots">
     <div class="slot"><span class="tag">Reserved</span><b>Release notes</b><p>What changed in each version, newest first.</p></div>
-    <div class="slot"><span class="tag">Reserved</span><b>Support and feedback</b><p>Contact address and a way to report a value or ask for a feature.</p></div>
+    <div class="slot live"><span class="tag">Open</span><b>Support and feedback</b><p><a href="mailto:pipetica.app@gmail.com?subject=Pipetica%20feedback">pipetica.app@gmail.com</a>: report a value or ask for a feature.</p></div>
     <div class="slot"><span class="tag">Reserved</span><b>Store pages</b><p>Links to Google Play and the App Store, with ratings.</p></div>
     <div class="slot"><span class="tag">Reserved</span><b>Licences and credits</b><p>Open-source notices. Today: IBM Plex typefaces, SIL Open Font License 1.1.</p></div>
   </div>
   <p class="note">Pipetica is an independent reference. Check every value against the current edition of the standards and your project piping class before issuing drawings or material take-offs.</p>
+  <p class="copy" id="copyL">© 2026 <span class="cpn"></span>Pipetica. All rights reserved.</p>
 </div></section>
 </main>
 
@@ -3734,11 +3758,23 @@ function renderSup(){if(!$('secSup'))return;const m=spMatch(SPQ.q),ws=nzA(SPQ.q)
   document.querySelectorAll('#supTab button').forEach(e=>e.setAttribute('aria-selected',String(e.dataset.m===SPQ.m)));$('supFx').hidden=!fm;
   if(fm){const cs=['kw','sa','ae','qa','om','bh'].filter(c=>SUP.some(p=>p.mf&&p.c===c));$('supF').innerHTML=b('c','','All GCC')+cs.map(c=>b('c',c,SPC[c])).join('')+'<i></i>'+b('k','','All pipe')+Object.keys(SPK).filter(k=>SUP.some(p=>p.mf&&p.k===k)).map(k=>b('k',k,SPK[k])).join('')}
   else $('supF').innerHTML=(regs.length>1?b('r','','All regions')+regs.map(r=>b('r',r,SPR[r])).join('')+'<i></i>':'')+b('c','','All countries')+ctr.map(c=>b('c',c,SPC[c])).join('')+'<i></i>'+b('t','','All types')+Object.keys(SPT).filter(c=>SUP.some(p=>p.cat===c)).map(c=>b('t',c,SPT[c])).join('');
-  const CO=['kw','sa','ae','qa','om','bh'];const res=SUP.map((p,i)=>[p,i]).filter(([p])=>pass(p)).sort((a,c)=>{if(fm&&!ws.length)return CO.indexOf(a[0].c)-CO.indexOf(c[0].c)||Object.keys(SPK).indexOf(a[0].k)-Object.keys(SPK).indexOf(c[0].k);const s=p=>(ws.some(w=>p.nx.includes(w))?0:2)+(ws.some(w=>spAlt(w).some(a=>p.cx.includes(a)))?0:1.5);return s(a[0])-s(c[0])});
+  const RO=Object.keys(SPR),GO=['kw','sa','ae','qa','om','bh'],TO=Object.keys(SPT),KO=Object.keys(SPK),CA=Object.keys(SPC).sort((a,b)=>SPC[a].localeCompare(SPC[b]));
+  const cOrd=c=>{const g=GO.indexOf(c);return g>=0?g:10+CA.indexOf(c)};
+  const geo=(a,c)=>(fm?0:RO.indexOf(a.r)-RO.indexOf(c.r))||cOrd(a.c)-cOrd(c.c),kind=(a,c)=>fm?KO.indexOf(a.k)-KO.indexOf(c.k):TO.indexOf(a.cat)-TO.indexOf(c.cat);
+  const res=SUP.map((p,i)=>[p,i]).filter(([p])=>pass(p)).sort((a,c)=>{if(!ws.length)return geo(a[0],c[0])||kind(a[0],c[0])||a[0].n.localeCompare(c[0].n);const s=p=>(ws.some(w=>p.nx.includes(w))?0:2)+(ws.some(w=>spAlt(w).some(a=>p.cx.includes(a)))?0:1.5);return s(a[0])-s(c[0])});
   $('supN').textContent=fm?`${res.length} of ${SUP.filter(p=>p.mf).length} pipe factories in the GCC`+(SPQ.q?` for “${SPQ.q}”`:''):`${res.length} of ${SUP.length} companies`+(SPQ.q?` for “${SPQ.q}”`:'');
-  $('supL').innerHTML=res.length?res.map(([p,i])=>`<article class="spc" data-i="${i}" tabindex="-1">
-  <div class="spt"><b>${esc(p.n)}</b></div><div class="spm">${p.city&&p.city!==SPC[p.c]?esc(p.city)+', ':''}${SPC[p.c]} · ${p.mf?'Pipe factory':SPT[p.cat]}</div>${p.pr?`<div class="spr">${esc(p.pr)}</div>`:''}
-  <div class="spk">${p.ph.map(x=>`<span>☎ ${spTel(x)}</span>`).join('')}${p.em.map(x=>`<span>✉ ${spMail(x)}</span>`).join('')}</div></article>`).join(''):`<p class="spe">No company matches. Try a name, a country or a type, such as valves, Kuwait or hot tapping.</p>`}
+  const card=([p,i])=>`<article class="spc" data-i="${i}" tabindex="-1">
+  <div class="spm spl">${fm?'':SPR[p.r]+' · '}${SPC[p.c]}${p.city&&p.city!==SPC[p.c]?' · '+esc(p.city):''}</div><div class="spt"><b>${esc(p.n)}</b></div>
+  <div class="spty"><span>${fm?SPK[p.k]:SPT[p.cat]}</span>${p.pr?`<em>${esc(p.pr)}</em>`:''}</div>
+  <div class="spk">${p.ph.map(x=>`<span>☎ ${spTel(x)}</span>`).join('')}${p.em.map(x=>`<span>✉ ${spMail(x)}</span>`).join('')}</div></article>`;
+  let html='';
+  if(!res.length)html=`<p class="spe">No company matches. Try a name, a country or a type, such as valves, Kuwait or hot tapping.</p>`;
+  else if(ws.length)html=`<div class="supl">${res.map(card).join('')}</div>`;
+  else{let r0='',c0='',buf=[];const flush=()=>{if(buf.length)html+=`<div class="supl">${buf.join('')}</div>`;buf=[]};
+    for(const x of res){const p=x[0];if(!fm&&p.r!==r0){flush();r0=p.r;c0='';html+=`<h3 class="spgr">${SPR[p.r]}<b>${res.filter(y=>y[0].r===p.r).length}</b></h3>`}
+      if(p.c!==c0){flush();c0=p.c;html+=`<h4 class="spgc">${SPC[p.c]}<b>${res.filter(y=>y[0].c===p.c).length}</b></h4>`}
+      buf.push(card(x))}flush()}
+  $('supL').innerHTML=html}
 function supOpen(i,mf){Object.assign(SPQ,{q:i>=0?SUP[i].short:'',r:'',c:'',t:'',k:'',m:mf?'mf':'',o:i});$('supQ').value=SPQ.q;renderSup();goSec($('secSup'));if(i>=0)setTimeout(()=>{const e=$('supL').querySelector(`[data-i="${i}"]`);if(e)e.focus({preventScroll:true})},50)}
 if($('secSup')){
   $('supQ').addEventListener('input',e=>{SPQ.q=e.target.value.trim();SPQ.o=-1;renderSup()});
@@ -4853,6 +4889,7 @@ function glKey(q){q=q.trim().toLowerCase();return Object.keys(GLM).find(k=>k.toL
 $('q').removeEventListener('input',qShow0);$('q').addEventListener('input',qShow);
 glStart();
 if(window.Capacitor&&$('apkDl'))$('apkDl').hidden=true;
+{const DEV_NAME='';if($('devName'))$('devName').textContent=DEV_NAME;document.querySelectorAll('.cpn').forEach(e=>e.textContent=DEV_NAME?DEV_NAME+' · ':'')}
 try{if('serviceWorker' in navigator&&location.protocol==='https:'&&window.top===window.self&&!window.Capacitor)navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(()=>{})}catch(e){}
 }
 </script>
