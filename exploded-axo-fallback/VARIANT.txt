@@ -1,0 +1,13 @@
+Exploded Axo - fallback variant
+
+This folder is a modified copy of the reference sample (Samnang Aing / flat-to-3d, MIT; see LICENSE.txt).
+Only index.html differs from the reference:
+
+1. A short inline script before main.js adds the class "th-no-motion" to <html> when WebGL 2 is not
+   available, or when the tour throws before it has started. tiiny.css already shows the fallback
+   section for that class; the reference copy never sets it, so it showed a blank dark screen.
+2. A stray comma in the fallback sentence was removed ("WebGL enabled,." -> "WebGL enabled.").
+
+Every other file is byte-identical to the reference. recreation-manifest.json is left out of this
+variant because its hash for index.html no longer applies.
+Reference index.html SHA-256: 91bdbfb8c95115e65c2869089509362e8061f3c59b45b349a186bb15a464f688
