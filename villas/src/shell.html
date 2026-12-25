@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>{{TITLE}} — جولة ثلاثية الأبعاد</title>
+<meta name="description" content="{{TITLE}}: نموذج ثلاثي الأبعاد تفاعلي مبني من المخططات المعمارية — تجول حر، مقطع، مسقط، ومراحل البناء.">
+<style>{{CSS}}</style>
+</head>
+<body>
+<canvas id="c" aria-label="مشهد ثلاثي الأبعاد للفيلا"></canvas>
+<div id="labels" aria-hidden="true"></div>
+
+<header id="top">
+  <div class="brand"><b id="t-title"></b><small id="t-sub"></small></div>
+  <nav class="modes" role="tablist" aria-label="أوضاع العرض">
+    <button data-mode="orbit" class="on" title="خارجي (1)">خارجي</button>
+    <button data-mode="doll" title="مقطع / بيت الدمية (2)">مقطع</button>
+    <button data-mode="plan" title="مسقط أفقي (3)">مسقط</button>
+    <button data-mode="walk" title="تجول حر (4)">تجول</button>
+    <button data-mode="pres" title="عرض تقديمي بالتمرير (5)">عرض</button>
+  </nav>
+  <div class="levels" id="levels" aria-label="الأدوار"></div>
+  <div class="variants" id="variants"></div>
+  <button id="btn-help" class="icon" title="مساعدة (H)" aria-label="مساعدة">?</button>
+</header>
+
+<aside id="panel" class="sheet">
+  <div class="grab" id="grab" aria-hidden="true"></div>
+  <div class="tabs" role="tablist">
+    <button data-tab="rooms" class="on">الغرف</button>
+    <button data-tab="view">التحكم</button>
+    <button data-tab="build">البناء</button>
+    <button data-tab="info">معلومات</button>
+  </div>
+  <section data-pane="rooms" class="on">
+    <input id="room-filter" type="search" placeholder="ابحث عن غرفة…" aria-label="بحث الغرف">
+    <div id="room-list"></div>
+  </section>
+  <section data-pane="view">
+    <h4>الكاميرا</h4>
+    <div class="row presets">
+      <button data-preset="front">أمام</button><button data-preset="left">يسار</button>
+      <button data-preset="back">خلف</button><button data-preset="right">يمين</button>
+      <button data-preset="top">فوق</button><button data-preset="reset">إعادة</button>
+    </div>
+    <label class="sl">ارتفاع المقطع <output id="o-cut"></output><input id="s-cut" type="range" min="0.4" max="4.2" step="0.05" value="1.3"></label>
+    <label class="sl">وقت الشمس <output id="o-sun"></output><input id="s-sun" type="range" min="6" max="19" step="0.1" value="15.5"></label>
+    <div class="toggles">
+      <label><input type="checkbox" id="t-labels" checked> أسماء الغرف</label>
+      <label><input type="checkbox" id="t-furn" checked> الأثاث</label>
+      <label><input type="checkbox" id="t-rotate"> دوران تلقائي</label>
+      <label><input type="checkbox" id="t-site" checked> الموقع والشوارع</label>
+    </div>
+    <div class="row">
+      <button id="btn-shot">📷 صورة PNG</button>
+      <label class="filebtn">📂 تحميل house-config.json<input type="file" id="cfg-file" accept=".json,application/json"></label>
+      <button id="btn-cfg">⬇️ حفظ الإعدادات</button>
+    </div>
+  </section>
+  <section data-pane="build">
+    <p class="muted">مراحل البناء على ٣٨ أسبوع — <b>جدول تصوري للعرض فقط</b>، مو جدول تنفيذ.</p>
+    <label class="sl">الأسبوع <output id="o-week"></output><input id="s-week" type="range" min="0" max="38" step="0.1" value="38"></label>
+    <div id="phase-list"></div>
+    <button id="btn-play">▶ تشغيل المراحل</button>
+  </section>
+  <section data-pane="info" id="info"></section>
+  <div id="room-card" hidden></div>
+</aside>
+
+<canvas id="minimap" width="220" height="220" aria-label="خريطة مصغرة"></canvas>
+
+<div id="walk-hud" hidden>
+  <div class="cross"></div>
+  <div class="hud-top"><span id="walk-where"></span></div>
+  <div class="hud-floors" id="hud-floors"></div>
+  <div class="hud-hint" id="walk-hint">اضغط على المشهد للتحكم بالماوس · WASD/الأسهم للمشي · Shift للركض · Esc للخروج</div>
+  <div id="joy" aria-hidden="true"><div id="joy-k"></div></div>
+  <button id="btn-exit-walk" class="pill">✕ خروج</button>
+</div>
+
+<div id="pres" hidden tabindex="0" aria-label="عرض تقديمي بالتمرير">
+  <div id="pres-track"></div>
+</div>
+<div id="pres-ui" hidden>
+  <div id="pres-cap"><small id="pres-kicker"></small><h2 id="pres-h"></h2><p id="pres-p"></p></div>
+  <div id="pres-tiles"></div>
+  <div id="pres-bar"><i></i></div>
+  <div class="pres-btns"><button id="pres-walk" class="pill">ابدأ التجول الحر</button><button id="pres-exit" class="pill">✕ خروج من العرض</button></div>
+</div>
+
+<div id="help" hidden role="dialog" aria-label="المساعدة">
+  <div class="box">
+    <button class="close" id="help-x" aria-label="إغلاق">✕</button>
+    <h3>طريقة الاستخدام</h3>
+    <table>
+      <tr><td><kbd>1</kbd>–<kbd>5</kbd></td><td>خارجي · مقطع · مسقط · تجول · عرض</td></tr>
+      <tr><td>سحب / عجلة</td><td>دوران · تكبير (يمين/Ctrl للسحب الجانبي)</td></tr>
+      <tr><td><kbd>W A S D</kbd> / الأسهم</td><td>المشي في وضع التجول</td></tr>
+      <tr><td><kbd>Shift</kbd></td><td>ركض</td></tr>
+      <tr><td>الماوس</td><td>النظر (اضغط على المشهد لتثبيت المؤشر)</td></tr>
+      <tr><td>الدرج</td><td>امشِ عليه طبيعي للطلوع والنزول، أو استخدم أزرار الأدوار (المصعد)</td></tr>
+      <tr><td><kbd>PgUp</kbd>/<kbd>PgDn</kbd></td><td>الدور اللي فوق / تحت</td></tr>
+      <tr><td><kbd>L</kbd> <kbd>F</kbd> <kbd>R</kbd></td><td>الأسماء · الأثاث · الدوران التلقائي</td></tr>
+      <tr><td><kbd>P</kbd></td><td>صورة PNG</td></tr>
+      <tr><td><kbd>H</kbd> / <kbd>?</kbd></td><td>هذي النافذة</td></tr>
+      <tr><td><kbd>Esc</kbd></td><td>خروج من التجول / العرض</td></tr>
+    </table>
+    <p class="muted">بالجوال: العصا يسار الشاشة للمشي، واسحب بأي مكان ثاني للنظر.</p>
+  </div>
+</div>
+
+<div id="nogl" hidden>
+  <div class="box">
+    <h3>المتصفح ما يدعم WebGL</h3>
+    <p>هذي مساقط الأدوار (رسم ثنائي الأبعاد من نفس ملف الإعدادات):</p>
+    <div id="nogl-levels"></div>
+    <canvas id="nogl-c" width="900" height="700"></canvas>
+  </div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="loader"><div><b>جاري بناء الفيلا…</b><i></i></div></div>
+
+<script type="application/json" id="house-config">{{CONFIG}}</script>
+<script type="module">
+{{THREE}}
+{{ORBIT}}
+{
+{{APP}}
+}
+</script>
+</body>
+</html>

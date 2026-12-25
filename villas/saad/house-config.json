@@ -1,0 +1,1638 @@
+{
+ "meta": {
+  "id": "saad",
+  "title": "فيلا سعد السويلم",
+  "titleEn": "Saad Al-Suwailem Villa",
+  "location": "المطلاع N2 – قطعة 1 – فيلا 220",
+  "source": "Ahmed Ghalib Architecture · AG-2026-107 · AR-100…AR-500 (Design development, 1:100)",
+  "units": "m",
+  "disclaimer": "نموذج تصوري مبني على المخططات المعمارية بمقاسات تقريبية (±20 سم تقريباً). مو للتنفيذ ولا للحساب الإنشائي."
+ },
+ "site": {
+  "w": 20,
+  "d": 20,
+  "north": 0,
+  "edges": {
+   "n": "جار 20م",
+   "s": "ساحة 20م",
+   "e": "ساحة 20م",
+   "w": "شارع خدمة 20م"
+  },
+  "streets": [
+   "w"
+  ]
+ },
+ "stair": {
+  "r": [
+   8.9,
+   2.2,
+   3.4,
+   4.0
+  ],
+  "landingSide": "s",
+  "lane": 1.0,
+  "landing": 1.0,
+  "lift": true,
+  "levels": [
+   "B",
+   "G",
+   "F1",
+   "F2",
+   "R"
+  ]
+ },
+ "levels": [
+  {
+   "id": "B",
+   "name": "السرداب",
+   "en": "Basement",
+   "elev": -2.25,
+   "height": 4.05,
+   "rooms": [
+    {
+     "id": "b-guest1",
+     "name": "غرفة نوم ضيوف",
+     "en": "Guest bedroom",
+     "type": "bedroom",
+     "r": [
+      0.2,
+      0.2,
+      5.6,
+      3.9
+     ],
+     "doors": [
+      {
+       "s": "s",
+       "t": 0.85
+      }
+     ]
+    },
+    {
+     "id": "b-bath1",
+     "name": "حمام",
+     "en": "Bath",
+     "type": "bath",
+     "r": [
+      5.8,
+      0.2,
+      2.0,
+      3.2
+     ],
+     "doors": [
+      "s"
+     ]
+    },
+    {
+     "id": "b-store1",
+     "name": "مخزن",
+     "en": "Store",
+     "type": "store",
+     "r": [
+      8.0,
+      0.2,
+      4.4,
+      2.0
+     ],
+     "doors": [
+      {
+       "s": "s",
+       "t": 0.15
+      }
+     ]
+    },
+    {
+     "id": "b-bath2",
+     "name": "حمام + مغاسل",
+     "en": "Bath & wash",
+     "type": "bath",
+     "r": [
+      12.4,
+      1.6,
+      2.2,
+      4.6
+     ],
+     "doors": [
+      "s"
+     ]
+    },
+    {
+     "id": "b-diwaniya",
+     "name": "ديوانية",
+     "en": "Diwaniya",
+     "type": "diwaniya",
+     "r": [
+      14.6,
+      0.2,
+      5.2,
+      9.8
+     ],
+     "doors": [
+      {
+       "s": "w",
+       "t": 0.78,
+       "w": 1.2
+      }
+     ],
+     "win": [
+      "e",
+      {
+       "s": "s",
+       "w": 2.4
+      }
+     ]
+    },
+    {
+     "id": "b-pantry",
+     "name": "تحضيري + جزيرة",
+     "en": "Pantry & island",
+     "type": "kitchen",
+     "r": [
+      1.8,
+      4.1,
+      7.1,
+      5.0
+     ],
+     "walls": [
+      "n"
+     ],
+     "island": true
+    },
+    {
+     "id": "b-court1",
+     "name": "حوش ساقط",
+     "en": "Sunken court",
+     "type": "court",
+     "r": [
+      0.2,
+      4.1,
+      1.6,
+      2.0
+     ]
+    },
+    {
+     "id": "b-store2",
+     "name": "مخزن",
+     "en": "Store",
+     "type": "store",
+     "r": [
+      0.2,
+      6.1,
+      1.6,
+      3.0
+     ],
+     "doors": [
+      "e"
+     ]
+    },
+    {
+     "id": "b-hall",
+     "name": "صالة توزيع",
+     "en": "Hall",
+     "type": "corridor",
+     "r": [
+      8.9,
+      6.2,
+      5.7,
+      2.9
+     ]
+    },
+    {
+     "id": "b-living",
+     "name": "معيشة",
+     "en": "Living area",
+     "type": "living",
+     "r": [
+      0.2,
+      9.1,
+      9.6,
+      6.4
+     ],
+     "walls": [
+      "w",
+      "s",
+      "e"
+     ],
+     "doors": [
+      {
+       "s": "e",
+       "t": 0.25,
+       "w": 1.6
+      },
+      {
+       "s": "s",
+       "t": 0.82,
+       "w": 2.4
+      }
+     ],
+     "win": [
+      {
+       "s": "w",
+       "t": 0.5,
+       "w": 3.6
+      },
+      {
+       "s": "s",
+       "t": 0.35,
+       "w": 4.0
+      }
+     ]
+    },
+    {
+     "id": "b-court2",
+     "name": "حوش ساقط (شجرة)",
+     "en": "Tree court",
+     "type": "court",
+     "r": [
+      9.8,
+      9.1,
+      2.6,
+      3.4
+     ]
+    },
+    {
+     "id": "b-extstair",
+     "name": "درج خارجي",
+     "en": "External stair",
+     "type": "corridor",
+     "r": [
+      12.4,
+      9.1,
+      2.2,
+      3.4
+     ]
+    },
+    {
+     "id": "b-court3",
+     "name": "حوش ساقط (أحواض)",
+     "en": "Planter court",
+     "type": "court",
+     "r": [
+      14.6,
+      10.0,
+      5.2,
+      2.5
+     ]
+    },
+    {
+     "id": "b-hall2",
+     "name": "ممر خدمة",
+     "en": "Service corridor",
+     "type": "corridor",
+     "r": [
+      9.8,
+      12.5,
+      10.0,
+      2.4
+     ]
+    },
+    {
+     "id": "b-wash",
+     "name": "مغاسل",
+     "en": "Wash",
+     "type": "bath",
+     "r": [
+      10.4,
+      14.9,
+      1.9,
+      2.2
+     ],
+     "doors": [
+      "n"
+     ]
+    },
+    {
+     "id": "b-toilet",
+     "name": "توايلت",
+     "en": "Toilet",
+     "type": "bath",
+     "r": [
+      10.4,
+      17.1,
+      1.9,
+      2.7
+     ],
+     "doors": [
+      "n"
+     ]
+    },
+    {
+     "id": "b-guest2",
+     "name": "غرفة نوم ضيوف",
+     "en": "Guest bedroom 2",
+     "type": "bedroom",
+     "r": [
+      12.3,
+      14.9,
+      4.3,
+      4.9
+     ],
+     "doors": [
+      {
+       "s": "n",
+       "t": 0.2
+      }
+     ],
+     "win": [
+      "s"
+     ]
+    },
+    {
+     "id": "b-driver",
+     "name": "غرفة سائق",
+     "en": "Driver room",
+     "type": "bedroom",
+     "r": [
+      16.6,
+      14.9,
+      3.2,
+      2.6
+     ],
+     "doors": [
+      {
+       "s": "n",
+       "t": 0.3
+      }
+     ],
+     "win": [
+      "e"
+     ]
+    },
+    {
+     "id": "b-driverbath",
+     "name": "حمام سائق",
+     "en": "Driver bath",
+     "type": "bath",
+     "r": [
+      16.6,
+      17.5,
+      3.2,
+      2.3
+     ],
+     "doors": [
+      {
+       "s": "w",
+       "t": 0.3
+      }
+     ]
+    },
+    {
+     "id": "b-planter",
+     "name": "تنسيق أخضر",
+     "en": "Landscape strip",
+     "type": "garden",
+     "r": [
+      0.2,
+      15.5,
+      7.0,
+      1.0
+     ]
+    },
+    {
+     "id": "b-pool",
+     "name": "حمام سباحة",
+     "en": "Swimming pool",
+     "type": "pool",
+     "r": [
+      0.2,
+      16.5,
+      7.0,
+      3.3
+     ]
+    },
+    {
+     "id": "b-extseat",
+     "name": "جلسة خارجية",
+     "en": "External sitting",
+     "type": "court",
+     "r": [
+      7.2,
+      15.5,
+      3.2,
+      4.3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G",
+   "name": "الدور الأرضي",
+   "en": "Ground floor",
+   "elev": 1.8,
+   "height": 4.2,
+   "rooms": [
+    {
+     "id": "g-dirty",
+     "name": "مطبخ خارجي",
+     "en": "Dirty kitchen",
+     "type": "kitchen",
+     "r": [
+      0.2,
+      1.4,
+      2.2,
+      5.0
+     ],
+     "doors": [
+      {
+       "s": "e",
+       "t": 0.8
+      }
+     ],
+     "win": [
+      "w"
+     ]
+    },
+    {
+     "id": "g-kitchen",
+     "name": "مطبخ نظيف",
+     "en": "Clean kitchen",
+     "type": "kitchen",
+     "r": [
+      2.4,
+      0.2,
+      4.2,
+      6.0
+     ],
+     "doors": [
+      {
+       "s": "s",
+       "t": 0.7,
+       "w": 1.2
+      }
+     ],
+     "island": true
+    },
+    {
+     "id": "g-store",
+     "name": "مخزن",
+     "en": "Store",
+     "type": "store",
+     "r": [
+      6.6,
+      0.2,
+      2.3,
+      2.0
+     ],
+     "doors": [
+      "s"
+     ]
+    },
+    {
+     "id": "g-pass",
+     "name": "ممر",
+     "en": "Passage",
+     "type": "corridor",
+     "r": [
+      6.6,
+      2.2,
+      2.3,
+      4.0
+     ]
+    },
+    {
+     "id": "g-store2",
+     "name": "مخزن",
+     "en": "Store",
+     "type": "store",
+     "r": [
+      8.9,
+      0.2,
+      3.4,
+      2.0
+     ],
+     "doors": [
+      {
+       "s": "w",
+       "t": 0.5
+      }
+     ]
+    },
+    {
+     "id": "g-hallE",
+     "name": "ممر",
+     "en": "Passage",
+     "type": "corridor",
+     "r": [
+      12.3,
+      0.2,
+      2.3,
+      6.0
+     ]
+    },
+    {
+     "id": "g-reception",
+     "name": "استقبال",
+     "en": "Reception",
+     "type": "reception",
+     "r": [
+      14.6,
+      0.2,
+      5.2,
+      6.0
+     ],
+     "doors": [
+      {
+       "s": "w",
+       "t": 0.75,
+       "w": 1.4
+      }
+     ],
+     "win": [
+      "e",
+      {
+       "s": "s",
+       "w": 3.0
+      }
+     ]
+    },
+    {
+     "id": "g-dining",
+     "name": "طعام",
+     "en": "Dining",
+     "type": "dining",
+     "r": [
+      5.1,
+      6.2,
+      9.5,
+      4.2
+     ],
+     "walls": []
+    },
+    {
+     "id": "g-balcony",
+     "name": "بلكون / حديقة",
+     "en": "Garden balcony",
+     "type": "terrace",
+     "r": [
+      14.6,
+      6.2,
+      5.2,
+      4.2
+     ],
+     "rail": [
+      "e",
+      "s"
+     ],
+     "green": true
+    },
+    {
+     "id": "g-store3",
+     "name": "مخزن + ثلاجات",
+     "en": "Store & fridges",
+     "type": "store",
+     "r": [
+      2.4,
+      6.4,
+      2.7,
+      1.3
+     ],
+     "doors": [
+      "e"
+     ]
+    },
+    {
+     "id": "g-entry",
+     "name": "المدخل الرئيسي",
+     "en": "Main entrance",
+     "type": "corridor",
+     "r": [
+      0.2,
+      7.7,
+      4.9,
+      2.7
+     ],
+     "walls": [
+      "w",
+      "n"
+     ],
+     "doors": [
+      {
+       "s": "w",
+       "t": 0.5,
+       "w": 1.6
+      }
+     ]
+    },
+    {
+     "id": "g-void1",
+     "name": "مفتوح للأسفل",
+     "en": "Open to below",
+     "type": "void",
+     "r": [
+      0.2,
+      10.4,
+      4.9,
+      9.4
+     ],
+     "rail": [
+      "n",
+      "e"
+     ]
+    },
+    {
+     "id": "g-hall",
+     "name": "بوفيه + صالة",
+     "en": "Buffet hall",
+     "type": "corridor",
+     "r": [
+      5.1,
+      10.4,
+      9.5,
+      2.6
+     ]
+    },
+    {
+     "id": "g-void2",
+     "name": "مفتوح للأسفل",
+     "en": "Open to below",
+     "type": "void",
+     "r": [
+      9.4,
+      10.6,
+      2.6,
+      2.2
+     ],
+     "rail": [
+      "n",
+      "s",
+      "e",
+      "w"
+     ]
+    },
+    {
+     "id": "g-mbath",
+     "name": "حمام + جاكوزي",
+     "en": "Bath & jacuzzi",
+     "type": "bath",
+     "r": [
+      5.1,
+      13.0,
+      2.8,
+      5.6
+     ],
+     "doors": [
+      {
+       "s": "e",
+       "t": 0.3
+      }
+     ]
+    },
+    {
+     "id": "g-dressing",
+     "name": "غرفة ملابس",
+     "en": "Dressing room",
+     "type": "dressing",
+     "r": [
+      7.9,
+      13.0,
+      6.7,
+      4.0
+     ],
+     "doors": [
+      {
+       "s": "n",
+       "t": 0.5,
+       "w": 1.2
+      },
+      {
+       "s": "e",
+       "t": 0.6
+      }
+     ]
+    },
+    {
+     "id": "g-planter",
+     "name": "تنسيق أخضر",
+     "en": "Planter",
+     "type": "garden",
+     "r": [
+      7.9,
+      17.0,
+      6.7,
+      1.2
+     ]
+    },
+    {
+     "id": "g-hallM",
+     "name": "ممر الماستر",
+     "en": "Master corridor",
+     "type": "corridor",
+     "r": [
+      14.6,
+      10.4,
+      1.1,
+      6.8
+     ]
+    },
+    {
+     "id": "g-void3",
+     "name": "مفتوح للأسفل",
+     "en": "Open to below",
+     "type": "void",
+     "r": [
+      15.7,
+      10.4,
+      4.1,
+      2.2
+     ],
+     "rail": [
+      "w",
+      "s"
+     ]
+    },
+    {
+     "id": "g-master",
+     "name": "غرفة نوم رئيسية",
+     "en": "Master bedroom",
+     "type": "master",
+     "r": [
+      15.7,
+      12.6,
+      4.1,
+      4.6
+     ],
+     "doors": [
+      {
+       "s": "w",
+       "t": 0.25
+      }
+     ],
+     "win": [
+      "e",
+      "s"
+     ]
+    },
+    {
+     "id": "g-prayer",
+     "name": "مصلى",
+     "en": "Prayer room",
+     "type": "prayer",
+     "r": [
+      14.6,
+      17.2,
+      2.8,
+      2.4
+     ],
+     "doors": [
+      {
+       "s": "n",
+       "t": 0.25
+      }
+     ],
+     "win": [
+      "s"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F1",
+   "name": "الدور الأول",
+   "en": "First floor",
+   "elev": 6.0,
+   "height": 4.2,
+   "rooms": [
+    {
+     "id": "f1-mbr1",
+     "name": "غرفة نوم رئيسية 1",
+     "en": "Master bedroom 1",
+     "type": "master",
+     "r": [
+      1.9,
+      1.6,
+      5.6,
+      4.6
+     ],
+     "doors": [
+      {
+       "s": "e",
+       "t": 0.85
+      }
+     ],
+     "win": [
+      "w"
+     ]
+    },
+    {
+     "id": "f1-mbr2",
+     "name": "غرفة نوم رئيسية 2",
+     "en": "Master bedroom 2",
+     "type": "master",
+     "r": [
+      13.2,
+      1.6,
+      5.3,
+      4.6
+     ],
+     "doors": [
+      {
+       "s": "w",
+       "t": 0.85
+      }
+     ],
+     "win": [
+      "e"
+     ]
+    },
+    {
+     "id": "f1-bathA",
+     "name": "حمام",
+     "en": "Bath",
+     "type": "bath",
+     "r": [
+      1.9,
+      6.2,
+      3.0,
+      1.4
+     ],
+     "doors": [
+      {
+       "s": "n",
+       "t": 0.5
+      }
+     ]
+    },
+    {
+     "id": "f1-bathB",
+     "name": "حمام",
+     "en": "Bath",
+     "type": "bath",
+     "r": [
+      15.5,
+      6.2,
+      3.0,
+      1.4
+     ],
+     "doors": [
+      {
+       "s": "n",
+       "t": 0.5
+      }
+     ]
+    },
+    {
+     "id": "f1-hallA",
+     "name": "ممر",
+     "en": "Passage",
+     "type": "corridor",
+     "r": [
+      4.9,
+      6.2,
+      2.6,
+      1.4
+     ]
+    },
+    {
+     "id": "f1-hallB",
+     "name": "ممر",
+     "en": "Passage",
+     "type": "corridor",
+     "r": [
+      12.7,
+      6.2,
+      2.8,
+      1.4
+     ]
+    },
+    {
+     "id": "f1-pass1",
+     "name": "ممر",
+     "en": "Passage",
+     "type": "corridor",
+     "r": [
+      7.5,
+      1.6,
+      1.4,
+      4.6
+     ]
+    },
+    {
+     "id": "f1-pass2",
+     "name": "ممر",
+     "en": "Passage",
+     "type": "corridor",
+     "r": [
+      12.3,
+      1.6,
+      0.9,
+      4.6
+     ]
+    },
+    {
+     "id": "f1-lounge",
+     "name": "جلسة عائلية",
+     "en": "Family lounge",
+     "type": "living",
+     "r": [
+      7.5,
+      6.2,
+      5.2,
+      7.2
+     ],
+     "walls": []
+    },
+    {
+     "id": "f1-void",
+     "name": "مفتوح للأسفل",
+     "en": "Open to below",
+     "type": "void",
+     "r": [
+      9.4,
+      10.6,
+      2.6,
+      2.2
+     ],
+     "rail": [
+      "n",
+      "s",
+      "e",
+      "w"
+     ]
+    },
+    {
+     "id": "f1-mbr3",
+     "name": "غرفة نوم رئيسية 3",
+     "en": "Master bedroom 3",
+     "type": "master",
+     "r": [
+      1.9,
+      7.6,
+      5.6,
+      5.8
+     ],
+     "doors": [
+      {
+       "s": "e",
+       "t": 0.15
+      }
+     ],
+     "win": [
+      "w"
+     ]
+    },
+    {
+     "id": "f1-mbr4",
+     "name": "غرفة نوم رئيسية 4",
+     "en": "Master bedroom 4",
+     "type": "master",
+     "r": [
+      12.7,
+      7.6,
+      5.8,
+      5.8
+     ],
+     "doors": [
+      {
+       "s": "w",
+       "t": 0.15
+      }
+     ],
+     "win": [
+      "e"
+     ]
+    },
+    {
+     "id": "f1-bath5",
+     "name": "حمام",
+     "en": "Bath",
+     "type": "bath",
+     "r": [
+      1.9,
+      13.4,
+      2.3,
+      5.2
+     ],
+     "doors": [
+      {
+       "s": "e",
+       "t": 0.3
+      }
+     ]
+    },
+    {
+     "id": "f1-mbr5",
+     "name": "غرفة نوم رئيسية 5",
+     "en": "Master bedroom 5",
+     "type": "master",
+     "r": [
+      4.2,
+      13.4,
+      5.9,
+      5.2
+     ],
+     "doors": [
+      {
+       "s": "n",
+       "t": 0.8
+      }
+     ],
+     "win": [
+      "s"
+     ]
+    },
+    {
+     "id": "f1-mbr6",
+     "name": "غرفة نوم رئيسية 6",
+     "en": "Master bedroom 6",
+     "type": "master",
+     "r": [
+      10.1,
+      13.4,
+      6.1,
+      5.2
+     ],
+     "doors": [
+      {
+       "s": "n",
+       "t": 0.2
+      }
+     ],
+     "win": [
+      "s"
+     ]
+    },
+    {
+     "id": "f1-bath6",
+     "name": "حمام",
+     "en": "Bath",
+     "type": "bath",
+     "r": [
+      16.2,
+      13.4,
+      2.3,
+      5.2
+     ],
+     "doors": [
+      {
+       "s": "w",
+       "t": 0.3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F2",
+   "name": "الدور الثاني",
+   "en": "Second floor",
+   "elev": 10.2,
+   "height": 4.2,
+   "rooms": [
+    {
+     "id": "f2-mbrL",
+     "name": "غرفة نوم رئيسية",
+     "en": "Master bedroom (L)",
+     "type": "master",
+     "r": [
+      1.9,
+      1.6,
+      3.6,
+      4.6
+     ],
+     "doors": [
+      {
+       "s": "s",
+       "t": 0.8
+      }
+     ],
+     "win": [
+      "w"
+     ]
+    },
+    {
+     "id": "f2-bathL",
+     "name": "حمام",
+     "en": "Bath (L)",
+     "type": "bath",
+     "r": [
+      5.5,
+      1.6,
+      1.8,
+      2.4
+     ],
+     "doors": [
+      "s"
+     ]
+    },
+    {
+     "id": "f2-dressL",
+     "name": "غرفة ملابس",
+     "en": "Dressing (L)",
+     "type": "dressing",
+     "r": [
+      5.5,
+      4.0,
+      3.4,
+      2.2
+     ],
+     "doors": [
+      {
+       "s": "s",
+       "t": 0.7
+      }
+     ]
+    },
+    {
+     "id": "f2-kitchL",
+     "name": "مطبخ",
+     "en": "Kitchen (L)",
+     "type": "kitchen",
+     "r": [
+      1.9,
+      6.2,
+      3.8,
+      1.6
+     ],
+     "doors": [
+      "e"
+     ]
+    },
+    {
+     "id": "f2-hallL",
+     "name": "ممر",
+     "en": "Hall (L)",
+     "type": "corridor",
+     "r": [
+      5.7,
+      6.2,
+      4.5,
+      1.6
+     ]
+    },
+    {
+     "id": "f2-bedL",
+     "name": "غرفة نوم",
+     "en": "Bedroom (L)",
+     "type": "bedroom",
+     "r": [
+      1.9,
+      7.8,
+      3.8,
+      4.4
+     ],
+     "doors": [
+      {
+       "s": "e",
+       "t": 0.15
+      }
+     ],
+     "win": [
+      "w"
+     ]
+    },
+    {
+     "id": "f2-bathL2",
+     "name": "حمام",
+     "en": "Bath (L)",
+     "type": "bath",
+     "r": [
+      1.9,
+      12.2,
+      2.2,
+      1.6
+     ],
+     "doors": [
+      "e"
+     ]
+    },
+    {
+     "id": "f2-hall2L",
+     "name": "ممر",
+     "en": "Passage (L)",
+     "type": "corridor",
+     "r": [
+      4.1,
+      12.2,
+      1.6,
+      1.6
+     ]
+    },
+    {
+     "id": "f2-bed2L",
+     "name": "غرفة نوم",
+     "en": "Bedroom 2 (L)",
+     "type": "bedroom",
+     "r": [
+      1.9,
+      13.8,
+      3.8,
+      4.8
+     ],
+     "doors": [
+      {
+       "s": "e",
+       "t": 0.15
+      }
+     ],
+     "win": [
+      "w",
+      "s"
+     ]
+    },
+    {
+     "id": "f2-diningL",
+     "name": "طعام",
+     "en": "Dining (L)",
+     "type": "dining",
+     "r": [
+      5.7,
+      7.8,
+      4.5,
+      5.6
+     ],
+     "walls": [
+      "e"
+     ]
+    },
+    {
+     "id": "f2-livingL",
+     "name": "معيشة",
+     "en": "Living (L)",
+     "type": "living",
+     "r": [
+      5.7,
+      13.4,
+      4.5,
+      5.2
+     ],
+     "walls": [
+      "s",
+      "e"
+     ],
+     "win": [
+      "s"
+     ]
+    },
+    {
+     "id": "f2-mbrR",
+     "name": "غرفة نوم رئيسية",
+     "en": "Master bedroom (R)",
+     "type": "master",
+     "r": [
+      14.9,
+      1.6,
+      3.6,
+      4.6
+     ],
+     "doors": [
+      {
+       "s": "s",
+       "t": 0.2
+      }
+     ],
+     "win": [
+      "e"
+     ]
+    },
+    {
+     "id": "f2-bathR",
+     "name": "حمام",
+     "en": "Bath (R)",
+     "type": "bath",
+     "r": [
+      13.2,
+      1.6,
+      1.7,
+      2.4
+     ],
+     "doors": [
+      "s"
+     ]
+    },
+    {
+     "id": "f2-dressR",
+     "name": "غرفة ملابس",
+     "en": "Dressing (R)",
+     "type": "dressing",
+     "r": [
+      12.3,
+      4.0,
+      2.6,
+      2.2
+     ],
+     "doors": [
+      {
+       "s": "s",
+       "t": 0.3
+      }
+     ]
+    },
+    {
+     "id": "f2-kitchR",
+     "name": "مطبخ",
+     "en": "Kitchen (R)",
+     "type": "kitchen",
+     "r": [
+      14.7,
+      6.2,
+      3.8,
+      1.6
+     ],
+     "doors": [
+      "w"
+     ]
+    },
+    {
+     "id": "f2-hallR",
+     "name": "ممر",
+     "en": "Hall (R)",
+     "type": "corridor",
+     "r": [
+      10.2,
+      6.2,
+      4.5,
+      1.6
+     ]
+    },
+    {
+     "id": "f2-bedR",
+     "name": "غرفة نوم",
+     "en": "Bedroom (R)",
+     "type": "bedroom",
+     "r": [
+      14.7,
+      7.8,
+      3.8,
+      4.4
+     ],
+     "doors": [
+      {
+       "s": "w",
+       "t": 0.15
+      }
+     ],
+     "win": [
+      "e"
+     ]
+    },
+    {
+     "id": "f2-bathR2",
+     "name": "حمام",
+     "en": "Bath (R)",
+     "type": "bath",
+     "r": [
+      16.3,
+      12.2,
+      2.2,
+      1.6
+     ],
+     "doors": [
+      "w"
+     ]
+    },
+    {
+     "id": "f2-hall2R",
+     "name": "ممر",
+     "en": "Passage (R)",
+     "type": "corridor",
+     "r": [
+      14.7,
+      12.2,
+      1.6,
+      1.6
+     ]
+    },
+    {
+     "id": "f2-bed2R",
+     "name": "غرفة نوم",
+     "en": "Bedroom 2 (R)",
+     "type": "bedroom",
+     "r": [
+      14.7,
+      13.8,
+      3.8,
+      4.8
+     ],
+     "doors": [
+      {
+       "s": "w",
+       "t": 0.15
+      }
+     ],
+     "win": [
+      "e",
+      "s"
+     ]
+    },
+    {
+     "id": "f2-diningR",
+     "name": "طعام",
+     "en": "Dining (R)",
+     "type": "dining",
+     "r": [
+      10.2,
+      7.8,
+      4.5,
+      5.6
+     ],
+     "walls": []
+    },
+    {
+     "id": "f2-livingR",
+     "name": "معيشة",
+     "en": "Living (R)",
+     "type": "living",
+     "r": [
+      10.2,
+      13.4,
+      4.5,
+      5.2
+     ],
+     "walls": [
+      "s"
+     ],
+     "win": [
+      "s"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "R",
+   "name": "السطح",
+   "en": "Roof floor",
+   "elev": 14.4,
+   "height": 3.2,
+   "rooms": [
+    {
+     "id": "r-terrace",
+     "name": "السطح",
+     "en": "Roof terrace",
+     "type": "terrace",
+     "r": [
+      1.9,
+      1.6,
+      16.6,
+      17.0
+     ],
+     "rail": [
+      "n",
+      "s",
+      "e",
+      "w"
+     ],
+     "solidRail": true
+    },
+    {
+     "id": "r-store",
+     "name": "مخزن",
+     "en": "Store",
+     "type": "store",
+     "r": [
+      6.6,
+      1.6,
+      2.3,
+      4.6
+     ],
+     "doors": [
+      {
+       "s": "s",
+       "t": 0.5
+      }
+     ]
+    },
+    {
+     "id": "r-mech",
+     "name": "غرفة ميكانيك",
+     "en": "Mechanical room",
+     "type": "mech",
+     "r": [
+      12.3,
+      1.6,
+      3.4,
+      4.4
+     ],
+     "doors": [
+      {
+       "s": "s",
+       "t": 0.3
+      }
+     ]
+    },
+    {
+     "id": "r-hall",
+     "name": "ممر",
+     "en": "Hall",
+     "type": "corridor",
+     "r": [
+      7.9,
+      6.2,
+      3.6,
+      6.6
+     ],
+     "walls": []
+    },
+    {
+     "id": "r-maid1",
+     "name": "غرفة خادمة",
+     "en": "Maid room 1",
+     "type": "bedroom",
+     "r": [
+      5.1,
+      6.2,
+      2.8,
+      2.4
+     ],
+     "doors": [
+      "e"
+     ],
+     "win": [
+      "w"
+     ]
+    },
+    {
+     "id": "r-bath1",
+     "name": "حمام",
+     "en": "Bath",
+     "type": "bath",
+     "r": [
+      5.1,
+      8.6,
+      2.8,
+      1.3
+     ],
+     "doors": [
+      "e"
+     ]
+    },
+    {
+     "id": "r-bath2",
+     "name": "حمام",
+     "en": "Bath",
+     "type": "bath",
+     "r": [
+      5.1,
+      9.9,
+      2.8,
+      1.3
+     ],
+     "doors": [
+      "e"
+     ]
+    },
+    {
+     "id": "r-maid2",
+     "name": "غرفة خادمة",
+     "en": "Maid room 2",
+     "type": "bedroom",
+     "r": [
+      5.1,
+      11.2,
+      2.8,
+      3.4
+     ],
+     "doors": [
+      {
+       "s": "e",
+       "t": 0.2
+      }
+     ],
+     "win": [
+      "w"
+     ]
+    },
+    {
+     "id": "r-laundry",
+     "name": "غسيل وكوي",
+     "en": "Laundry & ironing",
+     "type": "laundry",
+     "r": [
+      7.9,
+      8.6,
+      1.6,
+      3.6
+     ],
+     "walls": [
+      "w"
+     ]
+    },
+    {
+     "id": "r-living",
+     "name": "معيشة السطح",
+     "en": "Roof living",
+     "type": "living",
+     "r": [
+      11.5,
+      6.2,
+      4.2,
+      6.6
+     ],
+     "doors": [
+      {
+       "s": "w",
+       "t": 0.2,
+       "w": 1.2
+      },
+      {
+       "s": "s",
+       "t": 0.5,
+       "w": 2.4
+      }
+     ],
+     "win": [
+      "e"
+     ]
+    }
+   ]
+  }
+ ]
+}
