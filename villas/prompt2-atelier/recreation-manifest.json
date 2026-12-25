@@ -1,0 +1,234 @@
+{
+  "format": 1,
+  "primary": "index.html",
+  "upstream_commit": "d7b9b69753d3af679535ee56695a05c8d955c3c6",
+  "embedded_files": [
+    {
+      "path": "index.html",
+      "sha256": "0ba2f70c6cd267efc085a02d9ec495750b083fc6194593cbef09b30f1e7fa794",
+      "size": 9385
+    },
+    {
+      "path": "css/tiiny.css",
+      "sha256": "13c7780887d3b0665f6f1e6cffcbad1e721d084be177f32256b1e71c21edceb9",
+      "size": 447
+    },
+    {
+      "path": "LICENSE.txt",
+      "sha256": "e97444b82eda7f938dd5231382a4df0fea053394a3453658edf5fa101257bff0",
+      "size": 1069
+    },
+    {
+      "path": "js/page.js",
+      "sha256": "bccac583ddb69835781bee7d5abb5a527f271d35453c9b90d611454ff8c365af",
+      "size": 35031
+    },
+    {
+      "path": "js/desk.js",
+      "sha256": "ec6b4947754188af437c1c28c9a88e6210b3f0dc7a9abd31c0bee04119b5bb66",
+      "size": 42062
+    },
+    {
+      "path": "js/real.js",
+      "sha256": "adbc7d98fb0d696dd9fe62e9102250596ea435bced313dceacf188d1245258fc",
+      "size": 61280
+    },
+    {
+      "path": "js/sweep.js",
+      "sha256": "752f99dbb7ac1a59852ff986b659be7af4cec268df044ddf3ec2aa6b02edda4a",
+      "size": 6388
+    },
+    {
+      "path": "js/house.js",
+      "sha256": "6f163bd4ba38ea44675ee66d7d6558610780b2fefaae6ecfcb280a5020ffb34e",
+      "size": 9859
+    },
+    {
+      "path": "css/page.css",
+      "sha256": "277469446b9746ff04ff7707b78c15a52333014feb45ebaf609081f78aa8f2ac",
+      "size": 14790
+    }
+  ],
+  "external_files": [
+    {
+      "path": "vendor/fonts/-F63fjptAgt5VM-kVkqdyU8n1i8q1w.woff2",
+      "url": "https://card-house.tiiny.co/vendor/fonts/-F63fjptAgt5VM-kVkqdyU8n1i8q1w.woff2",
+      "sha256": "7ced53420784c93cecccb7c27237594f0e41e5a7990581565f0aef8eda9e9d2f",
+      "size": 14648
+    },
+    {
+      "path": "vendor/fonts/-F6qfjptAgt5VM-kVkqdyU8n3twJwlBFgg.woff2",
+      "url": "https://card-house.tiiny.co/vendor/fonts/-F6qfjptAgt5VM-kVkqdyU8n3twJwlBFgg.woff2",
+      "sha256": "6e618344335cc436ffd25deba4f4cb5a60ca6c3a4832e67f236ca43922f74eea",
+      "size": 14904
+    },
+    {
+      "path": "vendor/fonts/-F6qfjptAgt5VM-kVkqdyU8n3vAOwlBFgg.woff2",
+      "url": "https://card-house.tiiny.co/vendor/fonts/-F6qfjptAgt5VM-kVkqdyU8n3vAOwlBFgg.woff2",
+      "sha256": "cecb8f0bc58b996a828bc0a23e2814e4acec33f0f531adf565c0248e242061e1",
+      "size": 15588
+    },
+    {
+      "path": "vendor/fonts/Chakra-Petch-OFL.txt",
+      "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/chakrapetch/OFL.txt",
+      "sha256": "13831d02389d917d22fcfa6c79f98f8acbf61d230add0e73a4d4dc5f3bfb9e56",
+      "size": 4396
+    },
+    {
+      "path": "vendor/fonts/IBM-Plex-Mono-OFL.txt",
+      "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/ibmplexmono/OFL.txt",
+      "sha256": "7e6b2818edbd8f6a01ae80641cc8f16a51080d08fb4e532be3a0b6f74adb07da",
+      "size": 4456
+    },
+    {
+      "path": "vendor/fonts/cIflMapbsEk7TDLdtEz1BwkeJI91R5_F.woff2",
+      "url": "https://card-house.tiiny.co/vendor/fonts/cIflMapbsEk7TDLdtEz1BwkeJI91R5_F.woff2",
+      "sha256": "ce5095dc1cb200aaa939e38067a0677018d10e9f26ec38cdcf1557ac524fc775",
+      "size": 9900
+    },
+    {
+      "path": "vendor/fonts/cIflMapbsEk7TDLdtEz1BwkeQI51R5_F.woff2",
+      "url": "https://card-house.tiiny.co/vendor/fonts/cIflMapbsEk7TDLdtEz1BwkeQI51R5_F.woff2",
+      "sha256": "a5888696e9eb1b4bbbecc8eb3922b8369f49d4bddb72263e033cbd17f399be76",
+      "size": 9968
+    },
+    {
+      "path": "vendor/fonts/cIflMapbsEk7TDLdtEz1BwkebIl1R5_F.woff2",
+      "url": "https://card-house.tiiny.co/vendor/fonts/cIflMapbsEk7TDLdtEz1BwkebIl1R5_F.woff2",
+      "sha256": "36ad966cb653de70ba37355c41003b02de8940b2df6cbcd46480a6ad8cadd65d",
+      "size": 9956
+    },
+    {
+      "path": "vendor/fonts/cIfnMapbsEk7TDLdtEz1BwkWmpK9RK_H9AI.woff2",
+      "url": "https://card-house.tiiny.co/vendor/fonts/cIfnMapbsEk7TDLdtEz1BwkWmpK9RK_H9AI.woff2",
+      "sha256": "0befe34c63f18393930ab93131c7a0081c0f90e2670f5e17e81fa88196d5ad6f",
+      "size": 10872
+    },
+    {
+      "path": "vendor/fonts/fonts.css",
+      "url": "https://card-house.tiiny.co/vendor/fonts/fonts.css",
+      "sha256": "5254ed028d3306b1b9aab106893c66c821bd6b80f42902086370e86bde610240",
+      "size": 2590
+    },
+    {
+      "path": "vendor/three/LICENSE.txt",
+      "url": "https://cdn.jsdelivr.net/npm/three@0.160.0/LICENSE",
+      "sha256": "852e0e8699169bf9f6fdc6bda3e682d078dcbc738b5d33e74df594721bff271d",
+      "size": 1081
+    },
+    {
+      "path": "vendor/three/addons/environments/RoomEnvironment.js",
+      "url": "https://card-house.tiiny.co/vendor/three/addons/environments/RoomEnvironment.js",
+      "sha256": "e21f41b7ef2016f2984a5d27850b42dffa797a6a194a138e288b06576d765a7b",
+      "size": 3735
+    },
+    {
+      "path": "vendor/three/addons/math/SimplexNoise.js",
+      "url": "https://card-house.tiiny.co/vendor/three/addons/math/SimplexNoise.js",
+      "sha256": "9b8d541b77b0ddc79afaa6a1de8941452c191b8b9006f04e7b8fc422e2b263f7",
+      "size": 14351
+    },
+    {
+      "path": "vendor/three/addons/postprocessing/BokehPass.js",
+      "url": "https://card-house.tiiny.co/vendor/three/addons/postprocessing/BokehPass.js",
+      "sha256": "581ad606035764f92a6c5124980ddeb78c09cb076d2bdeb6c760ca9d0a8332ec",
+      "size": 3394
+    },
+    {
+      "path": "vendor/three/addons/postprocessing/EffectComposer.js",
+      "url": "https://card-house.tiiny.co/vendor/three/addons/postprocessing/EffectComposer.js",
+      "sha256": "d234e578618fa816955ebdc059c049c577e203e650e33cf22bde3f232c29e669",
+      "size": 4651
+    },
+    {
+      "path": "vendor/three/addons/postprocessing/GTAOPass.js",
+      "url": "https://card-house.tiiny.co/vendor/three/addons/postprocessing/GTAOPass.js",
+      "sha256": "5140b7cc63800381ced45bef3a7a55c471f4be3cd9eb70b947e7ebfbe92658c2",
+      "size": 16466
+    },
+    {
+      "path": "vendor/three/addons/postprocessing/MaskPass.js",
+      "url": "https://card-house.tiiny.co/vendor/three/addons/postprocessing/MaskPass.js",
+      "sha256": "328cf7db0da5d9be83ffe39d54b01d5ac1fddf108cc98182ddbb056f5c8b537f",
+      "size": 2231
+    },
+    {
+      "path": "vendor/three/addons/postprocessing/OutputPass.js",
+      "url": "https://card-house.tiiny.co/vendor/three/addons/postprocessing/OutputPass.js",
+      "sha256": "13817fc7a87f662d29d2c5e00f44d3a4588c9afac4a372de0cacb0e44e368ffd",
+      "size": 2398
+    },
+    {
+      "path": "vendor/three/addons/postprocessing/Pass.js",
+      "url": "https://card-house.tiiny.co/vendor/three/addons/postprocessing/Pass.js",
+      "sha256": "b3c6128340eaa37e40a6a2f1b738e894c855239417d50959759b34a2b5e89f92",
+      "size": 1706
+    },
+    {
+      "path": "vendor/three/addons/postprocessing/RenderPass.js",
+      "url": "https://card-house.tiiny.co/vendor/three/addons/postprocessing/RenderPass.js",
+      "sha256": "1c90c085312871c4bcdccfcf519499c6276dd503363fcf7cb7f703add45cf4a2",
+      "size": 1915
+    },
+    {
+      "path": "vendor/three/addons/postprocessing/ShaderPass.js",
+      "url": "https://card-house.tiiny.co/vendor/three/addons/postprocessing/ShaderPass.js",
+      "sha256": "3b28a1ee27e0eb96c0eab137a1f442ccf127a926904eced2d51e125ec44af781",
+      "size": 1576
+    },
+    {
+      "path": "vendor/three/addons/postprocessing/UnrealBloomPass.js",
+      "url": "https://card-house.tiiny.co/vendor/three/addons/postprocessing/UnrealBloomPass.js",
+      "sha256": "8f09315c0cec117a0ca2494d3e3586035b3c4323d6dcb037537cc51b04c3cdba",
+      "size": 12406
+    },
+    {
+      "path": "vendor/three/addons/shaders/BokehShader.js",
+      "url": "https://card-house.tiiny.co/vendor/three/addons/shaders/BokehShader.js",
+      "sha256": "a6558cc4baf2c372c192828e9fffcf088d22f80291ac72a13a5be6d3b7a18ddc",
+      "size": 5769
+    },
+    {
+      "path": "vendor/three/addons/shaders/CopyShader.js",
+      "url": "https://card-house.tiiny.co/vendor/three/addons/shaders/CopyShader.js",
+      "sha256": "4e3346db194db56a596cd074e9bdb39fb5eb52040c333e0d29dc4eb1324d3b1d",
+      "size": 571
+    },
+    {
+      "path": "vendor/three/addons/shaders/GTAOShader.js",
+      "url": "https://card-house.tiiny.co/vendor/three/addons/shaders/GTAOShader.js",
+      "sha256": "94edb1040c7b5e859b17c2817782c8e895118a2d824ed162cab187aa32cc5a15",
+      "size": 13009
+    },
+    {
+      "path": "vendor/three/addons/shaders/LuminosityHighPassShader.js",
+      "url": "https://card-house.tiiny.co/vendor/three/addons/shaders/LuminosityHighPassShader.js",
+      "sha256": "3d841cc594a0c1767d1b0185720b32761a0133c5f1b70b56658e28f2fb9b7900",
+      "size": 1192
+    },
+    {
+      "path": "vendor/three/addons/shaders/OutputShader.js",
+      "url": "https://card-house.tiiny.co/vendor/three/addons/shaders/OutputShader.js",
+      "sha256": "53a52e430c27bc36ceaab8ae90a2b4af7b02672d7ee4b29d6ba3c28e09c92c2a",
+      "size": 1393
+    },
+    {
+      "path": "vendor/three/addons/shaders/PoissonDenoiseShader.js",
+      "url": "https://card-house.tiiny.co/vendor/three/addons/shaders/PoissonDenoiseShader.js",
+      "sha256": "3dab419b23529f8fd59e2713458502f9f51d2dd3af3e1285dc671fcc451d49fb",
+      "size": 6614
+    },
+    {
+      "path": "vendor/three/addons/utils/BufferGeometryUtils.js",
+      "url": "https://card-house.tiiny.co/vendor/three/addons/utils/BufferGeometryUtils.js",
+      "sha256": "9be041e96308775d00e2695cc607645b9a9b64fd7c0e759dd8f7c00a8d92becb",
+      "size": 31906
+    },
+    {
+      "path": "vendor/three/three.module.js",
+      "url": "https://card-house.tiiny.co/vendor/three/three.module.js",
+      "sha256": "3e690ac7d180b0aadf0891bea39eec643e29e2d3e75c99b18689518665f69ba6",
+      "size": 670681
+    }
+  ]
+}
