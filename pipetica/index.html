@@ -178,7 +178,16 @@ header.top{background:var(--card);padding-top:env(safe-area-inset-top,0px)}
 .h4{font:600 12px var(--fh);letter-spacing:.07em;text-transform:uppercase;color:var(--mute);margin:0 0 10px}
 .addrow{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-top:22px}
 .jl{margin-top:16px}
-.lnr{margin-top:18px}.lnrg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;margin-top:12px;align-items:start}
+.lnr{margin-top:18px}.plf{grid-template-columns:repeat(4,minmax(0,1fr))}.pltb{margin-top:12px}
+.plsvg{width:100%;height:auto;display:block;margin-top:8px}.pltx{font:500 11px var(--f);fill:var(--ink)}.pltx.mu{fill:var(--mute)}.pltx.lo{fill:#c2410c}
+.plax{stroke:var(--mute);stroke-width:1}.pldp{stroke:var(--mute);stroke-width:1;stroke-dasharray:4 4}.pllo{stroke:#c2410c;stroke-width:1;stroke-dasharray:2 3}
+.plln{fill:none;stroke:var(--acc);stroke-width:3;stroke-linejoin:round}.plbend{fill:none;stroke:var(--acc);stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+.plbar{fill:color-mix(in srgb,var(--acc) 14%,var(--card));stroke:var(--ink);stroke-width:1.5}.plred{fill:color-mix(in srgb,var(--acc) 10%,var(--card));stroke:var(--ink);stroke-width:1.5}.plpipe{fill:color-mix(in srgb,var(--acc) 8%,var(--card));stroke:var(--ink);stroke-width:1.5}
+.plvb{fill:var(--ink)}.plpig rect{fill:var(--heat,#e8590c)}.plkick{fill:none;stroke:var(--ink);stroke-width:4}.plmain{fill:none;stroke:var(--ink);stroke-width:7}.plneck{fill:none;stroke:var(--ink);stroke-width:7;stroke-linejoin:round}.plvx{stroke:var(--ink);stroke-width:2.4}.plsm{stroke:var(--ink);stroke-width:1.5}
+.plck{list-style:none;margin:0;padding:6px 14px 14px;display:grid;gap:8px}.plck label{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;cursor:pointer}.plck input{width:18px;height:18px;margin-top:2px;accent-color:var(--acc);flex:none}
+.plck input:checked+span{color:var(--mute);text-decoration:line-through}.plst{margin:0;padding:6px 14px 14px 34px;display:grid;gap:6px;font-size:14.5px}
+@media(max-width:900px){.plf{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.lnrg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;margin-top:12px;align-items:start}
 .lnrg #lnK{grid-template-columns:repeat(3,minmax(0,1fr))}#lnD svg{display:block;color:var(--ink)}.lnlb{font:600 12px var(--fn,var(--fh));fill:var(--ink)}.lnlb2{font:12px var(--f);fill:currentColor}
 #lnTab td,#lnTab th{text-align:left;white-space:normal;min-width:9em}
 @media(max-width:900px){.lnrg{grid-template-columns:minmax(0,1fr)}}@media(max-width:600px){.lnrg #lnK{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -1184,6 +1193,7 @@ abbr.gl:hover,abbr.gl:focus-visible{border-bottom-style:solid;background:color-m
   <a href="#secFlg" data-go="secFlg"><span>Flanges</span></a>
   <a href="#secHot" data-go="secHot"><span>Hot tap</span></a>
   <a href="#secCoat" data-go="secCoat"><span>Coating</span></a>
+  <a href="#secPl" data-go="secPl"><span>Pipelines</span></a>
   <a href="#secPick" data-go="secPick"><span>Pipe picker</span></a>
   <a href="#secSup" data-go="secSup"><span>Suppliers</span></a>
   <a href="#secGame" data-go="secGame"><span>Weld test</span></a>
@@ -1212,7 +1222,7 @@ abbr.gl:hover,abbr.gl:focus-visible{border-bottom-style:solid;background:color-m
     <button type="button" class="btn siteT" aria-pressed="false" aria-label="Site mode: bigger text, strong contrast, screen stays on" title="Site mode"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Site mode</span></button>
   </div>
   <p class="glh">Tap any dotted abbreviation, like <abbr class="gl" data-g="NPS" title="Nominal pipe size" tabindex="0" role="button">NPS</abbr>, for its meaning · <button type="button" data-glall>All abbreviations</button></p>
-  <nav class="hubg" aria-label="Sections"><a href="#secSize" data-go="secSize"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="16" cy="16" r="7" fill="none" stroke="var(--heat)" stroke-width="2.4"/></svg><b>Size and wall</b><small id="hS"></small></a><a href="#secVals" data-go="secVals"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 26V14M12 26V8M18 26V17M24 26V11" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><b>Values</b><small id="hV"></small></a><a href="#secPrs" data-go="secPrs"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 22a10 10 0 1 1 20 0" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16 22l6-8" stroke="var(--heat)" stroke-width="2.6" stroke-linecap="round"/><circle cx="16" cy="22" r="2.4" fill="currentColor"/></svg><b>Pressure</b><small id="hP"></small></a><a href="#weld" data-go="weld"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 20h9l3-6 3 6h9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M16 5v5" stroke="var(--heat)" stroke-width="2.6" stroke-linecap="round"/><circle cx="16" cy="14" r="2.6" fill="var(--heat)"/></svg><b>Welding</b><small id="hW"></small></a><a href="#secTbl" data-go="secTbl"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="6" width="24" height="20" rx="2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M4 12h24M4 19h24M12 6v20M20 6v20" stroke="currentColor" stroke-width="1.6"/><rect x="12" y="12" width="8" height="7" fill="var(--heat)"/></svg><b>Full table</b><small id="hT"></small></a><a href="#secWater" data-go="secWater"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4c5 7 8 11 8 15a8 8 0 0 1-16 0c0-4 3-8 8-15z" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 20a4 4 0 0 0 4 4" stroke="var(--heat)" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg><b>Water pipes</b><small id="hWa"></small></a><a href="#secFit" data-go="secFit"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 9h6a10 10 0 0 1 10 10v8" fill="none" stroke="currentColor" stroke-width="5"/><path d="M5 9h6a10 10 0 0 1 10 10v8" fill="none" stroke="var(--heat)" stroke-width="1.6" stroke-dasharray="4 2 1 2"/></svg><b>Fittings</b><small id="hFi"></small></a><a href="#secFlg" data-go="secFlg"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="16" cy="16" r="5" fill="none" stroke="currentColor" stroke-width="2.4"/><g fill="var(--heat)"><circle cx="16" cy="7.5" r="1.8"/><circle cx="16" cy="24.5" r="1.8"/><circle cx="7.5" cy="16" r="1.8"/><circle cx="24.5" cy="16" r="1.8"/></g></svg><b>Flanges</b><small id="hFl"></small></a><a href="#secHot" data-go="secHot"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 24h26" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M11 22V12h10v10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M9 12h14M12 7h8v5h-8z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 3v19" stroke="var(--heat)" stroke-width="2.4" stroke-linecap="round"/><path d="M13 22h6" stroke="var(--heat)" stroke-width="2.6"/></svg><b>Hot tap</b><small id="hH">Live line branch · cutter travel</small></a><a href="#secCoat" data-go="secCoat"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="7" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="16" cy="16" r="11.5" fill="none" stroke="var(--heat)" stroke-width="3"/><path d="M16 2v4M16 26v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><b>Coating</b><small>3LPE, FBE, paint, linings</small></a><a href="#secPick" data-go="secPick"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 12h18M3 20h18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M21 9v14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="25" cy="16" r="4.2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M6 16h9" stroke="var(--heat)" stroke-width="2.6" stroke-linecap="round"/><path d="M13 13.5l3 2.5-3 2.5" fill="none" stroke="var(--heat)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Pipe picker</b><small>Medium, pressure, flow → best pipe</small></a><a href="#secSup" data-go="secSup"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 27V14l7 4v-4l7 4v-4l7 4v-6h3v15z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M4 27h24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><rect x="9" y="21" width="4" height="3" fill="var(--heat)"/><rect x="17" y="21" width="4" height="3" fill="var(--heat)"/></svg><b>Suppliers</b><small id="hSu">365 companies · phone and email</small></a><a href="#secGame" data-go="secGame"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 22h26" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M6 22c2-3 4-3 6 0s4 3 6 0 4-3 6 0" fill="none" stroke="var(--heat)" stroke-width="2.4" stroke-linecap="round"/><path d="M22 4l-6 12" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="15.5" cy="17" r="2.6" fill="var(--heat)"/></svg><b>Weld test</b><small id="hG">Pass the inspector</small></a><a href="#secInfo" data-go="secInfo"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16 14v8" stroke="var(--heat)" stroke-width="3" stroke-linecap="round"/><circle cx="16" cy="10" r="1.8" fill="currentColor"/></svg><b>About</b><small id="hJ"></small></a></nav>
+  <nav class="hubg" aria-label="Sections"><a href="#secSize" data-go="secSize"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="16" cy="16" r="7" fill="none" stroke="var(--heat)" stroke-width="2.4"/></svg><b>Size and wall</b><small id="hS"></small></a><a href="#secVals" data-go="secVals"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 26V14M12 26V8M18 26V17M24 26V11" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><b>Values</b><small id="hV"></small></a><a href="#secPrs" data-go="secPrs"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 22a10 10 0 1 1 20 0" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16 22l6-8" stroke="var(--heat)" stroke-width="2.6" stroke-linecap="round"/><circle cx="16" cy="22" r="2.4" fill="currentColor"/></svg><b>Pressure</b><small id="hP"></small></a><a href="#weld" data-go="weld"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 20h9l3-6 3 6h9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M16 5v5" stroke="var(--heat)" stroke-width="2.6" stroke-linecap="round"/><circle cx="16" cy="14" r="2.6" fill="var(--heat)"/></svg><b>Welding</b><small id="hW"></small></a><a href="#secTbl" data-go="secTbl"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="6" width="24" height="20" rx="2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M4 12h24M4 19h24M12 6v20M20 6v20" stroke="currentColor" stroke-width="1.6"/><rect x="12" y="12" width="8" height="7" fill="var(--heat)"/></svg><b>Full table</b><small id="hT"></small></a><a href="#secWater" data-go="secWater"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4c5 7 8 11 8 15a8 8 0 0 1-16 0c0-4 3-8 8-15z" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 20a4 4 0 0 0 4 4" stroke="var(--heat)" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg><b>Water pipes</b><small id="hWa"></small></a><a href="#secFit" data-go="secFit"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 9h6a10 10 0 0 1 10 10v8" fill="none" stroke="currentColor" stroke-width="5"/><path d="M5 9h6a10 10 0 0 1 10 10v8" fill="none" stroke="var(--heat)" stroke-width="1.6" stroke-dasharray="4 2 1 2"/></svg><b>Fittings</b><small id="hFi"></small></a><a href="#secFlg" data-go="secFlg"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="16" cy="16" r="5" fill="none" stroke="currentColor" stroke-width="2.4"/><g fill="var(--heat)"><circle cx="16" cy="7.5" r="1.8"/><circle cx="16" cy="24.5" r="1.8"/><circle cx="7.5" cy="16" r="1.8"/><circle cx="24.5" cy="16" r="1.8"/></g></svg><b>Flanges</b><small id="hFl"></small></a><a href="#secHot" data-go="secHot"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 24h26" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M11 22V12h10v10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M9 12h14M12 7h8v5h-8z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 3v19" stroke="var(--heat)" stroke-width="2.4" stroke-linecap="round"/><path d="M13 22h6" stroke="var(--heat)" stroke-width="2.6"/></svg><b>Hot tap</b><small id="hH">Live line branch · cutter travel</small></a><a href="#secCoat" data-go="secCoat"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="7" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="16" cy="16" r="11.5" fill="none" stroke="var(--heat)" stroke-width="3"/><path d="M16 2v4M16 26v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><b>Coating</b><small>3LPE, FBE, paint, linings</small></a><a href="#secPl" data-go="secPl"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><path d="M2 22h28" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2 2.4"/><rect x="3" y="11" width="26" height="7" rx="3.5" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="13" y="12.6" width="7" height="3.8" rx="1.9" fill="var(--heat)"/><path d="M6 27h4M22 27h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><b>Pipelines</b><small>Hydrotest, pigging, CP, route</small></a><a href="#secPick" data-go="secPick"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 12h18M3 20h18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M21 9v14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="25" cy="16" r="4.2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M6 16h9" stroke="var(--heat)" stroke-width="2.6" stroke-linecap="round"/><path d="M13 13.5l3 2.5-3 2.5" fill="none" stroke="var(--heat)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Pipe picker</b><small>Medium, pressure, flow → best pipe</small></a><a href="#secSup" data-go="secSup"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 27V14l7 4v-4l7 4v-4l7 4v-6h3v15z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M4 27h24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><rect x="9" y="21" width="4" height="3" fill="var(--heat)"/><rect x="17" y="21" width="4" height="3" fill="var(--heat)"/></svg><b>Suppliers</b><small id="hSu">365 companies · phone and email</small></a><a href="#secGame" data-go="secGame"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 22h26" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M6 22c2-3 4-3 6 0s4 3 6 0 4-3 6 0" fill="none" stroke="var(--heat)" stroke-width="2.4" stroke-linecap="round"/><path d="M22 4l-6 12" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="15.5" cy="17" r="2.6" fill="var(--heat)"/></svg><b>Weld test</b><small id="hG">Pass the inspector</small></a><a href="#secInfo" data-go="secInfo"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16 14v8" stroke="var(--heat)" stroke-width="3" stroke-linecap="round"/><circle cx="16" cy="10" r="1.8" fill="currentColor"/></svg><b>About</b><small id="hJ"></small></a></nav>
   <div class="hubl">
     <div><h3>★ Favourites</h3><div class="hcs" id="favL"></div></div>
     <div><h3>Recent</h3><div class="hcs" id="recL"></div></div>
@@ -1870,6 +1880,89 @@ abbr.gl:hover,abbr.gl:focus-visible{border-bottom-style:solid;background:color-m
   <details class="vd" style="margin-top:12px"><summary>Surface preparation and inspection</summary><ul class="ctp" id="ctP"></ul></details>
   <p class="note">Thicknesses and temperature limits are typical figures from the standards and makers' data sheets; the project coating specification and the product data sheet govern.</p>
 </div></section>
+<section class="band" id="secPl"><div class="wrap">
+  <h2>Pipelines</h2>
+  <p class="note" style="margin:0">Onshore oil and gas lines to ASME B31.4 (liquids) and B31.8 (gas): the hydrotest, pigging, cathodic protection, and the route rules for cold bends, cover and block valves. Pick the line once; every tab works from it.</p>
+  <div class="supf" id="plTab" role="tablist" aria-label="Pipeline topics"></div>
+  <div class="panel" style="margin-top:12px">
+    <div class="form plf">
+      <label><span>Code</span><select class="sel" id="plCode"><option value="b314">B31.4 · oil, liquids</option><option value="b318">B31.8 · gas</option></select></label>
+      <label class="plG8"><span>Location class</span><select class="sel" id="plLc"></select></label>
+      <label><span>Line pipe</span><select class="sel" id="plN"></select></label>
+      <label><span>Wall</span><select class="sel" id="plS"></select></label>
+      <label><span>Grade, API 5L</span><select class="sel" id="plG"></select></label>
+      <label><span>Design pressure, bar</span><input class="inp" id="plDp" type="number" min="1" max="500" step="1" inputmode="decimal"></label>
+      <label><span>Length, km</span><input class="inp" id="plL" type="number" min="0.1" max="2000" step="0.1" inputmode="decimal"></label>
+    </div>
+  </div>
+  <div class="pltb" id="plHt">
+    <div class="lnrg">
+      <div class="panel">
+        <h3 class="sub" style="margin:0">Hydrostatic test</h3>
+        <div class="form" style="margin-top:12px">
+          <label><span>Height, high point to low point, m</span><input class="inp" id="plDh" type="number" min="0" max="2000" step="1" inputmode="decimal"></label>
+          <label><span>Water temperature, °C</span><input class="inp" id="plT" type="number" min="4" max="50" step="1" inputmode="decimal"></label>
+          <label><span>Fill pump, m³/h</span><input class="inp" id="plPr" type="number" min="1" max="5000" step="5" inputmode="decimal"></label>
+        </div>
+        <div class="tiles sm" style="margin-top:12px" id="plHK"></div>
+      </div>
+      <div class="panel"><h3 class="sub" style="margin:0">Test profile</h3><div id="plHD"></div></div>
+    </div>
+    <ul class="wmsg" id="plHM" style="margin-top:14px"></ul>
+    <details class="vd" style="margin-top:12px" open><summary>Test readiness checklist</summary><ul class="plck" id="plCk"></ul></details>
+  </div>
+  <div class="pltb" id="plPg" hidden>
+    <div class="lnrg">
+      <div class="panel">
+        <h3 class="sub" style="margin:0">Pig run</h3>
+        <div class="form" style="margin-top:12px">
+          <label><span>Flow behind the pig, m³/h</span><input class="inp" id="plQ" type="number" min="1" max="100000" step="10" inputmode="decimal"></label>
+          <label><span>Pig</span><select class="sel" id="plPt"></select></label>
+        </div>
+        <div class="tiles sm" style="margin-top:12px" id="plPK"></div>
+      </div>
+      <div class="panel"><h3 class="sub" style="margin:0">Launcher</h3><div id="plPD"></div></div>
+    </div>
+    <ul class="wmsg" id="plPM" style="margin-top:14px"></ul>
+    <div class="lnrg" style="margin-top:12px">
+      <details class="vd" open><summary>Launching a pig</summary><ol class="plst" id="plL1"></ol></details>
+      <details class="vd" open><summary>Receiving a pig</summary><ol class="plst" id="plL2"></ol></details>
+    </div>
+    <details class="vd" style="margin-top:12px"><summary>Pig types</summary><div class="scroll" style="margin:0 14px 14px"><table id="plPT"></table></div></details>
+  </div>
+  <div class="pltb" id="plCp" hidden>
+    <div class="lnrg">
+      <div class="panel">
+        <h3 class="sub" style="margin:0">Cathodic protection current</h3>
+        <div class="form" style="margin-top:12px">
+          <label><span>Coating breakdown, %</span><input class="inp" id="plF" type="number" min="0.1" max="100" step="0.1" inputmode="decimal"></label>
+          <label><span>Current density, bare steel, mA/m²</span><input class="inp" id="plCd" type="number" min="1" max="100" step="1" inputmode="decimal"></label>
+        </div>
+        <div class="tiles sm" style="margin-top:12px" id="plCK"></div>
+      </div>
+      <div class="panel"><h3 class="sub" style="margin:0">Protection criteria</h3><dl class="ctdl" id="plCc"></dl></div>
+    </div>
+    <ul class="wmsg" id="plCM" style="margin-top:14px"></ul>
+  </div>
+  <div class="pltb" id="plRt" hidden>
+    <div class="lnrg">
+      <div class="panel">
+        <h3 class="sub" style="margin:0">Field cold bends</h3>
+        <div class="form" style="margin-top:12px">
+          <label><span>Joint length, m</span><input class="inp" id="plTj" type="number" min="6" max="24" step="0.5" inputmode="decimal"></label>
+          <label><span>Bend radius used, × D</span><input class="inp" id="plKd" type="number" min="18" max="100" step="1" inputmode="numeric"></label>
+          <label><span>Straight end kept each side, m</span><input class="inp" id="plTe" type="number" min="0" max="5" step="0.1" inputmode="decimal"></label>
+        </div>
+        <div class="tiles sm" style="margin-top:12px" id="plRK"></div>
+      </div>
+      <div class="panel"><h3 class="sub" style="margin:0">Bend in one joint</h3><div id="plRD"></div></div>
+    </div>
+    <ul class="wmsg" id="plRM" style="margin-top:14px"></ul>
+    <details class="vd" style="margin-top:12px" open><summary>Minimum cover</summary><div class="scroll" style="margin:0 14px 14px"><table id="plCv"></table></div></details>
+    <details class="vd" style="margin-top:12px"><summary>Mainline block valves</summary><div class="scroll" style="margin:0 14px 14px"><table id="plVs"></table></div></details>
+  </div>
+  <p class="note">Code figures are from ASME B31.4 and B31.8 (2016–2022 editions). Owner specifications (KOC, KNPC, Aramco, ADNOC and others) often ask for more: longer test holds, deeper cover, larger bend radii. They govern.</p>
+</div></section>
 <section class="band alt" id="secPick"><div class="wrap">
   <h2>Pipe picker</h2>
   <p class="note" style="margin:0">Say what goes through the line, at what pressure, how much of it and how far. The picker tries every pipe material that suits that medium, finds the smallest size and the lightest class that hold the pressure and keep the flow at a sensible speed, and ranks them. Then open the winner in the pressure or water sections, or find who sells it.</p>
@@ -1991,7 +2084,7 @@ abbr.gl:hover,abbr.gl:focus-visible{border-bottom-style:solid;background:color-m
   </div>
   <div class="info">
     <div class="panel">
-      <div class="idt"><svg width="52" height="52" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="230" fill="#0b1f3a"/><g transform="translate(242.5,162.0) scale(3.500)"><g fill="#f6f1e7"><path d="M-10,0 H46 V182 Q46,195 60,200 H-14 Q0,195 0,182 V10 Q0,3 -10,0 Z"/><path d="M40,0 H104 A64,64 0 0 1 104,128 H40 Z"/></g><circle cx="104" cy="64" r="27" fill="#0b1f3a"/><circle cx="104" cy="64" r="46" fill="none" stroke="#c9a24a" stroke-width="7"/></g></svg><div><b>Pipetica</b><small>Version <span id="appVer">3.9.7</span> · December 2026</small></div></div>
+      <div class="idt"><svg width="52" height="52" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="230" fill="#0b1f3a"/><g transform="translate(242.5,162.0) scale(3.500)"><g fill="#f6f1e7"><path d="M-10,0 H46 V182 Q46,195 60,200 H-14 Q0,195 0,182 V10 Q0,3 -10,0 Z"/><path d="M40,0 H104 A64,64 0 0 1 104,128 H40 Z"/></g><circle cx="104" cy="64" r="27" fill="#0b1f3a"/><circle cx="104" cy="64" r="46" fill="none" stroke="#c9a24a" stroke-width="7"/></g></svg><div><b>Pipetica</b><small>Version <span id="appVer">3.10.0</span> · December 2026</small></div></div>
       <div class="plat"><span>Web</span><span>Android</span><span>iOS</span><span>Works offline</span></div>
       <p class="own">Pipetica is an independent app, made as one person's own effort: it does not belong to a company and is not sponsored by any supplier or standards body.<span dir="rtl" lang="ar">التطبيق من جهد شخصي، وما يتبع أي شركة ولا أي مورد.</span></p>
       <p class="apkdl" id="apkDl"><a class="btn" href="https://github.com/MJMYAM/MJMYAM.github.io/releases/latest/download/Pipetica.apk" download>Download the Android app (APK)</a><small>Open it on the phone and allow “install unknown apps”. Each new version installs over the last.</small></p>
@@ -2010,6 +2103,7 @@ abbr.gl:hover,abbr.gl:focus-visible{border-bottom-style:solid;background:color-m
         <li><b>Pipe picker</b>: give the medium, pressure, flow and length and get the best pipe material, size and class, with velocity and pressure loss</li>
         <li><b>Fittings</b>: elbows, returns, tees, reducers, caps and stub ends to B16.9, drawn to scale, with a spool cut-length calculator</li>
         <li><b>Flanges</b>: weld neck, slip-on, socket weld, threaded, lap joint and blind to B16.5, classes 150 to 2500, bolting, gaskets and pressure–temperature ratings</li>
+        <li><b>Pipelines</b>: hydrotest to B31.4 and B31.8 with low-point stress, water volume and temperature effect; pig speed and run time with launch and receive steps; cathodic protection current; cold bend radius, cover and block valve spacing</li>
         <li><b>Home</b>: search, favourites, recent sizes and a site mode for sunlight</li>
       </ul>
       <h3 style="margin-top:16px">Privacy</h3>
@@ -4212,6 +4306,122 @@ if($('secCoat')){
   {const r0=render;render=function(){const r=r0.apply(this,arguments);renderCoat();return r}}
   renderCoat()
   if('ResizeObserver' in window){let nw=null;new ResizeObserver(()=>{const n=$('ctD').clientWidth<520;if(n!==nw){const f=nw!==null;nw=n;if(f)renderCoat()}}).observe($('ctD'))}}
+/* ---------- pipelines: onshore oil and gas to ASME B31.4 / B31.8 (hydrotest, pigging, cathodic protection, route) ---------- */
+const PLS=Object.assign({tab:'ht',code:'b314',lc:0,n:'12',s:'STD',g:3,dp:70,L:20,dh:30,T:25,pr:150,Q:400,pt:'cl',f:2,cd:10,tj:12,te:1.5,kd:40,ck:[]},store.get('pl',{}));
+const plSave=()=>store.set('pl',PLS);
+const PLTAB=[['ht','Hydrotest'],['pg','Pigging'],['cp','Cathodic protection'],['rt','Bends, cover, valves']];
+const PLPIG={cl:['Cleaning (cups, brushes)',1,5],gp:['Gauging (aluminium plate)',1,5],sp:['Foam or sphere (dewatering)',.5,3],ili:['Intelligent (MFL, UT, geometry)',.5,3]};
+const PLBETA=[[4,0],[10,8.8e-5],[15,1.51e-4],[20,2.07e-4],[25,2.57e-4],[30,3.03e-4],[35,3.45e-4],[40,3.85e-4],[45,4.22e-4],[50,4.57e-4]];
+const plBeta=T=>{for(let i=1;i<PLBETA.length;i++)if(T<=PLBETA[i][0]){const[a,b]=PLBETA[i-1],[c,d]=PLBETA[i];return b+(d-b)*(T-a)/(c-a)}return PLBETA.at(-1)[1]};
+const plK=n=>{const x=npsN(n);return x<=12?18:x<=14?21:x<=16?24:x<=18?27:30};
+function plCalc(){const p=pOf(PLS.n);if(!p[4][PLS.s])PLS.s=p[4].STD?'STD':Object.keys(p[4])[0];
+  const T=mmT(p[4][PLS.s]),OD=p[3],ID=OD-2*T,g=API5L[PLS.g],sm=g[2],b8=PLS.code==='b318',F=b8?B8F[PLS.lc][1]:.72;
+  const hoop=P=>P/10*OD/(2*T)/sm*100,Pal=20*sm*T/OD*F;
+  const fac=b8?B8F[PLS.lc][2]:1.25,Pt=fac*PLS.dp,Plo=Pt+.0981*PLS.dh;
+  const V=Math.PI/4*(ID/1000)**2*PLS.L*1000,E=207000,nu=.3,chi=4.6e-4,al=1.17e-5,k=(OD-T)*(1-nu*nu)/(E*T)+chi;
+  const dV=V*k*Pt/10,dPdT=(plBeta(PLS.T)-2*al)/k*10,fill=V/PLS.pr;
+  return{p,T,OD,ID,g,sm,b8,F,hoop,Pal,fac,Pt,Plo,V,k,dV,dPdT,fill,A:Math.PI/4*(ID/1000)**2}}
+function plHtSvg(r){const W=520,H=230,x0=56,x1=W-16,y0=20,y1=H-40,pm=Math.max(r.Plo*1.15,r.Pt+1),y=P=>y1-(y1-y0)*P/pm;
+  const b4=!r.b8,seg=b4?[[0,1.5,0,r.Pt],[1.5,5.5,r.Pt,r.Pt],[5.5,6,r.Pt,1.1*PLS.dp],[6,10,1.1*PLS.dp,1.1*PLS.dp],[10,11,1.1*PLS.dp,0]]:[[0,1.5,0,r.Pt],[1.5,3.5,r.Pt,r.Pt],[3.5,4.5,r.Pt,0]];
+  const tm=seg.at(-1)[1],x=t=>x0+(x1-x0)*t/tm,pts=[[0,0]].concat(seg.map(s=>[s[1],s[3]]));
+  const d=pts.map(([t,P],i)=>`${i?'L':'M'}${x(t).toFixed(1)},${y(P).toFixed(1)}`).join(' ');
+  const lab=(t,P,txt,dy=-8)=>`<text x="${x(t).toFixed(1)}" y="${(y(P)+dy).toFixed(1)}" text-anchor="middle" class="pltx">${txt}</text>`;
+  return `<svg viewBox="0 0 ${W} ${H}" class="plsvg" role="img" aria-label="Test pressure against time">
+  <line x1="${x0}" y1="${y1}" x2="${x1}" y2="${y1}" class="plax"/><line x1="${x0}" y1="${y0}" x2="${x0}" y2="${y1}" class="plax"/>
+  <line x1="${x0}" y1="${y(PLS.dp).toFixed(1)}" x2="${x1}" y2="${y(PLS.dp).toFixed(1)}" class="pldp"/><text x="${x0+6}" y="${(y(PLS.dp)+14).toFixed(1)}" class="pltx mu">design ${fx(PLS.dp,0)} bar</text>
+  <line x1="${x0}" y1="${y(r.Plo).toFixed(1)}" x2="${x1}" y2="${y(r.Plo).toFixed(1)}" class="pllo"/><text x="${x0+4}" y="${(y(r.Plo)-5).toFixed(1)}" class="pltx lo">low point ${fx(r.Plo,1)} bar</text>
+  <path d="${d}" class="plln"/>
+  ${b4?lab(3.5,r.Pt,`strength ${fx(r.Pt,1)} bar · 4 h`,16)+lab(8,1.1*PLS.dp,`leak ${fx(1.1*PLS.dp,1)} bar · 4 h`,-8):lab(2.5,r.Pt,`strength ${fx(r.Pt,1)} bar · 2 h min`,16)}
+  <text x="${x0}" y="${H-18}" class="pltx mu">fill, vent, stabilise</text><text x="${x1}" y="${H-18}" text-anchor="end" class="pltx mu">drain</text>
+  <text x="14" y="${(y0+y1)/2}" class="pltx mu" transform="rotate(-90 14 ${(y0+y1)/2})" text-anchor="middle">bar at the high point</text></svg>`}
+function plPgSvg(){return `<svg viewBox="0 0 520 220" class="plsvg" role="img" aria-label="Pig launcher layout">
+  <path d="M20 40 H505" class="plmain"/><text x="20" y="28" class="pltx mu">from the station</text><text x="505" y="28" text-anchor="end" class="pltx mu">to the line →</text>
+  <path d="M70 40 V96" class="plkick"/><g transform="translate(70 66)"><path d="M-8 -8 L8 8 M-8 8 L8 -8" class="plvx"/><text x="12" y="4" class="pltx">kicker</text></g>
+  <g transform="translate(300 40)"><path d="M-9 -9 L9 9 M-9 9 L9 -9" class="plvx"/><text y="20" text-anchor="middle" class="pltx">mainline valve</text></g>
+  <rect x="34" y="96" width="250" height="46" rx="8" class="plbar"/><rect x="22" y="92" width="14" height="54" rx="3" class="plvb"/><text x="29" y="166" text-anchor="middle" class="pltx">door</text>
+  <rect x="284" y="107" width="34" height="24" class="plred"/><path d="M318 119 H440 V40" class="plneck"/>
+  <g transform="translate(375 119)"><path d="M-9 -9 L9 9 M-9 9 L9 -9" class="plvx"/><text y="28" text-anchor="middle" class="pltx">trap valve, full bore</text></g>
+  <g class="plpig"><rect x="212" y="103" width="52" height="32" rx="12"/><rect x="218" y="101" width="6" height="36" rx="2"/><rect x="252" y="101" width="6" height="36" rx="2"/></g>
+  <text x="160" y="124" text-anchor="middle" class="pltx mu">major barrel</text>
+  <path d="M150 96 V80" class="plsm"/><text x="150" y="76" text-anchor="middle" class="pltx">vent · PI</text>
+  <path d="M170 142 V160" class="plsm"/><text x="170" y="174" text-anchor="middle" class="pltx">drain</text>
+  <path d="M420 119 V100" class="plsm"/><text x="420" y="95" text-anchor="middle" class="pltx">XPI</text></svg>`}
+function plRtSvg(r,R,ang){const W=520,H=200,a=ang*Math.PI/180,Lb=Math.max(.1,PLS.tj-2*PLS.te),m=[[0,0],[PLS.te,0]];let x=PLS.te,y=0;
+  for(let i=1;i<=40;i++){const th=a*(i-.5)/40,ds=Lb/40;x+=ds*Math.cos(th);y+=ds*Math.sin(th);m.push([x,y])}x+=PLS.te*Math.cos(a);y+=PLS.te*Math.sin(a);m.push([x,y]);
+  const mx=Math.max(...m.map(q=>q[0])),my=Math.max(...m.map(q=>q[1])),sc=Math.min((W-60)/mx,(H-70)/Math.max(my,.01)),ox=30,oy=150;
+  const d=m.map(([u,v],i)=>`${i?'L':'M'}${(ox+u*sc).toFixed(1)},${(oy-v*sc).toFixed(1)}`).join(' ');
+  return `<svg viewBox="0 0 ${W} ${H}" class="plsvg" role="img" aria-label="Cold bend in one joint"><line x1="${ox}" y1="${oy}" x2="${W-20}" y2="${oy}" class="pldp"/>
+  <path d="${d}" class="plbend"/><text x="${ox}" y="${oy+20}" class="pltx mu">${fx(PLS.te,1)} m straight each end</text>
+  <text x="${W/2}" y="${H-8}" text-anchor="middle" class="pltx">${fx(Lb,1)} m bent at R ${fx(R,1)} m → ${fx(ang,1)}°</text></svg>`}
+function renderPl(){if(!$('secPl'))return;const r=plCalc(),t=PLS.tab;
+  $('plTab').innerHTML=PLTAB.map(([k,n])=>`<button type="button" role="tab" data-t="${k}" aria-pressed="${k===t}" aria-selected="${k===t}">${esc(n)}</button>`).join('');
+  ['ht','pg','cp','rt'].forEach(k=>{$('pl'+k[0].toUpperCase()+k[1]).hidden=k!==t});
+  if(!$('plN').options.length){$('plN').innerHTML=P.filter(p=>npsN(p[0])>=2).map(p=>`<option value="${p[0]}">NPS ${p[0]} · DN ${p[1]} · OD ${fx(p[3],1)} mm</option>`).join('');
+    $('plG').innerHTML=API5L.map((g,i)=>`<option value="${i}">${g[0]} (${g[1]}) · SMYS ${g[2]} MPa</option>`).join('');
+    $('plLc').innerHTML=B8F.map((c,i)=>`<option value="${i}">Class ${c[0]} · F ${c[1]}</option>`).join('');
+    $('plPt').innerHTML=Object.entries(PLPIG).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('')}
+  $('plS').innerHTML=Object.keys(r.p[4]).map(s=>`<option value="${s}">${/^\d/.test(s)?'Sch '+s:s} · ${fx(mmT(r.p[4][s]),2)} mm</option>`).join('');
+  $('plCode').value=PLS.code;$('plLc').value=String(PLS.lc);$('plN').value=PLS.n;$('plS').value=PLS.s;$('plG').value=String(PLS.g);$('plPt').value=PLS.pt;
+  document.querySelectorAll('#secPl .plG8').forEach(e=>e.style.display=r.b8?'':'none');
+  for(const[id,k]of[['plDp','dp'],['plL','L'],['plDh','dh'],['plT','T'],['plPr','pr'],['plQ','Q'],['plF','f'],['plCd','cd'],['plTj','tj'],['plTe','te']])if(document.activeElement!==$(id))$(id).value=PLS[k];
+  const tile=(a,b,u)=>`<div class="tile"><small>${esc(a)}</small><div class="fig-n">${b}<span> ${esc(u)}</span></div></div>`;
+  const li=a=>a.map(x=>`<li>${esc(x)}</li>`).join(''),line=`NPS ${r.p[0]}, ${fx(r.T,2)} mm wall, API 5L ${r.g[0]}`;
+  const over=PLS.dp>r.Pal?`The design pressure ${fx(PLS.dp,0)} bar is above what this pipe allows: ${fx(r.Pal,1)} bar at F ${r.F}. Choose a heavier wall or a higher grade.`:`This pipe allows up to ${fx(r.Pal,1)} bar at F ${r.F}; design ${fx(PLS.dp,0)} bar uses ${fx(PLS.dp/r.Pal*100,0)} %.`;
+  if(t==='ht'){const hl=r.hoop(r.Plo);
+    $('plHK').innerHTML=tile('Test, high point',fx(r.Pt,1),'bar')+tile('Low point',fx(r.Plo,1),'bar')+tile('Hoop at low point',fx(hl,0),'% SMYS')+tile('Water to fill',fx(r.V,r.V<100?1:0),'m³')+tile('Extra to pressurise',fx(r.dV,r.dV<10?2:1),'m³')+tile('Per 1 °C',fx(r.dPdT,2),'bar');
+    $('plHD').innerHTML=plHtSvg(r);
+    const m=[`${line}, ${fx(PLS.L,1)} km, ${r.b8?'B31.8 location class '+B8F[PLS.lc][0]:'B31.4'}. ${over}`];
+    if(r.b8)m.push(`B31.8, Table 841.3.2-1: test with water to at least ${r.fac} × the design pressure, ${fx(r.Pt,1)} bar, held at least 2 h. The test pressure fixes the MAOP: ${fx(r.Pt/r.fac,1)} bar at most.`);
+    else m.push(`B31.4, 437.4.1: at least 1.25 × the design pressure, ${fx(r.Pt,1)} bar, for at least 4 h. A buried line cannot be seen during the test, so hold at least 1.1 ×, ${fx(1.1*PLS.dp,1)} bar, for another 4 h as the leak test.`);
+    m.push(`The test pressure applies at the high point; the ${fx(PLS.dh,0)} m of water down to the low point adds ${fx(.0981*PLS.dh,1)} bar there. Hoop stress at the low point: ${fx(hl,0)} % of SMYS${hl>100?': over SMYS, the pipe will yield. Split the line into shorter test sections or lower the test pressure.':hl>95?': close to yield. Most owners cap the test at 95 to 100 % of SMYS: check the specification.':'.'}`);
+    m.push(`Filling takes about ${fx(r.fill,r.fill<10?1:0)} h at ${fx(PLS.pr,0)} m³/h. Fill from the low end behind a foam pig so the air goes out ahead of the water, and let the water settle to the ground temperature before you start the clock.`);
+    m.push(`A 1 °C change in the water moves the pressure about ${fx(r.dPdT,2)} bar (water at ${fx(PLS.T,0)} °C, pipe held by the soil). Log the water and ground temperature with the pressure, so a drop can be told from a leak.`);
+    m.push(`To raise the full line from 0 to ${fx(r.Pt,1)} bar takes about ${fx(r.dV*1000,0)} L more water. Plot pressure against water added: a straight line means little air; a curve that bends over early means trapped air, so vent and start again.`);
+    $('plHM').innerHTML=li(m);
+    const CK=['Test package approved: P&ID marked with limits, isometrics, weld and NDT records, coating and holiday test records','Test limits fixed with blinds or caps rated for the test pressure; valves inside the section open, seats not used as limits','Relief valve on the pump side set just above the test pressure','Calibrated gauge and pressure recorder, range about 1.5 to 2 × the test pressure, certificates in date','Temperature probes on the pipe and in the water, recorder running','Vents at the high points, drains at the low points','Water quality checked; inhibitor and biocide added where the water will stay in the line','Area cleared and barricaded; only the test crew near the line while under pressure','Dewatering plan ready: pigs, disposal point and permit'];
+    $('plCk').innerHTML=CK.map((x,i)=>`<li><label><input type="checkbox" data-i="${i}"${PLS.ck.includes(i)?' checked':''}><span>${esc(x)}</span></label></li>`).join('')}
+  if(t==='pg'){const v=PLS.Q/3600/r.A,h=PLS.L*1000/v/3600,pg=PLPIG[PLS.pt];
+    $('plPK').innerHTML=tile('Pig speed',fx(v,2),'m/s')+tile('Run time',h<1?fx(h*60,0):fx(h,1),h<1?'min':'h')+tile('Bore',fx(r.ID,1),'mm')+tile('Line volume',fx(r.V,r.V<100?1:0),'m³');
+    $('plPD').innerHTML=plPgSvg();
+    const m=[`${pg[0]} pigs usually run at ${pg[1]} to ${pg[2]} m/s. ${v<pg[1]?`At ${fx(v,2)} m/s the pig runs slow: it may stop and surge, mostly in gas. Raise the flow or plan a longer run.`:v>pg[2]?`At ${fx(v,2)} m/s the pig is too fast: wear on cups and, for tools, poor data. Cut the flow for the run.`:`At ${fx(v,2)} m/s the pig is in range.`}`,
+      'For gas, use the flow at line pressure, not standard m³/h: the gas behind the pig is compressed.',
+      'Bends on a piggable line: 3D or larger; 5D where the intelligent pig vendor asks. No mitres, no short-radius elbows and no reduced-bore valves between the traps.',
+      'Branches of about half the main size or more get guide bars (barred tee) so the pig does not turn into them; the pigging specification sets the size.',
+      'A gauging pig with an aluminium plate runs first on a new line: a bent plate means a dent or ovality to find before any intelligent pig goes in.'];
+    $('plPM').innerHTML=li(m);
+    $('plL1').innerHTML=li(['Check the trap is isolated: trap and kicker valves shut, pressure at zero on the gauge, vent open, drain open.','Open the door, load the pig until the cups seal in the reducer, close the door and lock it.','Close the drain, fill slowly through the kicker bypass and vent the air at the top.','Balance the pressure with the line, close the vent.','Open the trap valve, then the kicker valve.','Close the mainline valve slowly until the flow goes through the trap and pushes the pig out.','Watch the XPI flip, then open the mainline valve and shut the kicker and trap valves.']);
+    $('plL2').innerHTML=li(['Receiver isolated and checked: trap valve and bypass shut, pressure at zero, vent and drain closed.','Fill and balance with the line, then open the trap valve and the bypass.','Partly close the mainline valve so the flow goes through the receiver.','When the XPI shows the pig in, open the mainline valve and shut the trap valve and bypass.','Drain, vent and purge. Check the gas detector before you open the door: pig debris can hold H₂S and pyrophoric iron sulphide, so keep it wet.','Take the pig out, record its wear and the debris, and close the door.']);
+    $('plPT').innerHTML=`<thead><tr><th scope="col">Pig</th><th scope="col">What it does</th><th scope="col">When</th></tr></thead><tbody>`+[['Foam (swab)','Light cleaning, drying, proves the line is open','First run on a new or unknown line'],['Cup or disc pig with brushes','Pushes out wax, scale, sand and water','Regular cleaning, before inspection'],['Gauging pig','Aluminium plate shows dents and ovality','After construction, before ILI'],['Sphere','Separates batches, removes liquid in gas lines','Batching, condensate removal'],['Dewatering / drying pig','Pushes out test water, then dries with air or nitrogen','After the hydrotest'],['Intelligent pig (ILI)','MFL or UT measures wall loss, cracks; geometry tool finds dents','Baseline after construction, then every few years']].map(r=>`<tr><th scope="row">${esc(r[0])}</th><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')+'</tbody>'}
+  if(t==='cp'){const A=Math.PI*r.OD/1000*PLS.L*1000,I=A*PLS.f/100*PLS.cd/1000;
+    $('plCK').innerHTML=tile('Outside area',fx(A,0),'m²')+tile('Bare area',fx(A*PLS.f/100,0),'m²')+tile('Current needed',fx(I,I<10?2:1),'A')+tile('Test posts, about',String(Math.max(2,Math.ceil(PLS.L)+1)),'');
+    $('plCc').innerHTML=[['−850 mV','Pipe-to-soil potential, instant-off, against a copper/copper-sulphate electrode: the usual criterion (ISO 15589-1, AMPP SP0169).'],['100 mV','Polarisation shift: at least 100 mV between instant-off and depolarised potential. Useful where −850 mV is hard to reach.'],['−950 mV','Where sulphate-reducing bacteria are active, or above about 40 °C.'],['−1200 mV','Do not go more negative than about this (off): coating disbonding, and hydrogen in high-strength steel.']].map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('');
+    const m=[`${line}, ${fx(PLS.L,1)} km: ${fx(A,0)} m² of outside surface. With ${fx(PLS.f,1)} % of it bare at the end of life and ${fx(PLS.cd,0)} mA/m² on the bare steel, the line needs about ${fx(I,2)} A.`,
+      I<2?'At under about 2 A, galvanic anodes (magnesium in high-resistance soil, zinc in low) can do the job, with no power needed.':'At this current, impressed current is the usual answer: transformer-rectifier with a deep or shallow anode bed. Galvanic anodes suit short lines, crossings and stations.',
+      'Typical design figures: 3LPE about 1 to 3 % breakdown at end of life, FBE more; 10 to 20 mA/m² for bare steel in soil, higher in wet saline ground (sabkha). The CP design to ISO 15589-1 sets the numbers.',
+      'Insulating joints at each station boundary keep the CP current on the line; test posts every 1 to 2 km and at road crossings, casings and foreign line crossings.',
+      'Survey after commissioning: close-interval potential survey (CIPS) and DCVG to find coating faults, then yearly test-post readings.'];
+    $('plCM').innerHTML=li(m)}
+  if(t==='rt'){const k=plK(r.p[0]),ku=Math.max(k,PLS.kd),R=ku*r.OD/1000,Lb=Math.max(0,PLS.tj-2*PLS.te),ang=Lb/R*180/Math.PI;
+    if(document.activeElement!==$('plKd'))$('plKd').value=ku;$('plKd').min=k;
+    $('plRK').innerHTML=tile('Code minimum',`${k} D`,'')+tile('Radius used',fx(R,1),'m')+tile('Per diameter length',fx(57.2958/ku,2),'°')+tile('Most in one joint',fx(ang,1),'°');
+    $('plRD').innerHTML=plRtSvg(r,R,ang);
+    $('plRM').innerHTML=li([`NPS ${r.p[0]}: field cold bends at ${k} × D or more (B31.4 Table 434.7.1-1, B31.8 Table 841.2.3-1), ${fx(k*r.OD/1000,1)} m: at most ${fx(57.2958/k,2)}° per pipe diameter of length. Owner specifications often ask for 30 to 40 D on coated line pipe; this sketch uses ${ku} D, ${fx(R,1)} m.`,
+      `With ${fx(PLS.te,1)} m kept straight at each end of a ${fx(PLS.tj,1)} m joint, one joint takes up to ${fx(ang,1)}°. A bigger change of direction: spread it over several joints, or use an induction (hot) bend at 3D or 5D.`,
+      'Bend with a bending machine and a mandrel; check ovality (often 2.5 % of OD at most) and that the coating has no cracks: holiday test every bend.',
+      'Keep girth welds out of the bent length, and keep the longitudinal seam near the neutral axis (top or bottom of the bend is not the place).']);
+    $('plCv').innerHTML=`<thead><tr><th scope="col">Where</th><th scope="col">B31.4 · normal</th><th scope="col">B31.4 · rock</th><th scope="col">B31.8 · normal</th><th scope="col">B31.8 · rock</th></tr></thead><tbody>`+
+      [['Class 1, open country','750 mm','450 mm','610 mm','305 mm'],['Class 2','750 mm','450 mm','760 mm','460 mm'],['Industrial, commercial, residential (Class 3, 4)','900 mm','600 mm','760 mm','610 mm'],['Drainage ditch at roads and railways','900 mm','600 mm','915 mm','610 mm'],['River and stream crossings','1200 mm','450 mm','per crossing design','']]
+      .map(r=>`<tr><th scope="row">${esc(r[0])}</th>${r.slice(1).map(x=>`<td>${esc(x)}</td>`).join('')}</tr>`).join('')+`</tbody><caption class="note" style="caption-side:bottom;text-align:left;padding-top:8px">Cover is from the top of the pipe to the ground. B31.4 Table 434.6-1; B31.8 Table 841.1.11-1. Road and railway crossings often go deeper, in a casing or by HDD, as the road owner asks.</caption>`;
+    $('plVs').innerHTML=`<thead><tr><th scope="col">Code</th><th scope="col">Where</th><th scope="col">Block valve spacing</th></tr></thead><tbody>`+
+      [['B31.8 (846.1.1)','Class 1','16 km (10 mi) at most'],['B31.8','Class 2','12 km (7.5 mi)'],['B31.8','Class 3','6.4 km (4 mi)'],['B31.8','Class 4','4 km (2.5 mi)'],['B31.4 (434.15)','Liquids','At pump stations, both sides of water crossings wider than about 30 m, and where a leak could reach people or water; spacing set by a release study'],['B31.4','LPG, NGL, ammonia','12 km (7.5 mi) at most through industrial, commercial and residential areas']]
+      .map(r=>`<tr><th scope="row">${esc(r[0])}</th><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')+'</tbody>'}}
+if($('secPl')){
+  $('plTab').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;PLS.tab=b.dataset.t;plSave();renderPl()});
+  for(const[id,k,num]of[['plCode','code'],['plLc','lc',1],['plN','n'],['plS','s'],['plG','g',1],['plPt','pt']])$(id).onchange=e=>{PLS[k]=num?+e.target.value:e.target.value;plSave();renderPl()};
+  for(const[id,k,lo,hi]of[['plDp','dp',1,500],['plL','L',.1,2000],['plDh','dh',0,2000],['plT','T',4,50],['plPr','pr',1,5000],['plQ','Q',1,1e5],['plF','f',.1,100],['plCd','cd',1,100],['plTj','tj',6,24],['plTe','te',0,5],['plKd','kd',18,100]])
+    $(id).oninput=e=>{const v=parseFloat(e.target.value);if(!isFinite(v))return;PLS[k]=Math.min(hi,Math.max(lo,v));plSave();renderPl()};
+  $('plCk').addEventListener('change',e=>{const c=e.target.closest('input');if(!c)return;const i=+c.dataset.i;PLS.ck=PLS.ck.filter(x=>x!==i);if(c.checked)PLS.ck.push(i);plSave()});
+  renderPl()}
 /* ---------- pipe liners: thermoplastic (tight or loose fit) and grouted GRE inside a steel line ---------- */
 const LNT={
   tight:{n:'HDPE tight-fit',s:'Swagelining · rolldown · Tite Liner type',img:'liner-pull',fit:'The liner is made 2–5 % bigger than the steel ID, drawn through a die to shrink it, pulled in, then left to grow back hard against the steel: no gap, full pressure on the steel.',
@@ -4281,6 +4491,7 @@ if($('lnr')){
 const KW=[
   [/^(hot|hottap|hot-tap|hottapping|tap|tapping|coupon|cutter|هوت|تاب|تابنق|التابنق)$/,{sec:'secHot'}],
   [/^(coating|coatings|coat|paint|painting|lining|linings|3lpe|3lpp|fbe|galvanized|galvanised|galvanizing|wrap|tape|sleeve|cui|tsa|holiday|تغليف|كوتنج|كوتنق|الكوتنق|الكوتنج|طلاء|دهان|صبغ|تبطين)$/,{sec:'secCoat'}],
+  [/^(pipeline|pipelines|hydrotest|hydrostatic|pig|pigs|pigging|launcher|receiver|ili|cathodic|cp|anode|anodes|bend|bends|coldbend|cover|maop|بايبلاين|هايدروتست|كشط|كاشطة|كاثودية|انود)$/,{sec:'secPl'}],
   [/^(liner|liners|swagelining|rolldown|titeliner|بطانة|لاينر|اللاينر)$/,{sec:'secCoat',ln:1}],
   [/^(picker|pick|selector|advisor|choose|recommend|best|اختيار|اختار|افضل|أفضل|بايب)$/,{sec:'secPick'}],
   [/^(supplier|suppliers|vendor|vendors|stockist|stockists|distributor|distributors|مورد|موردين|الموردين|موردو)$/,{sec:'secSup'}],
@@ -4289,7 +4500,7 @@ const KW=[
   [/^(table|grid|chart)$/,{sec:'secTbl'}],[/^(pressure|bar|psi|mawp|hydrotest)$/,{sec:'secPrs'}],[/^(values|weight|kg|mass|area)$/,{sec:'secVals'}],[/^(info|about|help)$/,{sec:'secInfo'}],[/^(game|test|play|trainer|practice|inspection|vt)$/,{sec:'secGame'}],[/^(flange|flanges|bolt|bolts|stud|studs|gasket|gaskets|rating|class)$/,{sec:'secFlg'}],[/^(wn|weldneck|weld-neck)$/,{sec:'secFlg',ft:'WN'}],[/^(so|slip-on|slipon)$/,{sec:'secFlg',ft:'SO'}],[/^(sw|socket)$/,{sec:'secFlg',ft:'SW'}],[/^(blind|bl)$/,{sec:'secFlg',ft:'BL'}],[/^(lj|lap)$/,{sec:'secFlg',ft:'LJ'}],[/^(threaded|thd)$/,{sec:'secFlg',ft:'TH'}],[/^(rtj|ring)$/,{sec:'secFlg',ff:'RTJ'}],
   [/^(fitting|fittings|b16\.9)$/,{sec:'secFit'}],[/^(elbow|elbows|ell|90|lr)$/,{sec:'secFit',fk:'e90'}],[/^(sr)$/,{sec:'secFit',fk:'e90s'}],[/^(45)$/,{sec:'secFit',fk:'e45'}],[/^(return|180)$/,{sec:'secFit',fk:'r180'}],[/^(tee|tees)$/,{sec:'secFit',fk:'tee'}],[/^(reducer|reducers|conc|concentric)$/,{sec:'secFit',fk:'conc'}],[/^(ecc|eccentric)$/,{sec:'secFit',fk:'ecc'}],[/^(cap|caps)$/,{sec:'secFit',fk:'cap'}],[/^(stub|stubend)$/,{sec:'secFit',fk:'stub'}],[/^(cut|takeoff|take-off|spool)$/,{sec:'secFit',cut:1}],
   [/^(pipeline|pipelines|b31\.4|liquid)$/,{sec:'secPrs',pk:'314'}],[/^(b31\.8|gas)$/,{sec:'secPrs',pk:'318'}],[/^(api|5l|api5l)$/,{sec:'secPrs',pk:'314'}],[/^x(42|46|52|56|60|65|70|80)$/,{sec:'secPrs',pk:'314',gr:1}]];
-const SECN={secSize:'Size',secVals:'Values',secPrs:'Pressure',weld:'Welding',secTbl:'Table',secWater:'Water',secFit:'Fittings',secFlg:'Flanges',secHot:'Hot tap',secCoat:'Coating',secPick:'Pipe picker',secSup:'Suppliers',secGame:'Weld test',secInfo:'Info'};
+const SECN={secSize:'Size',secVals:'Values',secPrs:'Pressure',weld:'Welding',secTbl:'Table',secWater:'Water',secFit:'Fittings',secFlg:'Flanges',secHot:'Hot tap',secCoat:'Coating',secPl:'Pipelines',secPick:'Pipe picker',secSup:'Suppliers',secGame:'Weld test',secInfo:'Info'};
 const DEC={'.125':'1/8','.25':'1/4','.375':'3/8','.5':'1/2','.75':'3/4'};
 function qParse(q){
   let s=' '+q.toLowerCase().replace(/[″”"]/g,' in ').replace(/(\d)\s*(inch|in)\b/g,'$1 ').replace(/\bnps\b/g,' ').replace(/[,;]+/g,' ')+' ';
@@ -4351,7 +4562,7 @@ const LTH={classic:'<rect x="3" y="3" width="20" height="3" rx="1"/><rect x="3" 
   ops:'<circle cx="13" cy="13" r="6" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="13" cy="13" r="2"/><rect x="1" y="2" width="6" height="5" rx="1" opacity=".55"/><rect x="19" y="2" width="6" height="5" rx="1" opacity=".55"/><rect x="1" y="19" width="6" height="5" rx="1" opacity=".55"/><rect x="19" y="19" width="6" height="5" rx="1" opacity=".55"/>',
   flow:'<circle cx="4" cy="5" r="2.5"/><circle cx="13" cy="5" r="2.5"/><circle cx="22" cy="5" r="2.5" opacity=".5"/><rect x="4" y="4.3" width="18" height="1.4" opacity=".6"/><rect x="2" y="10" width="22" height="8" rx="1" opacity=".5"/><rect x="13" y="20" width="11" height="4" rx="1.5"/>'};
 /* [title, kicker, short name] in page order */
-const SEC={secHome:['Home','Pipetica','Home'],secSize:['Size and wall','Pipe','Size'],secVals:['Values','Pipe','Values'],secPrs:['Pressure','Design','Pressure'],weld:['Welding','Join','Welding'],secTbl:['Full table','Pipe','Table'],secWater:['Water pipes','Plastics','Water'],secFit:['Fittings','ASME B16.9','Fittings'],secFlg:['Flanges','ASME B16.5','Flanges'],secHot:['Hot tap','Live line','Hot tap'],secCoat:['Coating','Corrosion','Coating'],secPick:['Pipe picker','Choose','Picker'],secSup:['Suppliers','GCC','Suppliers'],secGame:['Weld test','Practice','Weld test'],secInfo:['About','Pipetica','About']};
+const SEC={secHome:['Home','Pipetica','Home'],secSize:['Size and wall','Pipe','Size'],secVals:['Values','Pipe','Values'],secPrs:['Pressure','Design','Pressure'],weld:['Welding','Join','Welding'],secTbl:['Full table','Pipe','Table'],secWater:['Water pipes','Plastics','Water'],secFit:['Fittings','ASME B16.9','Fittings'],secFlg:['Flanges','ASME B16.5','Flanges'],secHot:['Hot tap','Live line','Hot tap'],secCoat:['Coating','Corrosion','Coating'],secPl:['Pipelines','B31.4 · B31.8','Pipelines'],secPick:['Pipe picker','Choose','Picker'],secSup:['Suppliers','GCC','Suppliers'],secGame:['Weld test','Practice','Weld test'],secInfo:['About','Pipetica','About']};
 const SIDS=Object.keys(SEC),FLOW=['secSize','secVals','secPrs','secFit','secFlg','weld','secTbl'],DOCK=['secHome','secSize','secPrs','secFit','secFlg'];
 const HOMEI='<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 15L16 5l11 10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 13v13h16V13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><rect x="13" y="18" width="6" height="8" fill="var(--heat)"/></svg>';
 const MOREI='<svg viewBox="0 0 32 32" aria-hidden="true"><g fill="currentColor"><rect x="5" y="5" width="9" height="9" rx="2"/><rect x="18" y="5" width="9" height="9" rx="2"/><rect x="5" y="18" width="9" height="9" rx="2"/></g><rect x="18" y="18" width="9" height="9" rx="2" fill="var(--heat)"/></svg>';
@@ -4396,7 +4607,7 @@ function showSec(id,el){if(LAY==='ops'&&id==='secHome')requestAnimationFrame(()=
   if(window.parent!==window)parent.postMessage({bw:'sec',id},'*')}
 /* ---------- control room: a live board for the home screen ---------- */
 const OPS={last:SEC[CUR]&&CUR!=='secHome'?CUR:'secSize',log:[],snap:null,raf:0,built:false};
-const OSC={secSize:'#4f8cff',secVals:'#4f8cff',secTbl:'#4f8cff',secPrs:'#36c9e6',weld:'#ffb020',secFit:'#ff5c9a',secFlg:'#c77dff',secPick:'#36c9e6',secHot:'#ff7a45',secCoat:'#e0b341',secSup:'#2fd27a',secWater:'#36d39a',secGame:'#ffb020',secInfo:'#8a94a2',secHome:'#4f8cff'};
+const OSC={secSize:'#4f8cff',secVals:'#4f8cff',secTbl:'#4f8cff',secPrs:'#36c9e6',weld:'#ffb020',secFit:'#ff5c9a',secFlg:'#c77dff',secPick:'#36c9e6',secHot:'#ff7a45',secCoat:'#e0b341',secPl:'#ff8f5a',secSup:'#2fd27a',secWater:'#36d39a',secGame:'#ffb020',secInfo:'#8a94a2',secHome:'#4f8cff'};
 const ODIAL=['secSize','secVals','secPrs','weld','secFit','secFlg','secWater','secTbl'];
 const OST=['secSize','secPrs','weld','secFit','secFlg','secWater'];
 const LOGO='<svg viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="230" fill="#0b1f3a"/><g transform="translate(242.5,162.0) scale(3.500)"><g fill="#f6f1e7"><path d="M-10,0 H46 V182 Q46,195 60,200 H-14 Q0,195 0,182 V10 Q0,3 -10,0 Z"/><path d="M40,0 H104 A64,64 0 0 1 104,128 H40 Z"/></g><circle cx="104" cy="64" r="27" fill="#0b1f3a"/><circle cx="104" cy="64" r="46" fill="none" stroke="#c9a24a" stroke-width="7"/></g></svg>';
