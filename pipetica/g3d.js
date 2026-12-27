@@ -6,7 +6,7 @@ import {WebGLRenderer,Scene,PerspectiveCamera,Group,Mesh,MeshStandardMaterial,Me
   BoxGeometry,CylinderGeometry,TorusGeometry,SphereGeometry,PlaneGeometry,BufferGeometry,Float32BufferAttribute,InstancedMesh,
   Vector3,Color,DoubleSide,FrontSide,PMREMGenerator,NeutralToneMapping,SRGBColorSpace,Plane,PCFShadowMap,DirectionalLight,
   HemisphereLight,ShadowMaterial,Quaternion,Euler,Object3D,Box3,CatmullRomCurve3,RoomEnvironment,mergeGeometries,
-  Brush,Evaluator,ADDITION,SUBTRACTION,INTERSECTION,Shape,Path,ExtrudeGeometry,CanvasTexture,Points,PointsMaterial,BufferAttribute} from './vendor/three-bw.js';
+  Brush,Evaluator,ADDITION,SUBTRACTION,INTERSECTION,Shape,Path,ExtrudeGeometry,CanvasTexture,Points,PointsMaterial,BufferAttribute,TubeGeometry,CurvePath,LineCurve3} from './vendor/three-bw.js';
 
 const TAU=Math.PI*2,PI=Math.PI;
 /* quarter cut: removes y > 0 and z > 0 (top front), the same quarter as the drawings */
@@ -577,3 +577,80 @@ export function blindView(c2){const v=new View(c2,1.25,.44,.46,.9,1.05),M=partMa
   function setU(u){U=u;if(!S||S.mode!=='spec'||!FL)return;const cl=x=>Math.max(0,Math.min(1,x)),e=x=>x*x*(3-2*x),a=cl(u/.25),b=cl((u-.25)/.5),c=cl((u-.75)/.25);
     const sp=(e(a)-e(c))*Sp;FL.position.x=gap/2+sp;FR.position.x=-gap/2-sp;ST.visible=sp<Sp*.25;BP.rotation.x=PI*e(b)}
   return{get ok(){return v.ok},build(s){build(s)},setU,draw(st){v.draw(st)}}}
+
+/* ---------- pipe supports on a rack: pump, riser, rack run, corner, run to a vessel ----------
+   build(s): s = {D: pipe OD m, Di: insulated OD m, cfg: {r: 'none'|'rigid'|'spring', x: [6 types], z: [4 types]}}; types '', 'shoe', 'guide', 'stop', 'anchor'.
+   setHeat(u, mv): start-up 0..1 with the displacement model from the page (mv); pick(px, py): the slot under a screen point. */
+const SPL={RX:[3,9,15,21,27,33],RZ:[3,9,15,21],XE:35,ZV:24,Y0:.8,YR:6.8,YH:9.4};
+function slotTex(t,bg){const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');x.fillStyle=bg;x.beginPath();x.arc(32,32,29,0,7);x.fill();
+  x.lineWidth=4;x.strokeStyle='#fff';x.stroke();x.fillStyle='#fff';x.font='700 34px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(String(t),32,34);const tx=new CanvasTexture(c);tx.colorSpace=SRGBColorSpace;return tx}
+export function supportView(c2){const v=new View(c2,1.78,.47,.64,.9,1.05),{RX,RZ,XE,ZV,Y0,YR,YH}=SPL;
+  const clad=phy('#cdd3da',1,.3,{clearcoat:.4,clearcoatRoughness:.3}),stl=std('#55606d',.55,.5),conc=std('#bdb6aa',0,.92),pumpM=std('#2f6db5',.3,.45),motM=std('#3a3f46',.5,.5),
+    vesM=phy('#dfe3e8',.25,.45),shoeM=std('#7b848f',.7,.45),guideM=std('#2f7de0',.35,.5),stopM=std('#e0892f',.35,.5),ancM=std('#c0392b',.35,.5),sprM=std('#f0c419',.3,.5),rodM=std('#3d434b',.7,.4),
+    alertM=new MeshBasicMaterial({color:'#ff2d1a',transparent:true,opacity:.55,depthWrite:false}),bare=std('#5d6670',.7,.46);
+  let G=null,DYN=null,PIPE=null,AL=null,S=null,labels=[],slots=[],shoes=[],q=new Quaternion(),e=new Euler(),mv=null,U=0;
+  const add=(P,g,m,cast=true)=>{const o=mesh(g,m,cast);P.add(o);return o};
+  const B=(P,c,h,m)=>add(P,box(c,h),m);
+  /* the line's centreline, with rounded corners; each point knows which leg it is on */
+  function base(){const P=[],rc=1.2,st=.3,H=YR-Y0;
+    for(let y=Y0;y<YR-rc;y+=st)P.push({p:new Vector3(0,y,0),k:'r',a:y});
+    for(let i=0;i<=8;i++){const t=i/8*PI/2;P.push({p:new Vector3(rc-rc*Math.cos(t),YR-rc+rc*Math.sin(t),0),k:'c1',a:i/8})}
+    for(let x=rc+st;x<XE-rc;x+=st)P.push({p:new Vector3(x,YR,0),k:'x',a:x});
+    for(let i=0;i<=8;i++){const t=i/8*PI/2;P.push({p:new Vector3(XE-rc+rc*Math.sin(t),YR,rc-rc*Math.cos(t)),k:'c2',a:i/8})}
+    for(let z=rc+st;z<=ZV+1e-6;z+=st)P.push({p:new Vector3(XE,YR,z),k:'z',a:z});
+    let s0=0;P.forEach((o,i)=>{if(i)s0+=o.p.distanceTo(P[i-1].p);o.s=s0});return P}
+  let BASE=base();
+  function disp(o){const out=new Vector3();if(!mv||U<=0)return out;const u=U,K=mv.K,ep=mv.eps,cl=t=>Math.max(0,Math.min(1,t)),sm=t=>t*t*(3-2*t);
+    const dxAt=x=>ep*(x-mv.xa)*K*u,dzAt=z=>ep*(z-mv.za)*K*u;
+    const xl=mv.latX.length?Math.max(...mv.latX):0,zl=mv.latZ.length?Math.min(...mv.latZ):ZV;
+    const onX=x=>{const d=new Vector3(dxAt(x),0,0);d.z=dzAt(0)*sm(cl((x-xl)/Math.max(.1,XE-xl)));if(mv.bowX&&x>mv.bowX[0]&&x<mv.bowX[1])d.z+=1.1*u*Math.sin(PI*(x-mv.bowX[0])/(mv.bowX[1]-mv.bowX[0]));return d};
+    const onZ=z=>{const d=new Vector3(0,0,dzAt(z));d.x=dxAt(XE)*sm(cl((zl-z)/Math.max(.1,zl)));if(mv.bowZ&&z>mv.bowZ[0]&&z<mv.bowZ[1])d.x+=1.1*u*Math.sin(PI*(z-mv.bowZ[0])/(mv.bowZ[1]-mv.bowZ[0]));return d};
+    const onR=y=>{const t=(y-Y0)/(YR-Y0);return new Vector3(dxAt(0)*sm(cl(t)),ep*(y-Y0)*K*u,0)};
+    if(o.k==='r')out.copy(onR(o.a));else if(o.k==='x')out.copy(onX(o.a));else if(o.k==='z')out.copy(onZ(o.a));
+    else if(o.k==='c1')out.copy(onR(YR)).lerp(onX(1.2),o.a);else out.copy(onX(XE)).lerp(onZ(1.2),o.a);
+    for(const sg of mv.sag||[])if(o.s>sg[0]&&o.s<sg[1]&&o.k!=='r')out.y-=sg[2]*u*Math.sin(PI*(o.s-sg[0])/(sg[1]-sg[0]));
+    return out}
+  function pipe(){if(!S)return;if(PIPE){G.remove(PIPE);PIPE.geometry.dispose()}
+    const pts=BASE.map(o=>o.p.clone().add(disp(o)));const cv=new CatmullRomCurve3(pts,false,'catmullrom',.2);
+    PIPE=mesh(new TubeGeometry(cv,pts.length*2,S.Di/2,18,false),clad);G.add(PIPE);
+    for(const sh of shoes){const o=sh.o,d=disp(o);sh.m.position.set(sh.fx?0:d.x,0,sh.fz?0:d.z)}}
+  function support(P,t,at,dir){/* at: pipe centre; dir 'x' or 'z' (run direction); C/H give centre and half sizes as (along, up, across) */
+    const r=S.Di/2,yb=at.y-r-.32,ax=dir==='x',V=(al,y,la)=>ax?[al,y,la]:[la,y,al];
+    const g=new Group();g.position.set(at.x,0,at.z);P.add(g);const sh=new Group();g.add(sh);const bx=(Pp,c,h,m)=>B(Pp,V(...c),V(...h),m);
+    bx(sh,[0,yb+.02,0],[.25,.02,.15],shoeM);bx(sh,[0,yb+.16,0],[.25,.12,.02],shoeM);bx(sh,[0,yb+.30,0],[.25,.02,.13],shoeM);
+    if(t==='guide')for(const sg of[1,-1])bx(g,[0,yb+.07,sg*.22],[.14,.07,.04],guideM);
+    if(t==='stop')for(const sg of[1,-1])bx(g,[sg*.33,yb+.07,0],[.04,.07,.13],stopM);
+    if(t==='anchor'){bx(g,[0,yb+.03,0],[.42,.03,.28],ancM);for(const sg of[1,-1]){bx(g,[0,yb+.17,sg*.16],[.3,.13,.015],ancM);bx(g,[sg*.31,yb+.17,0],[.015,.13,.16],ancM)}}
+    return{sh,fx:t==='anchor'||(t==='stop'&&ax)||(t==='guide'&&!ax),fz:t==='anchor'||(t==='stop'&&!ax)||(t==='guide'&&ax)}}
+  function build(s){v.clear();v.cut=false;S=s;G=new Group();v.root.add(G);shoes=[];labels=[];slots=[];const r=s.Di/2,yb=YR-r-.32,D=s.D;
+    /* racks */
+    RX.forEach(x=>{for(const sg of[1,-1])B(G,[x,yb/2,sg*2],[.12,yb/2,.12],stl);B(G,[x,yb-.12,0],[.12,.12,2.2],stl);B(G,[x,.15,0],[.5,.15,2.4],conc)});
+    RZ.forEach(z=>{for(const sg of[1,-1])B(G,[XE+sg*2,yb/2,z],[.12,yb/2,.12],stl);B(G,[XE,yb-.12,z],[2.2,.12,.12],stl);B(G,[XE,.15,z],[2.4,.15,.5],conc)});
+    /* frame over the riser for the hanger */
+    for(const sg of[1,-1])B(G,[.6,YH/2,sg*1.8],[.12,YH/2,.12],stl);B(G,[.6,YH,0],[.14,.14,2],stl);
+    /* pump: base, casing, motor, discharge up into the riser */
+    B(G,[-1.1,.12,0],[1.9,.12,.6],conc);add(G,cylX(.42,-.35,.35,.62,0,32),pumpM);add(G,cylY(D/2*1.15,.62,Y0,0,0,24),pumpM);add(G,cylY(D/2*1.6,Y0-.05,Y0,0,0,24),pumpM);
+    add(G,cylX(.32,-2.6,-.9,.55,0,28),motM);add(G,cylX(.08,-.9,-.35,.6,0,12),rodM);
+    /* vessel with its nozzle at the end of the line */
+    const vr=1.7,vz=ZV+.7+vr;add(G,cylY(vr,1.2,9,XE,vz,48),vesM);add(G,new SphereGeometry(vr,40,16,0,TAU,0,PI/2).scale(1,.5,1).translate(XE,9,vz),vesM);
+    add(G,cylZ(D/2*1.1,ZV,ZV+.75,XE,YR,24),vesM);add(G,cylZ(D/2*1.8,ZV-.05,ZV+.02,XE,YR,24),vesM);for(const sg of[1,-1])add(G,cylY(.12,0,1.2,XE+sg*1.2,vz,12),stl);
+    /* bare pipe stubs at both ends, where the insulation stops */
+    add(G,cylY(D/2,Y0,Y0+.25,0,0,24),bare);add(G,cylZ(D/2,ZV-.25,ZV,XE,YR,24),bare);
+    /* supports and slot labels */
+    DYN=new Group();G.add(DYN);
+    const lab=(t,pos,key,bg)=>{const m=new Mesh(new PlaneGeometry(1.5,1.5),new MeshBasicMaterial({map:slotTex(t,bg),transparent:true,depthTest:false}));m.position.copy(pos);m.renderOrder=5;G.add(m);labels.push(m);slots.push({key,pos:pos.clone()})};
+    RX.forEach((x,i)=>{const t=s.cfg.x[i];if(t){const o=BASE.reduce((a,b)=>Math.abs(b.a-x)<Math.abs(a.a-x)&&b.k==='x'?b:a,BASE.find(b=>b.k==='x'));const sp=support(DYN,t,new Vector3(x,YR,0),'x');shoes.push({m:sp.sh,o,fx:sp.fx,fz:sp.fz})}
+      lab(i+1,new Vector3(x,YR+r+1.1,0),'x'+i,t?'#2b6de0':'#7b8694')});
+    RZ.forEach((z,i)=>{const t=s.cfg.z[i];if(t){const o=BASE.reduce((a,b)=>Math.abs(b.a-z)<Math.abs(a.a-z)&&b.k==='z'?b:a,BASE.find(b=>b.k==='z'));const sp=support(DYN,t,new Vector3(XE,YR,z),'z');shoes.push({m:sp.sh,o,fx:sp.fx,fz:sp.fz})}
+      lab(RX.length+i+1,new Vector3(XE,YR+r+1.1,z),'z'+i,t?'#2b6de0':'#7b8694')});
+    if(s.cfg.r!=='none'){const top=YH-.14,bot=YR+r+.02;add(DYN,cylY(.025,bot,top,.6,0,8),rodM);B(DYN,[.6,bot-.02,0],[.06,.04,r+.05],rodM);
+      if(s.cfg.r==='spring')add(DYN,cylY(.2,top-1.05,top-.35,.6,0,24),sprM)}
+    lab('R',new Vector3(-.6,YR+r+.9,0),'r',s.cfg.r!=='none'?'#2b6de0':'#7b8694');
+    AL=new Group();G.add(AL);
+    const b=new Box3().setFromObject(G);v.fit(b);v.ok=true;pipe();alerts()}
+  function alerts(){if(!AL)return;AL.clear();if(!mv||U<.6)return;const r=S.Di/2+.25,at={pump:[0,Y0+.2,0],vessel:[XE,YR,ZV-.4],elbow:[XE,YR,0],riser:[0,YR,0]};
+    for(const a of mv.alerts||[]){let p=at[a];if(!p&&/^x\d/.test(a))p=[RX[+a.slice(1)],YR,0];if(!p&&/^z\d/.test(a))p=[XE,YR,RZ[+a.slice(1)]];if(!p)continue;
+      const m=new Mesh(new SphereGeometry(r*1.25,24,16),alertM);m.position.set(...p);AL.add(m)}}
+  function setHeat(u,m){U=u;mv=m;pipe();alerts()}
+  function pick(px,py){if(!v.ok||!v.w)return null;let best=null,bd=34;for(const sl of slots){const p=sl.pos.clone().project(v.cam);const x=(p.x+1)/2*v.w,y=(1-p.y)/2*v.h,d=Math.hypot(x-px,y-py);if(d<bd){bd=d;best=sl.key}}return best}
+  return{get ok(){return v.ok},build,setHeat,pick,draw(st){const pi=Math.max(-1.45,Math.min(1.45,st.pitch+(st.tp||0)));e.set(pi,st.yaw+(st.ty||0),0,'XYZ');q.setFromEuler(e).invert();for(const l of labels)l.quaternion.copy(q);v.draw(st)}}}
