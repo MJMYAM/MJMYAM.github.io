@@ -475,8 +475,9 @@ export function leakView(c2){const v=new View(c2,1.25,.46,.5,.9,1.05),M=partMats
   const pts=new Points(pg,drop);pts.frustumCulled=false;v.s.add(pts);
   const poolM=new MeshPhysicalMaterial({color:'#20160a',roughness:.08,metalness:0,clearcoat:1,clearcoatRoughness:.05,transparent:true,opacity:.85});
   const pool=new Mesh(new SphereGeometry(1,40,12,0,TAU,0,PI/2),poolM);pool.visible=false;v.s.add(pool);
-  let G=null,S=null,K=1,lv=0,last=0,wet=0,run=false,src=[],floorY=0,g0=new Vector3();
-  function build(s){v.clear();v.cut=false;S=s;G=new Group();
+  const wetM=new MeshPhysicalMaterial({color:'#1a1006',roughness:.05,clearcoat:1,clearcoatRoughness:.05,transparent:true,opacity:0,depthWrite:false});let wets=[];
+  let G=null,S=null,K=1,lv=0,last=0,wet=0,run=false,src=[],floorY=0,g0=new Vector3(),Rr=1,Wx=.01;
+  function build(s){v.clear();v.cut=false;S=s;G=new Group();for(const m of wets){v.s.remove(m);m.geometry.dispose()}wets=[];
     const f=Object.assign({},s,{type:'WN'}),gap=3,O=f.O/2,ro=f.D/2,ri=ro-f.t,ye=f.rfh+f.Y,L=Math.max(f.D*1.1,140);
     for(const sg of[1,-1]){const pr=flangeProfile(f).map(([a,r])=>[sg*(a+gap/2),r]),hl=[];
       for(const[y,z]of ring(f.nb,f.W/2))hl.push(cylX(f.dh/2,sg*(gap/2-1),sg*(gap/2+f.rfh+f.tf+1),y,z,20));
@@ -489,25 +490,38 @@ export function leakView(c2){const v=new View(c2,1.25,.46,.5,.9,1.05),M=partMats
     for(const[y,z]of ring(f.nb,f.W/2)){gs.push(cylX(f.db*25.4/2*.98,-ln,ln,y,z,14));for(const sg of[1,-1])gs.push(new CylinderGeometry(hx*1.15,hx*1.15,f.db*25.4*.95,6).rotateZ(PI/2).translate(sg*(x1+f.db*25.4*.48),y,z))}
     add(G,merge(gs),M.bolt);
     const b=new Box3().setFromObject(G);K=4/Math.max(1,b.getSize(new Vector3()).length());G.scale.setScalar(K);G.position.y=O*K*.35;G.updateMatrixWorld(true);
-    v.root.add(G);const bb=new Box3().setFromObject(G);bb.min.y-=O*K*.55;v.fit(bb);floorY=v.floor.position.y;
+    g0.set(0,O*K*.35,0);v.root.add(G);const bb=new Box3().setFromObject(G);bb.min.y-=O*K*.55;v.fit(bb);floorY=v.floor.position.y;
     /* leak points on the rim, in world space; the joint's ring at the gasket gap */
-    src=(s.leaks||[]).map(q=>{const y=O*Math.cos(q.a),z=-O*Math.sin(q.a),p=new Vector3(0,y,z).applyMatrix4(G.matrixWorld),n=new Vector3(0,Math.cos(q.a),-Math.sin(q.a));return{p,n,f:q.f}});
-    g0.set(0,O*K*.35,0);const liq=s.tone==='oil'||s.tone==='wat';pts.material=liq?drop:vap;
-    drop.color.set(s.tone==='oil'?'#2a1a07':'#6fb6ff');drop.size=O*K*(s.tone==='oil'?.13:.11);vap.color.set(s.tone==='stm'?'#f4f7fa':'#c3ccd6');vap.opacity=s.tone==='stm'?.55:.32;vap.size=O*K*1.5;
+    src=(s.leaks||[]).map(q=>{const y=O*Math.cos(q.a),z=O*Math.sin(q.a),p=new Vector3(0,y,z).applyMatrix4(G.matrixWorld),n=new Vector3(0,Math.cos(q.a),Math.sin(q.a));return{p,n,f:q.f,a:((q.a%TAU)+TAU)%TAU}});
+    Rr=O*K*1.015;Wx=(gap/2+f.tf*.45)*K;
+    /* the wet line: where the liquid has run down the rim from the leak to the bottom */
+    wetM.color.set(s.tone==='oil'?'#1a1006':'#5aa8f0');wetM.opacity=0;
+    if(s.tone==='oil'||s.tone==='wat')for(const q of src){const L=Math.abs(PI-q.a);if(L<.05)continue;const th0=q.a<PI?PI/2-PI:PI/2-q.a,mir=true;
+      const tg=new TorusGeometry(Rr,O*K*.022,6,Math.max(8,Math.round(L*24)),L).scale(1,1,1).rotateZ(th0).rotateY(PI/2);tg.scale(1,1,1);
+      const m=new Mesh(tg,wetM);m.scale.set(Wx/(O*K*.022)*.3,1,-1);m.position.y=g0.y;v.s.add(m);wets.push(m)}
+    const liq=s.tone==='oil'||s.tone==='wat';pts.material=liq?drop:vap;
+    drop.color.set(s.tone==='oil'?'#2a1a07':'#6fb6ff');drop.size=O*K*(s.tone==='oil'?.085:.075);vap.color.set(s.tone==='stm'?'#f4f7fa':'#c3ccd6');vap.opacity=s.tone==='stm'?.5:.3;vap.size=O*K*.75;
     poolM.color.set(s.tone==='oil'?'#1c1206':'#3d8fe0');poolM.opacity=s.tone==='oil'?.9:.45;pool.visible=false;wet=0;
     pl.fill(0);for(let i=0;i<NP;i++)pp[3*i+1]=-1e3;pg.attributes.position.needsUpdate=true;lv=0;v.ok=true}
   function tick(now){if(!S)return false;const dt=Math.min(.04,last?(now-last)/1000:.016);last=now;const liq=S.tone==='oil'||S.tone==='wat',R=S.O/2*K;
-    const on=src.filter(q=>lv>=q.f);let born=on.length?Math.round((liq?520:140)*dt*(.4+lv)*Math.min(3,on.length)):0;
-    for(let i=0;i<NP;i++){if(pl[i]<=0){if(born>0){born--;const q=on[(Math.random()*on.length)|0],sp=(liq?1.7:1.3)*R*(.5+lv)*(.7+Math.random()*.5),j=liq?.14:.4;
-          const t=new Vector3(1,0,0),bn=new Vector3().crossVectors(q.n,t);
-          pp[3*i]=q.p.x+(Math.random()-.5)*.004;pp[3*i+1]=q.p.y;pp[3*i+2]=q.p.z;
-          const d=q.n.clone().multiplyScalar(sp).addScaledVector(bn,(Math.random()-.5)*sp*j).addScaledVector(t,(Math.random()-.5)*sp*(liq?.25:.6));
-          if(liq&&Math.random()<.3)d.multiplyScalar(.06+Math.random()*.1);pv[3*i]=d.x;pv[3*i+1]=d.y;pv[3*i+2]=d.z;pl[i]=liq?3:1.4+Math.random()*.6;pk[i]=0}else{pp[3*i+1]=-1e3;continue}}
-      pl[i]-=dt;if(liq){pv[3*i+1]-=9.8*.55*dt*1.0*(R*2.2);pp[3*i]+=pv[3*i]*dt;pp[3*i+1]+=pv[3*i+1]*dt;pp[3*i+2]+=pv[3*i+2]*dt;
-          if(pp[3*i+1]<=floorY+.002){pl[i]=0;wet=Math.min(1,wet+.00012);pp[3*i+1]=-1e3}}
-      else{const dr=Math.exp(-2.2*dt);pv[3*i]*=dr;pv[3*i+2]*=dr;pv[3*i+1]=pv[3*i+1]*dr+(S.tone==='stm'?.9:.25)*R*dt;pp[3*i]+=pv[3*i]*dt;pp[3*i+1]+=pv[3*i+1]*dt;pp[3*i+2]+=pv[3*i+2]*dt}}
+    /* liquid weeps out of the gap, runs round the rim under gravity and drips from the bottom (6 o'clock);
+       gas and steam leave the gap as a jet at line pressure, then slow down and rise */
+    const on=src.filter(q=>lv>=q.f),cy=g0.y;let born=on.length?Math.round((liq?60:240)*dt*(.3+lv)*Math.min(3,on.length)):0;
+    for(let i=0;i<NP;i++){if(pl[i]<=0){if(born>0){born--;const q=on[(Math.random()*on.length)|0];
+          if(liq){pk[i]=1;pv[3*i]=q.a+(Math.random()-.5)*.04;pv[3*i+2]=q.a<=PI?1:-1;pv[3*i+1]=.7+Math.random()*.6;pp[3*i]=(Math.random()-.5)*Wx;pl[i]=12}
+          else{const sp=2.3*R*(.5+lv)*(.8+Math.random()*.4),t=new Vector3(1,0,0),bn=new Vector3().crossVectors(q.n,t),d=q.n.clone().multiplyScalar(sp).addScaledVector(bn,(Math.random()-.5)*sp*.1).addScaledVector(t,(Math.random()-.5)*sp*.12);
+            pp[3*i]=q.p.x;pp[3*i+1]=q.p.y;pp[3*i+2]=q.p.z;pv[3*i]=d.x;pv[3*i+1]=d.y;pv[3*i+2]=d.z;pk[i]=0;pl[i]=1.5+Math.random()*.7}}
+        else{pp[3*i+1]=-1e3;continue}}
+      pl[i]-=dt;
+      if(liq&&pk[i]===1){let A=pv[3*i];const g=Math.abs(Math.sin(A));A+=pv[3*i+2]*pv[3*i+1]*(.35+1.6*g)*dt;pv[3*i]=A;
+        pp[3*i+1]=cy+Rr*Math.cos(A);pp[3*i+2]=Rr*Math.sin(A);
+        if(Math.cos(A)<-.996||(pv[3*i+2]>0?A>=PI:A<=PI)){pk[i]=2;pp[3*i+1]=cy-Rr-.004;pp[3*i+2]=0;pv[3*i+1]=0;pv[3*i]=pp[3*i];pl[i]=.25+Math.random()*.5}}
+      else if(liq&&pk[i]===2){pp[3*i]+=(-pp[3*i])*Math.min(1,3*dt);if(pl[i]<=0){pk[i]=0;pv[3*i]=0;pv[3*i+2]=0;pv[3*i+1]=-.02;pl[i]=4}}
+      else if(liq){pv[3*i+1]-=9.8*.55*dt*(R*2.2);pp[3*i+1]+=pv[3*i+1]*dt;if(pp[3*i+1]<=floorY+.002){pl[i]=0;wet=Math.min(1,wet+.0004);pp[3*i+1]=-1e3}}
+      else{const dr=Math.exp(-2.6*dt);pv[3*i]*=dr;pv[3*i+2]*=dr;pv[3*i+1]=pv[3*i+1]*dr+(S.tone==='stm'?1.1:.45)*R*dt;pp[3*i]+=pv[3*i]*dt;pp[3*i+1]+=pv[3*i+1]*dt;pp[3*i+2]+=pv[3*i+2]*dt}}
+    if(liq&&on.length)wetM.opacity=Math.min(S.tone==='oil'?.85:.42,wetM.opacity+dt*.4);
     pg.attributes.position.needsUpdate=true;
-    if(liq&&wet>0){pool.visible=true;const lowest=src.reduce((a,q)=>q.p.y<a.p.y?q:a,src[0]);const s2=R*(.2+.9*Math.sqrt(wet));pool.scale.set(s2,.004,s2*.8);pool.position.set(lowest.p.x,floorY+.001,lowest.p.z*.4)}
+    if(liq&&wet>0){pool.visible=true;const s2=R*(.15+.8*Math.sqrt(wet));pool.scale.set(s2,.004,s2*.8);pool.position.set(0,floorY+.001,0)}
     return true}
   return{get ok(){return v.ok},get busy(){return run},build(s){build(s)},draw(st){v.draw(st)},tick,
     setLevel(u){lv=u},start(){run=true;last=0},stop(){run=false}}}
