@@ -191,6 +191,10 @@ header.top{background:var(--card);padding-top:env(safe-area-inset-top,0px)}
 .bqw button{min-width:4.5em}
 .bqhud{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}.bqhud>div{border:1px solid var(--line);border-radius:8px;padding:8px 10px;display:grid;gap:5px;background:var(--card)}.bqhud span{font:600 11px var(--fh);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}.bqhud b{font:700 15px var(--fh)}.bqhud b.big{font-size:20px}
 .bqbar{height:8px;border-radius:4px;background:light-dark(#e3e8ef,#223041);overflow:hidden}.bqbar i{display:block;height:100%;width:0;background:#22a361;transition:width .25s}.bqbar.bad i{background:#d6402f}
+.bqgk{margin:10px 0 0!important;font-size:13px}.bqrun{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.bqsp{stroke:#3d9bff;stroke-width:3.2;stroke-linecap:round;stroke-dasharray:4 5;animation:bqsp .4s linear infinite}.bqsp.oil{stroke:#5a3b14}.bqpool{fill:#3d9bff;opacity:.35}.bqpool.oil{fill:#3a2810;opacity:.55}@keyframes bqsp{to{stroke-dashoffset:-8}}
+.bqpf{fill:light-dark(#9aa6b5,#c9d2dd);transform-box:fill-box;transform-origin:center;animation:bqpf 1.1s ease-out infinite}@keyframes bqpf{0%{opacity:.85;transform:scale(.4)}100%{opacity:0;transform:scale(1.9)}}
+@media(prefers-reduced-motion:reduce){.bqsp,.bqpf{animation:none}}
 .bqhint{display:flex;gap:8px;align-items:center;margin-top:10px;font-size:13.5px;color:var(--mute)}
 @media(max-width:700px){.bqprep{grid-template-columns:1fr}}
 .lnrg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;margin-top:12px;align-items:start}
@@ -1849,6 +1853,7 @@ abbr.gl:hover,abbr.gl:focus-visible{border-bottom-style:solid;background:color-m
             <div><span>Flange gap, most minus least</span><div class="bqbar" id="bqGp"><i></i></div><b id="bqGpV"></b></div>
             <div><span>Moves</span><b id="bqMv" class="big"></b></div>
           </div>
+          <p class="note bqgk" id="bqGk"></p>
           <label class="bqhint"><input type="checkbox" id="bqHint"> <span>Show the pattern numbers (the inspector notes it)</span></label>
           <div class="gmbtn" style="margin-top:12px"><button type="button" class="btn" id="bqUndo">Undo</button><button type="button" class="btn pri" id="bqDone">Call the inspector</button></div>
         </div>
@@ -1859,9 +1864,20 @@ abbr.gl:hover,abbr.gl:focus-visible{border-bottom-style:solid;background:color-m
       <div class="gmv" id="bqV"></div>
       <ol class="gmchk" id="bqChk"></ol>
       <p class="note" id="bqSum" style="margin:8px 0 0"></p>
+      <div class="gmbtn"><button type="button" class="btn pri" id="bqRunB">Start up the line</button></div>
+      <div class="bqrun" id="bqRun" hidden>
+        <div class="lnrg">
+          <div><div id="bqRf"></div></div>
+          <div>
+            <div class="bqhud" style="margin-top:0"><div><span>Line pressure</span><div class="bqbar"><i id="bqRp"></i></div><b id="bqRpV"></b></div><div><span>Temperature</span><div class="bqbar"><i id="bqRt"></i></div><b id="bqRtV"></b></div></div>
+            <div class="gmv" id="bqRv" style="margin-top:12px"></div>
+            <ul class="wmsg" id="bqRm" style="margin-top:10px"></ul>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
-  <p class="note">Torque is an indirect measure: most of it goes into friction, so the nut factor decides the bolt load. Use the values here to plan; the joint procedure and the gasket maker's data govern. Yield: A193 B7, B16 and A320 L7 105 ksi to 2-1/2 in; B7M and L7M 80 ksi; B8M Class 1 30 ksi.</p>
+  <details class="vd" style="margin-top:14px"><summary>Where the numbers come from</summary><div><p class="note" style="margin:0 14px 14px">Stud count, size and length: ASME B16.5 (the Flanges section tables). Cross pattern and passes: the legacy method of ASME PCC-1 (snug at no more than 20 %, then 20–30 %, 50–70 %, 100 %, a circular pass until no nut turns, and an optional check at least 4 h later). Yield: ASTM A193 (B7 and B16 105 ksi to 2-1/2 in, B7M 80 ksi, B8M Class 1 30 ksi) and A320 (L7 105 ksi, impact tested at −101 °C); B7M hardness 235 HB max (A193, NACE MR0175 / ISO 15156). Tensile stress area: ASME B1.1 (UNC to 1 in, 8UN above). Heavy hex nut: ASME B18.2.2. Torque T = K × d × F is the short-form relation; K depends on the lubricant, the coating and the surfaces, and published values spread (moly paste about 0.11–0.15), so the torque here is for planning: the joint procedure, the target stress from PCC-1 Appendix O and the gasket and lubricant makers' data govern. Gasket inner rings: ASME B16.20. The bolting test is a teaching simulation: the choice of gasket, studs and lubricant follows the documents above, but the gap, compression, relaxation and leak model is simplified and not taken from any standard. No standard text or table is reproduced; values are computed or stated as facts with their source.</p></div></details>
 </div></section>
 <section class="band" id="secHot"><div class="wrap">
   <h2>Hot tapping</h2>
@@ -3863,12 +3879,12 @@ if($('secSup')){
   $('supF').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k,v=b.dataset.v;SPQ[k]=SPQ[k]===v&&v?'':v;if(k==='r')SPQ.c='';SPQ.o=-1;renderSup()});
   renderSup()}
 /* ---------- bolting: ASME PCC-1 torque, legacy cross pattern and passes; a bolting test like the weld test ---------- */
-const BTM={b7:['A193 B7 / A194 2H',105,'Carbon steel service, −29 to 400 °C (to about 450 °C short term). The usual choice.'],
+const BTM={b7:['A193 B7 / A194 2H',105,'Carbon steel service, the usual choice. B31.3 lists it down to −48 °C (−55 °F); above about 400 to 450 °C it relaxes, so use B16.'],
   b7m:['A193 B7M / A194 2HM',80,'Sour service (H₂S): hardness capped at 235 HB / 22 HRC (NACE MR0175 / ISO 15156).'],
   l7:['A320 L7 / A194 Gr 7',105,'Low temperature to −101 °C, impact tested.'],
-  b16:['A193 B16 / A194 Gr 4',105,'High temperature, Cr-Mo-V, to about 520 °C.'],
+  b16:['A193 B16 / A194 Gr 4',105,'High temperature, Cr-Mo-V; A193 lists it for service to about 590 °C (1100 °F).'],
   b8m:['A193 B8M Class 1 / A194 8M',30,'Stainless, for corrosion and cryogenic service. Weak (30 ksi yield): it cannot seat a spiral-wound gasket at Class 300 and above. Class 2 (strain hardened) is much stronger.']};
-const BTL={moly:['Moly (MoS₂) paste',.13,400],ni:['Nickel anti-seize',.17,1000],cu:['Copper anti-seize',.16,800],oil:['Light machine oil',.2,150],dry:['Dry, as received',.3,0]};
+const BTL={moly:['Moly (MoS₂) paste',.13,400,'0.11–0.15'],ni:['Nickel anti-seize',.15,1000,'0.12–0.17'],cu:['Copper anti-seize',.15,800,'0.13–0.17'],oil:['Light machine oil',.18,150,'0.15–0.22'],dry:['Dry, as received',.25,0,'0.20–0.30']};
 const BTSEQ={4:[1,3,2,4],8:[1,5,3,7,2,6,4,8],12:[1,7,4,10,2,8,5,11,3,9,6,12],16:[1,9,5,13,3,11,7,15,2,10,6,14,4,12,8,16],20:[1,11,6,16,3,13,8,18,5,15,10,20,2,12,7,17,4,14,9,19],24:[1,13,7,19,4,16,10,22,2,14,8,20,5,17,11,23,3,15,9,21,6,18,12,24]};
 const btSeq=n=>BTSEQ[n]||Array.from({length:n},(_,i)=>i+1);
 const BTS=Object.assign({n:'6',c:300,m:'b7',l:'moly',p:50,k:null},store.get('bt',{}));
@@ -3880,7 +3896,7 @@ function btCalc(n,c,m,l,p,k){const f=gRow(n,String(c));if(!f)return null;const M
 function btFace(nb,opt){const W=300,cx=150,cy=150,R=128,rb=104,ord=btSeq(nb),pos=[];for(let i=0;i<nb;i++){const a=-Math.PI/2+i*2*Math.PI/nb;pos.push([cx+rb*Math.cos(a),cy+rb*Math.sin(a)])}
   const no=i=>ord.indexOf(i+1)+1,p=opt.p||[],comp=opt.comp;
   let ring='';if(comp){const seg=72;for(let s=0;s<seg;s++){const a0=-Math.PI/2+s*2*Math.PI/seg,a1=a0+2*Math.PI/seg,v=comp[s],r1=78,r2=62;
-    const P=(r,a)=>`${(cx+r*Math.cos(a)).toFixed(1)},${(cy+r*Math.sin(a)).toFixed(1)}`;ring+=`<path d="M${P(r1,a0)} A${r1},${r1} 0 0 1 ${P(r1,a1)} L${P(r2,a1)} A${r2},${r2} 0 0 0 ${P(r2,a0)}Z" fill="hsl(${(30+v*110).toFixed(0)} 70% ${(70-v*25).toFixed(0)}%)"/>`}}
+    const P=(r,a)=>`${(cx+r*Math.cos(a)).toFixed(1)},${(cy+r*Math.sin(a)).toFixed(1)}`;ring+=`<path d="M${P(r1,a0)} A${r1},${r1} 0 0 1 ${P(r1,a1)} L${P(r2,a1)} A${r2},${r2} 0 0 0 ${P(r2,a0)}Z" fill="${v<0?'#d6402f':`hsl(${(30+v*110).toFixed(0)} 70% ${(70-v*25).toFixed(0)}%)`}"/>`}}
   else ring=`<circle cx="${cx}" cy="${cy}" r="70" class="btgk"/>`;
   const col=v=>v<=0?'var(--card)':`hsl(${(30+v*110).toFixed(0)} 72% ${(62-v*18).toFixed(0)}%)`;
   return `<svg viewBox="0 0 ${W} ${W}" class="btsvg" role="img" aria-label="${esc(opt.label||'Flange face with studs')}"><circle cx="${cx}" cy="${cy}" r="${R}" class="btfl"/><circle cx="${cx}" cy="${cy}" r="52" class="btbore"/>${ring}
@@ -3901,10 +3917,10 @@ function renderBolt(){if(!$('secBolt')||!FLG)return;
   $('btPass').innerHTML=`<thead><tr><th scope="col">Pass</th><th scope="col">Torque</th><th scope="col">Pattern</th></tr></thead><tbody>`+[
     ['Install','Hand tight, then snug: at most 20 % (about '+fx(r.Tn*.15,0)+' N·m)','Cross pattern; check the gap is even all round'],
     ['Round 1','20–30 %: '+tq(.3),'Cross pattern: '+sq],['Round 2','50–70 %: '+tq(.7),'Cross pattern; measure the gap at 4 or 8 points'],['Round 3','100 %: '+tq(1),'Cross pattern'],
-    ['Round 4','100 %: '+tq(1),'Round the flange, stud after stud, until no nut turns'],['Check','100 %, 4 h or more later','Round the flange: takes up gasket relaxation']]
+    ['Round 4','100 %: '+tq(1),'Round the flange, stud after stud, until no nut turns'],['Check (optional)','100 %, at least 4 h later','Round the flange: takes up gasket relaxation']]
     .map(x=>`<tr><th scope="row">${esc(x[0])}</th><td>${esc(x[1])}</td><td>${esc(x[2])}</td></tr>`).join('')+'</tbody>';
   const m=[`NPS ${BTS.n} Class ${BTS.c}: ${r.f.nb} studs of ${frac(r.f.db)} in, ${BTM[BTS.m][0]}. At ${BTS.p} % of the ${BTM[BTS.m][1]} ksi yield each stud carries ${fx(r.Sb/1000,1)} ksi on ${fx(r.As,3)} in², ${fx(r.Fk,0)} kN.`,
-    `Torque = K × d × F = ${r.K} × ${fx(r.f.db,3)} in × ${fx(r.F,0)} lbf = ${fx(r.T,0)} ft·lb, ${fx(r.Tn,0)} N·m. The nut factor counts most: dry studs (K about 0.3) reach only about half the load at the same torque.`,
+    `Torque = K × d × F = ${r.K} × ${fx(r.f.db,3)} in × ${fx(r.F,0)} lbf = ${fx(r.T,0)} ft·lb, ${fx(r.Tn,0)} N·m. The nut factor counts most: published values for ${BTL[BTS.l][0].toLowerCase()} run ${BTL[BTS.l][3]}, and a change of 0.02 in K moves the bolt load by about 15 %. Use the lubricant maker's K, or calibrate. Dry studs (K 0.20–0.30) reach only about half the load of moly paste at the same torque.`,
     BTS.m==='b8m'?'B8M Class 1 is weak: at this torque a spiral-wound gasket may not seat. Use B8M Class 2, or B7 with a coating where corrosion is the worry.':'',
     BTL[BTS.l][2]&&BTL[BTS.l][2]<450?`${BTL[BTS.l][0]} is good to about ${BTL[BTS.l][2]} °C; for hotter joints use a nickel anti-seize.`:'',
     'Hydraulic tensioners pull all the studs (or every second one) at once: even load and no friction, the choice for large studs (1-1/2 in and up) and critical joints.'].filter(Boolean);
@@ -3921,15 +3937,23 @@ const BQJOBS=[{n:'6',c:300,f:'RF',svc:'Crude oil line, 150 °C',T:150,g:['sw'],b
   {n:'3',c:1500,f:'RTJ',svc:'High-pressure gas well line, RTJ',T:50,g:['rtj'],b:['b7'],l:['moly','cu','ni']},
   {n:'12',c:150,f:'RF',svc:'Firewater ring main, 30 °C',T:30,g:['sheet','sw'],b:['b7'],l:['moly','cu','ni','oil']}];
 const BQG={sw:'Spiral-wound 316L / graphite, inner and outer ring, new',swht:'Spiral-wound with mica (vermiculite) filler, new',sheet:'Compressed fibre sheet, 3 mm, new',rtj:'Octagonal ring, soft iron, new',old:'The old spiral-wound from this joint, cleaned'};
+/* gasket behaviour in the test (a teaching model): seat = share of the target load the gasket needs left after start-up to stay tight;
+   xt = how much the soft gasket lets one stud's pull unload its neighbours; rel = relaxation in service; even = flange gap spread it tolerates, mm;
+   crush = gap spread at which it is crushed or cocked on one side; tmax = service temperature limit, °C */
+const BQGP={sw:{seat:.42,xt:1,rel:.10,even:.25,crush:.7,tmax:450,nm:'Spiral-wound with graphite',how:'An outer centering ring and a compression stop: it springs back a little, so it forgives small scatter, but graphite burns away above about 450 °C in air.'},
+  swht:{seat:.42,xt:1,rel:.12,even:.25,crush:.7,tmax:800,nm:'Spiral-wound with mica',how:'Like the graphite winding but the mica filler takes high heat; it needs a little more care to seal.'},
+  sheet:{seat:.25,xt:1.45,rel:.30,even:.40,crush:.5,tmax:250,nm:'Compressed fibre sheet',how:'Soft: each stud you pull unloads its neighbours more, it creeps once hot, and too much load or a tilted flange crushes it. Class 150 and 300 at moderate temperature only.'},
+  rtj:{seat:.70,xt:.6,rel:.05,even:.12,crush:.4,tmax:600,nm:'Ring-type joint',how:'Stiff metal ring: needs high, even load to coin into the groove. A small tilt cocks the ring and it leaks.'},
+  old:{seat:9,xt:1,rel:.4,even:.25,crush:.7,tmax:450,nm:'Used spiral-wound',how:'The windings have taken a set; it will not spring back.'}};
 const BQ={job:null,st:0,pick:{},flaw:false,p:[],hist:[],lvl:.3,crush:false,hint:false};
-function bqNew(){const j=BQJOBS[Math.floor(Math.random()*BQJOBS.length)];BQ.job=j;BQ.st=0;BQ.pick={};BQ.flaw=Math.random()<.35;BQ.hist=[];BQ.lvl=.3;BQ.crush=false;BQ.gmax=0;BQ.hintUsed=false;
+function bqNew(){const j=BQJOBS[Math.floor(Math.random()*BQJOBS.length)];BQ.job=j;BQ.st=0;BQ.pick={};BQ.flaw=Math.random()<.35;BQ.hist=[];BQ.lvl=.3;BQ.crush=false;BQ.gmax=0;BQ.sc=null;BQ.lastL=null;BQ.hintUsed=false;
   const f=gRow(j.n,String(j.c));BQ.nb=f.nb;BQ.p=Array(f.nb).fill(0);renderBq()}
 function bqComp(){const n=BQ.nb,seg=72,out=[];for(let s=0;s<seg;s++){const a=s/seg*n;let sw=0,sv=0;for(let i=0;i<n;i++){let d=Math.abs(a-i);d=Math.min(d,n-d);const w=Math.max(0,1-d/1.6);sw+=w;sv+=w*BQ.p[i]}out.push(sw?sv/sw:0)}return out}
 const bqGap=c=>(Math.max(...c)-Math.min(...c))*1.3;
-function bqHit(i){const n=BQ.nb,L=BQ.lvl,old=BQ.p[i];if(L<=old+.005){BQ.hist.push({i,L,skip:1,p:BQ.p.slice()});renderBq();return}
-  const prev=BQ.p.slice(),d=L-old,avg=BQ.p.reduce((a,b)=>a+b,0)/n;BQ.p[i]=L;
-  for(let j=0;j<n;j++){if(j===i)continue;let k=Math.abs(j-i);k=Math.min(k,n-k);const c=k===1?.14:k===2?.06:.02;BQ.p[j]=Math.max(0,BQ.p[j]-d*c*(1-.55*avg))}
-  BQ.hist.push({i,L,p:prev});const g=bqGap(bqComp());BQ.gmax=Math.max(BQ.gmax||0,Math.max(...BQ.p)>.6?g:0);if(g>.7&&Math.max(...BQ.p)>.6)BQ.crush=true;renderBq()}
+function bqHit(i){const n=BQ.nb,L=BQ.lvl,old=BQ.p[i];if(!BQ.lastL||BQ.lastL.length!==n)BQ.lastL=Array(n).fill(0);const prevL=BQ.lastL.slice();if(L<=old+.005){BQ.hist.push({i,L,skip:1,p:BQ.p.slice()});renderBq();return}
+  const prev=BQ.p.slice(),d=L-old,avg=BQ.p.reduce((a,b)=>a+b,0)/n;BQ.p[i]=L;BQ.lastL[i]=Math.max(BQ.lastL[i],L);
+  for(let j=0;j<n;j++){if(j===i)continue;let k=Math.abs(j-i);k=Math.min(k,n-k);const c=(k===1?.14:k===2?.06:.02)*(BQGP[BQ.pick.g]||BQGP.sw).xt;BQ.p[j]=Math.max(0,BQ.p[j]-d*c*(1-.55*avg))}
+  BQ.hist.push({i,L,p:prev,ll:prevL});const g=bqGap(bqComp());BQ.gmax=Math.max(BQ.gmax||0,Math.max(...BQ.p)>.6?g:0);if(g>(BQGP[BQ.pick.g]||BQGP.sw).crush&&Math.max(...BQ.p)>.8&&Math.min(...BQ.lastL)<.69)BQ.crush=true;renderBq()}
 function bqJudge(){const j=BQ.job,pk=BQ.pick,n=BQ.nb,H=BQ.hist.filter(h=>!h.skip),r=[];
   r.push([j.g.includes(pk.g),'Gasket',j.g.includes(pk.g)?`${BQG[pk.g]}: right for ${j.svc.toLowerCase()}.`:pk.g==='old'?'A used spiral-wound never goes back in: its windings have taken a set and will not seal again.':`${BQG[pk.g]} is wrong here: ${j.f==='RTJ'?'an RTJ flange needs the matching ring.':j.T>450?'above about 450 °C graphite oxidises; use a mica-filled winding.':j.c>=300?'from Class 300 up use a spiral-wound with inner ring.':'check the class and service.'}`]);
   r.push([j.b.includes(pk.b),'Studs and nuts',j.b.includes(pk.b)?`${BTM[pk.b][0]} suits it.`:`${BTM[pk.b][0]} is wrong: ${BTM[j.b[0]][0]} is the one (${BTM[j.b[0]][2]})`]);
@@ -3941,10 +3965,43 @@ function bqJudge(){const j=BQ.job,pk=BQ.pick,n=BQ.nb,H=BQ.hist.filter(h=>!h.skip
   r.push([r1&&r2,'Passes',r1&&r2?'All studs went round at about 30 %, then 70 %, before any reached 100 %.':!r1?'Not every stud was taken round at the low setting before the higher one: start with all studs at 20–30 %.':'Not every stud reached 70 % before the first one went to 100 %.']);
   const early=H.filter(h=>h.L<.99);let good=0,pairs=0;for(let k=1;k<early.length;k++){if(early[k].L!==early[k-1].L)continue;pairs++;let d=Math.abs(early[k].i-early[k-1].i);d=Math.min(d,n-d);if(d>=Math.max(1,Math.floor(n/4)))good++}
   const cross=pairs>0&&good/pairs>=.7;r.push([cross,'Cross pattern',cross?`Studs taken across the flange, not round it, in the 30 % and 70 % rounds (${good} of ${pairs} moves).`:'The early rounds went round the flange, stud next to stud: that tilts the flange and crushes the gasket on one side. Go across: 1, then the stud opposite, then a quarter round.']);
-  r.push([!BQ.crush,'Gasket crushed on one side',BQ.crush?'At one point one side was pulled down more than 0.7 mm further than the other with studs above 60 %: the gasket is crushed on that side and will leak. This is the classic heat-exchanger channel leak after a shutdown.':'The flange came down evenly; the gasket was never crushed on one side.']);
+  const GP=BQGP[pk.g]||BQGP.sw;r.push([!BQ.crush,pk.g==='rtj'?'Ring cocked':'Gasket crushed on one side',BQ.crush?`At one point one side was pulled down more than ${GP.crush} mm further than the other before every stud had been through the 70 % round, with one side near full load: the ${GP.nm.toLowerCase()} is ${pk.g==='rtj'?'cocked in the groove':'crushed on that side'} and will leak. This is the classic heat-exchanger channel leak after a shutdown.`:'The flange came down evenly; the gasket was never crushed or cocked on one side.']);
   const lo=Math.min(...BQ.p),hi=Math.max(...BQ.p),ev=lo>=.95;r.push([ev,'Final load',ev?`Every stud at ${Math.round(lo*100)} % or more of the target.`:`The lowest stud is at ${Math.round(lo*100)} %: tightening the others relaxed it. Finish with rounds at 100 % going round the flange until no nut turns.`]);
-  const g=bqGap(bqComp());r.push([g<=.25,'Flange gap',g<=.25?`Gap even to ${fx(g,2)} mm all round.`:`The gap differs by ${fx(g,2)} mm round the flange: keep it within about 0.25 mm.`]);
+  const g=bqGap(bqComp());r.push([g<=GP.even,'Flange gap',g<=GP.even?`Gap even to ${fx(g,2)} mm all round.`:`The gap differs by ${fx(g,2)} mm round the flange; this test allows ${GP.even} mm for a ${GP.nm.toLowerCase()} (your procedure sets the real limit).`]);
   return r}
+let bqT=0;
+function bqRunCalc(){const j=BQ.job,pk=BQ.pick,G=BQGP[pk.g]||BQGP.sw,n=BQ.nb,c=bqComp(),why=[];
+  if(!BQ.sc||BQ.sc.length!==n)BQ.sc=Array.from({length:n},()=>Math.random()*2-1);
+  const sd=pk.l==='dry'?.3:.1,sc=BQ.sc.map(v=>1+v*sd),seg=72,scS=[];for(let s=0;s<seg;s++){const a=s/seg*n;let sw=0,sv=0;for(let i=0;i<n;i++){let d=Math.abs(a-i);d=Math.min(d,n-d);const w=Math.max(0,1-d/1.6);sw+=w;sv+=w*sc[i]}scS.push(sv/sw)}
+  let load=1;if(pk.l==='dry'){load*=.13/BTL.dry[1];why.push(`Dry studs: the torque was set for moly paste (K 0.13), but dry threads take about K ${BTL.dry[1]}, so the studs got only about ${Math.round(.13/BTL.dry[1]*100)} % of the load, and it scatters ±30 % from stud to stud.`)}
+  const yr=BTM[pk.b][1]/BTM[j.b[0]][1];if(yr<.9){load*=yr;why.push(`${BTM[pk.b][0]} has a yield of only ${BTM[pk.b][1]} ksi: at a safe stress it cannot carry the load the gasket needs.`)}
+  let rel=G.rel;if(j.T>G.tmax){rel+=.6;why.push(`${j.T} °C is above what a ${G.nm.toLowerCase()} takes (about ${G.tmax} °C): it lost its load in service.`)}
+  if(j.T>420&&['b7','b7m','l7'].includes(pk.b)){rel+=.25;why.push(`At ${j.T} °C the ${BTM[pk.b][0].split(' /')[0]} studs creep and relax: the bolt load falls over the first hours.`)}
+  const pf=.3,f=[];let fit=true;
+  if((j.f==='RTJ')!==(pk.g==='rtj')){fit=false;why.unshift(j.f==='RTJ'?'A spiral-wound gasket does not seal an RTJ groove: nothing sits on the sealing faces.':'An RTJ ring does not seal on a raised face.')}
+  if(pk.g==='old')why.unshift('The used spiral-wound did not spring back: it never sealed.');
+  if(pk.g==='sheet'&&j.c>=600){fit=false;why.unshift('A fibre sheet gasket at Class 600 blew out: it is not for that pressure.')}
+  const flawS=BQ.flaw&&pk.fa==='ok';if(flawS)why.push(`The ${j.f==='RTJ'?'nick in the ring groove':'scratch across the serrations'} you accepted is a leak path at the top right.`);
+  if(BQ.crush)why.push(`The ${G.nm.toLowerCase()} was ${pk.g==='rtj'?'cocked':'crushed'} on one side while you tightened: that side cannot hold.`);
+  for(let s=0;s<seg;s++){const res=c[s]*load*scS[s]*(1-rel);let x=Math.max(0,Math.min(1,(res-G.seat)/pf));if(!fit)x=.05;if(BQ.crush&&c[s]>=Math.max(...c)-.02)x=Math.min(x,.5);if(flawS&&s>=7&&s<=10)x=Math.min(x,.35);f.push(x<1?x:2)}
+  const lk=f.some(x=>x<=1);if(lk&&!why.length)why.push('The load ended uneven: the studs next to the leak were left low when the others were pulled up. Finish with full rounds going round the flange.');
+  if(j.T<-29&&pk.b==='b7')why.push('B7 at −50 °C is below its listed minimum temperature: a brittle fracture risk even if it does not leak.');
+  return{f,lk,why,rel,load}}
+function bqRun(){const j=BQ.job,R0=bqRunCalc(),rate=typeof gRate==='function'?gRate('1.1',String(j.c),Math.max(38,j.T)):null,P=(rate&&rate.p?rate.p:j.c/7)*.6,T0=25,dur=matchMedia('(prefers-reduced-motion: reduce)').matches?1:3600,t0=performance.now(),liq=/oil|water/i.test(j.svc);
+  $('bqRun').hidden=false;$('bqRunB').disabled=true;cancelAnimationFrame(bqT);
+  const draw=u=>{const fr=Math.min(1,u),on=R0.f.map(x=>x<=fr);
+    let svg=btFace(BQ.nb,{p:BQ.p,comp:R0.f.map((x,s)=>on[s]?-1:x>1?1:Math.max(.05,1-fr*(1-x))),num:'pos',label:'Flange in service'});
+    const sp=[];for(let s=0;s<72;s+=2){if(!on[s]&&!on[s+1])continue;const a=-Math.PI/2+(s+1)/72*2*Math.PI,cx=150,cy=150,X=r=>(cx+r*Math.cos(a)).toFixed(1),Y=r=>(cy+r*Math.sin(a)).toFixed(1);
+      if(liq){for(const d of [-.09,0,.09]){const b=a+d,P=r=>[(cx+r*Math.cos(b)).toFixed(1),(cy+r*Math.sin(b)).toFixed(1)];const[x1,y1]=P(126),[x2,y2]=P(149);sp.push(`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="bqsp${/oil/i.test(j.svc)?' oil':''}" style="animation-delay:${((s+d*20)%5)*.08}s"/>`)}}
+      else for(const k of [0,1,2])sp.push(`<circle cx="${X(132+k*7)}" cy="${Y(132+k*7)}" r="${6+k*2}" class="bqpf" style="animation-delay:${(k*.35+(s%4)*.1).toFixed(2)}s"/>`)}
+    if(liq&&sp.length)sp.push(`<ellipse cx="150" cy="292" rx="${(20+60*fr).toFixed(0)}" ry="${(3+4*fr).toFixed(1)}" class="bqpool${/oil/i.test(j.svc)?' oil':''}"/>`);
+    $('bqRf').innerHTML=svg.replace('</svg>',`<g aria-hidden="true">${sp.join('')}</g></svg>`);
+    $('bqRp').style.width=fr*100+'%';$('bqRpV').textContent=`${fx(P*fr,0)} of ${fx(P,0)} bar`;const T=T0+(j.T-T0)*fr;$('bqRt').style.width=Math.min(100,Math.abs(T-T0)/Math.max(1,Math.abs(j.T-T0))*100)+'%';$('bqRtV').textContent=`${fx(T,0)} °C`;
+    if(fr>=1){const lkS=[];R0.f.forEach((x,s)=>{if(x<=1)lkS.push(Math.round(s/72*BQ.nb)%BQ.nb+1)});const st=[...new Set(lkS)];
+      $('bqRv').className='gmv '+(R0.lk?'fail':'pass');$('bqRv').innerHTML=R0.lk?`<b>Leak</b><span>${st.length>=BQ.nb-1?'All round the flange':`Between studs ${st.slice(0,4).join(', ')}${st.length>4?'…':''}`} · first at about ${fx(P*Math.max(.05,Math.min(...R0.f)),0)} bar</span>`:`<b>Tight</b><span>No leak at ${fx(P,0)} bar and ${j.T} °C · held for 4 h</span>`;
+      $('bqRm').innerHTML=(R0.lk?R0.why:(()=>{const fails=bqJudge().filter(x=>!x[0]).length,pk=BQ.pick,out=[fails?`It holds today, but the inspector's rejection${fails>1?'s':''} (${fails}) still stand${fails>1?'':'s'}: a joint that holds is not yet a joint made right.`:'The load was even and high enough, and the gasket, studs and lubricant suit the service, so the gasket kept enough stress after start-up.'];if(pk.g==='sheet'&&/oil|gas/i.test(j.svc))out.push('A fibre sheet gasket in hydrocarbon service is not fire safe: in a fire it burns out and the line leaks. That is why spiral-wound is used.');return out.concat(R0.why.filter(w=>/brittle/.test(w)))})()).map(w=>`<li>${esc(w)}</li>`).join('');$('bqRunB').disabled=false;$('bqRunB').textContent='Run it again'}
+    else{$('bqRv').className='gmv';$('bqRv').innerHTML='<b>Starting up</b><span>Pressurising and heating…</span>';$('bqRm').innerHTML=''}};
+  const tick=now=>{const u=(now-t0)/dur;draw(u);if(u<1)bqT=requestAnimationFrame(tick)};bqT=requestAnimationFrame(tick)}
 function renderBq(){if(!$('bq')||!FLG)return;if(!BQ.job){bqNew();return}const j=BQ.job,f=gRow(j.n,String(j.c)),r=btCalc(j.n,j.c,BQ.pick.b||j.b[0],BQ.pick.l&&BQ.pick.l!=='dry'?BQ.pick.l:'moly',50,null);
   $('bqJob').innerHTML=`<b>Job card:</b> NPS ${j.n} Class ${j.c} ${j.f} weld neck joint · ${esc(j.svc)} · ${f.nb} studs ${frac(f.db)} in.`;
   document.querySelectorAll('#bqSteps li').forEach(e=>e.classList.toggle('on',+e.dataset.s===BQ.st));['bqS0','bqS1','bqS2'].forEach((id,i)=>$(id).hidden=i!==BQ.st);
@@ -3956,11 +4013,12 @@ function renderBq(){if(!$('bq')||!FLG)return;if(!BQ.job){bqNew();return}const j=
   if(BQ.st===1){const tq=x=>r?`${fx(r.Tn*x,0)} N·m`:'';$('bqW').innerHTML=[[.3,'30 %'],[.7,'70 %'],[1,'100 %']].map(([v,l])=>`<button type="button" data-v="${v}" aria-pressed="${Math.abs(BQ.lvl-v)<.01}">${l}</button>`).join('');
     $('bqWt').textContent=`Wrench at ${Math.round(BQ.lvl*100)} %: ${tq(BQ.lvl)} (target ${tq(1)}, K ${r?r.K:''}).`;
     const c=bqComp(),g=bqGap(c),lo=Math.min(...BQ.p),hi=Math.max(...BQ.p),bar=(id,v,bad)=>{const e=$(id).querySelector('i');e.style.width=Math.min(100,v*100)+'%';$(id).classList.toggle('bad',!!bad)};
-    bar('bqLo',lo,lo<.9&&hi>.99);bar('bqHi',hi);bar('bqGp',Math.min(1,g/.8),g>.25);$('bqLoV').textContent=Math.round(lo*100)+' %';$('bqHiV').textContent=Math.round(hi*100)+' %';$('bqGpV').textContent=fx(g,2)+' mm';$('bqMv').textContent=BQ.hist.filter(h=>!h.skip).length;
+    bar('bqLo',lo,lo<.9&&hi>.99);bar('bqHi',hi);const GP=BQGP[BQ.pick.g]||BQGP.sw;bar('bqGp',Math.min(1,g/.8),g>GP.even);$('bqGk').innerHTML=`<b>${esc(GP.nm)}</b>: ${esc(GP.how)} Gap allowed here: ${GP.even} mm.`;$('bqLoV').textContent=Math.round(lo*100)+' %';$('bqHiV').textContent=Math.round(hi*100)+' %';$('bqGpV').textContent=fx(g,2)+' mm';$('bqMv').textContent=BQ.hist.filter(h=>!h.skip).length;
     $('bqFl').innerHTML=btFace(BQ.nb,{p:BQ.p,comp:c,click:1,num:BQ.hint?'seq':'pos',on:BQ.hist.length?BQ.hist.at(-1).i:-1,label:'Flange: tap a stud to tighten it'});$('bqHint').checked=BQ.hint;$('bqUndo').disabled=!BQ.hist.length}
+  if(BQ.st!==2){cancelAnimationFrame(bqT);$('bqRun').hidden=true;$('bqRunB').disabled=false;$('bqRunB').textContent='Start up the line'}
   if(BQ.st===2){const res=bqJudge(),ok=res.every(x=>x[0]);$('bqV').className='gmv '+(ok?'pass':'fail');$('bqV').innerHTML=`<b>${ok?'Accepted':'Rejected'}</b><span>${res.filter(x=>x[0]).length} of ${res.length} checks passed${BQ.hintUsed?' · pattern numbers shown':''}</span>`;
     $('bqChk').innerHTML=res.map(([o,t,d])=>`<li class="${o?'ok':'bad'}"><i>${o?'✓':'✕'}</i><span><b>${esc(t)}</b><small>${esc(d)}</small></span></li>`).join('');
-    $('bqSum').textContent=ok?'Tag the joint: who tightened it, the torque and the date, as PCC-1 asks. Re-check at 100 % after 4 hours.':'Take the joint apart where the gasket or studs were wrong, or go back and finish the rounds. Press New joint to try another job.'}}
+    $('bqSum').textContent=ok?'Tag the joint: who tightened it, the torque and the date. Now start up the line and see whether it holds.':'Start up the line to see what this joint does in service, or press New joint to try another job.'}}
 if($('secBolt')){
   for(const[id,k,num]of[['btN','n'],['btC','c',1],['btM','m'],['btL','l']])$(id).onchange=e=>{BTS[k]=num?+e.target.value:e.target.value;if(k==='l')BTS.k=null;btSave();renderBolt()};
   $('btP').oninput=e=>{const v=parseFloat(e.target.value);if(!isFinite(v))return;BTS.p=Math.min(80,Math.max(20,v));btSave();renderBolt()};
@@ -3969,17 +4027,17 @@ if($('secBolt')){
   $('btMt').innerHTML=`<thead><tr><th scope="col">Stud / nut</th><th scope="col">Yield</th><th scope="col">Use</th></tr></thead><tbody>`+Object.values(BTM).map(v=>`<tr><th scope="row">${esc(v[0])}</th><td>${v[1]} ksi (${fx(v[1]*6.895,0)} MPa)</td><td>${esc(v[2])}</td></tr>`).join('')+`<tr><th scope="row">Coatings</th><td></td><td>${esc('PTFE (fluoropolymer), zinc-nickel or hot-dip galvanizing against corrosion offshore and in coastal plants. A coating changes the nut factor: use the coating maker\u2019s K.')}</td></tr></tbody>`;
   const CK=['Faces clean, no radial scratches across the serrations, no old gasket left','Gasket new and right: type, size, class, material and inner ring where needed','Studs and nuts: right grade (marked on the end and the nut), right length, threads clean','Lubricant on the threads and under the nut faces','Faces parallel and lined up without forcing; no pulling the pipe in with the studs','Studs through with at least one thread showing beyond each nut (flush at least)','Tightened by the procedure: pattern, passes, torque; joint tagged with who, what torque and when'];
   $('btCk').innerHTML=CK.map(x=>`<li><label><input type="checkbox"><span>${esc(x)}</span></label></li>`).join('');
-  $('bqNew').onclick=bqNew;
+  $('bqNew').onclick=bqNew;$('bqRunB').onclick=bqRun;
   $('bqS0').addEventListener('click',e=>{const b=e.target.closest('.bqopt button');if(!b)return;BQ.pick[b.parentNode.dataset.key]=b.dataset.k;renderBq()});
   $('bqGo').onclick=()=>{BQ.st=1;renderBq()};
   $('bqW').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;BQ.lvl=+b.dataset.v;renderBq()});
   const hit=e=>{const g=e.target.closest('.btb.ck');if(!g)return;bqHit(+g.dataset.i)};
   $('bqFl').addEventListener('click',hit);$('bqFl').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();hit(e)}});
-  $('bqUndo').onclick=()=>{const h=BQ.hist.pop();if(h&&h.p)BQ.p=h.p;renderBq()};
+  $('bqUndo').onclick=()=>{const h=BQ.hist.pop();if(h&&h.p)BQ.p=h.p;if(h&&h.ll)BQ.lastL=h.ll;renderBq()};
   $('bqHint').onchange=e=>{BQ.hint=e.target.checked;if(BQ.hint)BQ.hintUsed=true;renderBq()};
   $('bqDone').onclick=()=>{BQ.st=2;renderBq();$('bq').scrollIntoView({block:'start',behavior:'smooth'})};
   {const r0=render;render=function(){const r=r0.apply(this,arguments);renderBolt();return r}}
-  renderBolt();renderBq();if(location.hostname==='localhost')window.__bq={BQ,btSeq,bqGap,bqComp,renderBq}}
+  renderBolt();renderBq();if(location.hostname==='localhost')window.__bq={BQ,btSeq,bqGap,bqComp,renderBq,bqRunCalc}}
 
 /* ---------- weld test, after the inspection: your coupon as a photo, as a 3D model, and next to real examples ---------- */
 /* The photo is not a picture library: it is a height field built from the bead you laid (width, crown, offset,
