@@ -178,7 +178,49 @@ header.top{background:var(--card);padding-top:env(safe-area-inset-top,0px)}
 .h4{font:600 12px var(--fh);letter-spacing:.07em;text-transform:uppercase;color:var(--mute);margin:0 0 10px}
 .addrow{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-top:22px}
 .jl{margin-top:16px}
-.lnr{margin-top:18px}.lnrg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;margin-top:12px;align-items:start}
+.lnr{margin-top:18px}.btsvg{display:block;width:100%;max-width:360px;height:auto;margin:6px auto 0}.btfl{fill:light-dark(#dfe5ec,#2a3442);stroke:var(--line);stroke-width:1.5}.btbore{fill:var(--bg);stroke:var(--line)}.btgk{fill:none;stroke:light-dark(#8a96a6,#6c7a8c);stroke-width:14;opacity:.5}
+.btb circle{stroke:light-dark(#1c2b40,#cfd8e3);stroke-width:1.6;transition:fill .25s}.btb text{font:700 10px var(--fh);fill:light-dark(#1c2b40,#0c1118);pointer-events:none}.btb.on circle{stroke:var(--acc);stroke-width:3.5}.btb.ck{cursor:pointer}.btb.ck:hover circle,.btb.ck:focus-visible circle{stroke:var(--acc);stroke-width:3}.btb.ck:focus{outline:none}
+.bthd{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.bthd b{font:700 16px var(--fh)}
+.btmid{font:700 13px var(--fh);fill:var(--ink)}
+.btck{list-style:none;margin:0;padding:4px 16px 14px;display:grid;gap:6px}.btck label{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.35}.btck input{margin-top:3px;accent-color:var(--acc)}
+.bqjob{margin:8px 0 0;padding:10px 12px;border-left:3px solid var(--acc);background:light-dark(#eef3fa,#16202c);border-radius:0 8px 8px 0;font-size:14.5px}
+.bqsteps{display:flex;gap:6px;list-style:none;margin:12px 0;padding:0;counter-reset:q}.bqsteps li{counter-increment:q;flex:1;text-align:center;padding:7px 4px;border-radius:8px;border:1px solid var(--line);font:600 12.5px var(--fh);letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}.bqsteps li::before{content:counter(q) '. '}.bqsteps li.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.bqprep{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.bqprep .lab{display:block;margin-bottom:6px}
+.bqopt{display:grid;gap:6px}.bqopt button{text-align:left;padding:8px 11px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:13.5px;line-height:1.3;cursor:pointer}.bqopt button[aria-pressed="true"]{border-color:var(--acc);box-shadow:inset 0 0 0 1.5px var(--acc);background:light-dark(#eaf1fd,#172638)}
+.bqface{display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px;align-items:center}.bqfs{width:150px;height:150px}.bqser{fill:none;stroke:light-dark(#7f8b9b,#6b7a8e);stroke-width:1}.bqgr{fill:none;stroke:light-dark(#5c6878,#8796aa);stroke-width:9}.bqscr{stroke:light-dark(#7a2a1e,#ff8f7a);stroke-width:2.2;stroke-linecap:round}
+.bqw button{min-width:4.5em}
+#bqG{grid-template-columns:repeat(2,minmax(0,1fr))}.bqgi{margin:8px 0 0;font-size:13px;color:var(--mute)}.bqgi b{color:var(--ink)}
+.gkn{margin:12px 0 8px;font:600 13px var(--fh);letter-spacing:.04em;color:var(--mute)}
+.gkl{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px}
+.gkc{border:1px solid var(--line);border-radius:10px;padding:12px 13px;background:var(--card);display:grid;gap:7px;align-content:start;font-size:13.5px;line-height:1.4}
+.gkc.no{background:light-dark(#f6f8fb,#111b27)}.gkc.no h4,.gkc.no dl{opacity:.75}
+.gkc h4{margin:0;font:600 15px var(--fh);letter-spacing:.01em}.gkc h4 small{display:block;font:400 12.5px var(--f);color:var(--mute);margin-top:2px}
+.gkc .gkp{justify-self:start;font:600 12px var(--fh);letter-spacing:.05em;padding:3px 8px;border-radius:5px;background:#dff3e7;color:#14663a}.gkc.no .gkp{background:#fbe3df;color:#9e2a1b}
+@media(prefers-color-scheme:dark){.gkc .gkp{background:#123a24;color:#8fe0b0}.gkc.no .gkp{background:#3d1712;color:#ffb1a3}}
+.gkc .gkw{margin:0;color:#9e2a1b}@media(prefers-color-scheme:dark){.gkc .gkw{color:#ffb1a3}}
+.gkc dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:3px 10px}.gkc dt{font:600 11px var(--fh);letter-spacing:.06em;text-transform:uppercase;color:var(--mute);padding-top:2px}.gkc dd{margin:0}
+.gkc .gkt{margin:0;font-size:12.5px;color:var(--mute)}
+.bqhud{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}.bqhud>div{border:1px solid var(--line);border-radius:8px;padding:8px 10px;display:grid;gap:5px;background:var(--card)}.bqhud span{font:600 11px var(--fh);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}.bqhud b{font:700 15px var(--fh)}.bqhud b.big{font-size:20px}
+.bqbar{height:8px;border-radius:4px;background:light-dark(#e3e8ef,#223041);overflow:hidden}.bqbar i{display:block;height:100%;width:0;background:#22a361;transition:width .25s}.bqbar.bad i{background:#d6402f}
+.bqgk{margin:10px 0 0!important;font-size:13px}.bqrun{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.bqviews{display:grid;grid-template-columns:1.25fr 1fr;gap:10px;align-items:start}.bqviews figure{margin:0}.bqviews figcaption{font:600 11px var(--fh);letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-bottom:2px}
+.bqgnd{stroke:light-dark(#9aa6b5,#4a5768);stroke-width:2}.bqpipe{stroke:light-dark(#7d8999,#5a6778);stroke-width:1}.bqgsk{fill:#1d2a3a}.bqstud{fill:light-dark(#5d6470,#8a93a0)}.bqnut{fill:light-dark(#3c434e,#a9b2be)}
+.bqstream{fill:none;stroke-width:5;stroke-linecap:round;stroke-dasharray:12 5;animation:bqflow .35s linear infinite}.bqstream.wat{stroke:#3d9bff}.bqstream.oil{stroke:#3a2208}
+.bqwet{opacity:.45}.bqwet.wat{fill:#3d9bff}.bqwet.oil{fill:#3a2208}.bqtrk{fill:none;stroke-width:4.5;stroke-linecap:round}.bqtrk.wat{stroke:#3d9bff}.bqtrk.oil{stroke:#3a2208}
+.bqspr{transform-box:fill-box;animation:bqspr .7s ease-out infinite}.bqspr.wat{fill:#3d9bff}.bqspr.oil{fill:#3a2208}@keyframes bqspr{0%{transform:translate(0,0);opacity:1}100%{transform:translate(var(--dx),var(--dy));opacity:0}}
+.bqmk circle{fill:none;stroke:#d6402f;stroke-width:3}.bqmkp{transform-box:fill-box;transform-origin:center;animation:bqmk 1s ease-out infinite}@keyframes bqmk{0%{transform:scale(1);opacity:.9}100%{transform:scale(2.2);opacity:0}}
+@media(max-width:600px){.bqviews{grid-template-columns:1fr}}
+.bqjet{fill:none;stroke-width:7;stroke-linecap:round;opacity:.55}.bqjc{fill:none;stroke-width:2.6;stroke-linecap:round;stroke-dasharray:10 4;animation:bqflow .35s linear infinite}
+.bqjet.wat{stroke:#3d9bff}.bqjc.wat{stroke:#bfe1ff}.bqjet.oil{stroke:#3a2208}.bqjc.oil{stroke:#8a5a22}
+.bqdrop{transform-box:fill-box;animation:bqdrop .9s cubic-bezier(.5,0,1,1) infinite}.bqdrop.wat{fill:#3d9bff}.bqdrop.oil{fill:#3a2208}
+.bqpool{opacity:.55}.bqpool.wat{fill:#3d9bff}.bqpool.oil{fill:#2a1806;opacity:.7}
+.bqgas{transform-box:fill-box;transform-origin:center;animation:bqgas 1.3s ease-out infinite}.bqgas.gas{fill:light-dark(#6f7c8d,#b9c4d2)}.bqgas.stm{fill:light-dark(#aab6c4,#eef3f8)}
+@keyframes bqflow{to{stroke-dashoffset:-14}}@keyframes bqdrop{0%{transform:translate(0,0);opacity:1}90%{opacity:1}100%{transform:translate(var(--dx),var(--dy));opacity:0}}
+@keyframes bqgas{0%{transform:translate(0,0) scale(.4);opacity:.9}100%{transform:translate(var(--dx),var(--dy)) scale(2.2);opacity:0}}
+@media(prefers-reduced-motion:reduce){.bqjc,.bqdrop,.bqgas,.bqstream,.bqspr,.bqmkp{animation:none}}
+.bqhint{display:flex;gap:8px;align-items:center;margin-top:10px;font-size:13.5px;color:var(--mute)}
+@media(max-width:700px){.bqprep{grid-template-columns:1fr}}
+.lnrg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;margin-top:12px;align-items:start}
 .lnrg #lnK{grid-template-columns:repeat(3,minmax(0,1fr))}#lnD svg{display:block;color:var(--ink)}.lnlb{font:600 12px var(--fn,var(--fh));fill:var(--ink)}.lnlb2{font:12px var(--f);fill:currentColor}
 #lnTab td,#lnTab th{text-align:left;white-space:normal;min-width:9em}
 @media(max-width:900px){.lnrg{grid-template-columns:minmax(0,1fr)}}@media(max-width:600px){.lnrg #lnK{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -1184,6 +1226,7 @@ abbr.gl:hover,abbr.gl:focus-visible{border-bottom-style:solid;background:color-m
   <a href="#secFlg" data-go="secFlg"><span>Flanges</span></a>
   <a href="#secHot" data-go="secHot"><span>Hot tap</span></a>
   <a href="#secCoat" data-go="secCoat"><span>Coating</span></a>
+  <a href="#secBolt" data-go="secBolt"><span>Bolting</span></a>
   <a href="#secPick" data-go="secPick"><span>Pipe picker</span></a>
   <a href="#secSup" data-go="secSup"><span>Suppliers</span></a>
   <a href="#secGame" data-go="secGame"><span>Weld test</span></a>
@@ -1212,7 +1255,7 @@ abbr.gl:hover,abbr.gl:focus-visible{border-bottom-style:solid;background:color-m
     <button type="button" class="btn siteT" aria-pressed="false" aria-label="Site mode: bigger text, strong contrast, screen stays on" title="Site mode"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Site mode</span></button>
   </div>
   <p class="glh">Tap any dotted abbreviation, like <abbr class="gl" data-g="NPS" title="Nominal pipe size" tabindex="0" role="button">NPS</abbr>, for its meaning · <button type="button" data-glall>All abbreviations</button></p>
-  <nav class="hubg" aria-label="Sections"><a href="#secSize" data-go="secSize"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="16" cy="16" r="7" fill="none" stroke="var(--heat)" stroke-width="2.4"/></svg><b>Size and wall</b><small id="hS"></small></a><a href="#secVals" data-go="secVals"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 26V14M12 26V8M18 26V17M24 26V11" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><b>Values</b><small id="hV"></small></a><a href="#secPrs" data-go="secPrs"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 22a10 10 0 1 1 20 0" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16 22l6-8" stroke="var(--heat)" stroke-width="2.6" stroke-linecap="round"/><circle cx="16" cy="22" r="2.4" fill="currentColor"/></svg><b>Pressure</b><small id="hP"></small></a><a href="#weld" data-go="weld"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 20h9l3-6 3 6h9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M16 5v5" stroke="var(--heat)" stroke-width="2.6" stroke-linecap="round"/><circle cx="16" cy="14" r="2.6" fill="var(--heat)"/></svg><b>Welding</b><small id="hW"></small></a><a href="#secTbl" data-go="secTbl"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="6" width="24" height="20" rx="2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M4 12h24M4 19h24M12 6v20M20 6v20" stroke="currentColor" stroke-width="1.6"/><rect x="12" y="12" width="8" height="7" fill="var(--heat)"/></svg><b>Full table</b><small id="hT"></small></a><a href="#secWater" data-go="secWater"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4c5 7 8 11 8 15a8 8 0 0 1-16 0c0-4 3-8 8-15z" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 20a4 4 0 0 0 4 4" stroke="var(--heat)" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg><b>Water pipes</b><small id="hWa"></small></a><a href="#secFit" data-go="secFit"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 9h6a10 10 0 0 1 10 10v8" fill="none" stroke="currentColor" stroke-width="5"/><path d="M5 9h6a10 10 0 0 1 10 10v8" fill="none" stroke="var(--heat)" stroke-width="1.6" stroke-dasharray="4 2 1 2"/></svg><b>Fittings</b><small id="hFi"></small></a><a href="#secFlg" data-go="secFlg"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="16" cy="16" r="5" fill="none" stroke="currentColor" stroke-width="2.4"/><g fill="var(--heat)"><circle cx="16" cy="7.5" r="1.8"/><circle cx="16" cy="24.5" r="1.8"/><circle cx="7.5" cy="16" r="1.8"/><circle cx="24.5" cy="16" r="1.8"/></g></svg><b>Flanges</b><small id="hFl"></small></a><a href="#secHot" data-go="secHot"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 24h26" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M11 22V12h10v10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M9 12h14M12 7h8v5h-8z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 3v19" stroke="var(--heat)" stroke-width="2.4" stroke-linecap="round"/><path d="M13 22h6" stroke="var(--heat)" stroke-width="2.6"/></svg><b>Hot tap</b><small id="hH">Live line branch · cutter travel</small></a><a href="#secCoat" data-go="secCoat"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="7" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="16" cy="16" r="11.5" fill="none" stroke="var(--heat)" stroke-width="3"/><path d="M16 2v4M16 26v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><b>Coating</b><small>3LPE, FBE, paint, linings</small></a><a href="#secPick" data-go="secPick"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 12h18M3 20h18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M21 9v14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="25" cy="16" r="4.2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M6 16h9" stroke="var(--heat)" stroke-width="2.6" stroke-linecap="round"/><path d="M13 13.5l3 2.5-3 2.5" fill="none" stroke="var(--heat)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Pipe picker</b><small>Medium, pressure, flow → best pipe</small></a><a href="#secSup" data-go="secSup"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 27V14l7 4v-4l7 4v-4l7 4v-6h3v15z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M4 27h24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><rect x="9" y="21" width="4" height="3" fill="var(--heat)"/><rect x="17" y="21" width="4" height="3" fill="var(--heat)"/></svg><b>Suppliers</b><small id="hSu">365 companies · phone and email</small></a><a href="#secGame" data-go="secGame"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 22h26" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M6 22c2-3 4-3 6 0s4 3 6 0 4-3 6 0" fill="none" stroke="var(--heat)" stroke-width="2.4" stroke-linecap="round"/><path d="M22 4l-6 12" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="15.5" cy="17" r="2.6" fill="var(--heat)"/></svg><b>Weld test</b><small id="hG">Pass the inspector</small></a><a href="#secInfo" data-go="secInfo"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16 14v8" stroke="var(--heat)" stroke-width="3" stroke-linecap="round"/><circle cx="16" cy="10" r="1.8" fill="currentColor"/></svg><b>About</b><small id="hJ"></small></a></nav>
+  <nav class="hubg" aria-label="Sections"><a href="#secSize" data-go="secSize"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="16" cy="16" r="7" fill="none" stroke="var(--heat)" stroke-width="2.4"/></svg><b>Size and wall</b><small id="hS"></small></a><a href="#secVals" data-go="secVals"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 26V14M12 26V8M18 26V17M24 26V11" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><b>Values</b><small id="hV"></small></a><a href="#secPrs" data-go="secPrs"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 22a10 10 0 1 1 20 0" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16 22l6-8" stroke="var(--heat)" stroke-width="2.6" stroke-linecap="round"/><circle cx="16" cy="22" r="2.4" fill="currentColor"/></svg><b>Pressure</b><small id="hP"></small></a><a href="#weld" data-go="weld"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 20h9l3-6 3 6h9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M16 5v5" stroke="var(--heat)" stroke-width="2.6" stroke-linecap="round"/><circle cx="16" cy="14" r="2.6" fill="var(--heat)"/></svg><b>Welding</b><small id="hW"></small></a><a href="#secTbl" data-go="secTbl"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="6" width="24" height="20" rx="2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M4 12h24M4 19h24M12 6v20M20 6v20" stroke="currentColor" stroke-width="1.6"/><rect x="12" y="12" width="8" height="7" fill="var(--heat)"/></svg><b>Full table</b><small id="hT"></small></a><a href="#secWater" data-go="secWater"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4c5 7 8 11 8 15a8 8 0 0 1-16 0c0-4 3-8 8-15z" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 20a4 4 0 0 0 4 4" stroke="var(--heat)" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg><b>Water pipes</b><small id="hWa"></small></a><a href="#secFit" data-go="secFit"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 9h6a10 10 0 0 1 10 10v8" fill="none" stroke="currentColor" stroke-width="5"/><path d="M5 9h6a10 10 0 0 1 10 10v8" fill="none" stroke="var(--heat)" stroke-width="1.6" stroke-dasharray="4 2 1 2"/></svg><b>Fittings</b><small id="hFi"></small></a><a href="#secFlg" data-go="secFlg"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="16" cy="16" r="5" fill="none" stroke="currentColor" stroke-width="2.4"/><g fill="var(--heat)"><circle cx="16" cy="7.5" r="1.8"/><circle cx="16" cy="24.5" r="1.8"/><circle cx="7.5" cy="16" r="1.8"/><circle cx="24.5" cy="16" r="1.8"/></g></svg><b>Flanges</b><small id="hFl"></small></a><a href="#secBolt" data-go="secBolt"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4l9.5 5.5v11L16 26l-9.5-5.5v-11z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><circle cx="16" cy="15" r="4.5" fill="none" stroke="var(--heat)" stroke-width="2.6"/></svg><b>Bolting</b><small>Torque, pattern · bolting test</small></a><a href="#secHot" data-go="secHot"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 24h26" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M11 22V12h10v10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M9 12h14M12 7h8v5h-8z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 3v19" stroke="var(--heat)" stroke-width="2.4" stroke-linecap="round"/><path d="M13 22h6" stroke="var(--heat)" stroke-width="2.6"/></svg><b>Hot tap</b><small id="hH">Live line branch · cutter travel</small></a><a href="#secCoat" data-go="secCoat"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="7" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="16" cy="16" r="11.5" fill="none" stroke="var(--heat)" stroke-width="3"/><path d="M16 2v4M16 26v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><b>Coating</b><small>3LPE, FBE, paint, linings</small></a><a href="#secPick" data-go="secPick"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 12h18M3 20h18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M21 9v14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="25" cy="16" r="4.2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M6 16h9" stroke="var(--heat)" stroke-width="2.6" stroke-linecap="round"/><path d="M13 13.5l3 2.5-3 2.5" fill="none" stroke="var(--heat)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Pipe picker</b><small>Medium, pressure, flow → best pipe</small></a><a href="#secSup" data-go="secSup"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 27V14l7 4v-4l7 4v-4l7 4v-6h3v15z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M4 27h24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><rect x="9" y="21" width="4" height="3" fill="var(--heat)"/><rect x="17" y="21" width="4" height="3" fill="var(--heat)"/></svg><b>Suppliers</b><small id="hSu">365 companies · phone and email</small></a><a href="#secGame" data-go="secGame"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 22h26" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M6 22c2-3 4-3 6 0s4 3 6 0 4-3 6 0" fill="none" stroke="var(--heat)" stroke-width="2.4" stroke-linecap="round"/><path d="M22 4l-6 12" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="15.5" cy="17" r="2.6" fill="var(--heat)"/></svg><b>Weld test</b><small id="hG">Pass the inspector</small></a><a href="#secInfo" data-go="secInfo"><svg class="hi" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16 14v8" stroke="var(--heat)" stroke-width="3" stroke-linecap="round"/><circle cx="16" cy="10" r="1.8" fill="currentColor"/></svg><b>About</b><small id="hJ"></small></a></nav>
   <div class="hubl">
     <div><h3>★ Favourites</h3><div class="hcs" id="favL"></div></div>
     <div><h3>Recent</h3><div class="hcs" id="recL"></div></div>
@@ -1783,6 +1826,96 @@ abbr.gl:hover,abbr.gl:focus-visible{border-bottom-style:solid;background:color-m
     <details class="vd" id="gdS"><summary>Where the numbers come from</summary><div><p class="note" style="margin:0" id="gSrc">Dimensions: the ASME B16.5 inch tables (unchanged from 2003 to 2020): O, tf, X, hub, Y, bores, R, bolt circle, holes, stud lengths and ring numbers. Each value agrees across at least two independent tables (a maker's 2025 catalogue, a stockist's 2026 tables and wermac). In mm the app converts exactly (× 25.4); the B16.5 metric tables round these (3.50 in → 90 mm). Socket depth, thread length and the lap-joint bore, length and corner radius are from one maker's table. tf and Y exclude the raised face: 0.06 in for Class 150 and 300, 0.25 in above. Class 900 at NPS 2-1/2 and under uses the Class 1500 flange. Gaskets: ASME B16.20 spiral-wound, checked across three makers' data. Ratings: ASME B16.5-2020, Tables 2-1.1 to 2-2.3 (the same as 2013 and 2017); the 2025 edition changed them by a few tenths of a bar. Values in psi are converted from bar and can differ by a psi from the B16.5 psi tables. Flanges over NPS 24 are in ASME B16.47.</p></div></details>
   </div>
 </div></section>
+<section class="band" id="secBolt"><div class="wrap">
+  <h2>Bolting</h2>
+  <p class="note" style="margin:0">Flange bolting to ASME PCC-1: the stud and nut for the service, the bolt load and torque for your flange, the cross pattern and the passes. Then take the bolting test: make up a joint yourself, and an inspector checks it.</p>
+  <div class="lnrg">
+    <div class="panel">
+      <h3 class="sub" style="margin:0">Torque for this flange</h3>
+      <div class="form" style="margin-top:12px">
+        <label><span>Size</span><select class="sel" id="btN"></select></label>
+        <label><span>Class</span><select class="sel" id="btC"></select></label>
+        <label><span>Stud and nut</span><select class="sel" id="btM"></select></label>
+        <label><span>Lubricant</span><select class="sel" id="btL"></select></label>
+        <label><span>Target bolt stress, % of yield</span><input class="inp" id="btP" type="number" min="20" max="80" step="5" inputmode="numeric"></label>
+        <label><span>Nut factor K</span><input class="inp" id="btK" type="number" min="0.08" max="0.35" step="0.01" inputmode="decimal"></label>
+      </div>
+      <div class="tiles sm" style="margin-top:12px" id="btTk"></div>
+    </div>
+    <div class="panel">
+      <div class="bthd"><b>Tightening order</b><div><button type="button" class="btn" id="btPlay">Play the pattern</button></div></div>
+      <div id="btSv"></div>
+    </div>
+  </div>
+  <div class="scroll" style="margin-top:12px"><table id="btPass"></table></div>
+  <ul class="wmsg" id="btMsg" style="margin-top:12px"></ul>
+  <details class="vd" style="margin-top:12px"><summary>Stud and nut materials</summary><div class="scroll" style="margin:0 14px 14px"><table id="btMt"></table></div></details>
+  <details class="vd" style="margin-top:12px"><summary>Before you close the joint: checklist</summary><ul class="btck" id="btCk"></ul></details>
+
+  <div class="panel" id="gk" style="margin-top:22px">
+    <h3 class="sub" style="margin:0">Gaskets: which one where</h3>
+    <p class="note" style="margin:6px 0 0">Set the flange and the service: each gasket shows whether it fits, and if not, why.</p>
+    <div class="form" style="margin-top:12px">
+      <label><span>Flange face</span><select class="sel" id="gkF"><option value="RF">Raised face (RF)</option><option value="FF">Flat face (FF)</option><option value="RTJ">Ring-type joint (RTJ)</option></select></label>
+      <label><span>Class</span><select class="sel" id="gkC"></select></label>
+      <label><span>Temperature, °C</span><input class="inp" id="gkT" type="number" min="-200" max="900" step="10" inputmode="numeric"></label>
+      <label><span>Service</span><select class="sel" id="gkM"></select></label>
+    </div>
+    <p class="gkn" id="gkN"></p>
+    <div class="gkl" id="gkL"></div>
+    <p class="note" style="margin:12px 0 0">Limits are typical figures from gasket makers' catalogues, rounded. The maker's data sheet for the exact product and your company piping spec govern. Standards: ASME B16.20 (metallic and semi-metallic gaskets: spiral-wound, ring joint, kammprofile, jacketed), ASME B16.21 (non-metallic flat gaskets), API 6A (RX and BX rings).</p>
+  </div>
+
+  <div class="panel bq" id="bq" style="margin-top:22px">
+    <div class="bthd"><h3 class="sub" style="margin:0">Bolting test</h3><div><button type="button" class="btn" id="bqNew">New joint</button></div></div>
+    <p class="bqjob" id="bqJob"></p>
+    <ol class="bqsteps" id="bqSteps"><li data-s="0">Prepare</li><li data-s="1">Tighten</li><li data-s="2">Inspection</li></ol>
+    <div id="bqS0">
+      <div class="bqprep">
+        <div style="grid-column:1/-1"><span class="lab">Gasket</span><div class="bqopt" id="bqG"></div><p class="bqgi" id="bqGi"></p></div>
+        <div><span class="lab">Studs and nuts</span><div class="bqopt" id="bqB"></div></div>
+        <div><span class="lab">Lubricant on threads and nut faces</span><div class="bqopt" id="bqLu"></div></div>
+        <div><span class="lab">Flange face (look before you decide)</span><div class="bqface"><div id="bqFace"></div><div class="bqopt" id="bqFa"></div></div></div>
+      </div>
+      <div class="gmbtn" style="margin-top:12px"><button type="button" class="btn pri" id="bqGo">Fit the gasket and start tightening</button></div>
+    </div>
+    <div id="bqS1" hidden>
+      <div class="lnrg">
+        <div>
+          <span class="lab">Wrench setting</span><div class="seg bqw" role="group" aria-label="Wrench setting" id="bqW"></div>
+          <p class="note" id="bqWt" style="margin:8px 0 0"></p>
+          <div class="bqhud">
+            <div><span>Lowest stud</span><div class="bqbar" id="bqLo"><i></i></div><b id="bqLoV"></b></div>
+            <div><span>Highest stud</span><div class="bqbar" id="bqHi"><i></i></div><b id="bqHiV"></b></div>
+            <div><span>Flange gap, most minus least</span><div class="bqbar" id="bqGp"><i></i></div><b id="bqGpV"></b></div>
+            <div><span>Moves</span><b id="bqMv" class="big"></b></div>
+          </div>
+          <p class="note bqgk" id="bqGk"></p>
+          <label class="bqhint"><input type="checkbox" id="bqHint"> <span>Show the pattern numbers (the inspector notes it)</span></label>
+          <div class="gmbtn" style="margin-top:12px"><button type="button" class="btn" id="bqUndo">Undo</button><button type="button" class="btn pri" id="bqDone">Call the inspector</button></div>
+        </div>
+        <div><div id="bqFl"></div><p class="note" id="bqTip" style="margin:6px 0 0">Tap a stud to tighten it to the wrench setting.</p></div>
+      </div>
+    </div>
+    <div id="bqS2" hidden>
+      <div class="gmv" id="bqV"></div>
+      <ol class="gmchk" id="bqChk"></ol>
+      <p class="note" id="bqSum" style="margin:8px 0 0"></p>
+      <div class="gmbtn"><button type="button" class="btn pri" id="bqRunB">Start up the line</button></div>
+      <div class="bqrun" id="bqRun" hidden>
+        <div class="lnrg">
+          <div><div id="bqRf"></div></div>
+          <div>
+            <div class="bqhud" style="margin-top:0"><div><span>Line pressure</span><div class="bqbar"><i id="bqRp"></i></div><b id="bqRpV"></b></div><div><span>Temperature</span><div class="bqbar"><i id="bqRt"></i></div><b id="bqRtV"></b></div></div>
+            <div class="gmv" id="bqRv" style="margin-top:12px"></div>
+            <ul class="wmsg" id="bqRm" style="margin-top:10px"></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <details class="vd" style="margin-top:14px"><summary>Where the numbers come from</summary><div><p class="note" style="margin:0 14px 14px">Stud count, size and length: ASME B16.5 (the Flanges section tables). Cross pattern and passes: the legacy method of ASME PCC-1 (snug at no more than 20 %, then 20–30 %, 50–70 %, 100 %, a circular pass until no nut turns, and an optional check at least 4 h later). Yield: ASTM A193 (B7 and B16 105 ksi to 2-1/2 in, B7M 80 ksi, B8M Class 1 30 ksi) and A320 (L7 105 ksi, impact tested at −101 °C); B7M hardness 235 HB max (A193, NACE MR0175 / ISO 15156). Tensile stress area: ASME B1.1 (UNC to 1 in, 8UN above). Heavy hex nut: ASME B18.2.2. Torque T = K × d × F is the short-form relation; K depends on the lubricant, the coating and the surfaces, and published values spread (moly paste about 0.11–0.15), so the torque here is for planning: the joint procedure, the target stress from PCC-1 Appendix O and the gasket and lubricant makers' data govern. Gasket inner rings: ASME B16.20. The bolting test is a teaching simulation: the choice of gasket, studs and lubricant follows the documents above, but the gap, compression, relaxation and leak model is simplified and not taken from any standard. No standard text or table is reproduced; values are computed or stated as facts with their source.</p></div></details>
+</div></section>
 <section class="band" id="secHot"><div class="wrap">
   <h2>Hot tapping</h2>
   <p class="note" style="margin:0">A hot tap adds a branch to a pipe while it stays in service: weld a fitting on the live line, bolt a valve and a tapping machine to it, cut the hole through the open valve, pull the cut-out piece (the coupon) back, close the valve and take the machine off. Pick the run pipe and the branch to get the cutter size, how far it travels and what the coupon weighs, then go through the checks.</p>
@@ -1991,7 +2124,7 @@ abbr.gl:hover,abbr.gl:focus-visible{border-bottom-style:solid;background:color-m
   </div>
   <div class="info">
     <div class="panel">
-      <div class="idt"><svg width="52" height="52" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="230" fill="#0b1f3a"/><g transform="translate(242.5,162.0) scale(3.500)"><g fill="#f6f1e7"><path d="M-10,0 H46 V182 Q46,195 60,200 H-14 Q0,195 0,182 V10 Q0,3 -10,0 Z"/><path d="M40,0 H104 A64,64 0 0 1 104,128 H40 Z"/></g><circle cx="104" cy="64" r="27" fill="#0b1f3a"/><circle cx="104" cy="64" r="46" fill="none" stroke="#c9a24a" stroke-width="7"/></g></svg><div><b>Pipetica</b><small>Version <span id="appVer">3.9.7</span> · December 2026</small></div></div>
+      <div class="idt"><svg width="52" height="52" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="230" fill="#0b1f3a"/><g transform="translate(242.5,162.0) scale(3.500)"><g fill="#f6f1e7"><path d="M-10,0 H46 V182 Q46,195 60,200 H-14 Q0,195 0,182 V10 Q0,3 -10,0 Z"/><path d="M40,0 H104 A64,64 0 0 1 104,128 H40 Z"/></g><circle cx="104" cy="64" r="27" fill="#0b1f3a"/><circle cx="104" cy="64" r="46" fill="none" stroke="#c9a24a" stroke-width="7"/></g></svg><div><b>Pipetica</b><small>Version <span id="appVer">3.10.0</span> · December 2026</small></div></div>
       <div class="plat"><span>Web</span><span>Android</span><span>iOS</span><span>Works offline</span></div>
       <p class="own">Pipetica is an independent app, made as one person's own effort: it does not belong to a company and is not sponsored by any supplier or standards body.<span dir="rtl" lang="ar">التطبيق من جهد شخصي، وما يتبع أي شركة ولا أي مورد.</span></p>
       <p class="apkdl" id="apkDl"><a class="btn" href="https://github.com/MJMYAM/MJMYAM.github.io/releases/latest/download/Pipetica.apk" download>Download the Android app (APK)</a><small>Open it on the phone and allow “install unknown apps”. Each new version installs over the last.</small></p>
@@ -2010,6 +2143,7 @@ abbr.gl:hover,abbr.gl:focus-visible{border-bottom-style:solid;background:color-m
         <li><b>Pipe picker</b>: give the medium, pressure, flow and length and get the best pipe material, size and class, with velocity and pressure loss</li>
         <li><b>Fittings</b>: elbows, returns, tees, reducers, caps and stub ends to B16.9, drawn to scale, with a spool cut-length calculator</li>
         <li><b>Flanges</b>: weld neck, slip-on, socket weld, threaded, lap joint and blind to B16.5, classes 150 to 2500, bolting, gaskets and pressure–temperature ratings</li>
+        <li><b>Bolting</b>: stud grades, torque by PCC-1, the cross pattern and passes, and a bolting test checked by an inspector</li>
         <li><b>Home</b>: search, favourites, recent sizes and a site mode for sunlight</li>
       </ul>
       <h3 style="margin-top:16px">Privacy</h3>
@@ -3781,6 +3915,273 @@ if($('secSup')){
   $('supTab').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;Object.assign(SPQ,{m:b.dataset.m,c:'',r:'',t:'',k:'',o:-1});renderSup()});
   $('supF').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k,v=b.dataset.v;SPQ[k]=SPQ[k]===v&&v?'':v;if(k==='r')SPQ.c='';SPQ.o=-1;renderSup()});
   renderSup()}
+/* ---------- bolting: ASME PCC-1 torque, legacy cross pattern and passes; a bolting test like the weld test ---------- */
+const BTM={b7:['A193 B7 / A194 2H',105,'Carbon steel service, the usual choice. B31.3 lists it down to −48 °C (−55 °F); above about 400 to 450 °C it relaxes, so use B16.'],
+  b7m:['A193 B7M / A194 2HM',80,'Sour service (H₂S): hardness capped at 235 HB / 22 HRC (NACE MR0175 / ISO 15156).'],
+  l7:['A320 L7 / A194 Gr 7',105,'Low temperature to −101 °C, impact tested.'],
+  b16:['A193 B16 / A194 Gr 4',105,'High temperature, Cr-Mo-V; A193 lists it for service to about 590 °C (1100 °F).'],
+  b8m:['A193 B8M Class 1 / A194 8M',30,'Stainless, for corrosion and cryogenic service. Weak (30 ksi yield): it cannot seat a spiral-wound gasket at Class 300 and above. Class 2 (strain hardened) is much stronger.']};
+const BTL={moly:['Moly (MoS₂) paste',.13,400,'0.11–0.15'],ni:['Nickel anti-seize',.15,1000,'0.12–0.17'],cu:['Copper anti-seize',.15,800,'0.13–0.17'],oil:['Light machine oil',.18,150,'0.15–0.22'],dry:['Dry, as received',.25,0,'0.20–0.30']};
+const BTSEQ={4:[1,3,2,4],8:[1,5,3,7,2,6,4,8],12:[1,7,4,10,2,8,5,11,3,9,6,12],16:[1,9,5,13,3,11,7,15,2,10,6,14,4,12,8,16],20:[1,11,6,16,3,13,8,18,5,15,10,20,2,12,7,17,4,14,9,19],24:[1,13,7,19,4,16,10,22,2,14,8,20,5,17,11,23,3,15,9,21,6,18,12,24]};
+const btSeq=n=>BTSEQ[n]||Array.from({length:n},(_,i)=>i+1);
+const BTS=Object.assign({n:'6',c:300,m:'b7',l:'moly',p:50,k:null},store.get('bt',{}));
+const btSave=()=>store.set('bt',BTS);
+/* tensile stress area, in²: UNC to 1 in, 8UN above */
+const btAs=d=>{const tpi=d<=.5?13:d<=.625?11:d<=.75?10:d<=.875?9:8;return .7854*(d-.9743/tpi)**2};
+function btCalc(n,c,m,l,p,k){const f=gRow(n,String(c));if(!f)return null;const M=BTM[m],K=k??BTL[l][1],As=btAs(f.db),Sb=M[1]*1000*p/100,F=Sb*As,T=K*f.db*F/12;
+  return{f,M,K,As,Sb,F,Fk:F*4.44822/1000,T,Tn:T*1.35582,G:F*f.nb*4.44822/1000}}
+function btFace(nb,opt){const W=300,cx=150,cy=150,R=128,rb=104,ord=btSeq(nb),pos=[];for(let i=0;i<nb;i++){const a=-Math.PI/2+i*2*Math.PI/nb;pos.push([cx+rb*Math.cos(a),cy+rb*Math.sin(a)])}
+  const no=i=>ord.indexOf(i+1)+1,p=opt.p||[],comp=opt.comp;
+  let ring='';if(comp){const seg=72;for(let s=0;s<seg;s++){const a0=-Math.PI/2+s*2*Math.PI/seg,a1=a0+2*Math.PI/seg,v=comp[s],r1=78,r2=62;
+    const P=(r,a)=>`${(cx+r*Math.cos(a)).toFixed(1)},${(cy+r*Math.sin(a)).toFixed(1)}`;ring+=`<path d="M${P(r1,a0)} A${r1},${r1} 0 0 1 ${P(r1,a1)} L${P(r2,a1)} A${r2},${r2} 0 0 0 ${P(r2,a0)}Z" fill="${v<0?'#d6402f':`hsl(${(30+v*110).toFixed(0)} 70% ${(70-v*25).toFixed(0)}%)`}"/>`}}
+  else ring=`<circle cx="${cx}" cy="${cy}" r="70" class="btgk"/>`;
+  const col=v=>v<=0?'var(--card)':`hsl(${(30+v*110).toFixed(0)} 72% ${(62-v*18).toFixed(0)}%)`;
+  return `<svg viewBox="${opt.vb||`0 0 ${W} ${W}`}" class="btsvg" role="img" aria-label="${esc(opt.label||'Flange face with studs')}"><circle cx="${cx}" cy="${cy}" r="${R}" class="btfl"/><circle cx="${cx}" cy="${cy}" r="52" class="btbore"/>${ring}
+  ${pos.map(([x,y],i)=>`<g class="btb${opt.on===i?' on':''}${opt.click?' ck':''}" data-i="${i}"${opt.click?` role="button" tabindex="0" aria-label="Stud ${i+1}${p[i]!=null?', '+Math.round(p[i]*100)+' %':''}"`:''}><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${nb>16?9:11}" fill="${col(p[i]??0)}"/>${opt.num!==false?`<text x="${x.toFixed(1)}" y="${(y+4).toFixed(1)}" text-anchor="middle">${opt.num==='pos'?i+1:no(i)}</text>`:''}</g>`).join('')}
+  ${opt.done?`<text x="${cx}" y="${cy+5}" text-anchor="middle" class="btmid">${esc(opt.done)}</text>`:''}</svg>`}
+let btAnim=0;
+function renderBolt(){if(!$('secBolt')||!FLG)return;
+  if(!$('btN').options.length){$('btN').innerHTML=FLG.n.map(n=>`<option value="${n}">NPS ${n}</option>`).join('');
+    $('btM').innerHTML=Object.entries(BTM).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('');$('btL').innerHTML=Object.entries(BTL).map(([k,v])=>`<option value="${k}">${v[0]} · K ${v[1]}</option>`).join('')}
+  $('btC').innerHTML=GCL.filter(c=>gRow(BTS.n,c)).map(c=>`<option value="${c}">Class ${c}</option>`).join('');if(!gRow(BTS.n,String(BTS.c)))BTS.c=+GCL.find(c=>gRow(BTS.n,c));
+  $('btN').value=BTS.n;$('btC').value=String(BTS.c);$('btM').value=BTS.m;$('btL').value=BTS.l;
+  const r=btCalc(BTS.n,BTS.c,BTS.m,BTS.l,BTS.p,BTS.k);if(!r)return;
+  if(document.activeElement!==$('btP'))$('btP').value=BTS.p;if(document.activeElement!==$('btK'))$('btK').value=r.K;
+  const tile=(a,b,u)=>`<div class="tile"><small>${esc(a)}</small><div class="fig-n">${b}<span> ${esc(u)}</span></div></div>`;
+  $('btTk').innerHTML=tile('Studs',`${r.f.nb}`,`× ${frac(r.f.db)} in`)+tile('Load per stud',fx(r.Fk,0),'kN')+tile('Torque',fx(r.Tn,0),'N·m')+tile('Torque',fx(r.T,0),'ft·lb')+tile('Stud length, RF',fx(r.f.Lrf,0),'mm')+tile('Total on the gasket',fx(r.G,0),'kN');
+  if(!btAnim)$('btSv').innerHTML=btFace(r.f.nb,{label:'Tightening order'});
+  const sq=btSeq(r.f.nb).join(' – '),tq=x=>`${fx(r.Tn*x,0)} N·m (${fx(r.T*x,0)} ft·lb)`;
+  $('btPass').innerHTML=`<thead><tr><th scope="col">Pass</th><th scope="col">Torque</th><th scope="col">Pattern</th></tr></thead><tbody>`+[
+    ['Install','Hand tight, then snug: at most 20 % (about '+fx(r.Tn*.15,0)+' N·m)','Cross pattern; check the gap is even all round'],
+    ['Round 1','20–30 %: '+tq(.3),'Cross pattern: '+sq],['Round 2','50–70 %: '+tq(.7),'Cross pattern; measure the gap at 4 or 8 points'],['Round 3','100 %: '+tq(1),'Cross pattern'],
+    ['Round 4','100 %: '+tq(1),'Round the flange, stud after stud, until no nut turns'],['Check (optional)','100 %, at least 4 h later','Round the flange: takes up gasket relaxation']]
+    .map(x=>`<tr><th scope="row">${esc(x[0])}</th><td>${esc(x[1])}</td><td>${esc(x[2])}</td></tr>`).join('')+'</tbody>';
+  const m=[`NPS ${BTS.n} Class ${BTS.c}: ${r.f.nb} studs of ${frac(r.f.db)} in, ${BTM[BTS.m][0]}. At ${BTS.p} % of the ${BTM[BTS.m][1]} ksi yield each stud carries ${fx(r.Sb/1000,1)} ksi on ${fx(r.As,3)} in², ${fx(r.Fk,0)} kN.`,
+    `Torque = K × d × F = ${r.K} × ${fx(r.f.db,3)} in × ${fx(r.F,0)} lbf = ${fx(r.T,0)} ft·lb, ${fx(r.Tn,0)} N·m. The nut factor counts most: published values for ${BTL[BTS.l][0].toLowerCase()} run ${BTL[BTS.l][3]}, and a change of 0.02 in K moves the bolt load by about 15 %. Use the lubricant maker's K, or calibrate. Dry studs (K 0.20–0.30) reach only about half the load of moly paste at the same torque.`,
+    BTS.m==='b8m'?'B8M Class 1 is weak: at this torque a spiral-wound gasket may not seat. Use B8M Class 2, or B7 with a coating where corrosion is the worry.':'',
+    BTL[BTS.l][2]&&BTL[BTS.l][2]<450?`${BTL[BTS.l][0]} is good to about ${BTL[BTS.l][2]} °C; for hotter joints use a nickel anti-seize.`:'',
+    'Hydraulic tensioners pull all the studs (or every second one) at once: even load and no friction, the choice for large studs (1-1/2 in and up) and critical joints.'].filter(Boolean);
+  $('btMsg').innerHTML=m.map(x=>`<li>${esc(x)}</li>`).join('')}
+function btPlay(){const r=btCalc(BTS.n,BTS.c,BTS.m,BTS.l,BTS.p,BTS.k);if(!r)return;const ord=btSeq(r.f.nb),p=[];let k=0;cancelAnimationFrame(btAnim);clearTimeout(btAnim);
+  const step=()=>{if(k>=ord.length){btAnim=0;$('btSv').innerHTML=btFace(r.f.nb,{p,label:'Pattern done'});return}const i=ord[k]-1;p[i]=1;$('btSv').innerHTML=btFace(r.f.nb,{p,on:i,label:'Stud '+(k+1)});k++;btAnim=setTimeout(step,matchMedia('(prefers-reduced-motion: reduce)').matches?60:420)};step()}
+
+/* ---- gasket guide: typical use limits from makers' catalogues; the maker's data sheet and the company piping spec govern ----
+   face: flange faces it seals on; c: [lowest, highest] class it is normally used in; t: [min, max] °C, typical;
+   no: services it must not go in, [reason, 'fire' = holds but is not fire-safe | 'attack' = the fluid or heat destroys it] */
+const GKM={water:'Water, cooling water, firewater',sea:'Seawater',air:'Air, nitrogen, utilities',hc:'Hydrocarbons: crude, products, gas',sour:'Sour hydrocarbons (H₂S)',steam:'Steam',chem:'Caustic, mild acids, solvents',acid:'Strong oxidising acids (nitric, oleum)'};
+const GK={
+ sheet:{nm:'Compressed fibre sheet (CNAF)',aka:'The old “CAF” (asbestos) sheet, now made asbestos-free',std:'ASME B16.21 (cut flat gasket)',face:['FF','RF'],c:[150,300],t:[-40,250],
+   use:'Water, air, oils and mild chemicals on Class 150–300; low-pressure steam',no:{hc:['Not fire-safe: in a fire the fibre burns out and the joint opens; many owners ban it in hydrocarbon service.','fire'],sour:['Not fire-safe for hydrocarbons, and H₂S is toxic: use a spiral-wound.','fire'],acid:['Strong oxidising acids eat the fibres and the rubber binder.','attack']},
+   tip:'Thinner seals better: 1.5 mm rather than 3 mm. Its strength drops fast with heat, so check the maker’s pressure × temperature chart.'},
+ ptfe:{nm:'PTFE sheet (filled or expanded)',aka:'Teflon',std:'ASME B16.21',face:['FF','RF'],c:[150,300],t:[-200,260],
+   use:'Acids, caustic, solvents, chlorine, food and pharma; expanded PTFE for glass-lined, plastic and GRP flanges that cannot take high bolt load',no:{hc:['Not fire-safe: PTFE melts and burns away in a fire.','fire'],sour:['Not fire-safe for hydrocarbons.','fire']},
+   tip:'Plain (virgin) PTFE creeps and loses bolt load: use a filled or expanded grade. Re-torque after the first heat cycle only if the maker says so.'},
+ rub:{nm:'Rubber (EPDM, neoprene, nitrile, Viton)',aka:'Elastomer, full-face on flat-face flanges',std:'ASME B16.21',face:['FF','RF'],c:[150,150],t:[-30,120],
+   use:'Water, firewater, seawater; cast-iron, ductile-iron, GRP and plastic flanges. EPDM for water, nitrile for oils, Viton for many chemicals',no:{hc:['EPDM swells and softens in oil, and no rubber is fire-safe.','attack'],sour:['Rubber is not fire-safe and H₂S attacks most grades.','attack'],steam:['Rubber hardens and cracks in steam.','attack'],acid:['Strong oxidising acids attack rubber: use PTFE.','attack']},
+   tip:'Low bolt load: too much torque squeezes it out of the joint. EPDM takes about 150 °C in hot water, Viton about 200 °C.'},
+ tang:{nm:'Graphite sheet, tanged steel insert',aka:'Flexible graphite laminate',std:'ASME B16.21',face:['FF','RF'],c:[150,300],t:[-200,450],
+   use:'Steam, hot oil, heat-transfer oil and hydrocarbons on Class 150–300 where a fire-safe sheet gasket is wanted',no:{acid:['Strong oxidising acids attack graphite.','attack']},
+   tip:'Graphite burns away slowly in air above about 450 °C. Brittle: carry it flat, never fold it.'},
+ sw:{nm:'Spiral-wound, graphite filler',aka:'316L windings, carbon-steel outer ring, inner ring',std:'ASME B16.20',face:['RF'],c:[150,2500],t:[-200,450],
+   use:'The workhorse on raised-face flanges: hydrocarbons, sour service, steam and utilities, Class 150–2500',no:{acid:['Strong oxidising acids attack the graphite filler.','attack']},
+   tip:'Outer (centering) ring always. B16.20 makes the inner ring mandatory for PTFE filler and for some larger sizes in Class 900–2500; many owners want it on every size. Never reuse one.'},
+ swptfe:{nm:'Spiral-wound, PTFE filler',aka:'With inner ring',std:'ASME B16.20',face:['RF'],c:[150,2500],t:[-200,260],
+   use:'Acids and chemicals that attack graphite, at a higher class than a sheet takes',no:{hc:['PTFE filler is not fire-safe: use graphite filler for hydrocarbons.','fire'],sour:['PTFE filler is not fire-safe.','fire']},
+   tip:'B16.20 requires the inner ring with PTFE filler.'},
+ swht:{nm:'Spiral-wound, mica / vermiculite filler',aka:'High-temperature filler',std:'ASME B16.20',face:['RF'],c:[150,2500],t:[-200,800],
+   use:'Superheated steam, flue gas, hot air and other hot oxidising service above graphite’s limit',no:{acid:['For strong oxidising acids PTFE is the usual choice; use mica only if the maker’s chemical chart allows it.','check']},
+   tip:'Needs a little more seating load than graphite filler.'},
+ kamm:{nm:'Kammprofile, graphite faced',aka:'Grooved metal core with soft facings',std:'ASME B16.20 (grooved metal gasket with covering layers)',face:['RF'],c:[150,2500],t:[-200,450],
+   use:'Heat exchangers, hot lines that cycle, large diameters; seals at low load and stays tight through thermal cycles',no:{acid:['Strong oxidising acids attack the graphite facing (PTFE facings exist).','attack']},
+   tip:'The serrated steel core can go back to the maker to be refaced; the facings are always new.'},
+ dj:{nm:'Double-jacketed (metal-jacketed)',aka:'Soft filler in a metal jacket',std:'ASME B16.20',face:['RF'],c:[150,900],t:[-100,450],pipe:'For heat-exchanger girth flanges and channel covers. On pipe flanges a spiral-wound or kammprofile is used: a jacketed gasket needs a very smooth face and high load.',
+   use:'Heat-exchanger girth flanges, channel covers, furnace and reactor joints',no:{},
+   tip:'Fits a narrow, smooth seating face; on serrated pipe-flange faces it seals poorly.'},
+ rtj:{nm:'Ring joint, octagonal (R)',aka:'RTJ ring',std:'ASME B16.20 / API 6A',face:['RTJ'],c:[150,2500],t:[-196,800],
+   use:'B16.5 RTJ flanges with flat-bottom grooves, high pressure and temperature: gas wells, hydrogen, high-pressure steam',no:{},
+   tip:'The ring must be softer than the groove: soft iron (mark D) 90 HB, low-carbon steel (S) 120, F5 130, 304 and 316 160 HB at most. Fits only a flat-bottom (octagonal) groove. Used once: it coins into the groove. Temperature depends on the ring metal: soft iron about 540 °C, 316 about 800 °C.'},
+ rtjo:{nm:'Ring joint, oval (R)',aka:'RTJ ring',std:'ASME B16.20 / API 6A',face:['RTJ'],c:[150,2500],t:[-196,800],
+   use:'Old round-bottom grooves; it also fits flat-bottom (octagonal) grooves',no:{},
+   tip:'Same hardness rule as the octagonal ring. Where the groove is flat-bottomed, the octagonal ring is the usual choice.'},
+ rxbx:{nm:'RX and BX rings',aka:'Pressure-energised rings',std:'API 6A',face:['RTJ'],c:[0,0],t:[-60,650],api:1,test:false,
+   use:'Wellheads and Christmas trees: RX in API 6B flanges, BX in API 6BX flanges where the faces meet (2,000 to 20,000 psi)',no:{},
+   tip:'Made for API 6A flanges, not for B16.5 flanges.'},
+ iso:{nm:'Insulating gasket kit',aka:'Glass-epoxy (G10) gasket with seal, stud sleeves and washers',std:'Maker’s design',face:['FF','RF','RTJ'],c:[150,2500],t:[-60,140],iso:1,
+   use:'Electrical isolation: a cathodic-protection break between a buried pipeline and a plant, or between unlike metals',no:{},
+   tip:'Every stud gets a sleeve and two insulating washers; check the resistance across the joint after bolting. Higher-temperature grades exist.'}};
+function gkFit(g,q){const r=[];let att=false,fire=null;
+  if(g.api)return{ok:false,why:['Only for API 6A wellhead flanges, not for B16.5 flanges.'],kind:'face'};
+  if(q.f&&!g.face.includes(q.f))return{ok:false,why:[q.f==='RTJ'?'An RTJ flange needs a metal ring in its groove.':g.face[0]==='RTJ'?'A ring seals only in an RTJ groove.':`Not for a ${q.f==='FF'?'flat-face':'raised-face'} flange: it is made for ${g.face.join(' / ')}.`],kind:'face'};
+  if(q.c&&(q.c>g.c[1]||q.c<g.c[0]))r.push([q.c>g.c[1]?`Normally used up to Class ${g.c[1]}; Class ${q.c} is beyond it.`:`Not normally used below Class ${g.c[0]}.`,'class']);
+  if(q.T!=null&&q.T>g.t[1])r.push([`About ${g.t[1]} °C is its usual limit; ${q.T} °C is too hot.`,'hot']);
+  if(q.T!=null&&q.T<g.t[0])r.push([`It goes hard and brittle below about ${g.t[0]} °C.`,'cold']);
+  if(q.m&&g.no[q.m])r.push([g.no[q.m][0],g.no[q.m][1]]);
+  if(q.pipe&&g.pipe)r.push([g.pipe,'pipe']);
+  if(q.pipe&&g.iso&&!q.iso)r.push(['Only where the joint must be electrically isolated; it is not called for here.','iso']);
+  return{ok:!r.length,why:r.map(x=>x[0]),kinds:r.map(x=>x[1])}}
+const GKS={f:'RF',c:300,T:150,m:'hc',...(store.get('gk')||{})};
+function renderGk(){if(!$('gkL'))return;$('gkF').value=GKS.f;$('gkC').value=GKS.c;if(document.activeElement!==$('gkT'))$('gkT').value=GKS.T;$('gkM').value=GKS.m;
+  const q={f:GKS.f,c:GKS.c,T:GKS.T,m:GKS.m,pipe:true,iso:true},L=Object.entries(GK).map(([k,g])=>[k,g,gkFit(g,q)]),n=L.filter(x=>x[2].ok).length;L.sort((a,b)=>b[2].ok-a[2].ok);
+  $('gkN').textContent=`${n} of ${L.length} gasket types fit a Class ${GKS.c} ${GKS.f} flange at ${GKS.T} °C in ${GKM[GKS.m].toLowerCase()}`;
+  const cr=g=>g.api?'API 2,000–20,000 psi':g.c[0]===g.c[1]?`Class ${g.c[0]}`:`Class ${g.c[0]}–${g.c[1]}`,no=g=>Object.entries(g.no).map(([m,v])=>`${GKM[m].split(':')[0]}: ${v[0]}`);
+  $('gkL').innerHTML=L.map(([k,g,r])=>`<article class="gkc${r.ok?'':' no'}"><span class="gkp">${r.ok?(g.iso?'Fits, where isolation is needed':'Fits'):'Not here'}</span><h4>${esc(g.nm)}<small>${esc(g.aka)}</small></h4>${r.ok?'':`<p class="gkw">${esc(r.why.join(' '))}</p>`}
+    <dl><dt>Standard</dt><dd>${esc(g.std)}</dd><dt>Flange face</dt><dd>${g.face.join(', ')}</dd><dt>Pressure</dt><dd>${cr(g)}</dd><dt>Temp.</dt><dd>${g.t[0]} to ${g.t[1]} °C</dd><dt>Use for</dt><dd>${esc(g.use)}</dd>${Object.keys(g.no).length?`<dt>Not for</dt><dd>${esc(no(g).join(' '))}</dd>`:''}</dl><p class="gkt">${esc(g.tip)}</p></article>`).join('')}
+/* ---- the bolting test ---- */
+const BQJOBS=[{n:'6',c:300,f:'RF',svc:'Crude oil line, 150 °C',T:150,m:'hc',g:['sw','kamm'],b:['b7'],l:['moly','cu','ni']},
+  {n:'4',c:150,f:'RF',svc:'Cooling water, 40 °C',T:40,m:'water',g:['sheet','rub','sw'],b:['b7'],l:['moly','cu','ni','oil']},
+  {n:'8',c:600,f:'RF',svc:'Gas blowdown line, down to −50 °C',T:-50,m:'hc',g:['sw','kamm'],b:['l7'],l:['moly','cu','ni']},
+  {n:'10',c:300,f:'RF',svc:'Sour gas (H₂S), 60 °C',T:60,m:'sour',g:['sw'],b:['b7m'],l:['moly','cu','ni']},
+  {n:'6',c:600,f:'RF',svc:'Superheated steam, 480 °C',T:480,m:'steam',g:['swht'],b:['b16'],l:['ni']},
+  {n:'3',c:1500,f:'RTJ',svc:'High-pressure gas well line, RTJ',T:50,m:'hc',g:['rtj'],b:['b7'],l:['moly','cu','ni']},
+  {n:'12',c:150,f:'RF',svc:'Firewater ring main, 30 °C',T:30,m:'water',g:['sheet','rub','sw'],b:['b7'],l:['moly','cu','ni','oil']},
+  {n:'3',c:150,f:'RF',svc:'Nitric acid line, 40 °C',T:40,m:'acid',g:['ptfe','swptfe'],b:['b7'],l:['moly','cu','ni']},
+  {n:'8',c:150,f:'FF',svc:'Seawater intake, flat-face flanges, 35 °C',T:35,m:'sea',g:['rub','sheet'],b:['b7'],l:['moly','cu','ni']}];
+const BQG=Object.fromEntries(Object.entries(GK).map(([k,g])=>[k,g.nm+', new']));BQG.old='The old spiral-wound from this joint, cleaned';
+const bqMed=j=>j.m||(/steam/i.test(j.svc)?'steam':/sea/i.test(j.svc)?'sea':/water/i.test(j.svc)?'water':/acid/i.test(j.svc)?'acid':/H₂S|sour/i.test(j.svc)?'sour':'hc');
+const bqFit=(k,j)=>gkFit(GK[k],{f:j.f,c:j.c,T:j.T,m:bqMed(j),pipe:true,iso:j.iso});
+/* gasket behaviour in the test (a teaching model): seat = share of the target load the gasket needs left after start-up to stay tight;
+   xt = how much the soft gasket lets one stud's pull unload its neighbours; rel = relaxation in service; even = flange gap spread it tolerates, mm;
+   crush = gap spread at which it is crushed or cocked on one side; tmax = service temperature limit, °C */
+const BQGP={sw:{seat:.42,xt:1,rel:.10,even:.25,crush:.7,tmax:450,nm:'Spiral-wound with graphite',how:'An outer centering ring and a compression stop: it springs back a little, so it forgives small scatter, but graphite burns away above about 450 °C in air.'},
+  swht:{seat:.42,xt:1,rel:.12,even:.25,crush:.7,tmax:800,nm:'Spiral-wound with mica',how:'Like the graphite winding but the mica filler takes high heat; it needs a little more care to seal.'},
+  sheet:{seat:.25,xt:1.45,rel:.30,even:.40,crush:.5,tmax:250,nm:'Compressed fibre sheet',how:'Soft: each stud you pull unloads its neighbours more, it creeps once hot, and too much load or a tilted flange crushes it. Class 150 and 300 at moderate temperature only.'},
+  rtj:{seat:.70,xt:.6,rel:.05,even:.12,crush:.4,tmax:600,nm:'Ring-type joint',how:'Stiff metal ring: needs high, even load to coin into the groove. A small tilt cocks the ring and it leaks.'},
+  ptfe:{seat:.30,xt:1.6,rel:.30,even:.40,crush:.5,tmax:260,nm:'PTFE sheet',how:'Soft and slippery: it creeps under load, so each stud you pull unloads its neighbours a lot. Filled grades hold their load better than plain PTFE.'},
+  rub:{seat:.10,xt:1.8,rel:.25,even:.60,crush:.5,tmax:120,nm:'Rubber gasket',how:'Seals at very low load, but it flows: pull one side hard and it squeezes out on that side.'},
+  tang:{seat:.35,xt:1.2,rel:.12,even:.35,crush:.6,tmax:450,nm:'Graphite sheet with tanged insert',how:'The steel insert stops it blowing out; graphite seals well and keeps its load when hot, up to about 450 °C in air.'},
+  swptfe:{seat:.42,xt:1,rel:.14,even:.25,crush:.7,tmax:260,nm:'Spiral-wound with PTFE',how:'Like the graphite winding, with a PTFE filler for chemicals; the inner ring keeps the windings from buckling in.'},
+  kamm:{seat:.36,xt:.9,rel:.08,even:.30,crush:.8,tmax:450,nm:'Kammprofile',how:'A grooved steel core with thin graphite facings: it seats at low load and forgives some unevenness.'},
+  dj:{seat:.62,xt:.8,rel:.15,even:.18,crush:.5,tmax:450,nm:'Double-jacketed gasket',how:'A stiff metal jacket: it needs high, even load and a smooth face to seal.'},
+  rtjo:{seat:.70,xt:.6,rel:.05,even:.12,crush:.4,tmax:600,nm:'Oval ring',how:'Stiff metal ring: it seals on two lines in the groove and needs high, even load. A small tilt cocks it.'},
+  iso:{seat:.35,xt:1.1,rel:.12,even:.30,crush:.6,tmax:140,nm:'Insulating gasket kit',how:'A glass-epoxy gasket with a seal ring, plus sleeves and washers on every stud.'},
+  old:{seat:9,xt:1,rel:.4,even:.25,crush:.7,tmax:450,nm:'Used spiral-wound',how:'The windings have taken a set; it will not spring back.'}};
+const BQ={job:null,st:0,pick:{},flaw:false,p:[],hist:[],lvl:.3,crush:false,hint:false};
+function bqNew(){const j=BQJOBS[Math.floor(Math.random()*BQJOBS.length)];BQ.job=j;BQ.st=0;BQ.pick={};BQ.flaw=Math.random()<.35;BQ.hist=[];BQ.lvl=.3;BQ.crush=false;BQ.gmax=0;BQ.sc=null;BQ.lastL=null;BQ.hintUsed=false;
+  const f=gRow(j.n,String(j.c));BQ.nb=f.nb;BQ.p=Array(f.nb).fill(0);renderBq()}
+function bqComp(){const n=BQ.nb,seg=72,out=[];for(let s=0;s<seg;s++){const a=s/seg*n;let sw=0,sv=0;for(let i=0;i<n;i++){let d=Math.abs(a-i);d=Math.min(d,n-d);const w=Math.max(0,1-d/1.6);sw+=w;sv+=w*BQ.p[i]}out.push(sw?sv/sw:0)}return out}
+const bqGap=c=>(Math.max(...c)-Math.min(...c))*1.3;
+function bqHit(i){const n=BQ.nb,L=BQ.lvl,old=BQ.p[i];if(!BQ.lastL||BQ.lastL.length!==n)BQ.lastL=Array(n).fill(0);const prevL=BQ.lastL.slice();if(L<=old+.005){BQ.hist.push({i,L,skip:1,p:BQ.p.slice()});renderBq();return}
+  const prev=BQ.p.slice(),d=L-old,avg=BQ.p.reduce((a,b)=>a+b,0)/n;BQ.p[i]=L;BQ.lastL[i]=Math.max(BQ.lastL[i],L);
+  for(let j=0;j<n;j++){if(j===i)continue;let k=Math.abs(j-i);k=Math.min(k,n-k);const c=(k===1?.14:k===2?.06:.02)*(BQGP[BQ.pick.g]||BQGP.sw).xt;BQ.p[j]=Math.max(0,BQ.p[j]-d*c*(1-.55*avg))}
+  BQ.hist.push({i,L,p:prev,ll:prevL});const g=bqGap(bqComp());BQ.gmax=Math.max(BQ.gmax||0,Math.max(...BQ.p)>.6?g:0);if(g>(BQGP[BQ.pick.g]||BQGP.sw).crush&&Math.max(...BQ.p)>.8&&Math.min(...BQ.lastL)<.69)BQ.crush=true;renderBq()}
+function bqJudge(){const j=BQ.job,pk=BQ.pick,n=BQ.nb,H=BQ.hist.filter(h=>!h.skip),r=[];
+  {const F=pk.g==='old'?null:bqFit(pk.g,j);r.push([!!(F&&F.ok),'Gasket',pk.g==='old'?'A used spiral-wound never goes back in: its windings have taken a set and will not seal again.':F.ok?`${GK[pk.g].nm}: right for ${j.svc[0].toLowerCase()+j.svc.slice(1)}.${j.g.includes(pk.g)?'':' (Here '+GK[j.g[0]].nm.toLowerCase()+' is the usual choice.)'}`:`${GK[pk.g].nm} is wrong here: ${F.why.join(' ')}`])}
+  r.push([j.b.includes(pk.b),'Studs and nuts',j.b.includes(pk.b)?`${BTM[pk.b][0]} suits it.`:`${BTM[pk.b][0]} is wrong: ${BTM[j.b[0]][0]} is the one (${BTM[j.b[0]][2]})`]);
+  r.push([j.l.includes(pk.l),'Lubricant',j.l.includes(pk.l)?`${BTL[pk.l][0]} on the threads and under the nuts.`:pk.l==='dry'?'Dry studs: friction eats the torque and the load scatters from stud to stud.':`${BTL[pk.l][0]} does not take ${j.T} °C: use nickel anti-seize.`]);
+  r.push([pk.fa===(BQ.flaw?'rej':'ok'),'Flange face',BQ.flaw?(pk.fa==='rej'?`You found the ${j.f==='RTJ'?'nick in the ring groove':'radial scratch across the serrations'} and had it dressed.`:`${j.f==='RTJ'?'The ring groove had a nick across it':'A radial scratch ran across the serrations'}: a leak path. It had to be dressed first.`):(pk.fa==='ok'?'Face clean and undamaged, accepted.':'The face was good; it did not need dressing.')]);
+  const lv=x=>H.filter(h=>Math.abs(h.L-x)<.01),order=(a,b)=>{const i=BQ.hist.indexOf(a),k=BQ.hist.indexOf(b);return i<k};
+  const firstHigh=H.findIndex(h=>h.L>=.69),allLowBefore=firstHigh<0?false:BQ.hist.slice(0,BQ.hist.indexOf(H[firstHigh])).filter(h=>!h.skip&&h.L<=.31).map(h=>h.i);
+  const r1=new Set(allLowBefore||[]).size===n;const first100=H.findIndex(h=>h.L>=.99),before100=first100<0?[]:H.slice(0,first100).filter(h=>h.L>=.69&&h.L<.99).map(h=>h.i);const r2=new Set(before100).size===n;
+  r.push([r1&&r2,'Passes',r1&&r2?'All studs went round at about 30 %, then 70 %, before any reached 100 %.':!r1?'Not every stud was taken round at the low setting before the higher one: start with all studs at 20–30 %.':'Not every stud reached 70 % before the first one went to 100 %.']);
+  const early=H.filter(h=>h.L<.99);let good=0,pairs=0;for(let k=1;k<early.length;k++){if(early[k].L!==early[k-1].L)continue;pairs++;let d=Math.abs(early[k].i-early[k-1].i);d=Math.min(d,n-d);if(d>=Math.max(1,Math.floor(n/4)))good++}
+  const cross=pairs>0&&good/pairs>=.7;r.push([cross,'Cross pattern',cross?`Studs taken across the flange, not round it, in the 30 % and 70 % rounds (${good} of ${pairs} moves).`:'The early rounds went round the flange, stud next to stud: that tilts the flange and crushes the gasket on one side. Go across: 1, then the stud opposite, then a quarter round.']);
+  const GP=BQGP[pk.g]||BQGP.sw;r.push([!BQ.crush,pk.g==='rtj'?'Ring cocked':'Gasket crushed on one side',BQ.crush?`At one point one side was pulled down more than ${GP.crush} mm further than the other before every stud had been through the 70 % round, with one side near full load: the ${GP.nm.toLowerCase()} is ${pk.g==='rtj'?'cocked in the groove':'crushed on that side'} and will leak. This is the classic heat-exchanger channel leak after a shutdown.`:'The flange came down evenly; the gasket was never crushed or cocked on one side.']);
+  const lo=Math.min(...BQ.p),hi=Math.max(...BQ.p),ev=lo>=.95;r.push([ev,'Final load',ev?`Every stud at ${Math.round(lo*100)} % or more of the target.`:`The lowest stud is at ${Math.round(lo*100)} %: tightening the others relaxed it. Finish with rounds at 100 % going round the flange until no nut turns.`]);
+  const g=bqGap(bqComp());r.push([g<=GP.even,'Flange gap',g<=GP.even?`Gap even to ${fx(g,2)} mm all round.`:`The gap differs by ${fx(g,2)} mm round the flange; this test allows ${GP.even} mm for a ${GP.nm.toLowerCase()} (your procedure sets the real limit).`]);
+  return r}
+let bqT=0;
+function bqRunCalc(){const j=BQ.job,pk=BQ.pick,G=BQGP[pk.g]||BQGP.sw,n=BQ.nb,c=bqComp(),why=[];
+  if(!BQ.sc||BQ.sc.length!==n)BQ.sc=Array.from({length:n},()=>Math.random()*2-1);
+  const sd=pk.l==='dry'?.3:.1,sc=BQ.sc.map(v=>1+v*sd),seg=72,scS=[];for(let s=0;s<seg;s++){const a=s/seg*n;let sw=0,sv=0;for(let i=0;i<n;i++){let d=Math.abs(a-i);d=Math.min(d,n-d);const w=Math.max(0,1-d/1.6);sw+=w;sv+=w*sc[i]}scS.push(sv/sw)}
+  let load=1;if(pk.l==='dry'){load*=.13/BTL.dry[1];why.push(`Dry studs: the torque was set for moly paste (K 0.13), but dry threads take about K ${BTL.dry[1]}, so the studs got only about ${Math.round(.13/BTL.dry[1]*100)} % of the load, and it scatters ±30 % from stud to stud.`)}
+  const yr=BTM[pk.b][1]/BTM[j.b[0]][1];if(yr<.9){load*=yr;why.push(`${BTM[pk.b][0]} has a yield of only ${BTM[pk.b][1]} ksi: at a safe stress it cannot carry the load the gasket needs.`)}
+  let rel=G.rel;if(j.T>G.tmax){rel+=.6;why.push(`${j.T} °C is above what a ${G.nm.toLowerCase()} takes (about ${G.tmax} °C): it lost its load in service.`)}
+  if(j.T>420&&['b7','b7m','l7'].includes(pk.b)){rel+=.25;why.push(`At ${j.T} °C the ${BTM[pk.b][0].split(' /')[0]} studs creep and relax: the bolt load falls over the first hours.`)}
+  const pf=.3,f=[];let fit=true;
+  const F=pk.g==='old'?null:bqFit(pk.g,j);
+  if(F&&F.kind==='face'){fit=false;why.unshift(j.f==='RTJ'?`A ${G.nm.toLowerCase()} does not seal an RTJ groove: nothing sits on the sealing faces.`:/rtj/.test(pk.g)?`A ring does not seal on a ${j.f==='FF'?'flat':'raised'} face: there is no groove for it.`:`A ${G.nm.toLowerCase()} is not made for a flat-face flange: the full face takes the load and the winding is never squeezed.`)}
+  if(F&&F.kinds){F.kinds.forEach((k,i)=>{if(k==='class'){fit=false;why.unshift(`The ${G.nm.toLowerCase()} blew out at Class ${j.c}: it is not made for that pressure.`)}
+    if(k==='attack'){fit=false;why.unshift(F.why[i]+' It started to leak within hours.')}
+    if(k==='cold'){fit=false;why.unshift(`At ${j.T} °C the ${G.nm.toLowerCase()} went hard and cracked.`)}})}
+  if(pk.g==='old')why.unshift('The used spiral-wound did not spring back: it never sealed.');
+  const flawS=BQ.flaw&&pk.fa==='ok';if(flawS)why.push(`The ${j.f==='RTJ'?'nick in the ring groove':'scratch across the serrations'} you accepted is a leak path at the top right.`);
+  if(BQ.crush)why.push(`The ${G.nm.toLowerCase()} was ${pk.g==='rtj'?'cocked':'crushed'} on one side while you tightened: that side cannot hold.`);
+  for(let s=0;s<seg;s++){const res=c[s]*load*scS[s]*(1-rel);let x=Math.max(0,Math.min(1,(res-G.seat)/pf));if(!fit)x=.05;if(BQ.crush&&c[s]>=Math.max(...c)-.02)x=Math.min(x,.5);if(flawS&&s>=7&&s<=10)x=Math.min(x,.35);f.push(x<1?x:2)}
+  const lk=f.some(x=>x<=1);if(lk&&!why.length)why.push('The load ended uneven: the studs next to the leak were left low when the others were pulled up. Finish with full rounds going round the flange.');
+  if(lk){const md=bqMed(j);if(/water|sea|acid/.test(md)||/oil/i.test(j.svc))why.push('A liquid weeps out of the gap, runs round the rim and drips from the bottom: the drip is not always under the leak. Wipe the rim dry and look for where the wet line starts.');
+    else if(md==='steam')why.push('Steam leaves the gap as a jet. Right at the gap it is clear and invisible: never feel for a steam leak with your hand. Use a broom handle or a thermal camera.');
+    else why.push('Gas leaves the gap as a jet at line pressure, with a hiss. Natural gas then rises, but H₂S and LPG are heavier than air and collect low. On site you will not see it: the cloud is drawn so you can. A gas detector or soapy water finds the leak; with H₂S, alarm, wind direction and breathing apparatus come first.')}
+  if(j.T<-29&&pk.b==='b7')why.push('B7 at −50 °C is below its listed minimum temperature: a brittle fracture risk even if it does not leak.');
+  return{f,lk,why,rel,load}}
+function bqSide(runs,fr,tone,liq,nb){const N=72,cx=160,cy=148,Rf=118,Rp=44,out=[];
+  out.push(`<svg viewBox="0 0 320 310" class="btsvg bqside" role="img" aria-label="Side view of the flanged joint"><defs><filter id="bqBl2" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="3.4"/></filter>
+    <linearGradient id="bqSt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c3ccd7"/><stop offset=".5" stop-color="#eef2f6"/><stop offset="1" stop-color="#9aa6b5"/></linearGradient></defs>
+    <line x1="0" y1="300" x2="320" y2="300" class="bqgnd"/>
+    <rect x="0" y="${cy-Rp}" width="320" height="${2*Rp}" fill="url(#bqSt)" class="bqpipe"/>
+    <path d="M${cx-62},${cy-Rp} L${cx-26},${cy-Rp-16} V${cy+Rp+16} L${cx-62},${cy+Rp}Z M${cx+62},${cy-Rp} L${cx+26},${cy-Rp-16} V${cy+Rp+16} L${cx+62},${cy+Rp}Z" fill="url(#bqSt)" class="bqpipe"/>
+    <rect x="${cx-26}" y="${cy-Rf}" width="23" height="${2*Rf}" rx="2" fill="url(#bqSt)" class="bqpipe"/><rect x="${cx+3}" y="${cy-Rf}" width="23" height="${2*Rf}" rx="2" fill="url(#bqSt)" class="bqpipe"/>
+    <rect x="${cx-3}" y="${cy-Rf+24}" width="6" height="${2*Rf-48}" class="bqgsk"/>`);
+  for(let i=0;i<nb;i++){const ph=i/nb*2*Math.PI;if(Math.sin(ph)<-.05)continue;const y=cy-96*Math.cos(ph);out.push(`<rect x="${cx-40}" y="${(y-4).toFixed(1)}" width="80" height="8" rx="2" class="bqstud"/><rect x="${cx-38}" y="${(y-7).toFixed(1)}" width="11" height="14" rx="1.5" class="bqnut"/><rect x="${cx+27}" y="${(y-7).toFixed(1)}" width="11" height="14" rx="1.5" class="bqnut"/>`)}
+  let low=-1;
+  runs.slice(0,10).forEach((m,ri)=>{const ph=m/N*2*Math.PI,y=cy-(Rf-2)*Math.cos(ph),dir=Math.sin(ph)>=0?1:-1;low=Math.max(low,y);
+    if(liq){out.push(`<path d="M${cx-9*fr},${y.toFixed(1)} Q${cx},${(y-6).toFixed(1)} ${cx+9*fr},${y.toFixed(1)} L${cx+4},${cy+Rf} H${cx-4}Z" class="bqwet ${tone}"/><path d="M${cx},${y.toFixed(1)} V${cy+Rf}" class="bqtrk ${tone}"/>`);
+}
+    else for(let d=0;d<6;d++){const sd=d%2?dir:-dir;out.push(`<circle cx="${cx}" cy="${y.toFixed(1)}" r="${(4+d*2.2).toFixed(1)}" class="bqgas ${tone}" filter="url(#bqBl2)" style="--dx:${(sd*(46+d*10)).toFixed(0)}px;--dy:${(-(tone==='stm'?46:26)-d*6).toFixed(0)}px;animation-delay:${(d*.22+ri*.1).toFixed(2)}s"/>`)}});
+  if(liq&&runs.length){for(let d=0;d<4;d++)out.push(`<circle cx="${cx}" cy="${cy+Rf+2}" r="3" class="bqdrop ${tone}" style="--dx:0px;--dy:${300-cy-Rf-4}px;animation-delay:${(d*.22).toFixed(2)}s"/>`);
+    out.push(`<ellipse cx="${cx}" cy="301" rx="${(14+70*fr).toFixed(0)}" ry="${(2+4*fr).toFixed(1)}" class="bqpool ${tone}"/>`)}
+  return out.join('')+'</svg>'}
+let BQC=null,BQL=null;
+function bqCtlInit(){BQC=p3Ctl($('bq3c'),()=>{if(!BQL)return null;const j=BQ.job,f=gRow(j.n,String(j.c)),pp=gPipe(j.n);if(!f||!pp)return null;
+    return Object.assign(gSpec(f,'WN','RF',pp),{db:f.db,leaks:BQL.leaks,tone:BQL.tone,id:BQL.id})},()=>`3D view of the NPS ${BQ.job.n} Class ${BQ.job.c} joint in service`,'leakView',{yaw:-.5,pitch:.28,auto:false});BQC.st.on=true;BQC.update()}
+function bqRun(){const j=BQ.job,R0=bqRunCalc(),rate=typeof gRate==='function'?gRate('1.1',String(j.c),Math.max(38,j.T)):null,P=(rate&&rate.p?rate.p:j.c/7)*.6,T0=25,dur=matchMedia('(prefers-reduced-motion: reduce)').matches?1:3600,t0=performance.now(),liq=/oil|water|acid/i.test(j.svc);
+  $('bqRun').hidden=false;$('bqRunB').disabled=true;cancelAnimationFrame(bqT);
+  {const N=72,on=R0.f.map(x=>x<=1),runs=[];if(on.some(Boolean)){if(on.every(Boolean))for(let k=0;k<8;k++)runs.push(k*9+4.5);else{const st=on.findIndex((v,k)=>v&&!on[(k+N-1)%N]);for(let c=0;c<N;c++){const k=(st+c)%N;if(on[k]&&!on[(k+N-1)%N]){let e=k,len=0;while(on[e%N]&&len<N){e++;len++}runs.push(k+len/2);if(len>18)for(let q=9;q<len-4;q+=9)runs.push(k+q)}}}}
+   BQL={id:Math.random(),tone:/oil/i.test(j.svc)?'oil':/steam/i.test(j.svc)?'stm':/water|acid/i.test(j.svc)?'wat':'gas',leaks:runs.slice(0,10).map(m=>({a:m/N*2*Math.PI,f:Math.min(...[-1,0,1].map(d=>R0.f[((Math.round(m)+d)%N+N)%N]).filter(x=>x<=1).concat([1]))}))}}
+  g3Load();if(BQC){BQC.st.on=true;if(BQC.st.v)BQC.st.v.stop();BQC.update()}
+  const draw=u=>{const fr=Math.min(1,u),on=R0.f.map(x=>x<=fr);
+    let svg=btFace(BQ.nb,{p:BQ.p,comp:R0.f.map((x,s)=>on[s]?-1:x>1?1:Math.max(.05,1-fr*(1-x))),num:'pos',label:'Flange in service: where it leaks',vb:'-4 -4 308 308'});
+    const runs=[],N=72;if(on.some(Boolean)){if(on.every(Boolean))for(let k=0;k<8;k++)runs.push(k*9+4.5);else{let st=on.findIndex((v,k)=>v&&!on[(k+N-1)%N]);for(let c=0;c<N;c++){const k=(st+c)%N;if(on[k]&&!on[(k+N-1)%N]){let e=k,len=0;while(on[e%N]&&len<N){e++;len++}runs.push(k+len/2);if(len>18)for(let q=9;q<len-4;q+=9)runs.push(k+q)}}}}
+    const tone=/oil/i.test(j.svc)?'oil':/steam/i.test(j.svc)?'stm':liq?'wat':'gas';
+    const mk=runs.map(m=>{const a=-Math.PI/2+m/N*2*Math.PI;return `<g class="bqmk"><circle cx="${(150+138*Math.cos(a)).toFixed(1)}" cy="${(150+138*Math.sin(a)).toFixed(1)}" r="9"/><circle cx="${(150+138*Math.cos(a)).toFixed(1)}" cy="${(150+138*Math.sin(a)).toFixed(1)}" r="9" class="bqmkp"/></g>`}).join('');
+    if(!$('bqFaceV')){$('bqRf').innerHTML=`<div class="bqviews"><figure><figcaption>The joint in service</figcaption><div class="p3w"><canvas id="bq3c" class="p3c" tabindex="0" role="img" aria-label="3D view of the joint"></canvas></div><div id="bqSideV"></div><p class="v3h">Drag to turn · pinch or Ctrl + wheel to zoom</p></figure><figure><figcaption>Where it leaks: face view</figcaption><div id="bqFaceV"></div></figure></div>`;bqCtlInit()}
+    const g3ok=G3.st!==3&&BQC&&BQC.st.v&&BQC.st.v.ok;$('bq3c').parentNode.hidden=G3.st===3;$('bqSideV').innerHTML=g3ok?'':bqSide(runs,fr,tone,liq,BQ.nb);
+    $('bqFaceV').innerHTML=svg.replace('</svg>',mk+'</svg>');if(BQC&&BQC.st.v&&BQC.st.v.ok){BQC.st.v.setLevel(fr);if(!BQC.st.v.busy)BQC.st.v.start();BQC.kick()}
+    $('bqRp').style.width=fr*100+'%';$('bqRpV').textContent=`${fx(P*fr,0)} of ${fx(P,0)} bar`;const T=T0+(j.T-T0)*fr;$('bqRt').style.width=Math.min(100,Math.abs(T-T0)/Math.max(1,Math.abs(j.T-T0))*100)+'%';$('bqRtV').textContent=`${fx(T,0)} °C`;
+    if(fr>=1){let tries=0;const keep=()=>{const v=BQC&&BQC.st.v;if(v&&v.ok){v.setLevel(1);if(!v.busy)v.start();BQC.kick();$('bqSideV').innerHTML='';return}if(++tries<40&&BQ.st===2)setTimeout(keep,250)};keep();const lkS=[];R0.f.forEach((x,s)=>{if(x<=1)lkS.push(Math.round(s/72*BQ.nb)%BQ.nb+1)});const st=[...new Set(lkS)];
+      $('bqRv').className='gmv '+(R0.lk?'fail':'pass');$('bqRv').innerHTML=R0.lk?`<b>Leak</b><span>${st.length>=BQ.nb-1?'All round the flange':`Between studs ${st.slice(0,4).join(', ')}${st.length>4?'…':''}`} · first at about ${fx(P*Math.max(.05,Math.min(...R0.f)),0)} bar</span>`:`<b>Tight</b><span>No leak at ${fx(P,0)} bar and ${j.T} °C · held for 4 h</span>`;
+      $('bqRm').innerHTML=(R0.lk?R0.why:(()=>{const fails=bqJudge().filter(x=>!x[0]).length,pk=BQ.pick,out=[fails?`It holds today, but the inspector's rejection${fails>1?'s':''} (${fails}) still stand${fails>1?'':'s'}: a joint that holds is not yet a joint made right.`:'The load was even and high enough, and the gasket, studs and lubricant suit the service, so the gasket kept enough stress after start-up.'];{const F=pk.g==='old'?null:bqFit(pk.g,j);if(F&&F.kinds)F.kinds.forEach((k,i)=>{if(k==='fire'||k==='pipe'||k==='iso')out.push(F.why[i])})}return out.concat(R0.why.filter(w=>/brittle/.test(w)))})()).map(w=>`<li>${esc(w)}</li>`).join('');$('bqRunB').disabled=false;$('bqRunB').textContent='Run it again'}
+    else{$('bqRv').className='gmv';$('bqRv').innerHTML='<b>Starting up</b><span>Pressurising and heating…</span>';$('bqRm').innerHTML=''}};
+  const tick=now=>{const u=(now-t0)/dur;draw(u);if(u<1)bqT=requestAnimationFrame(tick)};bqT=requestAnimationFrame(tick)}
+function renderBq(){if(!$('bq')||!FLG)return;if(!BQ.job){bqNew();return}const j=BQ.job,f=gRow(j.n,String(j.c)),r=btCalc(j.n,j.c,BQ.pick.b||j.b[0],BQ.pick.l&&BQ.pick.l!=='dry'?BQ.pick.l:'moly',50,null);
+  $('bqJob').innerHTML=`<b>Job card:</b> NPS ${j.n} Class ${j.c} ${j.f} weld neck joint · ${esc(j.svc)} · ${f.nb} studs ${frac(f.db)} in.`;
+  document.querySelectorAll('#bqSteps li').forEach(e=>e.classList.toggle('on',+e.dataset.s===BQ.st));['bqS0','bqS1','bqS2'].forEach((id,i)=>$(id).hidden=i!==BQ.st);
+  const opt=(id,key,o)=>{$(id).innerHTML=o.map(([k,v])=>`<button type="button" data-k="${k}" aria-pressed="${BQ.pick[key]===k}">${esc(v)}</button>`).join('');$(id).dataset.key=key};
+  if(BQ.st===0){const gs=Object.keys(GK).filter(k=>GK[k].test!==false).concat('old');opt('bqG','g',gs.map(k=>[k,BQG[k]]));$('bqGi').innerHTML=BQ.pick.g&&GK[BQ.pick.g]?`<b>${esc(GK[BQ.pick.g].nm)}</b> · ${esc(GK[BQ.pick.g].std)} · ${GK[BQ.pick.g].face.join(', ')} · ${esc(GK[BQ.pick.g].use)}`:BQ.pick.g==='old'?'Taken out of this joint at the shutdown and cleaned up.':'Pick the gasket for this job card: face, class, temperature and service. The gasket guide above lists them all.';opt('bqB','b',Object.keys(BTM).map(k=>[k,BTM[k][0]]));opt('bqLu','l',[['moly','Moly paste'],['ni','Nickel anti-seize'],['oil','Light machine oil'],['dry','None, dry']]);
+    opt('bqFa','fa',[['ok','Accept the face'],['rej','Reject: have it dressed']]);
+    $('bqFace').innerHTML=`<svg viewBox="0 0 200 200" class="bqfs" role="img" aria-label="Close-up of the flange face"><circle cx="100" cy="100" r="96" class="btfl"/>${j.f==='RTJ'?'<circle cx="100" cy="100" r="66" class="bqgr"/>':Array.from({length:12},(_,k)=>`<circle cx="100" cy="100" r="${44+k*4}" class="bqser"/>`).join('')}<circle cx="100" cy="100" r="40" class="btbore"/>${BQ.flaw?(j.f==='RTJ'?'<path d="M140 52 L156 34" class="bqscr"/><path d="M146 50 l6 -4" class="bqscr"/>':'<path d="M128 70 L166 34" class="bqscr"/>'):''}</svg>`;
+    $('bqGo').disabled=!(BQ.pick.g&&BQ.pick.b&&BQ.pick.l&&BQ.pick.fa)}
+  if(BQ.st===1){const tq=x=>r?`${fx(r.Tn*x,0)} N·m`:'';$('bqW').innerHTML=[[.3,'30 %'],[.7,'70 %'],[1,'100 %']].map(([v,l])=>`<button type="button" data-v="${v}" aria-pressed="${Math.abs(BQ.lvl-v)<.01}">${l}</button>`).join('');
+    $('bqWt').textContent=`Wrench at ${Math.round(BQ.lvl*100)} %: ${tq(BQ.lvl)} (target ${tq(1)}, K ${r?r.K:''}).`;
+    const c=bqComp(),g=bqGap(c),lo=Math.min(...BQ.p),hi=Math.max(...BQ.p),bar=(id,v,bad)=>{const e=$(id).querySelector('i');e.style.width=Math.min(100,v*100)+'%';$(id).classList.toggle('bad',!!bad)};
+    bar('bqLo',lo,lo<.9&&hi>.99);bar('bqHi',hi);const GP=BQGP[BQ.pick.g]||BQGP.sw;bar('bqGp',Math.min(1,g/.8),g>GP.even);$('bqGk').innerHTML=`<b>${esc(GP.nm)}</b>: ${esc(GP.how)} Gap allowed here: ${GP.even} mm.`;$('bqLoV').textContent=Math.round(lo*100)+' %';$('bqHiV').textContent=Math.round(hi*100)+' %';$('bqGpV').textContent=fx(g,2)+' mm';$('bqMv').textContent=BQ.hist.filter(h=>!h.skip).length;
+    $('bqFl').innerHTML=btFace(BQ.nb,{p:BQ.p,comp:c,click:1,num:BQ.hint?'seq':'pos',on:BQ.hist.length?BQ.hist.at(-1).i:-1,label:'Flange: tap a stud to tighten it'});$('bqHint').checked=BQ.hint;$('bqUndo').disabled=!BQ.hist.length}
+  if(BQ.st!==2){cancelAnimationFrame(bqT);if(BQC){BQC.st.on=false;if(BQC.st.v)BQC.st.v.stop()}$('bqRun').hidden=true;$('bqRunB').disabled=false;$('bqRunB').textContent='Start up the line'}
+  if(BQ.st===2){const res=bqJudge(),ok=res.every(x=>x[0]);$('bqV').className='gmv '+(ok?'pass':'fail');$('bqV').innerHTML=`<b>${ok?'Accepted':'Rejected'}</b><span>${res.filter(x=>x[0]).length} of ${res.length} checks passed${BQ.hintUsed?' · pattern numbers shown':''}</span>`;
+    $('bqChk').innerHTML=res.map(([o,t,d])=>`<li class="${o?'ok':'bad'}"><i>${o?'✓':'✕'}</i><span><b>${esc(t)}</b><small>${esc(d)}</small></span></li>`).join('');
+    $('bqSum').textContent=ok?'Tag the joint: who tightened it, the torque and the date. Now start up the line and see whether it holds.':'Start up the line to see what this joint does in service, or press New joint to try another job.'}}
+if($('secBolt')){
+  for(const[id,k,num]of[['btN','n'],['btC','c',1],['btM','m'],['btL','l']])$(id).onchange=e=>{BTS[k]=num?+e.target.value:e.target.value;if(k==='l')BTS.k=null;btSave();renderBolt()};
+  $('btP').oninput=e=>{const v=parseFloat(e.target.value);if(!isFinite(v))return;BTS.p=Math.min(80,Math.max(20,v));btSave();renderBolt()};
+  $('btK').oninput=e=>{const v=parseFloat(e.target.value);if(!isFinite(v))return;BTS.k=Math.min(.35,Math.max(.08,v));btSave();renderBolt()};
+  $('btPlay').onclick=btPlay;
+  $('btMt').innerHTML=`<thead><tr><th scope="col">Stud / nut</th><th scope="col">Yield</th><th scope="col">Use</th></tr></thead><tbody>`+Object.values(BTM).map(v=>`<tr><th scope="row">${esc(v[0])}</th><td>${v[1]} ksi (${fx(v[1]*6.895,0)} MPa)</td><td>${esc(v[2])}</td></tr>`).join('')+`<tr><th scope="row">Coatings</th><td></td><td>${esc('PTFE (fluoropolymer), zinc-nickel or hot-dip galvanizing against corrosion offshore and in coastal plants. A coating changes the nut factor: use the coating maker\u2019s K.')}</td></tr></tbody>`;
+  const CK=['Faces clean, no radial scratches across the serrations, no old gasket left','Gasket new and right: type, size, class, material and inner ring where needed','Studs and nuts: right grade (marked on the end and the nut), right length, threads clean','Lubricant on the threads and under the nut faces','Faces parallel and lined up without forcing; no pulling the pipe in with the studs','Studs through with at least one thread showing beyond each nut (flush at least)','Tightened by the procedure: pattern, passes, torque; joint tagged with who, what torque and when'];
+  $('btCk').innerHTML=CK.map(x=>`<li><label><input type="checkbox"><span>${esc(x)}</span></label></li>`).join('');
+  $('gkC').innerHTML=[150,300,600,900,1500,2500].map(c=>`<option value="${c}">Class ${c}</option>`).join('');$('gkM').innerHTML=Object.entries(GKM).map(([k,v])=>`<option value="${k}">${esc(v)}</option>`).join('');
+  const gkSv=()=>{store.set('gk',GKS);renderGk()};$('gkF').onchange=e=>{GKS.f=e.target.value;gkSv()};$('gkC').onchange=e=>{GKS.c=+e.target.value;gkSv()};$('gkM').onchange=e=>{GKS.m=e.target.value;gkSv()};
+  $('gkT').oninput=e=>{const v=parseFloat(e.target.value);if(!isFinite(v))return;GKS.T=Math.max(-200,Math.min(900,v));gkSv()};renderGk();
+  $('bqNew').onclick=bqNew;$('bqRunB').onclick=bqRun;
+  $('bqS0').addEventListener('click',e=>{const b=e.target.closest('.bqopt button');if(!b)return;BQ.pick[b.parentNode.dataset.key]=b.dataset.k;renderBq()});
+  $('bqGo').onclick=()=>{BQ.st=1;renderBq()};
+  $('bqW').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;BQ.lvl=+b.dataset.v;renderBq()});
+  const hit=e=>{const g=e.target.closest('.btb.ck');if(!g)return;bqHit(+g.dataset.i)};
+  $('bqFl').addEventListener('click',hit);$('bqFl').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();hit(e)}});
+  $('bqUndo').onclick=()=>{const h=BQ.hist.pop();if(h&&h.p)BQ.p=h.p;if(h&&h.ll)BQ.lastL=h.ll;renderBq()};
+  $('bqHint').onchange=e=>{BQ.hint=e.target.checked;if(BQ.hint)BQ.hintUsed=true;renderBq()};
+  $('bqDone').onclick=()=>{BQ.st=2;renderBq();$('bq').scrollIntoView({block:'start',behavior:'smooth'})};
+  {const r0=render;render=function(){const r=r0.apply(this,arguments);renderBolt();return r}}
+  renderBolt();renderBq();if(location.hostname==='localhost')window.__bq={BQ,btSeq,bqGap,bqComp,renderBq,bqRunCalc,bqFit,GK,BQJOBS}}
+
 /* ---------- weld test, after the inspection: your coupon as a photo, as a 3D model, and next to real examples ---------- */
 /* The photo is not a picture library: it is a height field built from the bead you laid (width, crown, offset,
    undercut, spatter, pores, stops), lit like a macro shot of a brushed coupon, with heat tint from your heat input. */
@@ -4281,6 +4682,7 @@ if($('lnr')){
 const KW=[
   [/^(hot|hottap|hot-tap|hottapping|tap|tapping|coupon|cutter|هوت|تاب|تابنق|التابنق)$/,{sec:'secHot'}],
   [/^(coating|coatings|coat|paint|painting|lining|linings|3lpe|3lpp|fbe|galvanized|galvanised|galvanizing|wrap|tape|sleeve|cui|tsa|holiday|تغليف|كوتنج|كوتنق|الكوتنق|الكوتنج|طلاء|دهان|صبغ|تبطين)$/,{sec:'secCoat'}],
+  [/^(gasket|gaskets|ptfe|teflon|cnaf|caf|spiral|spiralwound|kammprofile|kamm|حشوة|حشوات|جاسكيت|جاسكت|قاسكيت)$/,{sec:'secBolt'}],[/^(bolt|bolts|bolting|stud|studs|torque|torquing|tightening|tensioning|tensioner|pcc1|pcc-1|nut|nuts|براغي|برغي|بولت|بولتات|عزم|تربيط|ربط|شد)$/,{sec:'secBolt'}],
   [/^(liner|liners|swagelining|rolldown|titeliner|بطانة|لاينر|اللاينر)$/,{sec:'secCoat',ln:1}],
   [/^(picker|pick|selector|advisor|choose|recommend|best|اختيار|اختار|افضل|أفضل|بايب)$/,{sec:'secPick'}],
   [/^(supplier|suppliers|vendor|vendors|stockist|stockists|distributor|distributors|مورد|موردين|الموردين|موردو)$/,{sec:'secSup'}],
@@ -4289,7 +4691,7 @@ const KW=[
   [/^(table|grid|chart)$/,{sec:'secTbl'}],[/^(pressure|bar|psi|mawp|hydrotest)$/,{sec:'secPrs'}],[/^(values|weight|kg|mass|area)$/,{sec:'secVals'}],[/^(info|about|help)$/,{sec:'secInfo'}],[/^(game|test|play|trainer|practice|inspection|vt)$/,{sec:'secGame'}],[/^(flange|flanges|bolt|bolts|stud|studs|gasket|gaskets|rating|class)$/,{sec:'secFlg'}],[/^(wn|weldneck|weld-neck)$/,{sec:'secFlg',ft:'WN'}],[/^(so|slip-on|slipon)$/,{sec:'secFlg',ft:'SO'}],[/^(sw|socket)$/,{sec:'secFlg',ft:'SW'}],[/^(blind|bl)$/,{sec:'secFlg',ft:'BL'}],[/^(lj|lap)$/,{sec:'secFlg',ft:'LJ'}],[/^(threaded|thd)$/,{sec:'secFlg',ft:'TH'}],[/^(rtj|ring)$/,{sec:'secFlg',ff:'RTJ'}],
   [/^(fitting|fittings|b16\.9)$/,{sec:'secFit'}],[/^(elbow|elbows|ell|90|lr)$/,{sec:'secFit',fk:'e90'}],[/^(sr)$/,{sec:'secFit',fk:'e90s'}],[/^(45)$/,{sec:'secFit',fk:'e45'}],[/^(return|180)$/,{sec:'secFit',fk:'r180'}],[/^(tee|tees)$/,{sec:'secFit',fk:'tee'}],[/^(reducer|reducers|conc|concentric)$/,{sec:'secFit',fk:'conc'}],[/^(ecc|eccentric)$/,{sec:'secFit',fk:'ecc'}],[/^(cap|caps)$/,{sec:'secFit',fk:'cap'}],[/^(stub|stubend)$/,{sec:'secFit',fk:'stub'}],[/^(cut|takeoff|take-off|spool)$/,{sec:'secFit',cut:1}],
   [/^(pipeline|pipelines|b31\.4|liquid)$/,{sec:'secPrs',pk:'314'}],[/^(b31\.8|gas)$/,{sec:'secPrs',pk:'318'}],[/^(api|5l|api5l)$/,{sec:'secPrs',pk:'314'}],[/^x(42|46|52|56|60|65|70|80)$/,{sec:'secPrs',pk:'314',gr:1}]];
-const SECN={secSize:'Size',secVals:'Values',secPrs:'Pressure',weld:'Welding',secTbl:'Table',secWater:'Water',secFit:'Fittings',secFlg:'Flanges',secHot:'Hot tap',secCoat:'Coating',secPick:'Pipe picker',secSup:'Suppliers',secGame:'Weld test',secInfo:'Info'};
+const SECN={secSize:'Size',secVals:'Values',secPrs:'Pressure',weld:'Welding',secTbl:'Table',secWater:'Water',secFit:'Fittings',secFlg:'Flanges',secBolt:'Bolting',secHot:'Hot tap',secCoat:'Coating',secPick:'Pipe picker',secSup:'Suppliers',secGame:'Weld test',secInfo:'Info'};
 const DEC={'.125':'1/8','.25':'1/4','.375':'3/8','.5':'1/2','.75':'3/4'};
 function qParse(q){
   let s=' '+q.toLowerCase().replace(/[″”"]/g,' in ').replace(/(\d)\s*(inch|in)\b/g,'$1 ').replace(/\bnps\b/g,' ').replace(/[,;]+/g,' ')+' ';
@@ -4351,7 +4753,7 @@ const LTH={classic:'<rect x="3" y="3" width="20" height="3" rx="1"/><rect x="3" 
   ops:'<circle cx="13" cy="13" r="6" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="13" cy="13" r="2"/><rect x="1" y="2" width="6" height="5" rx="1" opacity=".55"/><rect x="19" y="2" width="6" height="5" rx="1" opacity=".55"/><rect x="1" y="19" width="6" height="5" rx="1" opacity=".55"/><rect x="19" y="19" width="6" height="5" rx="1" opacity=".55"/>',
   flow:'<circle cx="4" cy="5" r="2.5"/><circle cx="13" cy="5" r="2.5"/><circle cx="22" cy="5" r="2.5" opacity=".5"/><rect x="4" y="4.3" width="18" height="1.4" opacity=".6"/><rect x="2" y="10" width="22" height="8" rx="1" opacity=".5"/><rect x="13" y="20" width="11" height="4" rx="1.5"/>'};
 /* [title, kicker, short name] in page order */
-const SEC={secHome:['Home','Pipetica','Home'],secSize:['Size and wall','Pipe','Size'],secVals:['Values','Pipe','Values'],secPrs:['Pressure','Design','Pressure'],weld:['Welding','Join','Welding'],secTbl:['Full table','Pipe','Table'],secWater:['Water pipes','Plastics','Water'],secFit:['Fittings','ASME B16.9','Fittings'],secFlg:['Flanges','ASME B16.5','Flanges'],secHot:['Hot tap','Live line','Hot tap'],secCoat:['Coating','Corrosion','Coating'],secPick:['Pipe picker','Choose','Picker'],secSup:['Suppliers','GCC','Suppliers'],secGame:['Weld test','Practice','Weld test'],secInfo:['About','Pipetica','About']};
+const SEC={secHome:['Home','Pipetica','Home'],secSize:['Size and wall','Pipe','Size'],secVals:['Values','Pipe','Values'],secPrs:['Pressure','Design','Pressure'],weld:['Welding','Join','Welding'],secTbl:['Full table','Pipe','Table'],secWater:['Water pipes','Plastics','Water'],secFit:['Fittings','ASME B16.9','Fittings'],secFlg:['Flanges','ASME B16.5','Flanges'],secBolt:['Bolting','ASME PCC-1','Bolting'],secHot:['Hot tap','Live line','Hot tap'],secCoat:['Coating','Corrosion','Coating'],secPick:['Pipe picker','Choose','Picker'],secSup:['Suppliers','GCC','Suppliers'],secGame:['Weld test','Practice','Weld test'],secInfo:['About','Pipetica','About']};
 const SIDS=Object.keys(SEC),FLOW=['secSize','secVals','secPrs','secFit','secFlg','weld','secTbl'],DOCK=['secHome','secSize','secPrs','secFit','secFlg'];
 const HOMEI='<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 15L16 5l11 10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 13v13h16V13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><rect x="13" y="18" width="6" height="8" fill="var(--heat)"/></svg>';
 const MOREI='<svg viewBox="0 0 32 32" aria-hidden="true"><g fill="currentColor"><rect x="5" y="5" width="9" height="9" rx="2"/><rect x="18" y="5" width="9" height="9" rx="2"/><rect x="5" y="18" width="9" height="9" rx="2"/></g><rect x="18" y="18" width="9" height="9" rx="2" fill="var(--heat)"/></svg>';
@@ -4396,7 +4798,7 @@ function showSec(id,el){if(LAY==='ops'&&id==='secHome')requestAnimationFrame(()=
   if(window.parent!==window)parent.postMessage({bw:'sec',id},'*')}
 /* ---------- control room: a live board for the home screen ---------- */
 const OPS={last:SEC[CUR]&&CUR!=='secHome'?CUR:'secSize',log:[],snap:null,raf:0,built:false};
-const OSC={secSize:'#4f8cff',secVals:'#4f8cff',secTbl:'#4f8cff',secPrs:'#36c9e6',weld:'#ffb020',secFit:'#ff5c9a',secFlg:'#c77dff',secPick:'#36c9e6',secHot:'#ff7a45',secCoat:'#e0b341',secSup:'#2fd27a',secWater:'#36d39a',secGame:'#ffb020',secInfo:'#8a94a2',secHome:'#4f8cff'};
+const OSC={secSize:'#4f8cff',secVals:'#4f8cff',secTbl:'#4f8cff',secPrs:'#36c9e6',weld:'#ffb020',secFit:'#ff5c9a',secFlg:'#c77dff',secBolt:'#9aa7ff',secPick:'#36c9e6',secHot:'#ff7a45',secCoat:'#e0b341',secSup:'#2fd27a',secWater:'#36d39a',secGame:'#ffb020',secInfo:'#8a94a2',secHome:'#4f8cff'};
 const ODIAL=['secSize','secVals','secPrs','weld','secFit','secFlg','secWater','secTbl'];
 const OST=['secSize','secPrs','weld','secFit','secFlg','secWater'];
 const LOGO='<svg viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="230" fill="#0b1f3a"/><g transform="translate(242.5,162.0) scale(3.500)"><g fill="#f6f1e7"><path d="M-10,0 H46 V182 Q46,195 60,200 H-14 Q0,195 0,182 V10 Q0,3 -10,0 Z"/><path d="M40,0 H104 A64,64 0 0 1 104,128 H40 Z"/></g><circle cx="104" cy="64" r="27" fill="#0b1f3a"/><circle cx="104" cy="64" r="46" fill="none" stroke="#c9a24a" stroke-width="7"/></g></svg>';
