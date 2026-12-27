@@ -6,7 +6,7 @@ import {WebGLRenderer,Scene,PerspectiveCamera,Group,Mesh,MeshStandardMaterial,Me
   BoxGeometry,CylinderGeometry,TorusGeometry,SphereGeometry,PlaneGeometry,BufferGeometry,Float32BufferAttribute,InstancedMesh,
   Vector3,Color,DoubleSide,FrontSide,PMREMGenerator,NeutralToneMapping,SRGBColorSpace,Plane,PCFShadowMap,DirectionalLight,
   HemisphereLight,ShadowMaterial,Quaternion,Euler,Object3D,Box3,CatmullRomCurve3,RoomEnvironment,mergeGeometries,
-  Brush,Evaluator,ADDITION,SUBTRACTION,INTERSECTION,Shape,ExtrudeGeometry,CanvasTexture,Points,PointsMaterial} from './vendor/three-bw.js';
+  Brush,Evaluator,ADDITION,SUBTRACTION,INTERSECTION,Shape,ExtrudeGeometry,CanvasTexture,Points,PointsMaterial,BufferAttribute} from './vendor/three-bw.js';
 
 const TAU=Math.PI*2,PI=Math.PI;
 /* quarter cut: removes y > 0 and z > 0 (top front), the same quarter as the drawings */
@@ -309,7 +309,7 @@ export function weldView(c2){const v=new View(c2,1.7,.46,.5,.95,1.05);v.cut=true
   const hold=mesh(new CylinderGeometry(5,5,26,20).translate(0,rl+14,0),M.hold);rod.add(hold);rod.rotation.z=-15*PI/180;rod.visible=false;G.add(rod);
   const glow=new Mesh(new PlaneGeometry(1,1),new MeshBasicMaterial({map:glowTex(),transparent:true,depthWrite:false,depthTest:false,blending:2}));glow.renderOrder=9;glow.visible=false;v.s.add(glow);
   const pool=new Mesh(new SphereGeometry(1,20,12),M.pool);pool.visible=false;G.add(pool);
-  const NS=90,sp=new Float32Array(NS*3),sv=new Float32Array(NS*3),sl=new Float32Array(NS);const sG=new BufferGeometry();sG.setAttribute('position',new Float32BufferAttribute(sp,3));
+  const NS=90,sp=new Float32Array(NS*3),sv=new Float32Array(NS*3),sl=new Float32Array(NS);const sG=new BufferGeometry();sG.setAttribute('position',new BufferAttribute(sp,3));
   const spk=new Points(sG,new PointsMaterial({color:'#ffb04a',size:.022,transparent:true,depthWrite:false,blending:2}));spk.frustumCulled=false;spk.visible=false;v.s.add(spk);
   let parts=null,spec=null,A=null,onStep=null,secX=75,secOn=true;
   let fc=null,fr=1;const frame=()=>{if(!fc)return;if(secOn&&!A){v.c.set(xw(secX),-4*K,0);v.rad=24*K}else{v.c.copy(fc);v.rad=fr}};
@@ -459,3 +459,55 @@ export function hotView(c2){const v=new View(c2,.9,.7,.5,.85,1.04),M=partMats();
     d.coup.material.emissiveIntensity=free?.6:0;d.coup.material.color.set(free?'#ffb020':'#5d6670');
     d.gate.position.x=-2.15*d.rbi*t.g}
   return{get ok(){return v.ok},build,setU,draw(st){v.draw(st)}}}
+
+/* ---------- bolted joint in service: two weld-neck flanges, gasket and studs; a leak sprays from the gap at the rim ----------
+   build(s): s = flange spec (as partView), plus leaks [{a: angle from the top, clockwise seen from +x, f: line-pressure share where it starts}],
+   tone 'oil' | 'wat' | 'gas' | 'stm'. setLevel(u) raises the line pressure 0..1; tick() moves the droplets or the vapour. */
+function dotTex(soft){const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);
+  if(soft){g.addColorStop(0,'rgba(255,255,255,.9)');g.addColorStop(.45,'rgba(255,255,255,.45)');g.addColorStop(1,'rgba(255,255,255,0)')}
+  else{g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.55,'rgba(255,255,255,.95)');g.addColorStop(.8,'rgba(255,255,255,.35)');g.addColorStop(1,'rgba(255,255,255,0)')}
+  x.fillStyle=g;x.fillRect(0,0,64,64);const t=new CanvasTexture(c);t.colorSpace=SRGBColorSpace;return t}
+export function leakView(c2){const v=new View(c2,1.25,.46,.5,.9,1.05),M=partMats();
+  const add=(G,g,m,cast=true)=>{const o=mesh(g,m,cast);G.add(o);return o};
+  const NP=2000,pv=new Float32Array(NP*3),pl=new Float32Array(NP),pk=new Uint16Array(NP);
+  const pg=new BufferGeometry();pg.setAttribute('position',new Float32BufferAttribute(new Float32Array(NP*3),3));const pp=pg.attributes.position.array;
+  const drop=new PointsMaterial({size:.03,map:dotTex(false),transparent:true,depthWrite:false,alphaTest:.05}),vap=new PointsMaterial({size:.22,map:dotTex(true),transparent:true,depthWrite:false,opacity:.5});
+  const pts=new Points(pg,drop);pts.frustumCulled=false;v.s.add(pts);
+  const poolM=new MeshPhysicalMaterial({color:'#20160a',roughness:.08,metalness:0,clearcoat:1,clearcoatRoughness:.05,transparent:true,opacity:.85});
+  const pool=new Mesh(new SphereGeometry(1,40,12,0,TAU,0,PI/2),poolM);pool.visible=false;v.s.add(pool);
+  let G=null,S=null,K=1,lv=0,last=0,wet=0,run=false,src=[],floorY=0,g0=new Vector3();
+  function build(s){v.clear();v.cut=false;S=s;G=new Group();
+    const f=Object.assign({},s,{type:'WN'}),gap=3,O=f.O/2,ro=f.D/2,ri=ro-f.t,ye=f.rfh+f.Y,L=Math.max(f.D*1.1,140);
+    for(const sg of[1,-1]){const pr=flangeProfile(f).map(([a,r])=>[sg*(a+gap/2),r]),hl=[];
+      for(const[y,z]of ring(f.nb,f.W/2))hl.push(cylX(f.dh/2,sg*(gap/2-1),sg*(gap/2+f.rfh+f.tf+1),y,z,20));
+      add(G,csg([lathe(pr,'x',128,{smooth:20})],hl),M.forged);
+      const x0=sg*(gap/2+ye);add(G,lathe(tube(Math.min(x0,x0+sg*L),Math.max(x0,x0+sg*L),ri,ro),'x',96),M.pipe);
+      add(G,lathe([[x0-sg*Math.max(2.5,f.t*.8),ro],[x0,ro+Math.max(1.2,f.t*.35)],[x0+sg*Math.max(2.5,f.t*.8),ro]],'x',72),M.weld)}
+    add(G,lathe(tube(-gap/2,gap/2,f.bore/2+2,f.R/2),'x',128),M.gasket);
+    if(f.R/2<O-4)add(G,lathe(tube(-gap/2+.4,gap/2-.4,f.R/2,Math.min(O-2,f.W/2-f.dh/2-1)),'x',128),std('#9aa3ad',.9,.35));
+    const gs=[],x1=gap/2+f.rfh+f.tf,hx=f.db*25.4*.95/2*1.05,ln=x1+f.db*25.4*1.3;
+    for(const[y,z]of ring(f.nb,f.W/2)){gs.push(cylX(f.db*25.4/2*.98,-ln,ln,y,z,14));for(const sg of[1,-1])gs.push(new CylinderGeometry(hx*1.15,hx*1.15,f.db*25.4*.95,6).rotateZ(PI/2).translate(sg*(x1+f.db*25.4*.48),y,z))}
+    add(G,merge(gs),M.bolt);
+    const b=new Box3().setFromObject(G);K=4/Math.max(1,b.getSize(new Vector3()).length());G.scale.setScalar(K);G.position.y=O*K*.35;G.updateMatrixWorld(true);
+    v.root.add(G);const bb=new Box3().setFromObject(G);bb.min.y-=O*K*.55;v.fit(bb);floorY=v.floor.position.y;
+    /* leak points on the rim, in world space; the joint's ring at the gasket gap */
+    src=(s.leaks||[]).map(q=>{const y=O*Math.cos(q.a),z=-O*Math.sin(q.a),p=new Vector3(0,y,z).applyMatrix4(G.matrixWorld),n=new Vector3(0,Math.cos(q.a),-Math.sin(q.a));return{p,n,f:q.f}});
+    g0.set(0,O*K*.35,0);const liq=s.tone==='oil'||s.tone==='wat';pts.material=liq?drop:vap;
+    drop.color.set(s.tone==='oil'?'#2a1a07':'#6fb6ff');drop.size=O*K*(s.tone==='oil'?.13:.11);vap.color.set(s.tone==='stm'?'#f4f7fa':'#c3ccd6');vap.opacity=s.tone==='stm'?.55:.32;vap.size=O*K*1.5;
+    poolM.color.set(s.tone==='oil'?'#1c1206':'#3d8fe0');poolM.opacity=s.tone==='oil'?.9:.45;pool.visible=false;wet=0;
+    pl.fill(0);for(let i=0;i<NP;i++)pp[3*i+1]=-1e3;pg.attributes.position.needsUpdate=true;lv=0;v.ok=true}
+  function tick(now){if(!S)return false;const dt=Math.min(.04,last?(now-last)/1000:.016);last=now;const liq=S.tone==='oil'||S.tone==='wat',R=S.O/2*K;
+    const on=src.filter(q=>lv>=q.f);let born=on.length?Math.round((liq?520:140)*dt*(.4+lv)*Math.min(3,on.length)):0;
+    for(let i=0;i<NP;i++){if(pl[i]<=0){if(born>0){born--;const q=on[(Math.random()*on.length)|0],sp=(liq?1.7:1.3)*R*(.5+lv)*(.7+Math.random()*.5),j=liq?.14:.4;
+          const t=new Vector3(1,0,0),bn=new Vector3().crossVectors(q.n,t);
+          pp[3*i]=q.p.x+(Math.random()-.5)*.004;pp[3*i+1]=q.p.y;pp[3*i+2]=q.p.z;
+          const d=q.n.clone().multiplyScalar(sp).addScaledVector(bn,(Math.random()-.5)*sp*j).addScaledVector(t,(Math.random()-.5)*sp*(liq?.25:.6));
+          if(liq&&Math.random()<.3)d.multiplyScalar(.06+Math.random()*.1);pv[3*i]=d.x;pv[3*i+1]=d.y;pv[3*i+2]=d.z;pl[i]=liq?3:1.4+Math.random()*.6;pk[i]=0}else{pp[3*i+1]=-1e3;continue}}
+      pl[i]-=dt;if(liq){pv[3*i+1]-=9.8*.55*dt*1.0*(R*2.2);pp[3*i]+=pv[3*i]*dt;pp[3*i+1]+=pv[3*i+1]*dt;pp[3*i+2]+=pv[3*i+2]*dt;
+          if(pp[3*i+1]<=floorY+.002){pl[i]=0;wet=Math.min(1,wet+.00012);pp[3*i+1]=-1e3}}
+      else{const dr=Math.exp(-2.2*dt);pv[3*i]*=dr;pv[3*i+2]*=dr;pv[3*i+1]=pv[3*i+1]*dr+(S.tone==='stm'?.9:.25)*R*dt;pp[3*i]+=pv[3*i]*dt;pp[3*i+1]+=pv[3*i+1]*dt;pp[3*i+2]+=pv[3*i+2]*dt}}
+    pg.attributes.position.needsUpdate=true;
+    if(liq&&wet>0){pool.visible=true;const lowest=src.reduce((a,q)=>q.p.y<a.p.y?q:a,src[0]);const s2=R*(.2+.9*Math.sqrt(wet));pool.scale.set(s2,.004,s2*.8);pool.position.set(lowest.p.x,floorY+.001,lowest.p.z*.4)}
+    return true}
+  return{get ok(){return v.ok},get busy(){return run},build(s){build(s)},draw(st){v.draw(st)},tick,
+    setLevel(u){lv=u},start(){run=true;last=0},stop(){run=false}}}
