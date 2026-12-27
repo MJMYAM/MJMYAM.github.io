@@ -6,7 +6,7 @@ import {WebGLRenderer,Scene,PerspectiveCamera,Group,Mesh,MeshStandardMaterial,Me
   BoxGeometry,CylinderGeometry,TorusGeometry,SphereGeometry,PlaneGeometry,BufferGeometry,Float32BufferAttribute,InstancedMesh,
   Vector3,Color,DoubleSide,FrontSide,PMREMGenerator,NeutralToneMapping,SRGBColorSpace,Plane,PCFShadowMap,DirectionalLight,
   HemisphereLight,ShadowMaterial,Quaternion,Euler,Object3D,Box3,CatmullRomCurve3,RoomEnvironment,mergeGeometries,
-  Brush,Evaluator,ADDITION,SUBTRACTION,INTERSECTION,Shape,ExtrudeGeometry,CanvasTexture,Points,PointsMaterial,BufferAttribute} from './vendor/three-bw.js';
+  Brush,Evaluator,ADDITION,SUBTRACTION,INTERSECTION,Shape,Path,ExtrudeGeometry,CanvasTexture,Points,PointsMaterial,BufferAttribute} from './vendor/three-bw.js';
 
 const TAU=Math.PI*2,PI=Math.PI;
 /* quarter cut: removes y > 0 and z > 0 (top front), the same quarter as the drawings */
@@ -525,3 +525,55 @@ export function leakView(c2){const v=new View(c2,1.25,.46,.5,.9,1.05),M=partMats
     return true}
   return{get ok(){return v.ok},get busy(){return run},build(s){build(s)},draw(st){v.draw(st)},tick,
     setLevel(u){lv=u},start(){run=true;last=0},stop(){run=false}}}
+
+/* ---------- blinds and special flanges: a spectacle blind that swings, paddle blind and spacer, orifice flanges, long weld neck ----------
+   build(s): s = flange spec (as partView) + mode 'spec' | 'pad' | 'spc' | 'ori' | 'lwn', t = blind thickness, mm.
+   setU(u): spectacle only, 0 = blind across the line, 1 = swung open (spacer in the line). */
+export function blindView(c2){const v=new View(c2,1.25,.44,.46,.9,1.05),M=partMats();
+  const MB=std('#7a838d',.85,.36),MH=std('#c94a2a',.3,.5),MO=std('#b9c1c9',1,.2);
+  const add=(G,g,m,cast=true)=>{const o=mesh(g,m,cast);G.add(o);return o};
+  let G=null,S=null,FL=null,FR=null,BP=null,ST=null,Sp=0,gap=0,U=0;
+  function flange(f,sg,taps,jack){const F=new Group(),ye=f.rfh+f.Y,ro=f.pod/2,ri=ro-f.wt,L=Math.max(f.D*1.1,140)*.8,hl=[];
+    const pr=flangeProfile(f).map(([a,r])=>[sg*a,r]);
+    for(const[y,z]of ring(f.nb,f.W/2))hl.push(cylX(f.dh/2,sg*-1,sg*(f.rfh+f.tf+1),y,z,20));
+    if(taps)hl.push(cylY(f.tap/2,f.bore/2-2,f.O/2+1,sg*22,0,16));
+    add(F,csg([lathe(pr,'x',128,{smooth:20})],hl),M.forged);
+    add(F,lathe(tube(Math.min(sg*ye,sg*(ye+L)),Math.max(sg*ye,sg*(ye+L)),ri,ro),'x',96),M.pipe);
+    add(F,lathe([[sg*(ye-Math.max(2.5,f.wt*.8)),ro],[sg*ye,ro+Math.max(1.2,f.wt*.35)],[sg*(ye+Math.max(2.5,f.wt*.8)),ro]],'x',72),M.weld);
+    if(taps){add(F,cylY(f.tap*.95,f.O/2-1,f.O/2+f.tap*1.6,sg*22,0,24),M.steel);add(F,new CylinderGeometry(f.tap*1.15,f.tap*1.15,f.tap*.9,6).translate(sg*22,f.O/2+f.tap*1.6,0),M.bolt)}
+    if(jack){const hx=f.db*25.4*.5;for(const a of[PI/2,-PI/2]){const y=f.W/2*Math.cos(a),z=f.W/2*Math.sin(a),x1=sg*(f.rfh+f.tf);
+      add(F,cylX(f.db*25.4*.4,sg*(f.rfh-1),x1+sg*f.db*25.4*.6,y,z,14),M.bolt);add(F,new CylinderGeometry(hx*1.15,hx*1.15,f.db*25.4*.6,6).rotateZ(PI/2).translate(x1+sg*f.db*25.4*.9,y,z),M.bolt)}}
+    F.position.x=sg*gap/2;return F}
+  function build(s){v.clear();v.cut=false;S=s;G=new Group();const f=Object.assign({},s,{type:'WN'}),t=s.bt||10,Rb=Math.min(f.W/2-f.dh/2-1.5,f.R/2+10),hx=f.db*25.4*.95/2*1.05;
+    f.pod=s.D||f.bore+8;f.wt=s.t||4;f.tap=12.7;
+    if(s.mode==='lwn'){const L=228.6,X=Math.max(f.X,f.bore+2*f.wt+10);gap=0;
+      const pr=[[0,f.bore/2],[0,f.R/2],[f.rfh,f.R/2],[f.rfh,f.O/2],[f.rfh+f.tf,f.O/2],[f.rfh+f.tf,X/2],[f.rfh+f.tf+L,X/2],[f.rfh+f.tf+L,f.bore/2]],hl=[];
+      for(const[y,z]of ring(f.nb,f.W/2))hl.push(cylX(f.dh/2,-1,f.rfh+f.tf+1,y,z,20));
+      add(G,csg([lathe(pr,'x',128,{smooth:20})],hl),M.forged);FL=FR=BP=ST=null}
+    else{const ins=s.mode==='ori'?3.2:t;gap=ins+6;
+      FL=flange(f,1,s.mode==='ori',false);FR=flange(f,-1,s.mode==='ori',s.mode==='ori');G.add(FL,FR);
+      for(const sg of[1,-1])add(G,lathe(tube(sg*(ins/2),sg*(ins/2+3),f.bore/2+2,f.R/2),'x',96),M.gasket);
+      const x1=gap/2+f.rfh+f.tf,ln=x1+f.db*25.4*1.3,P=ring(f.nb,f.W/2)[0];ST=new Group();G.add(ST);
+      const sg2=[],pv=[];ring(f.nb,f.W/2).forEach(([y,z],i)=>{const A=(i===0&&s.mode==='spec')?pv:sg2;A.push(cylX(f.db*25.4/2*.98,-ln,ln,y,z,14));for(const q of[1,-1])A.push(new CylinderGeometry(hx*1.15,hx*1.15,f.db*25.4*.95,6).rotateZ(PI/2).translate(q*(x1+f.db*25.4*.48),y,z))});
+      add(ST,merge(sg2),M.bolt);if(pv.length)add(G,merge(pv),M.bolt);
+      BP=new Group();G.add(BP);
+      /* plates as flat shapes extruded through x: shape (sx, sy) lands at y = sy, z = -sx; no CSG, so no coplanar trouble */
+      const plate=(sh,th)=>new ExtrudeGeometry(sh,{depth:th,bevelEnabled:false,curveSegments:24}).rotateY(PI/2).translate(-th/2,0,0);
+      const rect=(cx,cy,ux,uy,hl,hw)=>{const nx=-uy,ny=ux,sh=new Shape();sh.moveTo(cx-ux*hl-nx*hw,cy-uy*hl-ny*hw);sh.lineTo(cx+ux*hl-nx*hw,cy+uy*hl-ny*hw);sh.lineTo(cx+ux*hl+nx*hw,cy+uy*hl+ny*hw);sh.lineTo(cx-ux*hl+nx*hw,cy-uy*hl+ny*hw);sh.closePath();return sh};
+      const hole=(sh,x,y,r)=>{const h=new Path();h.absarc(x,y,r,0,TAU,true);sh.holes.push(h);return sh};
+      const disc=(r,th,y=0,z=0)=>cylX(r,-th/2,th/2,y,z,96),ringG=(ri,ro,th,y=0,z=0)=>lathe(tube(-th/2,th/2,ri,ro),'x',96).translate(0,y,z);
+      if(s.mode==='spec'){const[py,pz]=P,len=Math.hypot(py,pz),ww=Math.max(f.dh*1.6,Rb*.45),ux=-pz/len,uy=py/len;
+        const web=plate(hole(rect(-pz,py,ux,uy,len,ww/2),-pz,py,f.dh/2+.8),t*.96);
+        for(const g of[disc(Rb,t),ringG(f.bore/2,Rb,t,2*py,2*pz),web]){g.translate(0,-py,-pz);add(BP,g,MB)}BP.position.set(0,py,pz)}
+      else{const hw=Math.max(28,f.O*.09),h0=Rb*.85,h1=f.O/2+Math.max(45,f.O*.18),th=s.mode==='ori'?3.2:t;
+        const hs=rect(0,(h0+h1)/2,0,1,(h1-h0)/2,hw/2);if(s.mode==='spc')hole(hs,0,h1-hw*.6,hw*.28);
+        const body=s.mode==='spec'||s.mode==='pad'?disc(Rb,th):ringG(s.mode==='ori'?f.bore*.3:f.bore/2,Rb,th);
+        for(const g of[body,plate(hs,th*.96)])add(BP,g,s.mode==='ori'?MO:MB);
+        add(BP,box([0,h1-hw*.15,0],[th/2+.2,hw*.15,hw/2+.2]),MH,false)}
+      Sp=t*.7+12}
+    const b=new Box3().setFromObject(G);K=4/Math.max(1,b.getSize(new Vector3()).length());G.scale.setScalar(K);G.updateMatrixWorld(true);
+    v.root.add(G);const bb=new Box3().setFromObject(G);bb.min.y-=f.O/2*K*.15;v.fit(bb);v.ok=true;setU(U)}
+  let K=1;
+  function setU(u){U=u;if(!S||S.mode!=='spec'||!FL)return;const cl=x=>Math.max(0,Math.min(1,x)),e=x=>x*x*(3-2*x),a=cl(u/.25),b=cl((u-.25)/.5),c=cl((u-.75)/.25);
+    const sp=(e(a)-e(c))*Sp;FL.position.x=gap/2+sp;FR.position.x=-gap/2-sp;ST.visible=sp<Sp*.25;BP.rotation.x=PI*e(b)}
+  return{get ok(){return v.ok},build(s){build(s)},setU,draw(st){v.draw(st)}}}
