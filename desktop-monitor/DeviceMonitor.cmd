@@ -16,9 +16,9 @@ $mtx = New-Object System.Threading.Mutex($false, 'Local\DeviceMonitorWidget')
 if (-not $mtx.WaitOne(0)) { exit }
 
 $cfgPath = Join-Path $env:APPDATA 'DeviceMonitor.json'
-$cfg = @{ left = $null; top = $null; pin = $true; autostart = $true; theme = 'dark'; scale = 1.0; opacity = 1.0 }
+$cfg = @{ left = $null; top = $null; pin = $true; autostart = $true; theme = 'dark'; scale = 1.0; opacity = 1.0; desk = $true }
 if (Test-Path $cfgPath) {
-  try { $j = Get-Content $cfgPath -Raw | ConvertFrom-Json; foreach ($k in 'left','top','pin','autostart','theme','scale','opacity') { if ($null -ne $j.$k) { $cfg[$k] = $j.$k } } } catch {}
+  try { $j = Get-Content $cfgPath -Raw | ConvertFrom-Json; foreach ($k in 'left','top','pin','autostart','theme','scale','opacity','desk') { if ($null -ne $j.$k) { $cfg[$k] = $j.$k } } } catch {}
 }
 
 # ---------- start with Windows: a fixed copy in %LOCALAPPDATA% + a shortcut in the Startup folder ----------
@@ -544,7 +544,7 @@ function Update-UI {
 # ---------- controls ----------
 function Save-Cfg {
   try {
-    @{ left = $win.Left; top = $win.Top; pin = $win.Topmost; autostart = [bool]$cfg.autostart
+    @{ left = $win.Left; top = $win.Top; pin = [bool]$cfg.pin; autostart = [bool]$cfg.autostart; desk = [bool]$cfg.desk
        theme = $script:theme; scale = [double]$cfg.scale; opacity = [double]$cfg.opacity } | ConvertTo-Json | Set-Content $cfgPath -Encoding UTF8
   } catch {}
 }
@@ -595,17 +595,70 @@ $miDiag.Add_Click({
   try { [System.Windows.Clipboard]::SetText($txt); Show-Note 'نسخت التشخيص، الصقه في المحادثة' 6 } catch {}
 })
 $miClose = New-MI 'إغلاق'; $miClose.Add_Click({ $win.Close() })
-foreach ($x in $miTheme, $miSize, $miOp, (New-Object System.Windows.Controls.Separator), $miClean, $miAuto, $miDiag, (New-Object System.Windows.Controls.Separator), $miClose) { [void]$menu.Items.Add($x) }
+$miDesk = New-MI 'على سطح المكتب فقط (خلف البرامج، بكل الشاشات الافتراضية)'; $miDesk.IsCheckable = $true
+$miDesk.Add_Click({ Set-DesktopMode $miDesk.IsChecked; Save-Cfg })
+foreach ($x in $miTheme, $miSize, $miOp, $miDesk, (New-Object System.Windows.Controls.Separator), $miClean, $miAuto, $miDiag, (New-Object System.Windows.Controls.Separator), $miClose) { [void]$menu.Items.Add($x) }
 $win.ContextMenu = $menu
+
+# ---------- desktop mode: sit behind every program window, stay up on Win+D and on every virtual desktop ----------
+Add-Type -TypeDefinition @'
+using System;
+using System.Runtime.InteropServices;
+public static class DMDesk {
+  public static bool On;
+  [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern IntPtr FindWindow(string c, string n);
+  [DllImport("user32.dll", EntryPoint = "SetWindowLongPtrW")] static extern IntPtr SetWLP(IntPtr h, int i, IntPtr v);
+  [DllImport("user32.dll", EntryPoint = "SetWindowLongW")] static extern int SetWL(IntPtr h, int i, int v);
+  [DllImport("user32.dll", EntryPoint = "GetWindowLongPtrW")] static extern IntPtr GetWLP(IntPtr h, int i);
+  [DllImport("user32.dll", EntryPoint = "GetWindowLongW")] static extern int GetWL(IntPtr h, int i);
+  [DllImport("user32.dll")] static extern bool SetWindowPos(IntPtr h, IntPtr after, int x, int y, int cx, int cy, uint f);
+  static void Set(IntPtr h, int i, IntPtr v) { if (IntPtr.Size == 8) SetWLP(h, i, v); else SetWL(h, i, v.ToInt32()); }
+  static long Get(IntPtr h, int i) { return IntPtr.Size == 8 ? GetWLP(h, i).ToInt64() : GetWL(h, i); }
+  // tool window = no taskbar button, no Alt+Tab, shown on every virtual desktop; owner = the desktop (Progman) = survives Win+D
+  public static void Apply(IntPtr h, bool on) {
+    On = on;
+    long ex = Get(h, -20);
+    ex = on ? ((ex | 0x80L) & ~0x40000L) : (ex & ~0x80L);
+    Set(h, -20, new IntPtr(ex));
+    Set(h, -8, on ? FindWindow("Progman", null) : IntPtr.Zero);
+    SetWindowPos(h, on ? new IntPtr(1) : IntPtr.Zero, 0, 0, 0, 0, 0x0001 | 0x0002 | 0x0010 | 0x0020);
+  }
+  [StructLayout(LayoutKind.Sequential)] struct WINDOWPOS { public IntPtr hwnd; public IntPtr after; public int x, y, cx, cy; public uint flags; }
+  // whenever Windows wants to raise the widget (a click, a drag), keep it at the bottom instead
+  public static IntPtr Hook(IntPtr hwnd, int msg, IntPtr w, IntPtr l, ref bool handled) {
+    if (On && msg == 0x46 && l != IntPtr.Zero) {
+      WINDOWPOS p = (WINDOWPOS)Marshal.PtrToStructure(l, typeof(WINDOWPOS));
+      if ((p.flags & 0x4) == 0) { p.after = new IntPtr(1); Marshal.StructureToPtr(p, l, false); }
+    }
+    return IntPtr.Zero;
+  }
+}
+'@
+function Set-DesktopMode([bool]$on) {
+  $cfg.desk = $on; $miDesk.IsChecked = $on
+  $win.Topmost = $(if ($on) { $false } else { [bool]$cfg.pin })
+  $ui.BPin.Visibility = $(if ($on) { 'Collapsed' } else { 'Visible' })
+  if ($script:hwnd) { try { [DMDesk]::Apply($script:hwnd, $on) } catch {} }
+  Set-PinLook
+}
+$win.Add_SourceInitialized({
+  try {
+    $script:hwnd = (New-Object System.Windows.Interop.WindowInteropHelper $win).Handle
+    $script:hookDel = [Delegate]::CreateDelegate([System.Windows.Interop.HwndSourceHook], [DMDesk].GetMethod('Hook'))
+    [System.Windows.Interop.HwndSource]::FromHwnd($script:hwnd).AddHook($script:hookDel)
+    if ($cfg.desk) { [DMDesk]::Apply($script:hwnd, $true) }
+  } catch {}
+})
 
 $win.Topmost = [bool]$cfg.pin
 Apply-Theme $cfg.theme
 Set-Scale $cfg.scale
 Set-Opacity $cfg.opacity
+Set-DesktopMode ([bool]$cfg.desk)
 
 $ui.Head.Add_MouseLeftButtonDown({ try { $win.DragMove() } catch {} })
 $ui.BClose.Add_Click({ $win.Close() })
-$ui.BPin.Add_Click({ $win.Topmost = -not $win.Topmost; Set-PinLook; Save-Cfg })
+$ui.BPin.Add_Click({ $cfg.pin = -not $win.Topmost; $win.Topmost = $cfg.pin; Set-PinLook; Save-Cfg })
 $ui.BMenu.Add_Click({ $menu.PlacementTarget = $ui.BMenu; $menu.Placement = 'Bottom'; $menu.IsOpen = $true })
 $ui.BClean.Add_Click({ Start-Clean })
 $win.Add_PreviewMouseWheel({
