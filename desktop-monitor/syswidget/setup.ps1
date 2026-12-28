@@ -41,6 +41,9 @@ try {
     $ico = if (Test-Path "$dst\icons\system.ico") { "$dst\icons\system.ico" } else { "$env:WINDIR\System32\imageres.dll,143" }
     foreach ($l in $links) {
       $sc = (New-Object -ComObject WScript.Shell).CreateShortcut($l)
+      # keep an icon the user picked before (one of the icons\N.ico files)
+      $prev = ($sc.IconLocation -split ',')[0]
+      if ($prev -like "$dst\icons\*" -and (Test-Path $prev)) { $ico = $prev }
       $sc.TargetPath = $conhost; $sc.Arguments = $runArgs; $sc.WorkingDirectory = $dst
       $sc.IconLocation = $ico; $sc.WindowStyle = 7; $sc.Description = 'SysWidget'; $sc.Save()
       $b = [IO.File]::ReadAllBytes($l); $b[0x15] = $b[0x15] -bor 0x20; [IO.File]::WriteAllBytes($l, $b)   # run as admin
