@@ -4240,7 +4240,9 @@ const BQV={oil:['leak-oil','A crude oil leak: it weeps from the gap, runs round 
 const BQS=[['s','Small',.35],['m','Medium',1],['l','Large',2.4]],BQSN={s:'A weep: a wet line and a slow drip, or a faint wisp. Found on a walk-round; still a leak, report it.',m:'A steady leak: a running drip or a hissing jet you can hear close by.',l:'A blow-out: a stream or a loud jet. Clear the area, raise the alarm and isolate the line.'};
 function bqSevSet(k,auto){BQ.sev=k;if(!auto)BQ.sevU=k;const d=BQS.find(x=>x[0]===k);$('bqSev').innerHTML=BQS.map(([v,l])=>`<button type="button" data-v="${v}" aria-pressed="${v===k}">${l}</button>`).join('');$('bqSevN').textContent=BQSN[k]+(auto?' Picked from how early the joint leaked; change it to see the others.':'');
   const v=BQC&&BQC.st.v;if(v&&v.setSev){v.setSev(d[2]);BQC.kick()}if(BQ.vt)bqVidShow(BQ.vt)}
-function bqVidShow(t){BQ.vt=t;$('bqSevW').hidden=!t;const f=$('bqVid');if(!f)return;const v=f.querySelector('video'),d0=t&&BQV[t],sz=BQ.sev||'m',d=d0&&[d0[0]+'-'+sz,d0[1]];if(!d){f.hidden=true;v.pause();return}
+/* gas large: the steam blow-out clip, white vapour from the gasket gap; oil large: no clip, the 3D view only */
+const BQVA={'leak-gas-l':'leak-steam-l','leak-oil-l':null};
+function bqVidShow(t){BQ.vt=t;$('bqSevW').hidden=!t;const f=$('bqVid');if(!f)return;const v=f.querySelector('video'),d0=t&&BQV[t],sz=BQ.sev||'m',k0=d0&&BQVA[d0[0]+'-'+sz],d=k0===null?null:d0&&[k0||d0[0]+'-'+sz,d0[1]];if(!d){f.hidden=true;v.pause();return}
   if(v.dataset.k!==d[0]){v.dataset.k=d[0];v.poster='img/'+d[0]+'.webp';v.src='img/'+d[0]+'.mp4'}f.querySelector('figcaption').textContent=d[1]+' An AI-generated clip, not a recording: it shows the kind of leak, not this joint.';
   f.hidden=false;v.controls=RM.matches;if(!RM.matches)v.play().catch(()=>{v.controls=true})}
 function bqRun(){bqVidShow(null);const j=BQ.job,R0=bqRunCalc(),rate=typeof gRate==='function'?gRate('1.1',String(j.c),Math.max(38,j.T)):null,P=(rate&&rate.p?rate.p:j.c/7)*.6,T0=25,dur=matchMedia('(prefers-reduced-motion: reduce)').matches?1:3600,t0=performance.now(),liq=/oil|water|acid/i.test(j.svc);
