@@ -475,13 +475,24 @@ export function leakView(c2){const v=new View(c2,1.25,.46,.5,.9,1.05),M=partMats
   const pts=new Points(pg,drop);pts.frustumCulled=false;v.s.add(pts);
   const poolM=new MeshPhysicalMaterial({color:'#20160a',roughness:.08,metalness:0,clearcoat:1,clearcoatRoughness:.05,transparent:true,opacity:.85});
   const pool=new Mesh(new SphereGeometry(1,40,12,0,TAU,0,PI/2),poolM);pool.visible=false;v.s.add(pool);
+  /* the drip: a hanging drop that swells under the joint, lets go, falls, splashes and rings the pool */
+  const dropM=new MeshPhysicalMaterial({color:'#20160a',roughness:.05,clearcoat:1,clearcoatRoughness:.03,transmission:0,transparent:true,opacity:.95});
+  const hang=new Mesh(new SphereGeometry(1,24,16),dropM);hang.visible=false;v.s.add(hang);const falls=[];for(let i=0;i<6;i++){const m=new Mesh(new SphereGeometry(1,16,12),dropM);m.visible=false;v.s.add(m);falls.push({m,vy:0,on:false})}
+  const ringM=new MeshBasicMaterial({color:'#ffffff',transparent:true,opacity:0,depthWrite:false});const rings=[];for(let i=0;i<4;i++){const m=new Mesh(new TorusGeometry(1,.035,6,40).rotateX(PI/2),ringM.clone());m.visible=false;v.s.add(m);rings.push({m,t:9})}
+  const SPN=160,spg=new BufferGeometry();spg.setAttribute('position',new Float32BufferAttribute(new Float32Array(SPN*3),3));const spp=spg.attributes.position.array,spv=new Float32Array(SPN*3),spl=new Float32Array(SPN);
+  const splM=new PointsMaterial({size:.02,map:dotTex(false),transparent:true,depthWrite:false,alphaTest:.05});const spl3=new Points(spg,splM);spl3.frustumCulled=false;v.s.add(spl3);
+  /* gas and steam: young puffs small and dense near the gap, old ones big and thin; a faint jet core at each leak */
+  const pg2=new BufferGeometry();pg2.setAttribute('position',new Float32BufferAttribute(new Float32Array(NP*3),3));const pp2=pg2.attributes.position.array;
+  const vap2=new PointsMaterial({size:.5,map:dotTex(true),transparent:true,depthWrite:false,opacity:.22});const pts2=new Points(pg2,vap2);pts2.frustumCulled=false;v.s.add(pts2);
+  const jetM=new MeshBasicMaterial({color:'#ffffff',transparent:true,opacity:0,depthWrite:false});let jets=[];
+  let vol=0,hr=0,hrMax=.02;
   const wetM=new MeshPhysicalMaterial({color:'#1a1006',roughness:.05,clearcoat:1,clearcoatRoughness:.05,transparent:true,opacity:0,depthWrite:false});let wets=[];
   let G=null,S=null,K=1,lv=0,last=0,wet=0,run=false,src=[],floorY=0,g0=new Vector3(),Rr=1,Wx=.01;
   function build(s){v.clear();v.cut=false;S=s;G=new Group();for(const m of wets){v.s.remove(m);m.geometry.dispose()}wets=[];
     const f=Object.assign({},s,{type:'WN'}),gap=3,O=f.O/2,ro=f.D/2,ri=ro-f.t,ye=f.rfh+f.Y,L=Math.max(f.D*1.1,140);
     for(const sg of[1,-1]){const pr=flangeProfile(f).map(([a,r])=>[sg*(a+gap/2),r]),hl=[];
       for(const[y,z]of ring(f.nb,f.W/2))hl.push(cylX(f.dh/2,sg*(gap/2-1),sg*(gap/2+f.rfh+f.tf+1),y,z,20));
-      add(G,csg([lathe(pr,'x',128,{smooth:20})],hl),M.forged);
+      add(G,csg([lathe(pr,'x',128,{smooth:20})],hl),flTx());
       const x0=sg*(gap/2+ye);add(G,lathe(tube(Math.min(x0,x0+sg*L),Math.max(x0,x0+sg*L),ri,ro),'x',96),M.pipe);
       add(G,lathe([[x0-sg*Math.max(2.5,f.t*.8),ro],[x0,ro+Math.max(1.2,f.t*.35)],[x0+sg*Math.max(2.5,f.t*.8),ro]],'x',72),M.weld)}
     add(G,lathe(tube(-gap/2,gap/2,f.bore/2+2,f.R/2),'x',128),M.gasket);
@@ -502,7 +513,12 @@ export function leakView(c2){const v=new View(c2,1.25,.46,.5,.9,1.05),M=partMats
     const liq=s.tone==='oil'||s.tone==='wat';pts.material=liq?drop:vap;
     drop.color.set(s.tone==='oil'?'#2a1a07':'#6fb6ff');drop.size=O*K*(s.tone==='oil'?.085:.075);vap.color.set(s.tone==='stm'?'#f4f7fa':'#c3ccd6');vap.opacity=s.tone==='stm'?.5:.3;vap.size=O*K*.75;
     poolM.color.set(s.tone==='oil'?'#1c1206':'#3d8fe0');poolM.opacity=s.tone==='oil'?.9:.45;pool.visible=false;wet=0;
-    pl.fill(0);for(let i=0;i<NP;i++)pp[3*i+1]=-1e3;pg.attributes.position.needsUpdate=true;lv=0;v.ok=true}
+    pl.fill(0);for(let i=0;i<NP;i++){pp[3*i+1]=-1e3;pp2[3*i+1]=-1e3}pg.attributes.position.needsUpdate=true;pg2.attributes.position.needsUpdate=true;lv=0;
+    dropM.color.set(s.tone==='oil'?'#1e1408':'#9fd0ff');dropM.opacity=s.tone==='oil'?.96:.55;splM.color.copy(dropM.color);splM.size=O*K*.05;hrMax=O*K*.075;vol=0;hr=0;hang.visible=false;falls.forEach(f=>{f.on=false;f.m.visible=false});rings.forEach(r=>{r.t=9;r.m.visible=false});spl.fill(0);for(let i=0;i<SPN;i++)spp[3*i+1]=-1e3;
+    for(const r of rings)r.m.material.color.set(s.tone==='oil'?'#6b5a3a':'#cfe8ff');
+    for(const j of jets){v.s.remove(j);j.geometry.dispose()}jets=[];pts2.visible=!liq;vap2.color.copy(vap.color);vap2.size=O*K*(s.tone==='stm'?1.7:1.4);vap2.opacity=s.tone==='stm'?.42:.24;
+    if(!liq)for(const q of src){const L=O*K*.9,g=new CylinderGeometry(O*K*.012,O*K*.09,L,16,1,true).translate(0,L/2,0),m=new Mesh(g,jetM);m.position.copy(q.p);m.quaternion.setFromUnitVectors(new Vector3(0,1,0),q.n);m.visible=false;v.s.add(m);jets.push(m)}
+    jetM.color.set(s.tone==='stm'?'#ffffff':'#dfe6ee');v.ok=true}
   function tick(now){if(!S)return false;const dt=Math.min(.04,last?(now-last)/1000:.016);last=now;const liq=S.tone==='oil'||S.tone==='wat',R=S.O/2*K;
     /* liquid weeps out of the gap, runs round the rim under gravity and drips from the bottom (6 o'clock);
        gas and steam leave the gap as a jet at line pressure, then slow down and rise */
@@ -516,9 +532,22 @@ export function leakView(c2){const v=new View(c2,1.25,.46,.5,.9,1.05),M=partMats
       if(liq&&pk[i]===1){let A=pv[3*i];const g=Math.abs(Math.sin(A));A+=pv[3*i+2]*pv[3*i+1]*(.35+1.6*g)*dt;pv[3*i]=A;
         pp[3*i+1]=cy+Rr*Math.cos(A);pp[3*i+2]=Rr*Math.sin(A);
         if(Math.cos(A)<-.996||(pv[3*i+2]>0?A>=PI:A<=PI)){pk[i]=2;pp[3*i+1]=cy-Rr-.004;pp[3*i+2]=0;pv[3*i+1]=0;pv[3*i]=pp[3*i];pl[i]=.25+Math.random()*.5}}
-      else if(liq&&pk[i]===2){pp[3*i]+=(-pp[3*i])*Math.min(1,3*dt);if(pl[i]<=0){pk[i]=0;pv[3*i]=0;pv[3*i+2]=0;pv[3*i+1]=-.02;pl[i]=4}}
+      else if(liq&&pk[i]===2){pp[3*i]+=(-pp[3*i])*Math.min(1,3*dt);if(pl[i]<=0){pl[i]=0;pp[3*i+1]=-1e3;vol+=1}}
       else if(liq){pv[3*i+1]-=9.8*.55*dt*(R*2.2);pp[3*i+1]+=pv[3*i+1]*dt;if(pp[3*i+1]<=floorY+.002){pl[i]=0;wet=Math.min(1,wet+.0004);pp[3*i+1]=-1e3}}
       else{const dr=Math.exp(-2.6*dt);pv[3*i]*=dr;pv[3*i+2]*=dr;pv[3*i+1]=pv[3*i+1]*dr+(S.tone==='stm'?1.1:.45)*R*dt;pp[3*i]+=pv[3*i]*dt;pp[3*i+1]+=pv[3*i+1]*dt;pp[3*i+2]+=pv[3*i+2]*dt}}
+    if(!liq){/* split by age: pl counts down from about 2 s; old puffs go to the big layer */for(let i=0;i<NP;i++){const age=(2.2-pl[i]);if(pl[i]>0&&age>.55){pp2[3*i]=pp[3*i];pp2[3*i+1]=pp[3*i+1];pp2[3*i+2]=pp[3*i+2];pp[3*i+1]=-1e3}else pp2[3*i+1]=-1e3;
+        if(S.tone==='stm'&&pl[i]>0&&age<.07)pp[3*i+1]=-1e3}
+      pg2.attributes.position.needsUpdate=true;const fl=on.length?.12+.1*lv+Math.random()*.04:0;jetM.opacity=fl*(S.tone==='stm'?.6:1);jets.forEach((j,k)=>{j.visible=lv>=src[k].f;j.scale.set(1,.7+.6*lv+Math.random()*.08,1)})}
+    if(liq){/* the hanging drop swells with what reaches the bottom, then lets go */const cy0=cy-Rr;hr=Math.min(hrMax,Math.cbrt(Math.max(0,vol))*hrMax*.32);
+      if(hr>0){hang.visible=true;hang.scale.set(hr,hr*1.25,hr);hang.position.set(0,cy0-hr*1.1,0)}
+      if(vol>=27&&hr>=hrMax*.96){const f=falls.find(f=>!f.on);if(f){f.on=true;f.m.visible=true;f.vy=0;f.m.position.set(0,cy0-hr*1.6,0);f.m.scale.set(hr*.85,hr*1.5,hr*.85)}vol=2}
+      for(const f of falls){if(!f.on)continue;f.vy-=9.8*.6*dt*(R*2.2);f.m.position.y+=f.vy*dt;f.m.scale.y=Math.min(f.m.scale.x*2.2,f.m.scale.y+dt*hrMax*2);
+        if(f.m.position.y<=floorY+f.m.scale.y*.5){f.on=false;f.m.visible=false;wet=Math.min(1,wet+.012);
+          let n=0;for(let i=0;i<SPN&&n<14;i++)if(spl[i]<=0){n++;const a=Math.random()*TAU,sp=R*(.25+Math.random()*.35);spp[3*i]=Math.cos(a)*hrMax;spp[3*i+1]=floorY+.003;spp[3*i+2]=Math.sin(a)*hrMax;spv[3*i]=Math.cos(a)*sp;spv[3*i+1]=R*(.5+Math.random()*.5);spv[3*i+2]=Math.sin(a)*sp;spl[i]=.6}
+          const rg=rings.find(r=>r.t>=1)||rings[0];rg.t=0;rg.m.visible=true}}
+      for(let i=0;i<SPN;i++){if(spl[i]<=0)continue;spl[i]-=dt;spv[3*i+1]-=9.8*.6*dt*(R*2.2);spp[3*i]+=spv[3*i]*dt;spp[3*i+1]+=spv[3*i+1]*dt;spp[3*i+2]+=spv[3*i+2]*dt;if(spp[3*i+1]<floorY||spl[i]<=0){spl[i]=0;spp[3*i+1]=-1e3}}
+      spg.attributes.position.needsUpdate=true;
+      for(const r of rings){if(r.t>=1){r.m.visible=false;continue}r.t+=dt*.9;const s2=R*(.08+.5*r.t);r.m.scale.set(s2,1,s2*.8);r.m.position.set(0,floorY+.002,0);r.m.material.opacity=.5*(1-r.t)}}
     if(liq&&on.length)wetM.opacity=Math.min(S.tone==='oil'?.85:.42,wetM.opacity+dt*.4);
     pg.attributes.position.needsUpdate=true;
     if(liq&&wet>0){pool.visible=true;const s2=R*(.15+.8*Math.sqrt(wet));pool.scale.set(s2,.004,s2*.8);pool.position.set(0,floorY+.001,0)}
@@ -577,3 +606,62 @@ export function blindView(c2){const v=new View(c2,1.25,.44,.46,.9,1.05),M=partMa
   function setU(u){U=u;if(!S||S.mode!=='spec'||!FL)return;const cl=x=>Math.max(0,Math.min(1,x)),e=x=>x*x*(3-2*x),a=cl(u/.25),b=cl((u-.25)/.5),c=cl((u-.75)/.25);
     const sp=(e(a)-e(c))*Sp;FL.position.x=gap/2+sp;FR.position.x=-gap/2-sp;ST.visible=sp<Sp*.25;BP.rotation.x=PI*e(b)}
   return{get ok(){return v.ok},build(s){build(s)},setU,draw(st){v.draw(st)}}}
+
+/* ---------- the bolting test in 3D: tap a nut, the wrench goes on and turns it, the flange closes ----------
+   build(s): s = flange spec (gSpec) + db (in), nb. set(o): o = {p: stud loads 0..1, comp: 72 gasket loads, num: 'pos'|'seq', ord}.
+   tighten(i, d): wrench animation on stud i, d = load added (0..1). pick(px, py): stud index under a screen point, or -1.
+   Gap and tilt are drawn about 8 times larger than they are. */
+let TXC={},FLTX=null;
+function flTx(){if(FLTX)return FLTX;const t=texImg('img/tx-steel.webp',2);return FLTX=phy('#d9dee4',.85,.3,{map:t,roughnessMap:t,clearcoat:.3,clearcoatRoughness:.3})}
+function texImg(url,rep){const k=url+rep;if(TXC[k])return TXC[k];const im=new Image(),t=new CanvasTexture(im);t.wrapS=t.wrapT=1000;t.repeat.set(rep,rep);t.colorSpace=SRGBColorSpace;im.onload=()=>{t.needsUpdate=true;t.onLoad&&t.onLoad()};im.src=url;return TXC[k]=t}
+function numTex2(t,bg){const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');x.fillStyle=bg;x.beginPath();x.arc(32,32,28,0,7);x.fill();x.lineWidth=4;x.strokeStyle='rgba(255,255,255,.95)';x.stroke();
+  x.fillStyle='#fff';x.font='700 32px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(String(t),32,34);const tx=new CanvasTexture(c);tx.colorSpace=SRGBColorSpace;return tx}
+export function tightView(c2){const v=new View(c2,1.2,.47,.5,.95,1.06),M=partMats();
+  const stTx=texImg('img/tx-steel.webp',2),flM=phy('#d9dee4',.85,.3,{map:stTx,clearcoat:.3,clearcoatRoughness:.3,roughnessMap:stTx}),
+    nutM=std('#3b4048',.8,.4),wrM=phy('#c9ced6',1,.18,{clearcoat:.6}),gripM=std('#c0392b',.1,.55),gkM=std('#6f7680',.9,.35),gkF=std('#23262b',0,.8);
+  const add=(G,g,m,cast=true)=>{const o=mesh(g,m,cast);G.add(o);return o};
+  let G=null,FR=null,S=null,K=1,studs=[],nutsF=[],nutsB=[],labels=[],W=null,an=null,gap0=10,gapC=3,e=new Euler(),q=new Quaternion(),O=1,Rb=1,state={p:[],comp:null};
+  const col=(m,v)=>{const c=new Color();if(v<=0)c.set('#8a929c');else c.setHSL((30+v*110)/360,.72,(.55-v*.12));m.color.copy(c)};
+  function flange(sg){const f=S,g=new Group(),pr=flangeProfile(f).map(([a,r])=>[sg*(a+gap0/2),r]),hl=[];
+    for(let i=0;i<f.nb;i++){const a=i*TAU/f.nb;hl.push(cylX(f.dh/2,sg*(gap0/2-1),sg*(gap0/2+f.rfh+f.tf+1),Rb*Math.cos(a),-Rb*Math.sin(a),20))}
+    add(g,csg([lathe(pr,'x',128,{smooth:20})],hl),flM);
+    const ye=f.rfh+f.Y,ro=f.D/2,ri=ro-f.t,L=sg>0?Math.max(f.D*.25,30):Math.max(f.D*1.1,140),x0=sg*(ye+gap0/2);
+    add(g,lathe(tube(Math.min(x0,x0+sg*L),Math.max(x0,x0+sg*L),ri,ro),'x',96),M.pipe);
+    add(g,lathe([[x0-sg*Math.max(2.5,f.t*.8),ro],[x0,ro+Math.max(1.2,f.t*.35)],[x0+sg*Math.max(2.5,f.t*.8),ro]],'x',72),M.weld);return g}
+  function build(s){v.clear();v.cut=false;S=s;G=new Group();studs=[];nutsF=[];nutsB=[];labels=[];O=s.O/2;Rb=s.W/2;
+    const f=s,d=f.db*25.4,hx=d*.95/2*1.05,x1=f.rfh+f.tf;
+    /* left flange fixed at x <= -gap/2, right flange (FR) moves */
+    const FL=flange(-1);G.add(FL);FR=new Group();FR.add(flange(1));G.add(FR);
+    const gk=new Group();G.add(gk);add(gk,lathe(tube(-1.6,1.6,f.bore/2+2,f.R/2-1),'x',128),gkF);if(f.R/2<O-4)add(gk,lathe(tube(-1.1,1.1,f.R/2-1,Math.min(O-2,Rb-f.dh/2-1)),'x',128),gkM);S.gk=gk;
+    const ln=x1*2+gap0+d*2.6;
+    for(let i=0;i<f.nb;i++){const a=i*TAU/f.nb,y=Rb*Math.cos(a),z=-Rb*Math.sin(a);
+      const sm=std('#8a929c',.6,.45),st=mesh(cylX(d/2*.98,-ln/2,ln/2,0,0,14),sm);st.position.set(0,y,z);G.add(st);studs.push(st);
+      const nb=mesh(new CylinderGeometry(hx*1.15,hx*1.15,d*.95,6).rotateZ(PI/2),nutM);nb.position.set(-(x1+gap0/2+d*.48),y,z);G.add(nb);nutsB.push(nb);
+      const nf=mesh(new CylinderGeometry(hx*1.15,hx*1.15,d*.95,6).rotateZ(PI/2),nutM.clone());nf.position.set(x1+gap0/2+d*.48,y,z);G.add(nf);nutsF.push(nf);
+      const lb=new Mesh(new PlaneGeometry(1,1),new MeshBasicMaterial({map:numTex2(i+1,'#2b6de0'),transparent:true,depthTest:false}));lb.renderOrder=5;lb.position.set(x1+gap0/2+d*1.2,(Rb+d*1.9)*Math.cos(a),-(Rb+d*1.9)*Math.sin(a));lb.scale.setScalar(d*1.5);G.add(lb);labels.push(lb)}
+    /* torque wrench: socket, square drive, ratchet head, handle with a red grip */
+    W=new Group();const sk=new Group();W.add(sk);add(sk,lathe(tube(-d*.95,d*.5,hx*1.17,hx*1.5),'x',32),wrM);add(sk,cylX(hx*.7,d*.5,d*1.3,0,0,16),wrM);
+    const hd=new Group();hd.position.x=d*1.6;W.add(hd);add(hd,cylX(hx*1.2,-d*.3,d*.5,0,0,24),wrM);add(hd,box([0,-d*3.6,0],[d*.34,d*3.6,d*.55]),wrM);add(hd,box([0,-d*8.2,0],[d*.48,d*1.4,d*.7]),gripM);
+    W.userData={sk,hd};W.visible=false;G.add(W);
+    const b=new Box3().setFromObject(G);K=4/Math.max(1,b.getSize(new Vector3()).length());G.scale.setScalar(K);v.root.add(G);G.updateMatrixWorld(true);
+    const bb=new Box3().setFromObject(G);bb.min.y-=O*K*.4;v.fit(bb);v.ok=true;apply()}
+  function apply(){if(!S)return;const p=state.p||[],n=S.nb,mean=p.length?p.reduce((a,b)=>a+b,0)/n:0;
+    /* gap: loose studs leave it open; each stud pulls its side down; tilt from the first harmonic of the stud loads */
+    let a1=0,b1=0;for(let i=0;i<n;i++){const a=i*TAU/n;a1+=(p[i]||0)*Math.cos(a);b1+=(p[i]||0)*Math.sin(a)}a1*=2/n;b1*=2/n;
+    const g=gapC+(gap0-gapC)*(1-Math.min(1,mean*1.4));FR.position.x=g/2-gap0/2;
+    /* the pulled side closes: rotate about an axis in the face; 8x exaggeration of the gap difference */
+    const amp=Math.hypot(a1,b1),gd=Math.min(1.2,amp*1.3)*14,ang=gd/(2*Rb);FR.rotation.set(0,0,0);
+    if(amp>1e-4){const ux=a1/amp,uz=b1/amp;/* pulled direction (y,z)=(ux,-uz): tilt so that side comes closer */const ax=new Vector3(0,uz,ux).normalize();FR.setRotationFromAxisAngle(ax,-ang)}
+    S.gk.position.x=FR.position.x/2;S.gk.scale.x=Math.min(1,g/3.2);
+    for(let i=0;i<n;i++){if(!studs[i])continue;col(studs[i].material,p[i]||0);const a=i*TAU/n;nutsF[i].position.x=FR.position.x+(S.rfh+S.tf)+gap0/2+S.db*25.4*.48+(FR.rotation.x||FR.rotation.y||FR.rotation.z?Math.sin(ang)*0:0)}
+    const ord=state.ord,lab=state.num==='seq'&&ord?i=>ord.indexOf(i+1)+1:i=>i+1;labels.forEach((l,i)=>{const t=lab(i),on=i===state.on;if(l.userData.t!==t+'|'+on){l.material.map.dispose();l.material.map=numTex2(t,on?'#e0892f':'#2b6de0');l.userData.t=t+'|'+on}})}
+  function set(o){state=Object.assign(state,o);apply()}
+  function tighten(i,d){if(!S||!W||!nutsF[i])return;const a=i*TAU/S.nb,nf=nutsF[i];W.position.copy(nf.position);W.rotation.set(PI-a,0,0);W.visible=true;an={i,t0:0,d,r0:nf.rotation.x}}
+  function tick(now){if(!an)return false;if(!an.t0)an.t0=now;const u=Math.min(1,(now-an.t0)/(matchMedia('(prefers-reduced-motion: reduce)').matches?200:1100)),d=S.db*25.4,nf=nutsF[an.i];
+    if(!nf){an=null;W.visible=false;return false}const sm=x=>x*x*(3-2*x),inn=sm(Math.min(1,u/.25)),out=sm(Math.max(0,(u-.8)/.2)),turn=sm(Math.max(0,Math.min(1,(u-.25)/.5)));
+    const base=nf.position.x;W.position.x=base+d*3*(1-inn)+d*3*out;
+    const rot=turn*(.25+1.1*an.d);W.userData.hd.rotation.x=-rot;W.userData.sk.rotation.x=-rot;nf.rotation.x=an.r0-rot;
+    if(u>=1){W.visible=false;an=null}return true}
+  function pick(px,py){if(!S||!v.w)return -1;let best=-1,bd=40;nutsF.forEach((n,i)=>{const p=n.getWorldPosition(new Vector3()).project(v.cam),x=(p.x+1)/2*v.w,y=(1-p.y)/2*v.h,dd=Math.hypot(x-px,y-py);if(dd<bd){bd=dd;best=i}});return best}
+  return{get ok(){return v.ok},get busy(){return!!an},get _W(){return W},get _N(){return nutsF},build,set,tighten,tick,pick,
+    draw(st){const pi=Math.max(-1.45,Math.min(1.45,st.pitch+(st.tp||0)));e.set(pi,st.yaw+(st.ty||0),0,'XYZ');q.setFromEuler(e).invert();for(const l of labels)l.quaternion.copy(q);v.draw(st)}}}
