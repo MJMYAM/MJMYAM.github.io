@@ -487,7 +487,7 @@ export function leakView(c2){const v=new View(c2,1.25,.46,.5,.9,1.05),M=partMats
   const jetM=new MeshBasicMaterial({color:'#ffffff',transparent:true,opacity:0,depthWrite:false});let jets=[];
   let vol=0,hr=0,hrMax=.02;
   const wetM=new MeshPhysicalMaterial({color:'#1a1006',roughness:.05,clearcoat:1,clearcoatRoughness:.05,transparent:true,opacity:0,depthWrite:false});let wets=[];
-  let G=null,S=null,K=1,lv=0,last=0,wet=0,run=false,src=[],floorY=0,g0=new Vector3(),Rr=1,Wx=.01;
+  let SV=1,G=null,S=null,K=1,lv=0,last=0,wet=0,run=false,src=[],floorY=0,g0=new Vector3(),Rr=1,Wx=.01;
   function build(s){v.clear();v.cut=false;S=s;G=new Group();for(const m of wets){v.s.remove(m);m.geometry.dispose()}wets=[];
     const f=Object.assign({},s,{type:'WN'}),gap=3,O=f.O/2,ro=f.D/2,ri=ro-f.t,ye=f.rfh+f.Y,L=Math.max(f.D*1.1,140);
     for(const sg of[1,-1]){const pr=flangeProfile(f).map(([a,r])=>[sg*(a+gap/2),r]),hl=[];
@@ -522,10 +522,10 @@ export function leakView(c2){const v=new View(c2,1.25,.46,.5,.9,1.05),M=partMats
   function tick(now){if(!S)return false;const dt=Math.min(.04,last?(now-last)/1000:.016);last=now;const liq=S.tone==='oil'||S.tone==='wat',R=S.O/2*K;
     /* liquid weeps out of the gap, runs round the rim under gravity and drips from the bottom (6 o'clock);
        gas and steam leave the gap as a jet at line pressure, then slow down and rise */
-    const on=src.filter(q=>lv>=q.f),cy=g0.y;let born=on.length?Math.round((liq?60:240)*dt*(.3+lv)*Math.min(3,on.length)):0;
+    const on=src.filter(q=>lv>=q.f),cy=g0.y;let born=on.length?Math.round((liq?60:240)*dt*(.3+lv)*Math.min(3,on.length)*SV):0;
     for(let i=0;i<NP;i++){if(pl[i]<=0){if(born>0){born--;const q=on[(Math.random()*on.length)|0];
           if(liq){pk[i]=1;pv[3*i]=q.a+(Math.random()-.5)*.04;pv[3*i+2]=q.a<=PI?1:-1;pv[3*i+1]=.7+Math.random()*.6;pp[3*i]=(Math.random()-.5)*Wx;pl[i]=12}
-          else{const sp=2.3*R*(.5+lv)*(.8+Math.random()*.4),t=new Vector3(1,0,0),bn=new Vector3().crossVectors(q.n,t),d=q.n.clone().multiplyScalar(sp).addScaledVector(bn,(Math.random()-.5)*sp*.1).addScaledVector(t,(Math.random()-.5)*sp*.12);
+          else{const sp=2.3*R*(.5+lv)*Math.sqrt(SV)*(.8+Math.random()*.4),t=new Vector3(1,0,0),bn=new Vector3().crossVectors(q.n,t),d=q.n.clone().multiplyScalar(sp).addScaledVector(bn,(Math.random()-.5)*sp*.1).addScaledVector(t,(Math.random()-.5)*sp*.12);
             pp[3*i]=q.p.x;pp[3*i+1]=q.p.y;pp[3*i+2]=q.p.z;pv[3*i]=d.x;pv[3*i+1]=d.y;pv[3*i+2]=d.z;pk[i]=0;pl[i]=1.5+Math.random()*.7}}
         else{pp[3*i+1]=-1e3;continue}}
       pl[i]-=dt;
@@ -537,10 +537,10 @@ export function leakView(c2){const v=new View(c2,1.25,.46,.5,.9,1.05),M=partMats
       else{const dr=Math.exp(-2.6*dt);pv[3*i]*=dr;pv[3*i+2]*=dr;pv[3*i+1]=pv[3*i+1]*dr+(S.tone==='stm'?1.1:.45)*R*dt;pp[3*i]+=pv[3*i]*dt;pp[3*i+1]+=pv[3*i+1]*dt;pp[3*i+2]+=pv[3*i+2]*dt}}
     if(!liq){/* split by age: pl counts down from about 2 s; old puffs go to the big layer */for(let i=0;i<NP;i++){const age=(2.2-pl[i]);if(pl[i]>0&&age>.55){pp2[3*i]=pp[3*i];pp2[3*i+1]=pp[3*i+1];pp2[3*i+2]=pp[3*i+2];pp[3*i+1]=-1e3}else pp2[3*i+1]=-1e3;
         if(S.tone==='stm'&&pl[i]>0&&age<.07)pp[3*i+1]=-1e3}
-      pg2.attributes.position.needsUpdate=true;const fl=on.length?.12+.1*lv+Math.random()*.04:0;jetM.opacity=fl*(S.tone==='stm'?.6:1);jets.forEach((j,k)=>{j.visible=lv>=src[k].f;j.scale.set(1,.7+.6*lv+Math.random()*.08,1)})}
+      pg2.attributes.position.needsUpdate=true;const fl=on.length?.12+.1*lv+Math.random()*.04:0;jetM.opacity=fl*(S.tone==='stm'?.6:1);jets.forEach((j,k)=>{j.visible=lv>=src[k].f;j.scale.set(Math.sqrt(SV),(.7+.6*lv)*Math.sqrt(SV)+Math.random()*.08,Math.sqrt(SV))})}
     if(liq){/* the hanging drop swells with what reaches the bottom, then lets go */const cy0=cy-Rr;hr=Math.min(hrMax,Math.cbrt(Math.max(0,vol))*hrMax*.32);
       if(hr>0){hang.visible=true;hang.scale.set(hr,hr*1.25,hr);hang.position.set(0,cy0-hr*1.1,0)}
-      if(vol>=27&&hr>=hrMax*.96){const f=falls.find(f=>!f.on);if(f){f.on=true;f.m.visible=true;f.vy=0;f.m.position.set(0,cy0-hr*1.6,0);f.m.scale.set(hr*.85,hr*1.5,hr*.85)}vol=2}
+      if(vol>=27/Math.max(.5,SV)&&hr>=hrMax*.96*Math.min(1,SV)){const f=falls.find(f=>!f.on);if(f){f.on=true;f.m.visible=true;f.vy=0;f.m.position.set(0,cy0-hr*1.6,0);f.m.scale.set(hr*.85,hr*1.5,hr*.85)}vol=2}
       for(const f of falls){if(!f.on)continue;f.vy-=9.8*.6*dt*(R*2.2);f.m.position.y+=f.vy*dt;f.m.scale.y=Math.min(f.m.scale.x*2.2,f.m.scale.y+dt*hrMax*2);
         if(f.m.position.y<=floorY+f.m.scale.y*.5){f.on=false;f.m.visible=false;wet=Math.min(1,wet+.012);
           let n=0;for(let i=0;i<SPN&&n<14;i++)if(spl[i]<=0){n++;const a=Math.random()*TAU,sp=R*(.25+Math.random()*.35);spp[3*i]=Math.cos(a)*hrMax;spp[3*i+1]=floorY+.003;spp[3*i+2]=Math.sin(a)*hrMax;spv[3*i]=Math.cos(a)*sp;spv[3*i+1]=R*(.5+Math.random()*.5);spv[3*i+2]=Math.sin(a)*sp;spl[i]=.6}
@@ -553,7 +553,7 @@ export function leakView(c2){const v=new View(c2,1.25,.46,.5,.9,1.05),M=partMats
     if(liq&&wet>0){pool.visible=true;const s2=R*(.15+.8*Math.sqrt(wet));pool.scale.set(s2,.004,s2*.8);pool.position.set(0,floorY+.001,0)}
     return true}
   return{get ok(){return v.ok},get busy(){return run},build(s){build(s)},draw(st){v.draw(st)},tick,
-    setLevel(u){lv=u},start(){run=true;last=0},stop(){run=false}}}
+    setLevel(u){lv=u},setSev(k){SV=k},start(){run=true;last=0},stop(){run=false}}}
 
 /* ---------- blinds and special flanges: a spectacle blind that swings, paddle blind and spacer, orifice flanges, long weld neck ----------
    build(s): s = flange spec (as partView) + mode 'spec' | 'pad' | 'spc' | 'ori' | 'lwn', t = blind thickness, mm.
