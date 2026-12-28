@@ -231,6 +231,17 @@ $cleanJob = {
         Background="Transparent" ResizeMode="NoResize" Topmost="True" ShowInTaskbar="True"
         FlowDirection="RightToLeft" FontFamily="Segoe UI" UseLayoutRounding="True">
   <Window.Resources>
+    <DrawingBrush x:Key="SaduBrush" TileMode="Tile" Viewport="0,0,16,10" ViewportUnits="Absolute" Stretch="Fill">
+      <DrawingBrush.Drawing>
+        <DrawingGroup>
+          <GeometryDrawing Brush="#15100E" Geometry="M0,0 H16 V10 H0 Z"/>
+          <GeometryDrawing Brush="#9E1B1B" Geometry="M0,10 L8,1.6 L16,10 Z"/>
+          <GeometryDrawing Brush="#F3E9D7" Geometry="M8,4.4 L10.1,7.1 L8,9.8 L5.9,7.1 Z"/>
+          <GeometryDrawing Brush="#15100E" Geometry="M8,6.2 L8.8,7.1 L8,8 L7.2,7.1 Z"/>
+          <GeometryDrawing Brush="#D9B77E" Geometry="M0,0 H16 V1.3 H0 Z"/>
+        </DrawingGroup>
+      </DrawingBrush.Drawing>
+    </DrawingBrush>
     <SolidColorBrush x:Key="Bg" Color="#11161B"/><SolidColorBrush x:Key="Bd" Color="#2A343B"/>
     <SolidColorBrush x:Key="Ink" Color="#EEF3F5"/><SolidColorBrush x:Key="Mut" Color="#8B979F"/>
     <SolidColorBrush x:Key="Track" Color="#1AFFFFFF"/><SolidColorBrush x:Key="Hover" Color="#1FFFFFFF"/>
@@ -267,6 +278,7 @@ $cleanJob = {
   <Border x:Name="Card" Margin="8" CornerRadius="16" Background="{DynamicResource Bg}" BorderBrush="{DynamicResource Bd}" BorderThickness="1" Padding="14,10,14,12">
     <Border.LayoutTransform><ScaleTransform x:Name="Zoom" ScaleX="1" ScaleY="1"/></Border.LayoutTransform>
     <StackPanel>
+      <Border x:Name="BandTop" Height="10" CornerRadius="2" Margin="0,2,0,8" Visibility="Collapsed" Background="{StaticResource SaduBrush}"/>
       <DockPanel x:Name="Head" Background="Transparent" Margin="0,0,0,8">
         <Button x:Name="BClose" DockPanel.Dock="Right" Style="{StaticResource Ico}" ToolTip="إغلاق" FontFamily="Segoe MDL2 Assets" FontSize="11" Content="&#xE711;"/>
         <Button x:Name="BPin" DockPanel.Dock="Right" Style="{StaticResource Ico}" ToolTip="فوق كل النوافذ" FontFamily="Segoe MDL2 Assets" FontSize="13" Content="&#xE718;"/>
@@ -367,6 +379,9 @@ $cleanJob = {
       </Button>
       <TextBlock x:Name="Foot" Foreground="{DynamicResource Mut}" FontSize="10.5" HorizontalAlignment="Center" Margin="0,10,0,0" TextTrimming="CharacterEllipsis" FlowDirection="LeftToRight"/>
       <TextBlock x:Name="Note" Foreground="#FF8A5B" FontSize="11" HorizontalAlignment="Center" TextWrapping="Wrap" TextAlignment="Center" Margin="0,6,0,0" Visibility="Collapsed"/>
+      <Border x:Name="BandBot" Height="10" CornerRadius="2" Margin="0,10,0,0" Visibility="Collapsed" Background="{StaticResource SaduBrush}" RenderTransformOrigin="0.5,0.5">
+        <Border.RenderTransform><ScaleTransform ScaleY="-1"/></Border.RenderTransform>
+      </Border>
     </StackPanel>
   </Border>
 </Window>
@@ -374,7 +389,7 @@ $cleanJob = {
 
 $win = [Windows.Markup.XamlReader]::Load((New-Object System.Xml.XmlNodeReader $xaml))
 $ui = @{}
-foreach ($n in 'Card','Zoom','Head','BClose','BPin','BMenu','Live','TCpu','TGpu','BClean','CleanTxt','ArcCpu','ArcGpu','ArcRam','PCpu','PGpu','PRam','DCpu','DGpu','DRam',
+foreach ($n in 'Card','Zoom','BandTop','BandBot','Head','BClose','BPin','BMenu','Live','TCpu','TGpu','BClean','CleanTxt','ArcCpu','ArcGpu','ArcRam','PCpu','PGpu','PRam','DCpu','DGpu','DRam',
                'Rings','Bars','BPCpu','BPGpu','BPRam','BTCpu','BTGpu','BFCpu','BFGpu','BFRam','BDCpu','BDGpu','BDRam',
                'ChartBox','Chart','LCpu','LGpu','LRam','Foot','Note') { $ui[$n] = $win.FindName($n) }
 
@@ -387,7 +402,7 @@ $last = @{ Cpu = $null; Gpu = $null; Ram = $null }
 $lastT = @{ Cpu = $null; Gpu = $null }
 
 # ---------- designs: layout (rings / bars / strip) + colours ----------
-$base = @{ layout = 'rings'; width = 334; radius = 16; glow = $false; shadow = 0.45
+$base = @{ layout = 'rings'; width = 334; radius = 16; glow = $false; shadow = 0.45; band = $false
   Bg = '#11161B'; Bd = '#2A343B'; Ink = '#EEF3F5'; Mut = '#8B979F'; Track = '#1AFFFFFF'; Hover = '#1FFFFFFF'; Panel = '#171E24'; PanelBd = '#232C33'
   Cpu = '#3FC6CC'; Gpu = '#FF8A5B'; Ram = '#7AA7FF'; Hot = '#FF5D5D'; Warn = '#FFC24B'; Ok = '#4ADE80' }
 $themes = [ordered]@{
@@ -398,6 +413,11 @@ $themes = [ordered]@{
              Panel = '#0A0D15'; PanelBd = '#3300F0FF'; Cpu = '#00F0FF'; Gpu = '#FF2BD6'; Ram = '#B4FF39'; Hot = '#FF3B5C'; Ok = '#39FF9C' }
   glass = @{ name = 'زجاجي (أشرطة)'; layout = 'bars'; width = 300; radius = 20; shadow = 0.3; Bg = '#8C1A2430'; Bd = '#55FFFFFF'; Ink = '#FFFFFF'; Mut = '#D2DBE2'
              Track = '#2EFFFFFF'; Hover = '#26FFFFFF'; Panel = '#1AFFFFFF'; PanelBd = '#2EFFFFFF'; Cpu = '#62ECF2'; Gpu = '#FFA984'; Ram = '#A3C0FF' }
+  sadu  = @{ name = 'السدو'; layout = 'bars'; width = 300; radius = 12; band = $true; Bg = '#F51A1210'; Bd = '#9E1B1B'; Ink = '#F6EEDF'; Mut = '#B8A585'
+             Track = '#33F3E9D7'; Hover = '#26F3E9D7'; Panel = '#22100B'; PanelBd = '#669E1B1B'; Cpu = '#D23A2C'; Gpu = '#E0B46A'; Ram = '#F3E9D7'
+             Hot = '#FF4A3D'; Warn = '#E3872D'; Ok = '#D9B77E' }
+  gold  = @{ name = 'ذهبي'; Bg = '#F2111111'; Bd = '#99D4AF37'; Ink = '#FFF4D6'; Mut = '#A89A70'; Track = '#22D4AF37'; Hover = '#1FD4AF37'; Panel = '#17150F'
+             PanelBd = '#40D4AF37'; Cpu = '#D4AF37'; Gpu = '#F0A030'; Ram = '#E8D9A8'; Ok = '#D4AF37' }
   strip = @{ name = 'شريط مختصر'; layout = 'strip'; width = 600; radius = 14; Bg = '#F2101418' }
 }
 
@@ -485,6 +505,7 @@ function Apply-Theme($id) {
   $sh = New-Object System.Windows.Media.Effects.DropShadowEffect; $sh.BlurRadius = 18; $sh.ShadowDepth = 3; $sh.Opacity = $t.shadow
   if ($t.glow) { $sh.Color = [System.Windows.Media.ColorConverter]::ConvertFromString('#00F0FF'); $sh.ShadowDepth = 0; $sh.BlurRadius = 22; $sh.Opacity = 0.35 }
   $ui.Card.Effect = $sh
+  $bv = $(if ($t.band) { 'Visible' } else { 'Collapsed' }); $ui.BandTop.Visibility = $bv; $ui.BandBot.Visibility = $bv
 
   foreach ($k in 'Cpu','Gpu','Ram') {
     $ui["L$k"].Stroke = Brush $col[$k]
