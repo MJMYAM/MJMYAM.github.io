@@ -16,6 +16,8 @@ $conhost = "$env:WINDIR\System32\conhost.exe"
 $psExe = "$env:WINDIR\System32\WindowsPowerShell\v1.0\powershell.exe"
 $runArgs = "--headless `"$psExe`" -NoProfile -ExecutionPolicy Bypass -STA -File `"$ps1`""
 $links = @("$([Environment]::GetFolderPath('Desktop'))\SysWidget.lnk", "$([Environment]::GetFolderPath('Programs'))\SysWidget.lnk")
+# a SysWidget.exe on the desktop (made by syswidget-noarrow.ps1) replaces the desktop shortcut
+$deskExe = "$([Environment]::GetFolderPath('Desktop'))\SysWidget.exe"
 
 function Stop-Widget {
   Get-CimInstance Win32_Process -Filter "Name='powershell.exe'" |
@@ -29,7 +31,7 @@ try {
   if ($Uninstall) {
     Unregister-ScheduledTask -TaskName 'SysWidget' -Confirm:$false -ErrorAction SilentlyContinue
     Remove-Item (Join-Path ([Environment]::GetFolderPath('Startup')) 'SysWidget.lnk') -ErrorAction SilentlyContinue
-    foreach ($l in $links) { Remove-Item $l -ErrorAction SilentlyContinue }
+    foreach ($l in $links + $deskExe) { Remove-Item $l -ErrorAction SilentlyContinue }
     Remove-Item $dst -Recurse -Force -ErrorAction SilentlyContinue
     Write-Host 'SysWidget removed.' -ForegroundColor Green
   } else {
@@ -40,6 +42,7 @@ try {
     Get-ChildItem $dst -Recurse -File | Unblock-File
     $ico = if (Test-Path "$dst\icons\system.ico") { "$dst\icons\system.ico" } else { "$env:WINDIR\System32\imageres.dll,143" }
     foreach ($l in $links) {
+      if ((Test-Path $deskExe) -and $l -like "$([Environment]::GetFolderPath('Desktop'))*") { continue }
       $sc = (New-Object -ComObject WScript.Shell).CreateShortcut($l)
       # keep an icon the user picked before (one of the icons\N.ico files)
       $prev = ($sc.IconLocation -split ',')[0]
