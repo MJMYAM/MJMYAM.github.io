@@ -191,6 +191,8 @@ header.top{background:var(--card);padding-top:env(safe-area-inset-top,0px)}
 .bqw button{min-width:4.5em}
 .blm{flex-wrap:wrap}.blk h3{margin:0 0 4px}.blk .std{display:inline-block;font:600 12px var(--fh);letter-spacing:.05em;color:var(--accInk);border:1px solid var(--line);border-radius:5px;padding:2px 7px;margin-bottom:8px}
 .blk ul{margin:0;padding-left:18px;display:grid;gap:7px;font-size:14px;line-height:1.45}.blst{font-size:13px;color:var(--mute);margin-left:10px;align-self:center}
+.bqmap{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:center;margin-top:8px}.bqmap #bqFl .btsvg{width:150px;height:auto}.bqtw .p3c{aspect-ratio:1/1}
+.bqsev{margin:12px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}.bqsev .note{flex-basis:100%}.bqvid{margin:12px 0 0}.bqvid video{display:block;width:100%;aspect-ratio:16/9;border-radius:var(--r,10px);background:#111;object-fit:cover}.bqvid figcaption{font-size:12.5px;color:var(--mute);margin-top:6px}
 .blfc{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}.blfc article{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card);font-size:13.5px;line-height:1.45}
 .blfc h4{margin:6px 0 4px;font:600 15px var(--fh)}.blfc p{margin:0;color:var(--mute)}.blfc svg{width:100%;height:auto;display:block}
 .bfs{fill:light-dark(#c3ccd7,#4a5768);stroke:light-dark(#6b7787,#8a98ab);stroke-width:1}.bfg{fill:#1d2a3a}.bfr{fill:light-dark(#9aa6b5,#a9b5c6);stroke:#3c4754;stroke-width:.8}
@@ -1904,7 +1906,7 @@ abbr.gl:hover,abbr.gl:focus-visible{border-bottom-style:solid;background:color-m
           <label class="bqhint"><input type="checkbox" id="bqHint"> <span>Show the pattern numbers (the inspector notes it)</span></label>
           <div class="gmbtn" style="margin-top:12px"><button type="button" class="btn" id="bqUndo">Undo</button><button type="button" class="btn pri" id="bqDone">Call the inspector</button></div>
         </div>
-        <div><div id="bqFl"></div><p class="note" id="bqTip" style="margin:6px 0 0">Tap a stud to tighten it to the wrench setting.</p></div>
+        <div><div class="p3w bqtw" id="bqTw"><canvas id="bqt3c" class="p3c" tabindex="0" role="img" aria-label="3D view of the joint"></canvas></div><p class="v3h" id="bqTh">Tap a nut to put the wrench on it · drag to turn · the gap and the tilt are drawn about 10 × larger</p><div class="bqmap"><div id="bqFl"></div><p class="note" id="bqTip" style="margin:6px 0 0">Tap a nut in 3D, or a stud on this face view, to tighten it to the wrench setting.</p></div></div>
       </div>
     </div>
     <div id="bqS2" hidden>
@@ -1919,6 +1921,8 @@ abbr.gl:hover,abbr.gl:focus-visible{border-bottom-style:solid;background:color-m
             <div class="bqhud" style="margin-top:0"><div><span>Line pressure</span><div class="bqbar"><i id="bqRp"></i></div><b id="bqRpV"></b></div><div><span>Temperature</span><div class="bqbar"><i id="bqRt"></i></div><b id="bqRtV"></b></div></div>
             <div class="gmv" id="bqRv" style="margin-top:12px"></div>
             <ul class="wmsg" id="bqRm" style="margin-top:10px"></ul>
+            <div class="bqsev" id="bqSevW" hidden><span class="lab">Leak size</span><div class="seg" role="group" aria-label="Leak size" id="bqSev"></div><p class="note" id="bqSevN" style="margin:4px 0 0"></p></div>
+            <figure class="bqvid" id="bqVid" hidden><video muted loop playsinline preload="none"></video><figcaption></figcaption></figure>
           </div>
         </div>
       </div>
@@ -2171,7 +2175,7 @@ abbr.gl:hover,abbr.gl:focus-visible{border-bottom-style:solid;background:color-m
   </div>
   <div class="info">
     <div class="panel">
-      <div class="idt"><svg width="52" height="52" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="230" fill="#0b1f3a"/><g transform="translate(242.5,162.0) scale(3.500)"><g fill="#f6f1e7"><path d="M-10,0 H46 V182 Q46,195 60,200 H-14 Q0,195 0,182 V10 Q0,3 -10,0 Z"/><path d="M40,0 H104 A64,64 0 0 1 104,128 H40 Z"/></g><circle cx="104" cy="64" r="27" fill="#0b1f3a"/><circle cx="104" cy="64" r="46" fill="none" stroke="#c9a24a" stroke-width="7"/></g></svg><div><b>Pipetica</b><small>Version <span id="appVer">3.11.0</span> · December 2026</small></div></div>
+      <div class="idt"><svg width="52" height="52" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="230" fill="#0b1f3a"/><g transform="translate(242.5,162.0) scale(3.500)"><g fill="#f6f1e7"><path d="M-10,0 H46 V182 Q46,195 60,200 H-14 Q0,195 0,182 V10 Q0,3 -10,0 Z"/><path d="M40,0 H104 A64,64 0 0 1 104,128 H40 Z"/></g><circle cx="104" cy="64" r="27" fill="#0b1f3a"/><circle cx="104" cy="64" r="46" fill="none" stroke="#c9a24a" stroke-width="7"/></g></svg><div><b>Pipetica</b><small>Version <span id="appVer">3.12.0</span> · December 2026</small></div></div>
       <div class="plat"><span>Web</span><span>Android</span><span>iOS</span><span>Works offline</span></div>
       <p class="own">Pipetica is an independent app, made as one person's own effort: it does not belong to a company and is not sponsored by any supplier or standards body.<span dir="rtl" lang="ar">التطبيق من جهد شخصي، وما يتبع أي شركة ولا أي مورد.</span></p>
       <p class="apkdl" id="apkDl"><a class="btn" href="https://github.com/MJMYAM/MJMYAM.github.io/releases/latest/download/Pipetica.apk" download>Download the Android app (APK)</a><small>Open it on the phone and allow “install unknown apps”. Each new version installs over the last.</small></p>
@@ -4223,9 +4227,25 @@ function bqSide(runs,fr,tone,liq,nb){const N=72,cx=160,cy=148,Rf=118,Rp=44,out=[
     out.push(`<ellipse cx="${cx}" cy="301" rx="${(14+70*fr).toFixed(0)}" ry="${(2+4*fr).toFixed(1)}" class="bqpool ${tone}"/>`)}
   return out.join('')+'</svg>'}
 let BQC=null,BQL=null;
+let BQT=null;
+function bqTSpec(){const j=BQ.job;if(!j)return null;const f=gRow(j.n,String(j.c)),pp=gPipe(j.n);if(!f||!pp)return null;return Object.assign(gSpec(f,'WN',j.f==='FF'?'FF':'RF',pp),{db:f.db,nb:f.nb,jid:j.n+'-'+j.c+'-'+j.f})}
+function bqTurn(i){const v=BQT&&BQT.st.v;if(v&&v.ok){v.tighten(i,Math.max(0,BQ.lvl-BQ.p[i]));BQT.kick()}}
+function bqT3(){if(!$('bqt3c'))return;if(!BQT){BQT=p3Ctl($('bqt3c'),bqTSpec,()=>`3D view of the NPS ${BQ.job.n} Class ${BQ.job.c} joint you are tightening`,'tightView',{yaw:-1.15,pitch:.2,auto:false});
+    const cv=$('bqt3c');let d0=null;cv.addEventListener('pointerdown',e=>{d0=[e.clientX,e.clientY]});cv.addEventListener('pointerup',e=>{if(!d0)return;const m=Math.hypot(e.clientX-d0[0],e.clientY-d0[1]);d0=null;if(m>6)return;const v=BQT.st.v;if(!v||!v.ok)return;const r=cv.getBoundingClientRect(),i=v.pick(e.clientX-r.left,e.clientY-r.top);if(i>=0){bqTurn(i);bqHit(i)}})}
+  BQT.st.on=BQ.st===1;if(!BQT.st.on)return;BQT.update();const v=BQT.st.v;if(v&&v.ok){v.set({p:BQ.p.slice(),num:BQ.hint?'seq':'pos',ord:btSeq(BQ.nb),on:BQ.hist.length?BQ.hist.at(-1).i:-1});BQT.kick()}
+  $('bqTw').hidden=G3.st===3;$('bqTh').hidden=G3.st===3}
 function bqCtlInit(){BQC=p3Ctl($('bq3c'),()=>{if(!BQL)return null;const j=BQ.job,f=gRow(j.n,String(j.c)),pp=gPipe(j.n);if(!f||!pp)return null;
     return Object.assign(gSpec(f,'WN','RF',pp),{db:f.db,leaks:BQL.leaks,tone:BQL.tone,id:BQL.id})},()=>`3D view of the NPS ${BQ.job.n} Class ${BQ.job.c} joint in service`,'leakView',{yaw:-.5,pitch:.28,auto:false});BQC.st.on=true;BQC.update()}
-function bqRun(){const j=BQ.job,R0=bqRunCalc(),rate=typeof gRate==='function'?gRate('1.1',String(j.c),Math.max(38,j.T)):null,P=(rate&&rate.p?rate.p:j.c/7)*.6,T0=25,dur=matchMedia('(prefers-reduced-motion: reduce)').matches?1:3600,t0=performance.now(),liq=/oil|water|acid/i.test(j.svc);
+const BQV={oil:['leak-oil','A crude oil leak: it weeps from the gap, runs round the rim and drips from the bottom.'],gas:['leak-gas','A gas leak: a jet from the gasket gap that spreads and drifts. Most hydrocarbon gas is invisible on site; here it shows as vapour.'],stm:['leak-steam','A steam leak: clear at the gap, white a little way out.'],wat:['leak-water','A water leak: it weeps from the gap, wets the rim and drips from the lowest point.']};
+const BQS=[['s','Small',.35],['m','Medium',1],['l','Large',2.4]],BQSN={s:'A weep: a wet line and a slow drip, or a faint wisp. Found on a walk-round; still a leak, report it.',m:'A steady leak: a running drip or a hissing jet you can hear close by.',l:'A blow-out: a stream or a loud jet. Clear the area, raise the alarm and isolate the line.'};
+function bqSevSet(k,auto){BQ.sev=k;if(!auto)BQ.sevU=k;const d=BQS.find(x=>x[0]===k);$('bqSev').innerHTML=BQS.map(([v,l])=>`<button type="button" data-v="${v}" aria-pressed="${v===k}">${l}</button>`).join('');$('bqSevN').textContent=BQSN[k]+(auto?' Picked from how early the joint leaked; change it to see the others.':'');
+  const v=BQC&&BQC.st.v;if(v&&v.setSev){v.setSev(d[2]);BQC.kick()}if(BQ.vt)bqVidShow(BQ.vt)}
+/* gas large: the steam blow-out clip, white vapour from the gasket gap; oil large: no clip, the 3D view only */
+const BQVA={'leak-gas-l':'leak-steam-l','leak-oil-l':null};
+function bqVidShow(t){BQ.vt=t;$('bqSevW').hidden=!t;const f=$('bqVid');if(!f)return;const v=f.querySelector('video'),d0=t&&BQV[t],sz=BQ.sev||'m',k0=d0&&BQVA[d0[0]+'-'+sz],d=k0===null?null:d0&&[k0||d0[0]+'-'+sz,d0[1]];if(!d){f.hidden=true;v.pause();return}
+  if(v.dataset.k!==d[0]){v.dataset.k=d[0];v.poster='img/'+d[0]+'.webp';v.src='img/'+d[0]+'.mp4'}f.querySelector('figcaption').textContent=d[1]+' An AI-generated clip, not a recording: it shows the kind of leak, not this joint.';
+  f.hidden=false;v.controls=RM.matches;if(!RM.matches)v.play().catch(()=>{v.controls=true})}
+function bqRun(){bqVidShow(null);const j=BQ.job,R0=bqRunCalc(),rate=typeof gRate==='function'?gRate('1.1',String(j.c),Math.max(38,j.T)):null,P=(rate&&rate.p?rate.p:j.c/7)*.6,T0=25,dur=matchMedia('(prefers-reduced-motion: reduce)').matches?1:3600,t0=performance.now(),liq=/oil|water|acid/i.test(j.svc);
   $('bqRun').hidden=false;$('bqRunB').disabled=true;cancelAnimationFrame(bqT);
   {const N=72,on=R0.f.map(x=>x<=1),runs=[];if(on.some(Boolean)){if(on.every(Boolean))for(let k=0;k<8;k++)runs.push(k*9+4.5);else{const st=on.findIndex((v,k)=>v&&!on[(k+N-1)%N]);for(let c=0;c<N;c++){const k=(st+c)%N;if(on[k]&&!on[(k+N-1)%N]){let e=k,len=0;while(on[e%N]&&len<N){e++;len++}runs.push(k+len/2);if(len>18)for(let q=9;q<len-4;q+=9)runs.push(k+q)}}}}
    BQL={id:Math.random(),tone:/oil/i.test(j.svc)?'oil':/steam/i.test(j.svc)?'stm':/water|acid/i.test(j.svc)?'wat':'gas',leaks:runs.slice(0,10).map(m=>({a:m/N*2*Math.PI,f:Math.min(...[-1,0,1].map(d=>R0.f[((Math.round(m)+d)%N+N)%N]).filter(x=>x<=1).concat([1]))}))}}
@@ -4240,7 +4260,7 @@ function bqRun(){const j=BQ.job,R0=bqRunCalc(),rate=typeof gRate==='function'?gR
     $('bqFaceV').innerHTML=svg.replace('</svg>',mk+'</svg>');if(BQC&&BQC.st.v&&BQC.st.v.ok){BQC.st.v.setLevel(fr);if(!BQC.st.v.busy)BQC.st.v.start();BQC.kick()}
     $('bqRp').style.width=fr*100+'%';$('bqRpV').textContent=`${fx(P*fr,0)} of ${fx(P,0)} bar`;const T=T0+(j.T-T0)*fr;$('bqRt').style.width=Math.min(100,Math.abs(T-T0)/Math.max(1,Math.abs(j.T-T0))*100)+'%';$('bqRtV').textContent=`${fx(T,0)} °C`;
     if(fr>=1){let tries=0;const keep=()=>{const v=BQC&&BQC.st.v;if(v&&v.ok){v.setLevel(1);if(!v.busy)v.start();BQC.kick();$('bqSideV').innerHTML='';return}if(++tries<40&&BQ.st===2)setTimeout(keep,250)};keep();const lkS=[];R0.f.forEach((x,s)=>{if(x<=1)lkS.push(Math.round(s/72*BQ.nb)%BQ.nb+1)});const st=[...new Set(lkS)];
-      $('bqRv').className='gmv '+(R0.lk?'fail':'pass');$('bqRv').innerHTML=R0.lk?`<b>Leak</b><span>${st.length>=BQ.nb-1?'All round the flange':`Between studs ${st.slice(0,4).join(', ')}${st.length>4?'…':''}`} · first at about ${fx(P*Math.max(.05,Math.min(...R0.f)),0)} bar</span>`:`<b>Tight</b><span>No leak at ${fx(P,0)} bar and ${j.T} °C · held for 4 h</span>`;
+      if(R0.lk){const f0=Math.min(...R0.f);bqSevSet(BQ.sevU||(f0<.3?'l':f0<.7?'m':'s'),!BQ.sevU)}bqVidShow(R0.lk?BQL.tone:null);$('bqRv').className='gmv '+(R0.lk?'fail':'pass');$('bqRv').innerHTML=R0.lk?`<b>Leak</b><span>${st.length>=BQ.nb-1?'All round the flange':`Between studs ${st.slice(0,4).join(', ')}${st.length>4?'…':''}`} · first at about ${fx(P*Math.max(.05,Math.min(...R0.f)),0)} bar</span>`:`<b>Tight</b><span>No leak at ${fx(P,0)} bar and ${j.T} °C · held for 4 h</span>`;
       $('bqRm').innerHTML=(R0.lk?R0.why:(()=>{const fails=bqJudge().filter(x=>!x[0]).length,pk=BQ.pick,out=[fails?`It holds today, but the inspector's rejection${fails>1?'s':''} (${fails}) still stand${fails>1?'':'s'}: a joint that holds is not yet a joint made right.`:'The load was even and high enough, and the gasket, studs and lubricant suit the service, so the gasket kept enough stress after start-up.'];{const F=pk.g==='old'?null:bqFit(pk.g,j);if(F&&F.kinds)F.kinds.forEach((k,i)=>{if(k==='fire'||k==='pipe'||k==='iso')out.push(F.why[i])})}return out.concat(R0.why.filter(w=>/brittle/.test(w)))})()).map(w=>`<li>${esc(w)}</li>`).join('');$('bqRunB').disabled=false;$('bqRunB').textContent='Run it again'}
     else{$('bqRv').className='gmv';$('bqRv').innerHTML='<b>Starting up</b><span>Pressurising and heating…</span>';$('bqRm').innerHTML=''}};
   const tick=now=>{const u=(now-t0)/dur;draw(u);if(u<1)bqT=requestAnimationFrame(tick)};bqT=requestAnimationFrame(tick)}
@@ -4256,8 +4276,8 @@ function renderBq(){if(!$('bq')||!FLG)return;if(!BQ.job){bqNew();return}const j=
     $('bqWt').textContent=`Wrench at ${Math.round(BQ.lvl*100)} %: ${tq(BQ.lvl)} (target ${tq(1)}, K ${r?r.K:''}).`;
     const c=bqComp(),g=bqGap(c),lo=Math.min(...BQ.p),hi=Math.max(...BQ.p),bar=(id,v,bad)=>{const e=$(id).querySelector('i');e.style.width=Math.min(100,v*100)+'%';$(id).classList.toggle('bad',!!bad)};
     bar('bqLo',lo,lo<.9&&hi>.99);bar('bqHi',hi);const GP=BQGP[BQ.pick.g]||BQGP.sw;bar('bqGp',Math.min(1,g/.8),g>GP.even);$('bqGk').innerHTML=`<b>${esc(GP.nm)}</b>: ${esc(GP.how)} Gap allowed here: ${GP.even} mm.`;$('bqLoV').textContent=Math.round(lo*100)+' %';$('bqHiV').textContent=Math.round(hi*100)+' %';$('bqGpV').textContent=fx(g,2)+' mm';$('bqMv').textContent=BQ.hist.filter(h=>!h.skip).length;
-    $('bqFl').innerHTML=btFace(BQ.nb,{p:BQ.p,comp:c,click:1,num:BQ.hint?'seq':'pos',on:BQ.hist.length?BQ.hist.at(-1).i:-1,label:'Flange: tap a stud to tighten it'});$('bqHint').checked=BQ.hint;$('bqUndo').disabled=!BQ.hist.length}
-  if(BQ.st!==2){cancelAnimationFrame(bqT);if(BQC){BQC.st.on=false;if(BQC.st.v)BQC.st.v.stop()}$('bqRun').hidden=true;$('bqRunB').disabled=false;$('bqRunB').textContent='Start up the line'}
+    $('bqFl').innerHTML=btFace(BQ.nb,{p:BQ.p,comp:c,click:1,num:BQ.hint?'seq':'pos',on:BQ.hist.length?BQ.hist.at(-1).i:-1,label:'Flange: tap a stud to tighten it'});$('bqHint').checked=BQ.hint;$('bqUndo').disabled=!BQ.hist.length;bqT3()}
+  if(BQ.st!==1&&BQT)BQT.st.on=false;if(BQ.st!==2){bqVidShow(null);cancelAnimationFrame(bqT);if(BQC){BQC.st.on=false;if(BQC.st.v)BQC.st.v.stop()}$('bqRun').hidden=true;$('bqRunB').disabled=false;$('bqRunB').textContent='Start up the line'}
   if(BQ.st===2){const res=bqJudge(),ok=res.every(x=>x[0]);$('bqV').className='gmv '+(ok?'pass':'fail');$('bqV').innerHTML=`<b>${ok?'Accepted':'Rejected'}</b><span>${res.filter(x=>x[0]).length} of ${res.length} checks passed${BQ.hintUsed?' · pattern numbers shown':''}</span>`;
     $('bqChk').innerHTML=res.map(([o,t,d])=>`<li class="${o?'ok':'bad'}"><i>${o?'✓':'✕'}</i><span><b>${esc(t)}</b><small>${esc(d)}</small></span></li>`).join('');
     $('bqSum').textContent=ok?'Tag the joint: who tightened it, the torque and the date. Now start up the line and see whether it holds.':'Start up the line to see what this joint does in service, or press New joint to try another job.'}}
@@ -4275,14 +4295,15 @@ if($('secBolt')){
   $('bqNew').onclick=bqNew;$('bqRunB').onclick=bqRun;
   $('bqS0').addEventListener('click',e=>{const b=e.target.closest('.bqopt button');if(!b)return;BQ.pick[b.parentNode.dataset.key]=b.dataset.k;renderBq()});
   $('bqGo').onclick=()=>{BQ.st=1;renderBq()};
+  $('bqSev').addEventListener('click',e=>{const b=e.target.closest('button');if(b)bqSevSet(b.dataset.v,false)});
   $('bqW').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;BQ.lvl=+b.dataset.v;renderBq()});
-  const hit=e=>{const g=e.target.closest('.btb.ck');if(!g)return;bqHit(+g.dataset.i)};
+  const hit=e=>{const g=e.target.closest('.btb.ck');if(!g)return;bqTurn(+g.dataset.i);bqHit(+g.dataset.i)};
   $('bqFl').addEventListener('click',hit);$('bqFl').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();hit(e)}});
   $('bqUndo').onclick=()=>{const h=BQ.hist.pop();if(h&&h.p)BQ.p=h.p;if(h&&h.ll)BQ.lastL=h.ll;renderBq()};
   $('bqHint').onchange=e=>{BQ.hint=e.target.checked;if(BQ.hint)BQ.hintUsed=true;renderBq()};
   $('bqDone').onclick=()=>{BQ.st=2;renderBq();$('bq').scrollIntoView({block:'start',behavior:'smooth'})};
   {const r0=render;render=function(){const r=r0.apply(this,arguments);renderBolt();renderBlind();return r}}
-  renderBolt();renderBq();if(location.hostname==='localhost')window.__bq={BQ,btSeq,bqGap,bqComp,renderBq,bqRunCalc,bqFit,GK,BQJOBS}}
+  renderBolt();renderBq();if(location.hostname==='localhost')window.__bqT=()=>BQT;window.__bq={BQ,btSeq,bqGap,bqComp,renderBq,bqRunCalc,bqFit,GK,BQJOBS}}
 
 /* ---------- weld test, after the inspection: your coupon as a photo, as a 3D model, and next to real examples ---------- */
 /* The photo is not a picture library: it is a height field built from the bead you laid (width, crown, offset,
