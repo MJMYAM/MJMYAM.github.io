@@ -6,9 +6,9 @@
 <title>Bore &amp; Wall on every screen</title>
 <meta name="description" content="Bore & Wall running live on phones, foldables and a tablet at their true relative sizes, touring the app together.">
 <style>
-@font-face{font-family:Plex;src:url(fonts/ibm-plex-sans.woff2) format('woff2');font-weight:100 700;font-display:swap}
-@font-face{font-family:PlexC;src:url(fonts/ibm-plex-sans-condensed-600.woff2) format('woff2');font-weight:600;font-display:swap}
-@font-face{font-family:PlexC;src:url(fonts/ibm-plex-sans-condensed-700.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:Plex;src:url(../../pipetica/fonts/ibm-plex-sans.woff2) format('woff2');font-weight:100 700;font-display:swap}
+@font-face{font-family:PlexC;src:url(../../pipetica/fonts/ibm-plex-sans-condensed-600.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:PlexC;src:url(../../pipetica/fonts/ibm-plex-sans-condensed-700.woff2) format('woff2');font-weight:700;font-display:swap}
 :root{--bg:#071a31;--ink:#eaf2fc;--mute:#a9c0dc;--acc:#ffb020;--line:rgb(234 242 252/.16);--f:Plex,system-ui,sans-serif;--fh:PlexC,Plex,system-ui,sans-serif}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--f)}
@@ -88,7 +88,7 @@ figcaption em{font-style:normal;color:#ffd27a}
 <p class="foot">Frames are generic drawings, not any maker’s device. Screen sizes are CSS pixels; the foldables use sizes worked out from Samsung’s published Galaxy Z Fold8 and Z Fold8 Ultra panels, so they are close but approximate. <a href="preview.html" id="lay">Open the 3D layout preview</a></p>
 <script>
 {
-const APP='index.html';
+const APP='../../pipetica/index.html';
 const $=id=>document.getElementById(id),RM=matchMedia('(prefers-reduced-motion: reduce)');
 /* w × h: CSS screen size; r: corner radius; fold: cover screen size and open screen size */
 const DEV=[
