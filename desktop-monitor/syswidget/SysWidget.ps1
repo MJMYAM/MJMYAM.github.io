@@ -530,6 +530,112 @@ $ui.BtnClean.Add_Click({
     $script:cleanTask = [SysW]::CleanAsync($isAdmin)
 })
 
+# ---------- قراءة كرت الشاشة (AMD / NVIDIA / Intel) وحرارة المعالج بالخلفية ----------
+# GPU usage the way Task Manager reads it, GPU temperature through D3DKMT (works on AMD), CPU temperature from
+# LibreHardwareMonitor if it runs, else Windows' thermal zone. Used when nvidia-smi / the HP BIOS are not there.
+$sens = [hashtable]::Synchronized(@{ run = $true; gpu = $null; gt = $null; ct = $null })
+$sensJob = {
+    param($sens)
+    $ErrorActionPreference = 'SilentlyContinue'
+    try {
+        if (-not ('SWKmt' -as [type])) {
+            Add-Type -TypeDefinition @"
+using System; using System.Runtime.InteropServices;
+public static class SWKmt {
+    [StructLayout(LayoutKind.Sequential)] struct AdapterInfo { public uint hAdapter; public uint LuidLow; public int LuidHigh; public uint NumOfSources; public int Precise; }
+    [StructLayout(LayoutKind.Sequential)] struct Enum2 { public uint NumAdapters; public IntPtr pAdapters; }
+    [StructLayout(LayoutKind.Sequential)] struct Query { public uint hAdapter; public int Type; public IntPtr pData; public uint Size; }
+    [DllImport("gdi32.dll")] static extern int D3DKMTEnumAdapters2(ref Enum2 e);
+    [DllImport("gdi32.dll")] static extern int D3DKMTQueryAdapterInfo(ref Query q);
+    static uint[] handles;
+    static void Init() {
+        handles = new uint[0];
+        Enum2 e = new Enum2();
+        D3DKMTEnumAdapters2(ref e);
+        if (e.NumAdapters == 0) return;
+        int sz = Marshal.SizeOf(typeof(AdapterInfo));
+        IntPtr buf = Marshal.AllocHGlobal(sz * (int)e.NumAdapters);
+        try {
+            e.pAdapters = buf;
+            if (D3DKMTEnumAdapters2(ref e) != 0) return;
+            handles = new uint[e.NumAdapters];
+            for (int i = 0; i < e.NumAdapters; i++) {
+                AdapterInfo a = (AdapterInfo)Marshal.PtrToStructure(new IntPtr(buf.ToInt64() + i * sz), typeof(AdapterInfo));
+                handles[i] = a.hAdapter;
+            }
+        } finally { Marshal.FreeHGlobal(buf); }
+    }
+    // temperature = byte 56 of D3DKMT_ADAPTER_PERFDATA, tenths of a degree; newer drivers want a bigger buffer
+    static readonly int[] Sizes = { 64, 72, 80, 96, 128, 256 };
+    static int goodSize = 0;
+    static double ReadTemp(uint h, IntPtr p, int size, out int status) {
+        for (int i = 0; i < 512; i++) Marshal.WriteByte(p, i, 0);
+        Query q = new Query(); q.hAdapter = h; q.Type = 62; q.pData = p; q.Size = (uint)size;
+        status = D3DKMTQueryAdapterInfo(ref q);
+        if (status != 0) return -1;
+        return (uint)Marshal.ReadInt32(p, 56) / 10.0;
+    }
+    public static double MaxTemp() {
+        if (handles == null) Init();
+        double best = -1;
+        IntPtr p = Marshal.AllocHGlobal(512);
+        try {
+            foreach (uint h in handles) {
+                int st;
+                if (goodSize > 0) { double t = ReadTemp(h, p, goodSize, out st); if (t > 0 && t < 150 && t > best) best = t; continue; }
+                foreach (int size in Sizes) {
+                    double t = ReadTemp(h, p, size, out st);
+                    if (st == 0) { if (t > 0 && t < 150) { goodSize = size; if (t > best) best = t; } break; }
+                }
+            }
+        } finally { Marshal.FreeHGlobal(p); }
+        return best;
+    }
+}
+"@
+        }
+    } catch {}
+    $n = 0
+    while ($sens.run) {
+        try {
+            $e = @(Get-CimInstance Win32_PerfFormattedData_GPUPerformanceCounters_GPUEngine)
+            if ($e.Count) {
+                $g = ($e | Group-Object { $_.Name -replace '^pid_\d+_', '' } | ForEach-Object { ($_.Group | Measure-Object UtilizationPercentage -Sum).Sum } | Measure-Object -Maximum).Maximum
+                $sens.gpu = [math]::Min(100, [double]$g)
+            }
+            if ($n % 2 -eq 0) {
+                $ct = $null; $gt = $null
+                foreach ($ns in 'root\LibreHardwareMonitor', 'root\OpenHardwareMonitor') {
+                    $sen = @(Get-CimInstance -Namespace $ns -ClassName Sensor -Filter "SensorType='Temperature'")
+                    if ($sen.Count) {
+                        $cs = @($sen | Where-Object { $_.Identifier -match 'cpu' }); $pk = @($cs | Where-Object { $_.Name -match 'Package|Tctl|Tdie' })
+                        if ($pk.Count) { $ct = [double]$pk[0].Value } elseif ($cs.Count) { $ct = [double]($cs | Measure-Object Value -Maximum).Maximum }
+                        $gs = @($sen | Where-Object { $_.Identifier -match 'gpu' }); $gc = @($gs | Where-Object { $_.Name -match 'Core|Edge' })
+                        if ($gc.Count) { $gt = [double]$gc[0].Value } elseif ($gs.Count) { $gt = [double]($gs | Measure-Object Value -Maximum).Maximum }
+                        break
+                    }
+                }
+                if ($null -eq $ct) {
+                    $z = @(Get-CimInstance Win32_PerfFormattedData_Counters_ThermalZoneInformation)
+                    if ($z.Count) {
+                        $k = ($z | ForEach-Object { if ($_.HighPrecisionTemperature) { $_.HighPrecisionTemperature / 10 } else { [double]$_.Temperature } } | Measure-Object -Maximum).Maximum
+                        if ($k -gt 200) { $ct = $k - 273.15 }
+                    }
+                }
+                if ($null -eq $gt -and ('SWKmt' -as [type])) { try { $v = [SWKmt]::MaxTemp(); if ($v -gt 0) { $gt = $v } } catch {} }
+                if ($null -ne $ct -and ($ct -lt 5 -or $ct -gt 125)) { $ct = $null }
+                if ($null -ne $gt -and ($gt -lt 5 -or $gt -gt 125)) { $gt = $null }
+                $sens.ct = $ct; $sens.gt = $gt
+            }
+            $n++
+        } catch {}
+        Start-Sleep -Milliseconds 1500
+    }
+}
+$sensRs = [runspacefactory]::CreateRunspace(); $sensRs.Open()
+$sensPs = [powershell]::Create(); $sensPs.Runspace = $sensRs
+[void]$sensPs.AddScript($sensJob).AddArgument($sens); [void]$sensPs.BeginInvoke()
+
 # ---------- التحديث الدوري ----------
 $script:tick = 0; $script:cpuT = $null
 [void][SysW]::Cpu()
@@ -553,13 +659,16 @@ $timer.Add_Tick({
             Set-Bar $ui.FGpu $g[1]
             if ([double]::IsNaN($g[0])) { $ui.VGpuT.Text = (T 'na') } else { $ui.VGpuT.Text = [string]::Format($inv, '{0:0}°C', $g[0]) }
             Set-Bar $ui.FGpuT $g[0] 75 87
+        } elseif ($null -ne $sens.gpu -or $null -ne $sens.gt) {
+            if ($null -ne $sens.gpu) { $ui.VGpu.Text = [string]::Format($inv, '{0:0}%', $sens.gpu); Set-Bar $ui.FGpu $sens.gpu } else { $ui.VGpu.Text = (T 'na') }
+            if ($null -ne $sens.gt) { $ui.VGpuT.Text = [string]::Format($inv, '{0:0}°C', $sens.gt); Set-Bar $ui.FGpuT $sens.gt 75 87 } elseif ($script:tick -gt 4) { $ui.VGpuT.Text = (T 'na') }
         } elseif ($script:tick -gt 4) { $ui.VGpu.Text = (T 'na'); $ui.VGpuT.Text = (T 'na') }
 
-        if ($isAdmin) {
-            if ($script:tick % 2 -eq 1) { $script:cpuT = Get-CpuTemp }
-            if ($null -ne $script:cpuT) { $ui.VCpuT.Text = "$($script:cpuT)°C"; Set-Bar $ui.FCpuT $script:cpuT 75 90 }
-            elseif (-not $script:hpOk) { $ui.VCpuT.Text = (T 'na') }
-        } else { $ui.VCpuT.Text = (T 'needAdmin'); $ui.VCpuT.Foreground = $brAmber }
+        # CPU temp: HP BIOS (admin) if it answers, else LibreHardwareMonitor / Windows thermal zone
+        if ($script:hpOk -and $script:tick % 2 -eq 1) { $script:cpuT = Get-CpuTemp }
+        $ct = $(if ($script:hpOk -and $null -ne $script:cpuT) { $script:cpuT } else { $sens.ct })
+        if ($null -ne $ct) { $ui.VCpuT.Text = [string]::Format($inv, '{0:0}°C', $ct); Set-Bar $ui.FCpuT $ct 75 90 }
+        elseif ($script:tick -gt 4) { $ui.VCpuT.Text = (T 'na') }
 
         if ($script:cleanTask -and $script:cleanTask.IsCompleted) {
             $r = $script:cleanTask.Result; $script:cleanTask = $null
@@ -583,7 +692,7 @@ $timer.Add_Tick({
     }
 })
 
-$win.Add_Closing({ Save-Pos; $timer.Stop(); [SysW]::GpuStop() })
+$win.Add_Closing({ Save-Pos; $timer.Stop(); [SysW]::GpuStop(); $sens.run = $false })
 $win.Add_SourceInitialized({
     try {
         $script:hwnd = (New-Object Windows.Interop.WindowInteropHelper $win).Handle
