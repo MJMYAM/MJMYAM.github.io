@@ -197,6 +197,14 @@ header.top{background:var(--card);padding-top:env(safe-area-inset-top,0px)}
 .bqprep .bqcard>.lab::before{content:counter(bqc);display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--acc);color:#fff;font:700 12px var(--fh)}
 .bqprep .bqcard>.lab small{font-weight:400;color:var(--mute);font-size:12.5px}
 .bqprep .bqfull{grid-column:1/-1}
+.bqcard{--c:var(--acc);--cb:transparent;position:relative;border-top:4px solid var(--c);background:var(--cb);transition:opacity .25s,filter .25s}
+.bqprep .bqcard>.lab::before{background:var(--c)!important}
+.bqcard.dn>.lab::before{content:'\2713'!important}
+.bqcard .bqopt button[aria-pressed="true"]{border-color:var(--c);box-shadow:inset 0 0 0 1.5px var(--c);background:var(--card);font-weight:600}
+.bqcard .bqopt button:not(:disabled):hover{border-color:var(--c)}
+.bqlk{display:none;margin:0 0 8px;font-size:12.5px;color:var(--mute)}.bqlk::before{content:'\1F512';margin-right:6px}
+.bqcard.lk{opacity:.45;filter:grayscale(1);border-top-color:var(--line)}.bqcard.lk .bqlk{display:block}.bqcard.lk .bqopt,.bqcard.lk .bqface{pointer-events:none}
+.bqcard.lk>.lab::before{background:var(--mute)!important}
 #bqG{grid-template-columns:repeat(3,minmax(0,1fr))}
 .bqfull .bqface{grid-template-columns:150px minmax(0,320px)}
 .bqtg{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;margin-top:12px;align-items:start}
@@ -1905,10 +1913,10 @@ abbr.gl:hover,abbr.gl:focus-visible{border-bottom-style:solid;background:color-m
     <ol class="bqsteps" id="bqSteps"><li data-s="0">Prepare</li><li data-s="1">Tighten</li><li data-s="2">Inspection</li></ol>
     <div id="bqS0">
       <div class="bqprep">
-        <div class="bqcard bqfull"><span class="lab">Gasket</span><div class="bqopt" id="bqG"></div><p class="bqgi" id="bqGi"></p></div>
-        <div class="bqcard"><span class="lab">Studs and nuts</span><div class="bqopt" id="bqB"></div></div>
-        <div class="bqcard"><span class="lab">Lubricant on threads and nut faces</span><div class="bqopt" id="bqLu"></div></div>
-        <div class="bqcard bqfull"><span class="lab">Flange face <small>look before you decide</small></span><div class="bqface"><div id="bqFace"></div><div class="bqopt" id="bqFa"></div></div></div>
+        <div class="bqcard bqfull" data-k="g" style="--c:#2563eb;--cb:light-dark(#eef4ff,#14213a)"><span class="lab">Gasket</span><div class="bqopt" id="bqG"></div><p class="bqgi" id="bqGi"></p></div>
+        <div class="bqcard" data-k="b" style="--c:#d97706;--cb:light-dark(#fff6e8,#2a2112)"><span class="lab">Studs and nuts</span><p class="bqlk">Pick the gasket first</p><div class="bqopt" id="bqB"></div></div>
+        <div class="bqcard" data-k="l" style="--c:#059669;--cb:light-dark(#e9f8f1,#10261f)"><span class="lab">Lubricant on threads and nut faces</span><p class="bqlk">Pick the studs and nuts first</p><div class="bqopt" id="bqLu"></div></div>
+        <div class="bqcard bqfull" data-k="fa" style="--c:#7c3aed;--cb:light-dark(#f3edff,#1f1733)"><span class="lab">Flange face <small>look before you decide</small></span><p class="bqlk">Pick the lubricant first</p><div class="bqface"><div id="bqFace"></div><div class="bqopt" id="bqFa"></div></div></div>
       </div>
       <div class="gmbtn" style="margin-top:14px"><button type="button" class="btn pri" id="bqGo">Fit the gasket and start tightening</button></div>
     </div>
@@ -4297,7 +4305,8 @@ function renderBq(){if(!$('bq')||!FLG)return;if(!BQ.job){bqNew();return}const j=
   if(BQ.st===0){const gs=Object.keys(GK).filter(k=>GK[k].test!==false).concat('old');opt('bqG','g',gs.map(k=>[k,BQG[k]]));$('bqGi').innerHTML=BQ.pick.g&&GK[BQ.pick.g]?`<b>${esc(GK[BQ.pick.g].nm)}</b> · ${esc(GK[BQ.pick.g].std)} · ${GK[BQ.pick.g].face.join(', ')} · ${esc(GK[BQ.pick.g].use)}`:BQ.pick.g==='old'?'Taken out of this joint at the shutdown and cleaned up.':'Pick the gasket for this job card: face, class, temperature and service. The gasket guide above lists them all.';opt('bqB','b',Object.keys(BTM).map(k=>[k,BTM[k][0]]));opt('bqLu','l',[['moly','Moly paste'],['ni','Nickel anti-seize'],['oil','Light machine oil'],['dry','None, dry']]);
     opt('bqFa','fa',[['ok','Accept the face'],['rej','Reject: have it dressed']]);
     $('bqFace').innerHTML=`<svg viewBox="0 0 200 200" class="bqfs" role="img" aria-label="Close-up of the flange face"><circle cx="100" cy="100" r="96" class="btfl"/>${j.f==='RTJ'?'<circle cx="100" cy="100" r="66" class="bqgr"/>':Array.from({length:12},(_,k)=>`<circle cx="100" cy="100" r="${44+k*4}" class="bqser"/>`).join('')}<circle cx="100" cy="100" r="40" class="btbore"/>${BQ.flaw?(j.f==='RTJ'?'<path d="M140 52 L156 34" class="bqscr"/><path d="M146 50 l6 -4" class="bqscr"/>':'<path d="M128 70 L166 34" class="bqscr"/>'):''}</svg>`;
-    $('bqGo').disabled=!(BQ.pick.g&&BQ.pick.b&&BQ.pick.l&&BQ.pick.fa)}
+    $('bqGo').disabled=!(BQ.pick.g&&BQ.pick.b&&BQ.pick.l&&BQ.pick.fa);
+    /* each card opens once the one before it is chosen */let open=true;document.querySelectorAll('#bqS0 .bqcard').forEach(c=>{const k=c.dataset.k,lk=!open;c.classList.toggle('lk',lk);c.classList.toggle('dn',!!BQ.pick[k]);c.setAttribute('aria-disabled',lk);c.querySelectorAll('button').forEach(b=>b.disabled=lk);if(!BQ.pick[k])open=false})}
   if(BQ.st===1){const tq=x=>r?`${fx(r.Tn*x,0)} N·m`:'';$('bqW').innerHTML=[[.3,'30 %'],[.7,'70 %'],[1,'100 %']].map(([v,l])=>`<button type="button" data-v="${v}" aria-pressed="${Math.abs(BQ.lvl-v)<.01}">${l}</button>`).join('');
     $('bqWt').textContent=`Wrench at ${Math.round(BQ.lvl*100)} %: ${tq(BQ.lvl)} (target ${tq(1)}, K ${r?r.K:''}).`;
     const c=bqComp(),g=bqGap(c),lo=Math.min(...BQ.p),hi=Math.max(...BQ.p),bar=(id,v,bad)=>{const e=$(id).querySelector('i');e.style.width=Math.min(100,v*100)+'%';$(id).classList.toggle('bad',!!bad)};
