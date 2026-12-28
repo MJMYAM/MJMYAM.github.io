@@ -4,7 +4,7 @@
   "description": "جدول ونتائج وترتيب وتشكيلات كأس العالم 2026 مباشر",
   "lang": "ar",
   "dir": "rtl",
-  "start_url": "./index.html",
+  "start_url": "./worldcup.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
