@@ -377,7 +377,15 @@ footer .fb{display:flex;align-items:center;gap:8px;color:var(--ink);font:700 18p
 #qList .none{padding:12px;color:var(--mute);font-size:14px}
 .hubtop .siteT{display:flex;align-items:center;gap:8px;border-radius:12px;min-height:52px;white-space:nowrap}
 .siteT[aria-pressed=true]{background:var(--heat);border-color:var(--heat);color:#1d1200}
-.hsite{display:grid;place-items:center;margin-left:auto}
+.hsite,.hubtop .siteT{display:none!important}
+#setD .skins{margin-top:18px}
+.hset{display:flex;align-items:center;gap:8px;margin-left:auto;min-width:0}
+.hctx{min-width:0;max-width:300px;display:flex;align-items:center;font-family:inherit;font-weight:600;font-size:13.5px;letter-spacing:0;text-transform:none;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:0 14px;min-height:42px;cursor:pointer}
+.hctx span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hgear{width:44px;height:44px}
+header.top .bar{flex-wrap:nowrap}
+header.top .brand{min-width:0}
+@media(max-width:520px){.hctx{max-width:150px;padding:0 10px;font-size:12.5px;min-height:40px}.hgear{width:42px;height:42px}header.top .brand small{display:none}}
 .hubg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
 .hubg a{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;column-gap:12px;align-items:center;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;min-height:72px;box-shadow:var(--sh)}
 .hubg a:hover{border-color:var(--acc)}
@@ -1252,6 +1260,7 @@ abbr.gl:hover,abbr.gl:focus-visible{border-bottom-style:solid;background:color-m
   <button type="button" class="step siteT hsite" aria-pressed="false" aria-label="Site mode: bigger text, strong contrast, screen stays on" title="Site mode"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
   <label class="matl" for="mat" data-t="material">Material</label>
   <select class="sel" id="mat"></select>
+  <div class="hset"><button type="button" class="hctx" id="hCtx" aria-haspopup="dialog" title="Units and material"><span id="hCtxT"></span></button><button type="button" class="lib lgear hgear" aria-label="Settings: units, material, site mode, layout and theme" aria-haspopup="dialog" title="Settings"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 8.6a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M19.4 13.5l1.7 1.3-1.8 3.1-2-.8a7.6 7.6 0 0 1-1.9 1.1l-.3 2.1h-3.6l-.3-2.1a7.6 7.6 0 0 1-1.9-1.1l-2 .8-1.8-3.1 1.7-1.3a7.7 7.7 0 0 1 0-3l-1.7-1.3 1.8-3.1 2 .8a7.6 7.6 0 0 1 1.9-1.1l.3-2.1h3.6l.3 2.1a7.6 7.6 0 0 1 1.9 1.1l2-.8 1.8 3.1-1.7 1.3a7.7 7.7 0 0 1 0 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></button></div>
 </div></header>
 <nav class="secnav" aria-label="Sections" data-ta="navAria"><div class="wrap">
   <a href="#secHome" data-go="secHome" class="on"><i aria-hidden="true">⌂</i><span>Home</span></a>
@@ -4926,9 +4935,8 @@ $('lyL').innerHTML=LAYS.map(([k,n,d])=>`<button type="button" data-k="${k}" aria
 function closeD(){document.querySelectorAll('dialog.lsheet[open]').forEach(d=>d.close())}
 function openD(id){const d=$(id);closeD();if(d.showModal)d.showModal();else d.setAttribute('open','')}
 function placeCtl(){
-  if(LAY==='classic'){LN.hsite.before(LN.seg);LN.hsite.after(LN.matl,LN.mat);LN.hub.append(LN.prefs)}
-  else if(LAY==='cmd'){$('lChipSlot').append(LN.seg,LN.matl,LN.mat);$('dPrefs').append(LN.prefs)}
-  else{$('dU').append(LN.seg);$('dM').append(LN.matl,LN.mat);$('dPrefs').append(LN.prefs)}
+  if(LAY==='cmd'){$('lChipSlot').append(LN.seg,LN.matl,LN.mat);$('dPrefs').append(LN.prefs)}
+  else{/* classic too: every setting lives in the settings sheet, opened from the corner */$('dU').append(LN.seg);$('dM').append(LN.matl,LN.mat);$('dPrefs').append(LN.prefs)}
   if(LAY==='cmd')$('lSrch').append(LN.srch);else if(LAY==='ops'&&$('oSrch'))$('oSrch').append(LN.srch);else LN.hubtop.prepend(LN.srch)}
 function curSec(){if(document.documentElement.classList.contains('paged'))return CUR;const a=document.querySelector('.secnav a.on');return a?a.dataset.go:'secHome'}
 /* while the page scrolls to the section just chosen, hold the box on that choice */
@@ -4936,6 +4944,7 @@ let MATH={t:0,s:''};
 function syncMat(){const sec=Date.now()<MATH.t?MATH.s:curSec(),v=sec==='secWater'?'w:'+W.m:String(S.m);if($('mat').value!==v)$('mat').value=v}
 function layUpd(){const p=P[S.i],wn=(MATW.find(x=>x[0]===W.m)||MATW[0])[1];
   $('lCtxT').textContent=CUR==='secWater'?(W.m==='grp'?`${wn} · DN ${W.dn} · PN ${W.pn} · SN ${W.sn}`:`${wn} · OD ${W.od} mm · SDR ${W.sdr}`):`NPS ${p[0]} · Sch ${S.s} · ${t('mat'+S.m)} · ${S.u==='mm'?'mm':'inch'}`;
+  {const o=$('mat').selectedOptions[0];$('hCtxT').textContent=(S.u==='mm'?'mm':'inch')+(o?' · '+o.text:'')}
   document.querySelectorAll('.lrail [data-go] small,.lmore [data-go] small').forEach(e=>{e.textContent=secSum(e.parentNode.dataset.go)});
   if(LAY==='flow')flowBar();opsUpd()}
 function flowBar(){const i=FLOW.indexOf(CUR),pv=i>0?FLOW[i-1]:i===0||CUR!=='secHome'?'secHome':null,nx=i<0?FLOW[0]:i<FLOW.length-1?FLOW[i+1]:'secHome';
@@ -5045,7 +5054,7 @@ function setLay(k,quiet){if(!LAYS.some(x=>x[0]===k))k='classic';const r=document
 $('lyL').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setLay(b.dataset.k)});
 document.addEventListener('click',e=>{const b=e.target.closest('.lhead [data-go],.lrail [data-go],.ldock [data-go],.lmore [data-go],.lflow [data-go]');
   if(b){e.preventDefault();if(b.disabled||!b.dataset.go)return;closeD();goSec($(b.dataset.go));return}
-  if(e.target.closest('.lgear,#lCtx'))openD('setD');else if(e.target.closest('#dMore'))openD('moreD');else if(e.target.closest('#lBack'))goSec($('secHome'));
+  if(e.target.closest('.lgear,#lCtx,#hCtx'))openD('setD');else if(e.target.closest('#dMore'))openD('moreD');else if(e.target.closest('#lBack'))goSec($('secHome'));
   else if(e.target.closest('[data-close]'))closeD()});
 document.querySelectorAll('dialog.lsheet').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
 /* job flow: a sideways swipe on the page moves one step, unless it starts on a drawing, a field or something that scrolls sideways */
