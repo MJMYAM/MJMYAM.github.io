@@ -152,22 +152,22 @@ L'Eau d'Issey pour Homme|Issey Miyake|1994|m|Jacques Cavallier|Yuzu,Lemon,Bergam
 
 /* العائلات العطرية: الاسم، اللون */
 const FAMILIES = {
-  citrus:   ["حمضيات", "#e3c25a"],
-  floral:   ["زهري", "#d98a9f"],
-  white:    ["زهور بيضاء", "#e9dfc6"],
-  fruity:   ["فاكهي", "#dc6a5a"],
-  green:    ["أخضر", "#86a56c"],
-  aromatic: ["عشبي عطري", "#8fb0a0"],
-  spicy:    ["توابل", "#c8642f"],
-  woody:    ["خشبي", "#9a7655"],
-  amber:    ["عنبري", "#cf8f3e"],
-  gourmand: ["حلو شهي", "#b07a4c"],
-  musky:    ["مسكي", "#d6cabd"],
-  leather:  ["جلدي", "#6b4330"],
-  oud:      ["عود", "#4a2c1d"],
-  aquatic:  ["مائي", "#6ea9c9"],
-  powdery:  ["بودري", "#c5afc9"],
-  smoky:    ["بخور ودخان", "#7a716a"],
+  citrus:   ["حمضيات", "#f2c94c"],
+  floral:   ["زهري", "#ec8fa8"],
+  white:    ["زهور بيضاء", "#f3e3cf"],
+  fruity:   ["فاكهي", "#f26b5b"],
+  green:    ["أخضر", "#82b36f"],
+  aromatic: ["عشبي عطري", "#86b8ab"],
+  spicy:    ["توابل", "#e2582e"],
+  woody:    ["خشبي", "#b48760"],
+  amber:    ["عنبري", "#eb9a3a"],
+  gourmand: ["حلو شهي", "#c97f57"],
+  musky:    ["مسكي", "#e7dfee"],
+  leather:  ["جلدي", "#7c3a2c"],
+  oud:      ["عود", "#4a1f33"],
+  aquatic:  ["مائي", "#4d9fd6"],
+  powdery:  ["بودري", "#c7b3e6"],
+  smoky:    ["بخور ودخان", "#6e6876"],
 };
 
 /* قاموس المكوّنات: الإنجليزية ← [العربية، العائلة] */
