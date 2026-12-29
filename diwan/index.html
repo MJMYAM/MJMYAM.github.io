@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="night">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ديوان العطر — اقرأ العطر كما تُقرأ القصيدة</title>
+<meta name="description" content="ديوان العطر: موسوعة عربية للعطور ومكوّناتها. اكتشف ما يشبه عطرك، وما يتناغم معه في الطبقات، وابنِ رفّك الخاص.">
+<meta name="theme-color" content="#0e0c0a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e0c0a'/%3E%3Cpath d='M32 10c9 7 14 15 14 24v20H18V34c0-9 5-17 14-24z' fill='none' stroke='%23d8b878' stroke-width='3.5'/%3E%3Ccircle cx='32' cy='38' r='5' fill='%23d8b878'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="#/" aria-label="ديوان العطر، الصفحة الرئيسية">
+      <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6c10 8 16 17 16 27v25H16V33c0-10 6-19 16-27z"/><path d="M32 18c5 4 8 9 8 15v17H24V33c0-6 3-11 8-15z" class="in"/><circle cx="32" cy="38" r="3.4"/></svg>
+      <span class="brand-t">ديوان العطر</span>
+    </a>
+    <nav class="nav" id="nav" aria-label="التنقل الرئيسي">
+      <a href="#/explore" data-nav="explore">اكتشف</a>
+      <a href="#/notes" data-nav="notes">المكوّنات</a>
+      <a href="#/similar" data-nav="similar">يُشبهه</a>
+      <a href="#/layering" data-nav="layering">الطبقات</a>
+      <a href="#/compose" data-nav="compose">ابنِ هرمك</a>
+      <a href="#/shelf" data-nav="shelf">رفّي</a>
+    </nav>
+    <div class="top-tools">
+      <button class="search-btn" id="openSearch" aria-label="بحث">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>
+        <span>ابحث في الديوان</span><kbd>/</kbd>
+      </button>
+      <button class="icon-btn" id="themeBtn" aria-label="تبديل المظهر" title="ليل / عاج">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="القائمة" aria-expanded="false" aria-controls="nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1"></main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div>
+      <div class="brand-t foot-brand">ديوان العطر</div>
+      <p class="mute">مشروع عربي مستقل لقراءة العطور ومكوّناتها. لا نبيع العطور، ولا تدفع أي دار مقابل الظهور.</p>
+    </div>
+    <div class="foot-links">
+      <a href="#/explore">اكتشف</a><a href="#/notes">المكوّنات</a><a href="#/rank">ترتيبي</a><a href="#/about">عن الديوان</a>
+    </div>
+    <p class="mute small">أسماء العطور والدور ملك لأصحابها، والديوان غير تابع لأي منها. الأهرام العطرية تقريبية وقد تختلف بين الإصدارات.</p>
+  </div>
+</footer>
+
+<div class="palette" id="palette" role="dialog" aria-modal="true" aria-label="البحث" hidden>
+  <div class="palette-box">
+    <div class="palette-in">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>
+      <input id="palInput" type="search" placeholder="عطر، دار، مكوّن، أو صفحة…" autocomplete="off" aria-controls="palList">
+      <kbd>Esc</kbd>
+    </div>
+    <div class="palette-list" id="palList" role="listbox"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
