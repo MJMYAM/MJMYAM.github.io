@@ -1,0 +1,1 @@
+Source: https://github.com/google-deepmind/mujoco/tree/828bb7705ba22a8e261ae9c1e18f3c1441d4dbc3/doc/skills (Apache-2.0)
