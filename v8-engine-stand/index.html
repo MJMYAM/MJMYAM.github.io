@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V8 Engine Display Stand — free 3D-printable files</title>
+<meta name="description" content="A rotating, 3D-printable display stand for a scale-model V8 engine. Free STL and STEP files, hardware list and assembly guide.">
+<meta property="og:title" content="V8 Engine Display Stand">
+<meta property="og:description" content="Rotating, 3D-printable stand for a scale-model V8. Free STL and STEP files.">
+<meta property="og:image" content="https://mjmyam.github.io/v8-engine-stand/images/stand_with_engine.png">
+<meta name="theme-color" content="#f3f0e8">
+<link rel="canonical" href="https://mjmyam.github.io/v8-engine-stand/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+<style>
+:root{
+  --paper:#f3f0e8; --paper2:#ebe6da; --card:#fbfaf6;
+  --ink:#1c2026; --mut:#5b616b; --line:#d6cfbf;
+  --red:#c0392b; --red2:#a32f23; --blue:#2f5d8a;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans);
+  background-image:linear-gradient(var(--paper2) 1px,transparent 1px),linear-gradient(90deg,var(--paper2) 1px,transparent 1px);
+  background-size:24px 24px}
+a{color:var(--blue)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{padding:40px 0 8px}
+.tag{font:500 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+h1{font-size:clamp(32px,5.4vw,54px);line-height:1.05;margin:12px 0 14px;letter-spacing:-.02em;font-weight:700}
+.lede{font-size:18px;color:var(--mut);max-width:620px;margin:0}
+.hero{display:grid;grid-template-columns:1.35fr 1fr;gap:24px;margin:28px 0 48px;align-items:stretch}
+.viewer{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;position:relative;min-height:420px}
+model-viewer{width:100%;height:100%;min-height:420px;--poster-color:transparent;background:radial-gradient(circle at 50% 40%,#fff,#ece8de)}
+.hint{position:absolute;left:12px;bottom:10px;font:12px var(--mono);color:var(--mut);pointer-events:none}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:16px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--red);color:#fff;text-decoration:none;
+  font-weight:600;padding:14px 18px;border-radius:8px;font-size:17px;transition:background .15s}
+.btn:hover{background:var(--red2)}
+.btn small{font:400 13px var(--mono);opacity:.85}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink);font-size:15px;padding:10px 14px}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+.specs{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:0}
+.specs div{background:var(--card);padding:10px 12px}
+.specs dt{font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--mut)}
+.specs dd{margin:2px 0 0;font:600 16px var(--mono)}
+section{margin:0 0 52px}
+h2{font-size:24px;margin:0 0 6px;letter-spacing:-.01em;display:flex;align-items:baseline;gap:12px}
+h2 .n{font:500 13px var(--mono);color:var(--red)}
+.sub{color:var(--mut);margin:0 0 18px}
+.table{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.row{display:grid;grid-template-columns:64px 1fr auto auto;gap:16px;align-items:center;padding:12px 16px;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.qty{font:600 22px var(--mono);color:var(--blue);text-align:center}
+.qty.x4{color:var(--red)}
+.row b{display:block}
+.row span{color:var(--mut);font-size:14px}
+.size{font:13px var(--mono);color:var(--mut);white-space:nowrap}
+.dl{font:500 14px var(--mono);text-decoration:none;color:var(--ink);border:1px solid var(--ink);border-radius:6px;padding:6px 12px;white-space:nowrap}
+.dl:hover{background:var(--ink);color:#fff}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+.card h3{margin:0 0 10px;font-size:17px}
+table.hw{width:100%;border-collapse:collapse;font-size:15px}
+table.hw td{padding:8px 6px;border-top:1px solid var(--line);vertical-align:top}
+table.hw tr:first-child td{border-top:0}
+table.hw td:first-child{font:600 15px var(--mono);color:var(--blue);width:36px}
+table.hw td:nth-child(2){font-family:var(--mono);font-size:14px;white-space:nowrap}
+table.hw td:last-child{color:var(--mut)}
+ul.set{margin:0;padding:0;list-style:none}
+ul.set li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line)}
+ul.set li:first-child{border-top:0}
+ul.set li span:last-child{font-family:var(--mono);font-weight:500;text-align:right}
+.note{font-size:14px;color:var(--mut);margin:12px 0 0}
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+ol.how{margin:0;padding:0;list-style:none;counter-reset:s}
+ol.how li{counter-increment:s;position:relative;padding:0 0 18px 48px}
+ol.how li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:0;font:600 15px var(--mono);color:#fff;background:var(--ink);border-radius:6px;width:34px;height:26px;display:grid;place-items:center}
+ol.how b{display:block}
+figure{margin:0}
+figure img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:10px;background:#fff}
+figcaption{font:13px var(--mono);color:var(--mut);margin-top:8px}
+.limits{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.limits .card p{margin:0;color:var(--mut);font-size:15px}
+.limits .big{font:600 28px var(--mono);color:var(--ink);display:block;margin-bottom:4px}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--mut);font-size:14px}
+code{font-family:var(--mono);font-size:.92em;background:var(--paper2);padding:1px 5px;border-radius:4px}
+@media (max-width:820px){
+  .hero,.grid2,.steps{grid-template-columns:1fr}
+  .limits{grid-template-columns:1fr}
+  .row{grid-template-columns:44px 1fr auto}
+  .row .size{display:none}
+  .viewer,model-viewer{min-height:340px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="tag">Free STL / STEP · prints without supports</div>
+  <h1>V8 Engine Display Stand</h1>
+  <p class="lede">A rotating stand for a scale-model V8, built like a real shop engine stand. The engine bolts to four
+  slotted arms, and the head turns on a 16&nbsp;mm shaft and locks every&nbsp;45°.</p>
+</header>
+
+<div class="hero">
+  <div class="viewer">
+    <model-viewer src="GLB/v8_engine_stand.glb" poster="images/stand.png" alt="3D model of the V8 engine stand"
+      camera-controls touch-action="pan-y" auto-rotate auto-rotate-delay="1500" rotation-per-second="18deg"
+      camera-orbit="-35deg 72deg 95%" interaction-prompt="none" shadow-intensity="0.8" exposure="1.05" environment-image="neutral"></model-viewer>
+    <div class="hint">Drag to turn · scroll to zoom</div>
+  </div>
+  <div class="panel">
+    <a class="btn" href="v8-engine-stand-files.zip" download>Download all files <small>ZIP · 332 KB</small></a>
+    <dl class="specs">
+      <div><dt>Printed parts</dt><dd>8</dd></div>
+      <div><dt>Hardware</dt><dd>M3</dd></div>
+      <div><dt>Axis height</dt><dd>150 mm</dd></div>
+      <div><dt>Footprint</dt><dd>150 × 206</dd></div>
+      <div><dt>Min. bed</dt><dd>210 × 210</dd></div>
+      <div><dt>Plastic</dt><dd>≈ 270 g</dd></div>
+    </dl>
+    <a class="btn ghost" href="STEP/v8_engine_stand.step" download>STEP assembly, for editing in CAD</a>
+    <p class="note" style="margin:0">Weight is for solid parts. At the suggested settings it prints with less.</p>
+  </div>
+</div>
+
+<section id="parts">
+  <h2><span class="n">01</span>Parts to print</h2>
+  <p class="sub">Each file is already turned the way it should lie on the bed, so print it as it loads.</p>
+  <div class="table">
+    <div class="row"><div class="qty">1</div><div><b>Base</b><span>H-frame with the column socket</span></div><div class="size">150 × 206 × 36</div><a class="dl" href="STL/base.stl" download>STL</a></div>
+    <div class="row"><div class="qty">1</div><div><b>Column</b><span>Post and sleeve, printed on its back</span></div><div class="size">162 × 36 × 30</div><a class="dl" href="STL/column.stl" download>STL</a></div>
+    <div class="row"><div class="qty">1</div><div><b>Head</b><span>Mounting plate and shaft, plate face down</span></div><div class="size">60 × 60 × 43</div><a class="dl" href="STL/head.stl" download>STL</a></div>
+    <div class="row"><div class="qty">1</div><div><b>Collar</b><span>Holds the shaft in the sleeve</span></div><div class="size">22 × 22 × 6</div><a class="dl" href="STL/collar.stl" download>STL</a></div>
+    <div class="row"><div class="qty x4">4</div><div><b>Arm</b><span>Slotted arm with an engine standoff. Print four</span></div><div class="size">48 × 12 × 17</div><a class="dl" href="STL/arm_print_4x.stl" download>STL</a></div>
+  </div>
+</section>
+
+<section id="print">
+  <h2><span class="n">02</span>Settings and hardware</h2>
+  <p class="sub">Any FDM printer with a bed of at least 210 × 210 mm.</p>
+  <div class="grid2">
+    <div class="card">
+      <h3>Slicer settings</h3>
+      <ul class="set">
+        <li><span>Material</span><span>PLA or PETG</span></li>
+        <li><span>Layer height</span><span>0.2 mm</span></li>
+        <li><span>Walls (perimeters)</span><span>4</span></li>
+        <li><span>Infill</span><span>30% gyroid</span></li>
+        <li><span>Supports</span><span>none</span></li>
+      </ul>
+      <p class="note">If the engine weighs more than about 1 kg, print the head with 5 walls and 40% infill. Its
+      shaft prints standing up, so the root bends across the layer lines.</p>
+    </div>
+    <div class="card">
+      <h3>Hardware (all M3)</h3>
+      <table class="hw">
+        <tr><td>4</td><td>M3×12 + nut</td><td>Arms to the plate. Nuts sit in the hex traps on the back</td></tr>
+        <tr><td>1</td><td>M3×35 + nut</td><td>Cross pin through the collar and shaft</td></tr>
+        <tr><td>1</td><td>M3×40</td><td>Index pin that locks the rotation</td></tr>
+        <tr><td>1</td><td>M3×35 + nut</td><td>Column bolt through the base socket</td></tr>
+        <tr><td>4</td><td>M3, to suit</td><td>Arm standoffs to your engine</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="assemble">
+  <h2><span class="n">03</span>Assembly</h2>
+  <p class="sub">About ten minutes with a 2.5 mm hex key.</p>
+  <div class="steps">
+    <ol class="how">
+      <li><b>Column into base</b>Push the column into the socket and fit the M3×35 cross bolt.</li>
+      <li><b>Arms onto the plate</b>Drop four nuts into the hex traps on the back of the plate, then bolt the arms to the front with M3×12 screws. Leave them loose.</li>
+      <li><b>Head into the sleeve</b>Slide the shaft in from the front, fit the collar on the back, and push the M3×35 cross pin through the collar and shaft.</li>
+      <li><b>Fit the arms to your engine</b>Slide and swing each arm until its standoff lines up with a mounting hole. Pointed straight out, they reach bolt patterns 72–116 mm across. Then tighten them.</li>
+      <li><b>Mount and lock</b>Bolt the engine on, turn it to the angle you want, and push the M3×40 index pin in from the back of the sleeve. There are 8 stops, every 45°.</li>
+    </ol>
+    <figure>
+      <img src="images/stand_exploded.png" alt="Exploded view of the stand's parts" loading="lazy" width="1600" height="1200">
+      <figcaption>Exploded view: base, column, head, collar and arms</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="fit">
+  <h2><span class="n">04</span>Will my engine fit?</h2>
+  <p class="sub">Sized for desktop models around 1:6 scale.</p>
+  <div class="limits">
+    <div class="card"><span class="big">136 mm</span><p>Room for the engine to swing over the base, measured from the rotation axis. A 140 × 110 × 120 mm engine needs 81.</p></div>
+    <div class="card"><span class="big">72–116 mm</span><p>Bolt patterns the arms reach pointing straight out. Swing them off-axis for other patterns. The engine needs M3 holes in its back face.</p></div>
+    <div class="card"><span class="big">1.5 kg</span><p>The engine weight the stand was checked with. At that weight it stays upright until the engine's centre of gravity is 136 mm in front of the arms.</p></div>
+  </div>
+  <figure style="margin-top:24px">
+    <img src="images/stand_with_engine.png" alt="The stand holding a rough V8-shaped block to show scale" loading="lazy" width="1600" height="1200">
+    <figcaption>Shown with a rough 1:6 V8 shape for scale. The engine isn't included.</figcaption>
+  </figure>
+</section>
+
+<footer>
+  Designed as a parametric model with <a href="https://github.com/earthtojake/text-to-cad">text-to-cad</a>. The source,
+  tunable sizes and fit checks are in <a href="https://github.com/MJMYAM/MJMYAM.github.io/tree/main/v8-engine-stand">the repository</a>.
+</footer>
+
+</div>
+</body>
+</html>
