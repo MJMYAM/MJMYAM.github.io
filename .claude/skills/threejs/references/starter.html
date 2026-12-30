@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<!-- Starter for a three.js view on this site. Copy it, then replace build().
+     - three comes from a pinned CDN version through an import map. Inside Pipetica, or for a page that must work
+       offline, import from '/pipetica/vendor/three-bw.js' instead (it exports OrbitControls and RoomEnvironment too).
+     - Draws only when something changes (orbit, resize, auto-turn); stops when off screen or the tab is hidden.
+     - No auto-turn under prefers-reduced-motion. If WebGL is missing, the fallback text stays. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D view</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { margin: 0; font: 16px/1.5 system-ui, sans-serif; }
+  .view { position: relative; width: min(100%, 900px); aspect-ratio: 4 / 3; margin: 0 auto; background: #0f2747; touch-action: none; }
+  .view canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .view .fallback { position: absolute; inset: 0; display: grid; place-items: center; color: #cfe0f5; padding: 1rem; text-align: center; }
+  .view.live .fallback { display: none; }
+  .hint { text-align: center; font-size: .9rem; opacity: .75; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div class="view" id="view" role="img" aria-label="3D model of a steel pipe with a quarter cut away">
+  <p class="fallback">The 3D view needs WebGL, which this browser does not offer.</p>
+</div>
+<p class="hint">Drag to turn · pinch or scroll to zoom</p>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const box = document.getElementById('view');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+} catch (e) {
+  console.warn('3D: no WebGL', e);
+  throw e;                                   /* the fallback text stays */
+}
+const canvas = renderer.domElement;
+canvas.setAttribute('aria-hidden', 'true');  /* the container carries the description */
+box.prepend(canvas);
+box.classList.add('live');
+
+renderer.setPixelRatio(Math.min(2, devicePixelRatio || 1));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.NeutralToneMapping;
+renderer.toneMappingExposure = 1.05;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFShadowMap;
+renderer.localClippingEnabled = true;
+
+const scene = new THREE.Scene();
+const pm = new THREE.PMREMGenerator(renderer);
+scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.9;
+pm.dispose();
+
+const key = new THREE.DirectionalLight('#fff6ea', 2.1);
+key.castShadow = true;
+key.shadow.mapSize.set(1024, 1024);
+key.shadow.bias = -0.0005;
+key.shadow.normalBias = 0.025;
+key.shadow.radius = 4;
+scene.add(key, key.target, new THREE.HemisphereLight('#e4eeff', '#20283a', 0.45));
+
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.ShadowMaterial({ opacity: 0.36 }));
+floor.rotation.x = -Math.PI / 2;
+floor.receiveShadow = true;
+scene.add(floor);
+
+const camera = new THREE.PerspectiveCamera(30, 1, 0.01, 100);
+const controls = new OrbitControls(camera, canvas);
+controls.enableDamping = true;
+controls.autoRotate = !reduce.matches;
+controls.autoRotateSpeed = 1.2;
+reduce.addEventListener('change', () => { controls.autoRotate = !reduce.matches; kick(); });
+
+const root = new THREE.Group();
+scene.add(root);
+
+/* ---------- the model: replace this. Build in mm, then fit() scales the view to it. ---------- */
+const clip = [new THREE.Plane(new THREE.Vector3(0, -1, 0), 0), new THREE.Plane(new THREE.Vector3(0, 0, -1), 0)];
+function build() {
+  disposeTree(root);
+  const od = 168.3, wall = 7.11, len = 400;          /* NPS 6 Sch 40 */
+  const r0 = od / 2, r1 = r0 - wall;
+  const profile = [[r1, -len / 2], [r0, -len / 2], [r0, len / 2], [r1, len / 2], [r1, -len / 2]]
+    .map(([r, y]) => new THREE.Vector2(r, y));
+  const geo = new THREE.LatheGeometry(profile, 96).rotateZ(Math.PI / 2);   /* axis along x */
+  const steel = new THREE.MeshPhysicalMaterial({ color: '#7d8792', metalness: 0.72, roughness: 0.38,
+    clearcoat: 0.25, clearcoatRoughness: 0.35, side: THREE.DoubleSide, clippingPlanes: clip, clipIntersection: true });
+  const pipe = new THREE.Mesh(geo, steel);
+  pipe.castShadow = pipe.receiveShadow = true;
+  root.add(pipe);
+  fit(root);
+}
+
+/* frame the camera, floor and shadow camera to the model */
+const _box = new THREE.Box3(), _c = new THREE.Vector3(), _s = new THREE.Vector3();
+function fit(obj) {
+  _box.setFromObject(obj);
+  _box.getCenter(_c); _box.getSize(_s);
+  const R = _s.length() / 2;
+  floor.position.set(_c.x, _box.min.y - 0.004 * R, _c.z);
+  floor.scale.setScalar(R * 10);
+  key.position.set(_c.x - 0.9 * R, _c.y + 2.4 * R, _c.z + 1.5 * R);
+  key.target.position.copy(_c);
+  const sc = key.shadow.camera;
+  sc.left = sc.bottom = -1.4 * R; sc.right = sc.top = 1.4 * R; sc.near = 0.1 * R; sc.far = 6 * R;
+  sc.updateProjectionMatrix();
+  const D = R / Math.sin(THREE.MathUtils.degToRad(camera.fov / 2)) * 1.1;
+  camera.near = D * 0.05; camera.far = D * 6;
+  camera.position.copy(_c).add(new THREE.Vector3(0.75, 0.45, 0.85).normalize().multiplyScalar(D));
+  camera.updateProjectionMatrix();
+  controls.target.copy(_c);
+  controls.minDistance = D * 0.3; controls.maxDistance = D * 3;
+  controls.update();
+  kick();
+}
+
+/* free GPU memory of everything under obj (call before every rebuild) */
+function disposeTree(obj) {
+  obj.traverse(o => {
+    o.geometry?.dispose();
+    for (const m of [].concat(o.material || [])) {
+      for (const v of Object.values(m)) if (v?.isTexture) v.dispose();
+      m.dispose();
+    }
+  });
+  obj.clear();
+}
+
+/* ---------- size and on-demand drawing ---------- */
+function resize() {
+  const w = box.clientWidth, h = box.clientHeight;
+  if (!w || !h) return;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+  kick();
+}
+new ResizeObserver(resize).observe(box);
+
+let raf = 0, seen = true;
+function loop() {
+  raf = 0;
+  const moving = controls.update();             /* true while damping or auto-turn moves the camera */
+  renderer.render(scene, camera);
+  if ((moving || controls.autoRotate) && seen && !document.hidden) raf = requestAnimationFrame(loop);
+}
+function kick() { if (!raf && seen && !document.hidden) raf = requestAnimationFrame(loop); }
+controls.addEventListener('change', kick);
+new IntersectionObserver(es => { seen = es[0].isIntersecting; kick(); }).observe(box);
+document.addEventListener('visibilitychange', kick);
+
+canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); cancelAnimationFrame(raf); raf = 0; });
+canvas.addEventListener('webglcontextrestored', () => { build(); kick(); });
+
+resize();
+build();
+</script>
+</body>
+</html>
