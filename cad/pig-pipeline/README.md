@@ -2,6 +2,8 @@
 
 A parametric 3D model of a short above-ground pipeline with a pig launcher at one end and a pig receiver at the other. It is written in [CadQuery](https://cadquery.readthedocs.io) and is for layout, study and teaching. It is not a construction design.
 
+**3D viewer:** https://mjmyam.github.io/cad/pig-pipeline/ (turn, zoom, frame each trap, see the pig through the barrel, and tap a part to name it).
+
 ![Overall](preview_overall.png)
 
 | Launcher | Receiver |
@@ -39,6 +41,8 @@ Units are millimetres. X runs along the launcher, Z is up, and the top of concre
 | `pig_pipeline.step` | The whole site as a coloured STEP assembly, one named solid per component. Opens in FreeCAD, SolidWorks, Inventor, Fusion and other CAD tools. |
 | `pig_launcher.step`, `pig_receiver.step` | Each trap on its own. |
 | `pig_pipeline.glb` | A mesh for web viewers and Blender. |
+| `pig_pipeline.web.glb` | The same mesh compressed for the web page (0.7 MB instead of 6.6 MB, meshopt), made with `npx gltfpack -i pig_pipeline.glb -o pig_pipeline.web.glb -cc -kn -km`. Remake it whenever the model changes. |
+| `index.html` | The 3D viewer page (three.js 0.187 from jsDelivr). Without WebGL it shows `preview_overall.png`. |
 | `pig_pipeline.stl` | All solids merged into one mesh. Made by the script but not committed, because it is large. |
 
 ## Run it

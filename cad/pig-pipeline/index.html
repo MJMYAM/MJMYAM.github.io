@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pig launcher and receiver: 3D model</title>
+<meta name="description" content="Interactive 3D model of a 12 inch pipeline with a pig launcher and a pig receiver, made in CadQuery.">
+<meta name="theme-color" content="#0f2747">
+<link rel="icon" type="image/png" href="/pipetica/icon-192.png">
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #eef2f7; --panel: #ffffff; --ink: #14213a; --mut: #55627a; --line: #d5dce7;
+    --accent: #1f5fbf; --accent-ink: #ffffff; --view: linear-gradient(180deg, #dfe8f3 0%, #b9c8da 100%);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0b1626; --panel: #12233a; --ink: #e6eefb; --mut: #9fb0c9; --line: #233a59;
+      --accent: #6aa5ff; --accent-ink: #08162b; --view: linear-gradient(180deg, #1b3150 0%, #0d1a2d 100%);
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  header, main { width: min(100% - 2rem, 1200px); margin: 0 auto; }
+  header { padding: 1.25rem 0 .75rem; }
+  h1 { margin: 0; font-size: clamp(1.35rem, 3.2vw, 2rem); line-height: 1.2; }
+  header p { margin: .35rem 0 0; color: var(--mut); max-width: 70ch; }
+  h2 { font-size: 1.15rem; margin: 2rem 0 .5rem; }
+
+  .toolbar { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: .5rem 0 .75rem; }
+  .toolbar .group { display: flex; gap: .25rem; padding: .25rem; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
+  .toolbar button {
+    font: inherit; font-size: .92rem; color: var(--ink); background: transparent; border: 0; border-radius: 7px;
+    padding: .45rem .8rem; min-height: 40px; cursor: pointer;
+  }
+  .toolbar button:hover { background: color-mix(in srgb, var(--accent) 12%, transparent); }
+  .toolbar button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+  .toolbar button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .view {
+    position: relative; width: 100%; height: min(72vh, 680px); min-height: 360px;
+    background: var(--view); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; touch-action: none;
+  }
+  .view canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .view .fallback { position: absolute; inset: 0; margin: 0; display: grid; place-items: center; }
+  .view .fallback img { width: 100%; height: 100%; object-fit: cover; }
+  .view .fallback figcaption {
+    position: absolute; left: 1rem; right: 1rem; bottom: 1rem; padding: .6rem .8rem; border-radius: 8px;
+    background: color-mix(in srgb, var(--panel) 88%, transparent); font-size: .9rem;
+  }
+  .view.live .fallback { display: none; }
+  .status {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: .55rem .9rem; border-radius: 8px;
+    background: color-mix(in srgb, var(--panel) 90%, transparent); font-size: .92rem; pointer-events: none;
+  }
+  .status[hidden] { display: none; }
+  .info {
+    position: absolute; left: .75rem; bottom: .75rem; max-width: min(28rem, calc(100% - 1.5rem));
+    padding: .65rem .85rem; border-radius: 10px; border: 1px solid var(--line);
+    background: color-mix(in srgb, var(--panel) 92%, transparent); font-size: .92rem; line-height: 1.45;
+  }
+  .info strong { display: block; font-size: 1rem; }
+  .info span { color: var(--mut); }
+  .info[hidden] { display: none; }
+  .hint { color: var(--mut); font-size: .9rem; margin: .5rem 0 0; }
+
+  table { width: 100%; border-collapse: collapse; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; font-size: .94rem; }
+  th, td { text-align: left; vertical-align: top; padding: .55rem .75rem; border-bottom: 1px solid var(--line); }
+  th { font-weight: 600; }
+  thead th { background: color-mix(in srgb, var(--accent) 10%, var(--panel)); }
+  tr:last-child td, tr:last-child th { border-bottom: 0; }
+  .wrap { overflow-x: auto; }
+  ul.files { padding-left: 1.2rem; }
+  ul.files a { color: var(--accent); }
+  .note { color: var(--mut); font-size: .92rem; max-width: 75ch; }
+  footer { width: min(100% - 2rem, 1200px); margin: 2rem auto; color: var(--mut); font-size: .85rem; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<header>
+  <h1>Pig launcher and receiver on a 12″ pipeline</h1>
+  <p>A 3D model of a short above-ground pipeline, with a pig launcher at one end and a pig receiver at the other. It was made in CadQuery. Tap any part to see what it is.</p>
+</header>
+
+<main>
+  <div class="toolbar" role="toolbar" aria-label="Model view">
+    <div class="group" aria-label="Frame">
+      <button type="button" data-frame="all" aria-pressed="true">Whole line</button>
+      <button type="button" data-frame="launcher" aria-pressed="false">Launcher</button>
+      <button type="button" data-frame="receiver" aria-pressed="false">Receiver</button>
+    </div>
+    <div class="group">
+      <button type="button" id="xray" aria-pressed="false">See the pig</button>
+      <button type="button" id="reset">Reset view</button>
+    </div>
+  </div>
+
+  <div class="view" id="view" role="img"
+       aria-label="3D model: a 12 inch pipeline about 26 metres long with two bends. A pig launcher with an orange 16 inch barrel and a red closure door is at one end, and a matching pig receiver is at the other. Each trap has a blue trap valve, a kicker or balance line with its own valve, a vent, a relief valve, a pressure gauge, drains and steel saddles on a concrete skid.">
+    <figure class="fallback">
+      <img src="preview_overall.png" alt="">
+      <figcaption>This browser can't show the 3D view, so here is a still picture of the model.</figcaption>
+    </figure>
+    <p class="status" id="status" hidden>Loading the model…</p>
+    <div class="info" id="info" hidden aria-live="polite"></div>
+  </div>
+  <p class="hint">Drag to turn · right-drag or two fingers to move · scroll or pinch to zoom · tap a part to name it</p>
+
+  <h2>What is in the model</h2>
+  <div class="wrap">
+  <table>
+    <thead><tr><th scope="col">Item</th><th scope="col">Launcher</th><th scope="col">Receiver</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Pipeline</th><td colspan="2">12″ XS (323.9 × 12.7 mm), 26 m of route with two 90° 5D bends (R = 1620 mm), on shoes and concrete sleepers about every 6 m, 1.2 m above grade</td></tr>
+      <tr><th scope="row">Major barrel</th><td>16″ XS (406.4 × 12.7 mm), 3.0 m</td><td>16″ XS, 4.2 m, longer to hold the pig and the debris it pushes</td></tr>
+      <tr><th scope="row">Reducer</th><td colspan="2">16 × 12 eccentric, flat on the bottom, so the pig sits in line with the bore</td></tr>
+      <tr><th scope="row">Neck</th><td>12″, 1.0 m, with a pig signaller</td><td>12″, 1.2 m, with a pig signaller</td></tr>
+      <tr><th scope="row">Trap valve</th><td colspan="2">12″ full-bore ball valve, flanged, gear operated with a handwheel</td></tr>
+      <tr><th scope="row">Closure</th><td colspan="2">Quick-opening hub with a domed, hinged door</td></tr>
+      <tr><th scope="row">Kicker / balance line</th><td>4″ kicker from the barrel top to the main line past the trap valve, with a 4″ valve</td><td>4″ balance line from near the reducer, with a 4″ valve</td></tr>
+      <tr><th scope="row">Barrel nozzles</th><td>2″ vent, relief valve (PSV), 1″ pressure gauge, two 2″ drains</td><td>The same, with three drains</td></tr>
+      <tr><th scope="row">Supports</th><td colspan="2">Two steel saddles with wear pads, a valve pedestal and a kicker post on a concrete skid</td></tr>
+      <tr><th scope="row">Pig</th><td>Cup pig loaded in the barrel</td><td>Cup pig that has just arrived</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>Downloads</h2>
+  <ul class="files">
+    <li><a href="pig_pipeline.step" download>pig_pipeline.step</a>: the whole line as a coloured STEP assembly, one named solid per part (6 MB)</li>
+    <li><a href="pig_launcher.step" download>pig_launcher.step</a> and <a href="pig_receiver.step" download>pig_receiver.step</a>: each trap on its own</li>
+    <li><a href="pig_pipeline.glb" download>pig_pipeline.glb</a>: the full mesh for Blender and other viewers (6.6 MB)</li>
+    <li><a href="pig_pipeline.py">pig_pipeline.py</a>: the CadQuery script, with every size as a parameter at the top</li>
+  </ul>
+  <p class="note">Sizes are typical (ASME B36.10M pipe, Class 600-style flange and valve proportions). The valves, closures, relief valve and signaller are simplified shapes, not makers' models. This is a model for layout, study and teaching, not a construction design.</p>
+</main>
+<footer>Model and viewer made with CadQuery and three.js.</footer>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+
+const box = document.getElementById('view');
+const statusEl = document.getElementById('status');
+const infoEl = document.getElementById('info');
+const xrayBtn = document.getElementById('xray');
+
+/* ---------- what each part is (matched on the node names CadQuery wrote) ---------- */
+const PARTS = [
+  [/closure_(hub|door|hinge)/, 'Quick-opening closure', 'The hinged door is opened, once the barrel is drained and vented, to load or take out the pig.'],
+  [/major_barrel/, 'Major barrel', '16″ XS pipe, one size up from the line, so the pig can be loaded or taken out easily.'],
+  [/eccentric_reducer/, 'Eccentric reducer 16 × 12', 'Flat on the bottom, so the pig lies in line with the pipeline bore.'],
+  [/_neck$/, 'Neck (minor barrel)', '12″ pipe the size of the line, between the reducer and the trap valve.'],
+  [/pig_signaller/, 'Pig signaller', 'A flag that trips when the pig passes, to show it has left or arrived.'],
+  [/trap_valve/, 'Trap valve', '12″ full-bore ball valve with a gearbox and handwheel. It shuts the trap off from the live line.'],
+  [/valve_support/, 'Valve support', 'Steel pedestal under the trap valve.'],
+  [/kicker_valve/, 'Kicker / balance valve', '4″ ball valve on the side line.'],
+  [/kicker_pad/, 'Reinforcing pad', 'Pad round the 4″ branch connection.'],
+  [/kicker_support/, 'Pipe support', 'Steel post that carries the 4″ side line.'],
+  [/kicker_line/, 'Kicker line', '4″ line that brings flow in behind the pig to push it out of the barrel.'],
+  [/balance_line/, 'Balance line', '4″ line between the barrel and the main line, to equalise pressure and let flow out of the barrel.'],
+  [/vent_/, 'Vent', '2″ vent with a ball valve and blind, to let gas out before the door is opened.'],
+  [/drain_/, 'Drain', '2″ drain with a ball valve and blind, to empty the barrel.'],
+  [/psv/, 'Relief valve (PSV)', 'Protects the barrel from overpressure.'],
+  [/gauge_/, 'Pressure gauge', 'Shows whether the barrel is still under pressure. It must read zero before the door is opened.'],
+  [/saddle/, 'Saddle support', 'Steel saddle with a wear pad under the barrel.'],
+  [/skid_slab/, 'Concrete skid', 'Foundation slab for the trap.'],
+  [/_pig$/, 'Cup pig', 'Bi-directional cup pig with four cups 2 % over the line bore.'],
+  [/^pipeline/, 'Pipeline', '12″ XS line, 26 m of route with two 5D bends that a pig can pass.'],
+  [/^sleeper/, 'Concrete sleeper', 'Foundation under a pipeline support.'],
+  [/^pipe_shoe/, 'Pipe shoe', 'Steel pedestal and shoe that carry the line.'],
+];
+/* parts made see-through by "See the pig" */
+const SHELL = /(closure_(hub|door)|major_barrel|eccentric_reducer|_neck$)/;
+
+function partOf(name) {
+  const trap = name.startsWith('launcher') ? 'Launcher' : name.startsWith('receiver') ? 'Receiver' : '';
+  for (const [re, title, text] of PARTS) if (re.test(name)) return { title: trap ? `${trap}: ${title.charAt(0).toLowerCase()}${title.slice(1)}` : title, text };
+  return { title: name.replace(/_/g, ' '), text: '' };
+}
+
+/* ---------- renderer and scene (falls back to the still picture without WebGL) ---------- */
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+} catch (e) {
+  console.warn('3D: no WebGL', e);
+  throw e;
+}
+const canvas = renderer.domElement;
+canvas.setAttribute('aria-hidden', 'true');
+box.prepend(canvas);
+
+renderer.setPixelRatio(Math.min(2, devicePixelRatio || 1));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.NeutralToneMapping;
+renderer.toneMappingExposure = 1.05;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFShadowMap;
+
+const scene = new THREE.Scene();
+const pm = new THREE.PMREMGenerator(renderer);
+scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.85;
+pm.dispose();
+
+const key = new THREE.DirectionalLight('#fff6ea', 2.2);
+key.castShadow = true;
+key.shadow.mapSize.set(1024, 1024);
+key.shadow.bias = -0.0004;
+key.shadow.normalBias = 0.02;
+key.shadow.radius = 3;
+scene.add(key, key.target, new THREE.HemisphereLight('#e4eeff', '#3a3326', 0.55));
+
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.ShadowMaterial({ opacity: 0.3 }));
+floor.rotation.x = -Math.PI / 2;
+floor.receiveShadow = true;
+scene.add(floor);
+
+const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
+const controls = new OrbitControls(camera, canvas);
+controls.enableDamping = true;
+controls.maxPolarAngle = Math.PI * 0.495;      /* stay above ground */
+controls.screenSpacePanning = false;
+
+const root = new THREE.Group();
+root.scale.setScalar(0.001);                     /* model is in mm, the scene in metres */
+scene.add(root);
+
+/* ---------- load the model ---------- */
+const meshes = [];                               /* { mesh, name, mat } */
+const groups = { all: [], launcher: [], receiver: [] };
+
+statusEl.hidden = false;
+const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+loader.load('pig_pipeline.web.glb', gltf => {
+  root.add(gltf.scene);
+  gltf.scene.traverse(o => {
+    if (!o.isMesh) return;
+    let n = o, name = '';
+    while (n && !name) { if (n.name && /^(launcher|receiver|pipeline|sleeper|pipe_shoe)/.test(n.name)) name = n.name; n = n.parent; }
+    const mat = o.material.clone();              /* own material per part, for highlight and see-through */
+    mat.metalness = /skid|sleeper/.test(name) ? 0 : 0.35;
+    mat.roughness = /skid|sleeper/.test(name) ? 0.9 : 0.5;
+    o.material = mat;
+    o.castShadow = o.receiveShadow = true;
+    o.userData.part = name;
+    meshes.push({ mesh: o, name, base: mat.color.clone() });
+    groups.all.push(o);
+    if (name.startsWith('launcher')) groups.launcher.push(o);
+    if (name.startsWith('receiver')) groups.receiver.push(o);
+  });
+  statusEl.hidden = true;
+  box.classList.add('live');
+  frame('all', true);
+}, e => {
+  if (e.total) statusEl.textContent = `Loading the model… ${Math.round(100 * e.loaded / e.total)} %`;
+}, err => {
+  console.error('3D: model failed to load', err);
+  statusEl.hidden = true;                        /* the still picture stays */
+});
+
+/* ---------- framing ---------- */
+const _box = new THREE.Box3(), _b = new THREE.Box3(), _c = new THREE.Vector3(), _s = new THREE.Vector3(), _d = new THREE.Vector3();
+const DIRS = { all: new THREE.Vector3(-0.55, 0.62, 1).normalize(), launcher: new THREE.Vector3(-0.8, 0.5, 1).normalize(), receiver: new THREE.Vector3(0.8, 0.5, 1).normalize() };
+let current = 'all';
+
+function frame(which, instant) {
+  current = which;
+  root.updateMatrixWorld(true);
+  _box.makeEmpty();
+  for (const m of groups[which]) _box.union(_b.setFromObject(m));
+  if (_box.isEmpty()) return;
+  _box.getCenter(_c); _box.getSize(_s);
+  const R = _s.length() / 2;
+
+  /* floor and shadow follow the whole model so the shadow stays put */
+  _b.makeEmpty();
+  for (const m of groups.all) _b.union(new THREE.Box3().setFromObject(m));
+  const ac = _b.getCenter(new THREE.Vector3()), as = _b.getSize(new THREE.Vector3()), AR = as.length() / 2;
+  floor.position.set(ac.x, _b.min.y - 0.002, ac.z);
+  floor.scale.setScalar(AR * 6);
+  const S = which === 'all' ? AR : R * 1.3, sc = key.shadow.camera;
+  key.position.set(_c.x - 0.6 * S, _c.y + 2.2 * S, _c.z + 1.1 * S);
+  key.target.position.copy(_c);
+  sc.left = sc.bottom = -1.2 * S; sc.right = sc.top = 1.2 * S; sc.near = 0.1 * S; sc.far = 5 * S;
+  sc.updateProjectionMatrix();
+
+  const fov = THREE.MathUtils.degToRad(camera.fov / 2);
+  const fit = Math.max(R / Math.sin(fov), R / Math.sin(Math.atan(Math.tan(fov) * camera.aspect)));
+  const D = fit * (which === 'all' ? 0.62 : 0.8);
+  camera.near = D * 0.01; camera.far = D * 20;
+  camera.updateProjectionMatrix();
+  controls.minDistance = 1.2; controls.maxDistance = AR * 4;
+  const to = _c.clone(), from = _c.clone().add(_d.copy(DIRS[which]).multiplyScalar(D));
+  if (instant || reduce.matches) { controls.target.copy(to); camera.position.copy(from); controls.update(); kick(); return; }
+  tween = { t: 0, p0: camera.position.clone(), p1: from, t0: controls.target.clone(), t1: to };
+  kick();
+}
+let tween = null;
+function stepTween(dt) {
+  if (!tween) return false;
+  tween.t = Math.min(1, tween.t + dt / 0.7);
+  const k = 1 - Math.pow(1 - tween.t, 3);
+  camera.position.lerpVectors(tween.p0, tween.p1, k);
+  controls.target.lerpVectors(tween.t0, tween.t1, k);
+  if (tween.t >= 1) tween = null;
+  return true;
+}
+
+for (const b of document.querySelectorAll('[data-frame]')) {
+  b.addEventListener('click', () => {
+    for (const o of document.querySelectorAll('[data-frame]')) o.setAttribute('aria-pressed', String(o === b));
+    frame(b.dataset.frame);
+  });
+}
+document.getElementById('reset').addEventListener('click', () => frame(current));
+
+/* ---------- see the pig: barrels and closures turn see-through ---------- */
+xrayBtn.addEventListener('click', () => {
+  const on = xrayBtn.getAttribute('aria-pressed') !== 'true';
+  xrayBtn.setAttribute('aria-pressed', String(on));
+  for (const { mesh, name } of meshes) {
+    if (!SHELL.test(name)) continue;
+    const m = mesh.material;
+    m.transparent = on; m.opacity = on ? 0.22 : 1; m.depthWrite = !on;
+    mesh.castShadow = !on;
+    m.needsUpdate = true;
+  }
+  if (on && current === 'all') document.querySelector('[data-frame="launcher"]').click();
+  kick();
+});
+
+/* ---------- tap a part to name it ---------- */
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+let down = null, picked = '';
+canvas.addEventListener('pointerdown', e => { down = { x: e.clientX, y: e.clientY }; });
+canvas.addEventListener('pointerup', e => {
+  if (!down || Math.hypot(e.clientX - down.x, e.clientY - down.y) > 6) { down = null; return; }
+  down = null;
+  const r = canvas.getBoundingClientRect();
+  ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+  ray.setFromCamera(ndc, camera);
+  const xray = xrayBtn.getAttribute('aria-pressed') === 'true';
+  const hit = ray.intersectObjects(groups.all, false).find(h => !(xray && SHELL.test(h.object.userData.part)));
+  select(hit ? hit.object.userData.part : '');
+});
+
+function select(name) {
+  picked = name;
+  for (const { mesh, name: n, base } of meshes) {
+    const m = mesh.material;
+    const on = name && n === name;
+    m.emissive.set(on ? '#ffb300' : '#000000');
+    m.emissiveIntensity = on ? 0.45 : 0;
+    m.color.copy(base);
+  }
+  if (!name) { infoEl.hidden = true; kick(); return; }
+  const p = partOf(name);
+  infoEl.innerHTML = '';
+  const t = document.createElement('strong'); t.textContent = p.title; infoEl.append(t);
+  if (p.text) { const s = document.createElement('span'); s.textContent = p.text; infoEl.append(s); }
+  infoEl.hidden = false;
+  kick();
+}
+
+/* ---------- size and on-demand drawing ---------- */
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+function resize() {
+  const w = box.clientWidth, h = box.clientHeight;
+  if (!w || !h) return;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+  kick();
+}
+new ResizeObserver(resize).observe(box);
+
+let raf = 0, seen = true, last = 0;
+function loop(t) {
+  raf = 0;
+  const dt = last ? Math.min(0.05, (t - last) / 1000) : 0.016;
+  last = t;
+  const tw = stepTween(dt);
+  const moving = controls.update();
+  renderer.render(scene, camera);
+  if ((tw || moving) && seen && !document.hidden) raf = requestAnimationFrame(loop);
+  else last = 0;
+}
+function kick() { if (!raf && seen && !document.hidden) raf = requestAnimationFrame(loop); }
+controls.addEventListener('change', kick);
+new IntersectionObserver(es => { seen = es[0].isIntersecting; kick(); }).observe(box);
+document.addEventListener('visibilitychange', kick);
+
+canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); cancelAnimationFrame(raf); raf = 0; });
+canvas.addEventListener('webglcontextrestored', () => kick());
+
+resize();
+</script>
+</body>
+</html>
