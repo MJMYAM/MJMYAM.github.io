@@ -9,6 +9,7 @@
 <meta name="color-scheme" content="light dark">
 <script>try{var k=new URLSearchParams(location.search).get('skin')||JSON.parse(localStorage.getItem('bw_skin')||'"bp"');if(/^(dial|lens|iso|forge|hallmark)$/.test(k))document.documentElement.dataset.skin=k}catch(e){}
 try{var l=new URLSearchParams(location.search).get('lay')||(window.top===window.self?JSON.parse(localStorage.getItem('bw_lay')||'"classic"'):'classic');if(/^(dock|rail|cmd|flow|ops)$/.test(l)){document.documentElement.dataset.lay=l;document.documentElement.classList.add('paged')}}catch(e){}</script>
+<link rel="preload" href="fonts/sofia-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -1242,9 +1243,20 @@ abbr.gl:hover,abbr.gl:focus-visible{border-bottom-style:solid;background:color-m
 .gtrf{margin:12px 0 0;background:var(--pnl);border:1px solid var(--pnlB);border-radius:12px;padding:6px;max-width:460px}.gtrf svg{display:block;width:100%;height:auto}.gtrf figcaption{font-size:12.5px;color:#a9c0dc;margin:4px 8px 4px}
 .htsteps{margin:0;padding-left:20px;display:grid;gap:4px;font-size:14px}
 @media(max-width:600px){.htf{grid-template-columns:repeat(2,minmax(0,1fr))}.htbig b{font-size:21px}}
+
+/* Web Interface Guidelines pass: touch, tap highlight, sheet scroll, focus ring, skip link */
+a,button,input,select,textarea,label,summary,[role=button],[role=tab]{touch-action:manipulation}
+html{-webkit-tap-highlight-color:transparent}
+.lsb,.lrl{overscroll-behavior:contain}
+.spc:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.skip{position:fixed;inset-inline-start:12px;top:-60px;z-index:9999;padding:10px 16px;border-radius:8px;background:var(--acc);color:#fff;font:600 15px var(--f);text-decoration:none;transition:top .15s}
+.skip:focus-visible{top:calc(12px + env(safe-area-inset-top,0px));outline:2px solid var(--ink);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.skip{transition:none}}
+#main:focus{outline:none}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <noscript><p style="padding:16px;font-weight:600">Pipetica needs JavaScript to draw sections and work out values.</p></noscript>
 <header class="top"><div class="wrap bar">
   <a class="brand" href="./"><svg width="34" height="34" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="230" fill="#0b1f3a"/><g transform="translate(242.5,162.0) scale(3.500)"><g fill="#f6f1e7"><path d="M-10,0 H46 V182 Q46,195 60,200 H-14 Q0,195 0,182 V10 Q0,3 -10,0 Z"/><path d="M40,0 H104 A64,64 0 0 1 104,128 H40 Z"/></g><circle cx="104" cy="64" r="27" fill="#0b1f3a"/><circle cx="104" cy="64" r="46" fill="none" stroke="#c9a24a" stroke-width="7"/></g></svg><span><b>Pipetica</b><small data-t="brandSub">Pipe schedules · weld planner</small></span></a>
@@ -1287,11 +1299,11 @@ abbr.gl:hover,abbr.gl:focus-visible{border-bottom-style:solid;background:color-m
 </header>
 <nav class="lrail" id="lrail" aria-label="Sections"><a class="lrmk" href="#secHome" data-go="secHome" aria-label="Pipetica, home"><svg width="34" height="34" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="230" fill="#0b1f3a"/><g transform="translate(242.5,162.0) scale(3.500)"><g fill="#f6f1e7"><path d="M-10,0 H46 V182 Q46,195 60,200 H-14 Q0,195 0,182 V10 Q0,3 -10,0 Z"/><path d="M40,0 H104 A64,64 0 0 1 104,128 H40 Z"/></g><circle cx="104" cy="64" r="27" fill="#0b1f3a"/><circle cx="104" cy="64" r="46" fill="none" stroke="#c9a24a" stroke-width="7"/></g></svg></a><div class="lrl" id="lrL"></div><button type="button" class="lrg lgear" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Settings</span></button></nav>
 
-<main>
+<main id="main" tabindex="-1">
 <section class="hub" id="secHome" aria-label="Home"><div class="wrap">
   <div class="ops" id="ops" aria-label="Control room"></div>
   <div class="hubtop">
-    <div class="srch"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5l5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><input id="q" type="search" autocomplete="off" spellcheck="false" enterkeyhint="go" placeholder="Search 6, DN150, WN 300, elbow…" aria-label="Search sizes, fittings, flanges and sections" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="qList"><ul id="qList" role="listbox" aria-label="Search results" hidden></ul></div>
+    <div class="srch"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5l5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><input name="q" id="q" type="search" autocomplete="off" spellcheck="false" enterkeyhint="go" placeholder="Search 6, DN150, WN 300, elbow…" aria-label="Search sizes, fittings, flanges and sections" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="qList"><ul id="qList" role="listbox" aria-label="Search results" hidden></ul></div>
     <button type="button" class="btn siteT" aria-pressed="false" aria-label="Site mode: bigger text, strong contrast, screen stays on" title="Site mode"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Site mode</span></button>
   </div>
   <p class="glh">Tap any dotted abbreviation, like <abbr class="gl" data-g="NPS" title="Nominal pipe size" tabindex="0" role="button">NPS</abbr>, for its meaning · <button type="button" data-glall>All abbreviations</button></p>
@@ -1396,10 +1408,10 @@ abbr.gl:hover,abbr.gl:focus-visible{border-bottom-style:solid;background:color-m
       <label class="pl"><span>API 5L grade</span><select class="sel" id="pG"></select></label>
       <label class="pl"><span>Joint factor E</span><select class="sel" id="pE2"><option value="1">1.00 seamless, ERW, SAW</option><option value="0.6">0.60 furnace butt weld</option></select></label>
       <label class="p8"><span>Location class, F</span><select class="sel" id="pLc"></select></label>
-      <label class="p8"><span id="pTL">Temperature</span><input class="inp" id="pTmp" type="number" step="1" inputmode="decimal"></label>
-      <label class="p3"><span id="pSL">Allowable stress S</span><input class="inp" id="pS" type="number" min="1" step="0.1" inputmode="decimal"></label>
+      <label class="p8"><span id="pTL">Temperature</span><input name="pTmp" autocomplete="off" class="inp" id="pTmp" type="number" step="1" inputmode="decimal"></label>
+      <label class="p3"><span id="pSL">Allowable stress S</span><input name="pS" autocomplete="off" class="inp" id="pS" type="number" min="1" step="0.1" inputmode="decimal"></label>
       <label class="p3"><span data-t="pE">Joint factor E</span><select class="sel" id="pE"><option value="1" data-t="e1">1.00 seamless</option><option value="0.85" data-t="e85">0.85 ERW</option><option value="0.8" data-t="e8">0.80 EFW single butt</option></select></label>
-      <label class="pc"><span id="pCL">Corrosion allowance</span><input class="inp" id="pC" type="number" min="0" step="0.1" inputmode="decimal"></label>
+      <label class="pc"><span id="pCL">Corrosion allowance</span><input name="pC" autocomplete="off" class="inp" id="pC" type="number" min="0" step="0.1" inputmode="decimal"></label>
     </div>
     <div class="tiles sm" aria-live="polite">
       <div class="tile hero"><small data-t="pP">Allowable pressure</small><div class="fig-n" id="pP"></div></div>
@@ -1504,10 +1516,10 @@ abbr.gl:hover,abbr.gl:focus-visible{border-bottom-style:solid;background:color-m
         <label><span data-t="wB">Pipe B schedule</span><select class="sel" id="wB"></select></label>
         <label class="full"><span data-t="wP">Welding process</span><select class="sel" id="wP"></select></label>
         <label><span data-t="wTap">Wall mismatch</span><select class="sel" id="wTap"><option value="auto" data-t="tAuto">Taper if over 1.6 mm</option><option value="always" data-t="tAlw">Always taper</option><option value="never" data-t="tNev">Never taper</option></select></label>
-        <label class="chk" for="wPre"><input type="checkbox" id="wPre"> <span data-t="wPre">Preheat the joint</span></label>
-        <label><span data-t="wN">Number of joints</span><input class="inp" id="wN" type="number" min="1" max="9999" step="1" inputmode="numeric"></label>
-        <label><span data-t="wWH">Welders · hours per shift</span><span style="display:flex;gap:8px"><input class="inp" id="wW" type="number" min="1" max="99" step="1" inputmode="numeric" aria-label="Welders" data-ta="wW"><input class="inp" id="wHs" type="number" min="1" max="24" step="0.5" inputmode="decimal" aria-label="Hours per shift" data-ta="wHs"></span></label>
-        <label><span data-t="wX">Welder experience, years</span><input class="inp" id="wX" type="number" min="0" max="40" step="1" inputmode="numeric"></label>
+        <label class="chk" for="wPre"><input name="wPre" type="checkbox" id="wPre"> <span data-t="wPre">Preheat the joint</span></label>
+        <label><span data-t="wN">Number of joints</span><input name="wN" autocomplete="off" class="inp" id="wN" type="number" min="1" max="9999" step="1" inputmode="numeric"></label>
+        <label><span data-t="wWH">Welders · hours per shift</span><span style="display:flex;gap:8px"><input name="wW" autocomplete="off" class="inp" id="wW" type="number" min="1" max="99" step="1" inputmode="numeric" aria-label="Welders" data-ta="wW"><input name="wHs" autocomplete="off" class="inp" id="wHs" type="number" min="1" max="24" step="0.5" inputmode="decimal" aria-label="Hours per shift" data-ta="wHs"></span></label>
+        <label><span data-t="wX">Welder experience, years</span><input name="wX" autocomplete="off" class="inp" id="wX" type="number" min="0" max="40" step="1" inputmode="numeric"></label>
       </div>
       <div class="tiles sm wres" aria-live="polite">
         <div class="tile hero"><small data-t="wTot">Time per joint</small><div class="fig-n" id="wTot"></div></div>
@@ -1527,7 +1539,7 @@ abbr.gl:hover,abbr.gl:focus-visible{border-bottom-style:solid;background:color-m
   <details class="asm panel"><summary data-t="asm">Assumptions and method</summary>
     <p class="note" data-t="asmP">These numbers drive the estimate.</p>
     <div class="shop" id="shop">
-      <label><span data-t="wOF">Operating factor, %</span><input class="inp" id="wOF" type="number" min="10" max="90" step="5"></label>
+      <label><span data-t="wOF">Operating factor, %</span><input name="wOF" autocomplete="off" class="inp" id="wOF" type="number" min="10" max="90" step="5"></label>
     </div>
     <button type="button" class="lnk" id="shopReset" data-t="shopReset">Reset to the default numbers</button>
     <ul><li data-t="a1"></li><li data-t="a2"></li><li data-t="a3"></li><li data-t="a4"></li><li data-t="a5"></li><li data-t="a6"></li></ul>
@@ -1553,7 +1565,7 @@ abbr.gl:hover,abbr.gl:focus-visible{border-bottom-style:solid;background:color-m
   <div class="row tools">
     <div class="l">
       <div class="seg" role="group" aria-label="Table shows" data-ta="segAria"><button type="button" data-v="t" aria-pressed="true" data-t="sgT">Wall</button><button type="button" data-v="id" aria-pressed="false" data-t="sgID">Bore</button><button type="button" data-v="w" aria-pressed="false" data-t="sgW">Weight</button><button type="button" data-v="p" aria-pressed="false" data-t="sgP">Pressure</button></div>
-      <label for="flt" class="sr" data-t="fltL">Filter sizes</label><input class="inp" id="flt" type="search" placeholder="Filter, e.g. 6 or DN 150" data-tp="fltP" autocomplete="off">
+      <label for="flt" class="sr" data-t="fltL">Filter sizes</label><input name="flt" class="inp" id="flt" type="search" placeholder="Filter, e.g. 6 or DN 150…" data-tp="fltP" autocomplete="off">
     </div>
     <button type="button" class="btn" id="copyAll" data-t="copyAll">Copy table</button>
   </div>
@@ -1587,14 +1599,14 @@ abbr.gl:hover,abbr.gl:focus-visible{border-bottom-style:solid;background:color-m
       <div class="wform">
         <label class="wfull gonly" hidden><span>Type</span><select class="sel" id="gType"><option value="up">GRP, polyester (GRP-UP): coupling joints</option><option value="ep">GRE, epoxy (RTRP): bonded joints</option></select></label>
         <label class="wfull"><span id="wODl">Outside diameter</span><select class="sel" id="wOD"></select></label>
-        <label><span>Water temperature, °C</span><input class="inp" id="wTemp" type="number" min="0" max="95" step="1" inputmode="decimal"></label>
-        <label><span>Working pressure, bar</span><input class="inp" id="wMdp" type="number" min="0.5" max="40" step="0.5" inputmode="decimal"></label>
-        <label><span>Velocity, m/s</span><input class="inp" id="wV" type="number" min="0.1" max="5" step="0.1" inputmode="decimal"></label>
-        <label><span>Temperature swing, K</span><input class="inp" id="wDT" type="number" min="0" max="80" step="1" inputmode="decimal"></label>
+        <label><span>Water temperature, °C</span><input name="wTemp" autocomplete="off" class="inp" id="wTemp" type="number" min="0" max="95" step="1" inputmode="decimal"></label>
+        <label><span>Working pressure, bar</span><input name="wMdp" autocomplete="off" class="inp" id="wMdp" type="number" min="0.5" max="40" step="0.5" inputmode="decimal"></label>
+        <label><span>Velocity, m/s</span><input name="wV" autocomplete="off" class="inp" id="wV" type="number" min="0.1" max="5" step="0.1" inputmode="decimal"></label>
+        <label><span>Temperature swing, K</span><input name="wDT" autocomplete="off" class="inp" id="wDT" type="number" min="0" max="80" step="1" inputmode="decimal"></label>
         <label class="gonly" hidden><span>Stiffness class, SN</span><select class="sel" id="gSN"><option value="2500">SN 2500</option><option value="5000">SN 5000</option><option value="10000">SN 10000</option></select></label>
-        <label class="gonly" hidden><span>Cover depth, m</span><input class="inp" id="gH" type="number" min="0.5" max="10" step="0.1" inputmode="decimal"></label>
+        <label class="gonly" hidden><span>Cover depth, m</span><input name="gH" autocomplete="off" class="inp" id="gH" type="number" min="0.5" max="10" step="0.1" inputmode="decimal"></label>
         <label class="wfull gonly" hidden><span>Pipe-zone backfill, compaction</span><select class="sel" id="gSoil"><option value="1.4">Dumped or loose, no compaction (E′ 1.4 MPa)</option><option value="3.4">Slight, below 85% Proctor (E′ 3.4 MPa)</option><option value="6.9">Moderate, 85 to 95% Proctor (E′ 6.9 MPa)</option><option value="13.8">High, above 95% Proctor (E′ 13.8 MPa)</option></select></label>
-        <label class="gonly" hidden><span>Wave speed, m/s (maker)</span><input class="inp" id="gA" type="number" min="200" max="1400" step="10" inputmode="decimal"></label>
+        <label class="gonly" hidden><span>Wave speed, m/s (maker)</span><input name="gA" autocomplete="off" class="inp" id="gA" type="number" min="200" max="1400" step="10" inputmode="decimal"></label>
       </div>
       <div class="schs wcls" id="wCls"></div>
     </div>
@@ -1805,10 +1817,10 @@ abbr.gl:hover,abbr.gl:focus-visible{border-bottom-style:solid;background:color-m
       <details class="vd" id="fdC"><summary>Pipe to cut between two fittings</summary><div>
         <p class="note" style="margin:0">Centre-to-centre from the isometric, less the take-off of each end and a root gap per weld. Ends use this size and schedule.</p>
         <div class="cutg">
-          <label><span id="cCCL">Centre to centre</span><input class="inp" id="cCC" type="number" min="0" step="1" inputmode="decimal"></label>
+          <label><span id="cCCL">Centre to centre</span><input name="cCC" autocomplete="off" class="inp" id="cCC" type="number" min="0" step="1" inputmode="decimal"></label>
           <label><span>End 1</span><select class="sel" id="cE1"></select></label>
           <label><span>End 2</span><select class="sel" id="cE2"></select></label>
-          <label><span id="cGL">Root gap per weld</span><input class="inp" id="cG" type="number" min="0" step="0.5" inputmode="decimal"></label>
+          <label><span id="cGL">Root gap per weld</span><input name="cG" autocomplete="off" class="inp" id="cG" type="number" min="0" step="0.5" inputmode="decimal"></label>
         </div>
         <div class="cutbar" id="cBar" aria-hidden="true"></div>
         <div class="tiles sm vmore" aria-live="polite"><div class="tile hero"><small>Cut length</small><div class="fig-n" id="cOut"></div></div><div class="tile"><small>Take-offs and gaps</small><div class="fig-n" id="cTO"></div></div></div>
@@ -1853,7 +1865,7 @@ abbr.gl:hover,abbr.gl:focus-visible{border-bottom-style:solid;background:color-m
       </div>
       <div class="vsegs">
         <div><span class="lab" id="gGL">Material group</span><select class="sel" id="gGrp" aria-labelledby="gGL"></select></div>
-        <div><span class="lab" id="gTL">Temperature</span><input class="inp" id="gTemp" type="number" step="1" inputmode="decimal" style="width:7em" aria-labelledby="gTL"></div>
+        <div><span class="lab" id="gTL">Temperature</span><input name="gTemp" autocomplete="off" class="inp" id="gTemp" type="number" step="1" inputmode="decimal" style="width:7em" aria-labelledby="gTL"></div>
       </div>
       <div class="vkey" aria-live="polite"><div class="tile hero"><small id="gK1L"></small><div class="fig-n" id="gK1"></div></div><div class="tile"><small id="gK2L"></small><div class="fig-n" id="gK2"></div></div><div class="tile"><small id="gK3L"></small><div class="fig-n" id="gK3"></div></div></div>
       <details class="vd" id="gdD" open><summary>All dimensions</summary><div><div class="ptab dtab" role="table" aria-label="Flange dimensions" id="gDims"></div></div></details>
@@ -1877,8 +1889,8 @@ abbr.gl:hover,abbr.gl:focus-visible{border-bottom-style:solid;background:color-m
         <label><span>Class</span><select class="sel" id="btC"></select></label>
         <label><span>Stud and nut</span><select class="sel" id="btM"></select></label>
         <label><span>Lubricant</span><select class="sel" id="btL"></select></label>
-        <label><span>Target bolt stress, % of yield</span><input class="inp" id="btP" type="number" min="20" max="80" step="5" inputmode="numeric"></label>
-        <label><span>Nut factor K</span><input class="inp" id="btK" type="number" min="0.08" max="0.35" step="0.01" inputmode="decimal"></label>
+        <label><span>Target bolt stress, % of yield</span><input name="btP" autocomplete="off" class="inp" id="btP" type="number" min="20" max="80" step="5" inputmode="numeric"></label>
+        <label><span>Nut factor K</span><input name="btK" autocomplete="off" class="inp" id="btK" type="number" min="0.08" max="0.35" step="0.01" inputmode="decimal"></label>
       </div>
       <div class="tiles sm" style="margin-top:12px" id="btTk"></div>
     </div>
@@ -1898,7 +1910,7 @@ abbr.gl:hover,abbr.gl:focus-visible{border-bottom-style:solid;background:color-m
     <div class="form" style="margin-top:12px">
       <label><span>Flange face</span><select class="sel" id="gkF"><option value="RF">Raised face (RF)</option><option value="FF">Flat face (FF)</option><option value="RTJ">Ring-type joint (RTJ)</option></select></label>
       <label><span>Class</span><select class="sel" id="gkC"></select></label>
-      <label><span>Temperature, °C</span><input class="inp" id="gkT" type="number" min="-200" max="900" step="10" inputmode="numeric"></label>
+      <label><span>Temperature, °C</span><input name="gkT" autocomplete="off" class="inp" id="gkT" type="number" min="-200" max="900" step="10" inputmode="numeric"></label>
       <label><span>Service</span><select class="sel" id="gkM"></select></label>
     </div>
     <p class="gkn" id="gkN"></p>
@@ -1935,7 +1947,7 @@ abbr.gl:hover,abbr.gl:focus-visible{border-bottom-style:solid;background:color-m
             <div><span>Moves</span><b id="bqMv" class="big"></b></div>
           </div>
           <p class="note bqgk" id="bqGk"></p>
-          <label class="bqhint"><input type="checkbox" id="bqHint"> <span>Show the pattern numbers (the inspector notes it)</span></label>
+          <label class="bqhint"><input name="bqHint" type="checkbox" id="bqHint"> <span>Show the pattern numbers (the inspector notes it)</span></label>
           <div class="gmbtn" style="margin-top:12px"><button type="button" class="btn" id="bqUndo">Undo</button><button type="button" class="btn pri" id="bqDone">Call the inspector</button></div>
         </div>
               </div>
@@ -1984,10 +1996,10 @@ abbr.gl:hover,abbr.gl:focus-visible{border-bottom-style:solid;background:color-m
     <h3 class="sub" style="margin:0">Blind thickness (ASME B31.3, 304.5.3)</h3>
     <p class="note" style="margin:6px 0 0">The minimum thickness of a blind or spacer plate for your design pressure: t = d<sub>g</sub> √(3P / 16SE), plus the corrosion allowance.</p>
     <div class="form" style="margin-top:12px">
-      <label><span>Design pressure, bar</span><input class="inp" id="blP" type="number" min="0" step="1" inputmode="decimal"></label>
-      <label><span>Design temperature, °C</span><input class="inp" id="blT" type="number" min="-29" max="538" step="10" inputmode="numeric"></label>
-      <label><span>Allowable stress S, MPa</span><input class="inp" id="blS" type="number" min="20" max="400" step="1" inputmode="decimal"></label>
-      <label><span>Corrosion allowance, mm</span><input class="inp" id="blCa" type="number" min="0" max="12" step=".5" inputmode="decimal"></label>
+      <label><span>Design pressure, bar</span><input name="blP" autocomplete="off" class="inp" id="blP" type="number" min="0" step="1" inputmode="decimal"></label>
+      <label><span>Design temperature, °C</span><input name="blT" autocomplete="off" class="inp" id="blT" type="number" min="-29" max="538" step="10" inputmode="numeric"></label>
+      <label><span>Allowable stress S, MPa</span><input name="blS" autocomplete="off" class="inp" id="blS" type="number" min="20" max="400" step="1" inputmode="decimal"></label>
+      <label><span>Corrosion allowance, mm</span><input name="blCa" autocomplete="off" class="inp" id="blCa" type="number" min="0" max="12" step=".5" inputmode="decimal"></label>
     </div>
     <div class="tiles sm" style="margin-top:12px" id="blTk"></div>
     <ul class="wmsg" id="blMsg" style="margin-top:10px"></ul>
@@ -2015,13 +2027,13 @@ abbr.gl:hover,abbr.gl:focus-visible{border-bottom-style:solid;background:color-m
     <div class="panel pform htf">
       <label><span>Run pipe, NPS</span><select class="sel" id="htH"></select></label>
       <label><span>Run pipe wall</span><select class="sel" id="htHs"></select></label>
-      <label><span>Measured wall, mm</span><input class="inp" id="htT" type="number" min="0" step="0.1" inputmode="decimal" placeholder="from UT"></label>
+      <label><span>Measured wall, mm</span><input name="htT" autocomplete="off" class="inp" id="htT" type="number" min="0" step="0.1" inputmode="decimal" placeholder="From UT, e.g. 9.5…"></label>
       <label><span>Branch, NPS</span><select class="sel" id="htB"></select></label>
-      <label><span>Cutter OD, mm</span><input class="inp" id="htC" type="number" min="0" step="0.5" inputmode="decimal" placeholder="auto"></label>
+      <label><span>Cutter OD, mm</span><input name="htC" autocomplete="off" class="inp" id="htC" type="number" min="0" step="0.5" inputmode="decimal" placeholder="Auto…"></label>
       <label><span>Fitting</span><select class="sel" id="htF"><option value="tee">Split tee, full encirclement</option><option value="olet">Weldolet</option><option value="noz">Nozzle with pad</option></select></label>
       <label><span>Medium</span><select class="sel" id="htM"><option value="liq">Water or oil</option><option value="gas">Gas</option><option value="stm">Steam</option><option value="h2">Hydrogen-rich</option><option value="sour">Sour (H₂S)</option><option value="o2">Oxygen-rich or chlorine</option><option value="caus">Caustic or amine</option></select></label>
-      <label><span>Line pressure, bar</span><input class="inp" id="htP" type="number" min="0" step="any" inputmode="decimal"></label>
-      <label><span>Line temperature, °C</span><input class="inp" id="htTe" type="number" step="1" inputmode="decimal"></label>
+      <label><span>Line pressure, bar</span><input name="htP" autocomplete="off" class="inp" id="htP" type="number" min="0" step="any" inputmode="decimal"></label>
+      <label><span>Line temperature, °C</span><input name="htTe" autocomplete="off" class="inp" id="htTe" type="number" step="1" inputmode="decimal"></label>
     </div>
     <div class="panel htres" id="htRes" aria-live="polite"></div>
   </div>
@@ -2031,7 +2043,7 @@ abbr.gl:hover,abbr.gl:focus-visible{border-bottom-style:solid;background:color-m
       <div class="vview" id="hxvDw"><svg id="htSvg" viewBox="0 0 400 470" role="img" aria-label="Section across the run pipe at the branch, drawn to scale"></svg></div>
       <div class="vview p3w" id="hxv3d" hidden><canvas id="ht3c" class="p3c htp3" tabindex="0" role="img" aria-label="3D model of a hot tap"></canvas><p class="v3h">Drag to turn · pinch or Ctrl + wheel to zoom</p>
         <div class="vbar"><button type="button" class="btn" id="ht3Cut" aria-pressed="true">Cut away</button><button type="button" class="btn" id="ht3Reset">Reset view</button></div></div>
-      <div class="htplay"><button type="button" class="btn" id="htPlay" aria-pressed="false">Play the job</button><input type="range" id="htU" min="0" max="1000" step="1" value="720" aria-label="Where the cut is"><span id="htStg" aria-live="polite"></span></div>
+      <div class="htplay"><button type="button" class="btn" id="htPlay" aria-pressed="false">Play the job</button><input name="htU" type="range" id="htU" min="0" max="1000" step="1" value="720" aria-label="Where the cut is"><span id="htStg" aria-live="polite"></span></div>
       <p class="vhow">Pipe, fitting, flange, cutter and travel are to scale; the valve and machine bodies are typical proportions.</p>
     </div>
     <div class="panel"><h3 class="pkh" style="margin-top:0">Checks before you cut</h3><ul class="htck" id="htCk"></ul></div>
@@ -2050,11 +2062,11 @@ abbr.gl:hover,abbr.gl:focus-visible{border-bottom-style:solid;background:color-m
       <h3 class="sub" style="margin:0">For this pipe</h3>
       <div class="form" style="margin-top:12px">
         <label><span>Pipe size</span><select class="sel" id="ctN"></select></label>
-        <label><span>Length, m</span><input class="inp" id="ctLen" type="number" min="1" max="100000" step="1" inputmode="numeric"></label>
-        <label class="ctliq"><span>Dry film, µm</span><input class="inp" id="ctDft" type="number" min="10" max="5000" step="5" inputmode="numeric"></label>
-        <label class="ctliq"><span>Volume solids, %</span><input class="inp" id="ctVs" type="number" min="10" max="100" step="1" inputmode="numeric"></label>
-        <label class="ctliq"><span>Loss (spray, waste), %</span><input class="inp" id="ctLoss" type="number" min="0" max="80" step="5" inputmode="numeric"></label>
-        <label><span>Pipe joint length, m</span><input class="inp" id="ctJ" type="number" min="1" max="24" step="0.5" inputmode="decimal"></label>
+        <label><span>Length, m</span><input name="ctLen" autocomplete="off" class="inp" id="ctLen" type="number" min="1" max="100000" step="1" inputmode="numeric"></label>
+        <label class="ctliq"><span>Dry film, µm</span><input name="ctDft" autocomplete="off" class="inp" id="ctDft" type="number" min="10" max="5000" step="5" inputmode="numeric"></label>
+        <label class="ctliq"><span>Volume solids, %</span><input name="ctVs" autocomplete="off" class="inp" id="ctVs" type="number" min="10" max="100" step="1" inputmode="numeric"></label>
+        <label class="ctliq"><span>Loss (spray, waste), %</span><input name="ctLoss" autocomplete="off" class="inp" id="ctLoss" type="number" min="0" max="80" step="5" inputmode="numeric"></label>
+        <label><span>Pipe joint length, m</span><input name="ctJ" autocomplete="off" class="inp" id="ctJ" type="number" min="1" max="24" step="0.5" inputmode="decimal"></label>
       </div>
       <div class="tiles sm" style="margin-top:12px" id="ctK"></div>
       <ul class="wmsg" id="ctM" style="margin-top:12px"></ul>
@@ -2071,9 +2083,9 @@ abbr.gl:hover,abbr.gl:focus-visible{border-bottom-style:solid;background:color-m
           <label><span>Schedule</span><select class="sel" id="lnS"></select></label>
           <label class="lnTP"><span>Liner material</span><select class="sel" id="lnM"></select></label>
           <label class="lnTP"><span>Liner SDR (OD ÷ wall)</span><select class="sel" id="lnSdr"></select></label>
-          <label class="lnGR"><span>GRE liner wall, mm</span><input class="inp" id="lnGw" type="number" min="1" max="10" step="0.1" inputmode="decimal"></label>
-          <label class="lnGR"><span>Grout gap, mm</span><input class="inp" id="lnGg" type="number" min="1" max="10" step="0.5" inputmode="decimal"></label>
-          <label><span>Line length, m</span><input class="inp" id="lnL" type="number" min="1" max="100000" step="10" inputmode="numeric"></label>
+          <label class="lnGR"><span>GRE liner wall, mm</span><input name="lnGw" autocomplete="off" class="inp" id="lnGw" type="number" min="1" max="10" step="0.1" inputmode="decimal"></label>
+          <label class="lnGR"><span>Grout gap, mm</span><input name="lnGg" autocomplete="off" class="inp" id="lnGg" type="number" min="1" max="10" step="0.5" inputmode="decimal"></label>
+          <label><span>Line length, m</span><input name="lnL" autocomplete="off" class="inp" id="lnL" type="number" min="1" max="100000" step="10" inputmode="numeric"></label>
           <label><span>Old steel, Hazen-Williams C</span><select class="sel" id="lnC"><option value="140">140 · new steel</option><option value="120">120 · a few years</option><option value="100">100 · corroded</option><option value="80">80 · badly scaled</option></select></label>
         </div>
         <div class="tiles sm" style="margin-top:12px" id="lnK"></div>
@@ -2093,20 +2105,20 @@ abbr.gl:hover,abbr.gl:focus-visible{border-bottom-style:solid;background:color-m
   <div class="pgrid pkg">
     <div class="panel pform pkf">
       <label class="pwide"><span>What flows through it</span><select class="sel" id="pkM"></select></label>
-      <label><span>Design pressure</span><input class="inp" id="pkP" type="number" min="0" step="any" inputmode="decimal"></label>
+      <label><span>Design pressure</span><input name="pkP" autocomplete="off" class="inp" id="pkP" type="number" min="0" step="any" inputmode="decimal"></label>
       <label><span>Pressure unit</span><select class="sel" id="pkPu"><option value="bar">bar (gauge)</option><option value="psi">psi (gauge)</option><option value="mpa">MPa (gauge)</option></select></label>
-      <label><span>Temperature, °C</span><input class="inp" id="pkT" type="number" step="1" inputmode="decimal"></label>
-      <label><span id="pkQL">Flow</span><input class="inp" id="pkQ" type="number" min="0" step="any" inputmode="decimal"></label>
+      <label><span>Temperature, °C</span><input name="pkT" autocomplete="off" class="inp" id="pkT" type="number" step="1" inputmode="decimal"></label>
+      <label><span id="pkQL">Flow</span><input name="pkQ" autocomplete="off" class="inp" id="pkQ" type="number" min="0" step="any" inputmode="decimal"></label>
       <label><span>Flow unit</span><select class="sel" id="pkQu"></select></label>
-      <label><span>Length, km</span><input class="inp" id="pkL" type="number" min="0" step="any" inputmode="decimal"></label>
+      <label><span>Length, km</span><input name="pkL" autocomplete="off" class="inp" id="pkL" type="number" min="0" step="any" inputmode="decimal"></label>
       <details class="pwide pkx" id="pkX"><summary>More: end pressure, steel grade, fluid properties</summary>
         <div class="pkxg">
-          <label><span id="pkEL">Pressure needed at the far end</span><input class="inp" id="pkE" type="number" min="0" step="any" inputmode="decimal" placeholder="auto"></label>
+          <label><span id="pkEL">Pressure needed at the far end</span><input name="pkE" autocomplete="off" class="inp" id="pkE" type="number" min="0" step="any" inputmode="decimal" placeholder="Auto…"></label>
           <label><span>Steel grade (oil and gas)</span><select class="sel" id="pkG"></select></label>
           <label class="pkgas"><span>Gas location class (B31.8)</span><select class="sel" id="pkC"></select></label>
-          <label class="pkliq"><span>Density, kg/m³</span><input class="inp" id="pkR" type="number" min="1" step="any" inputmode="decimal" placeholder="auto"></label>
-          <label class="pkliq"><span>Viscosity, mPa·s (cP)</span><input class="inp" id="pkV" type="number" min="0.001" step="any" inputmode="decimal" placeholder="auto"></label>
-          <label class="pkgas"><span>Gas specific gravity (air = 1)</span><input class="inp" id="pkS" type="number" min="0.3" max="1.5" step="0.01" inputmode="decimal" placeholder="0.65"></label>
+          <label class="pkliq"><span>Density, kg/m³</span><input name="pkR" autocomplete="off" class="inp" id="pkR" type="number" min="1" step="any" inputmode="decimal" placeholder="Auto…"></label>
+          <label class="pkliq"><span>Viscosity, mPa·s (cP)</span><input name="pkV" autocomplete="off" class="inp" id="pkV" type="number" min="0.001" step="any" inputmode="decimal" placeholder="Auto…"></label>
+          <label class="pkgas"><span>Gas specific gravity (air = 1)</span><input name="pkS" autocomplete="off" class="inp" id="pkS" type="number" min="0.3" max="1.5" step="0.01" inputmode="decimal" placeholder="0.65"></label>
         </div>
       </details>
     </div>
@@ -2123,7 +2135,7 @@ abbr.gl:hover,abbr.gl:focus-visible{border-bottom-style:solid;background:color-m
   <p class="note" style="margin:0">Pipe mills, water-pipe makers, fittings and flange makers, valve makers, hot-tapping contractors, stockists and valve agents in the GCC, the rest of the Arab world, Asia, Europe and North America. Each card shows only how to reach the company: phone and email.</p>
   <div class="suptab" id="supTab" role="tablist" aria-label="Supplier lists"><button type="button" role="tab" data-m="" aria-selected="true">All suppliers</button><button type="button" role="tab" data-m="mf" aria-selected="false">Gulf pipe factories <span lang="ar">مصانع البايبات بالخليج</span></button></div>
   <p class="note supfx" id="supFx" hidden>Factories in Kuwait, Saudi Arabia, the UAE, Qatar, Oman and Bahrain that make the pipe itself: steel line pipe, ductile iron, GRP and GRE, plastic. Pick a country or a kind of pipe.</p>
-  <div class="supbar"><label class="supq"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5l5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><input id="supQ" type="search" autocomplete="off" placeholder="Company, country or type" aria-label="Search suppliers by name, country or type"></label></div>
+  <div class="supbar"><label class="supq"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5l5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><input name="supQ" id="supQ" type="search" autocomplete="off" placeholder="Company, country or type…" aria-label="Search suppliers by name, country or type"></label></div>
   <div class="supf" id="supF" role="group" aria-label="Filter suppliers"></div>
   <p class="supn" id="supN" aria-live="polite"></p>
   <div id="supL"></div>
@@ -2145,7 +2157,7 @@ abbr.gl:hover,abbr.gl:focus-visible{border-bottom-style:solid;background:color-m
     </div>
     <div class="gmside">
       <div class="gmset">
-        <label class="gmcur"><span>Current <b id="gmAv"></b></span><input type="range" id="gmA" min="80" max="170" step="5" value="120" aria-describedby="gmBand"></label>
+        <label class="gmcur"><span>Current <b id="gmAv"></b></span><input name="gmA" type="range" id="gmA" min="80" max="170" step="5" value="120" aria-describedby="gmBand"></label>
         <p class="note" id="gmBand" style="margin:6px 0 0"></p>
         <dl class="gmspec"><div><dt>Rod</dt><dd>E7018, 3.2 mm, 24 V</dd></div><div><dt>Coupon</dt><dd>8 mm plate, 60° V, cap pass</dd></div><div><dt>Accept</dt><dd>B31.3, normal fluid service</dd></div></dl>
         <div class="gmbtn"><button type="button" class="btn" id="gmNew">Start over</button><button type="button" class="btn" id="gmDemo">Watch a good weld</button><button type="button" class="btn pri" id="gmInspect" hidden>Inspect now</button></div>
@@ -2164,14 +2176,14 @@ abbr.gl:hover,abbr.gl:focus-visible{border-bottom-style:solid;background:color-m
       <canvas id="gmPh" class="gmph" role="img" aria-label="Your test coupon drawn as a photo from the bead you laid."></canvas>
       <div class="gmph2">
         <canvas id="gmPz" class="gmph" role="img" aria-label="Close-up of your bead."></canvas>
-        <div><p class="vhow" id="gmPzC"></p><label class="chk gmmk" for="gmMk"><input type="checkbox" id="gmMk"> <span>Circle the findings</span></label>
+        <div><p class="vhow" id="gmPzC"></p><label class="chk gmmk" for="gmMk"><input name="gmMk" type="checkbox" id="gmMk"> <span>Circle the findings</span></label>
           <p class="v3h">The section slider under 3D moves this close-up too.</p></div>
       </div>
     </div>
     <div id="gmV3d" hidden>
       <div class="p3w"><canvas id="gm3c" class="p3c gm3c" tabindex="0" role="img" aria-label=""></canvas><p class="v3h">Drag to turn · pinch or Ctrl + wheel to zoom</p></div>
       <p class="vhow gm3cap" id="gm3Cap" aria-live="polite"></p>
-      <div class="vbar"><button type="button" class="btn" id="gm3Play">Play: how it is welded</button><label class="gm3x"><span>Section at <b id="gm3Xv">75 mm</b></span><input type="range" id="gm3X" min="0" max="150" step="1" value="75"></label>
+      <div class="vbar"><button type="button" class="btn" id="gm3Play">Play: how it is welded</button><label class="gm3x"><span>Section at <b id="gm3Xv">75 mm</b></span><input name="gm3X" type="range" id="gm3X" min="0" max="150" step="1" value="75"></label>
         <button type="button" class="btn" id="gm3Cut" aria-pressed="true">Section</button><button type="button" class="btn" id="gm3Reset">Reset view</button></div>
       <ul class="gm3lg"><li><i style="background:#cfcfcb"></i>Plate</li><li><i style="background:#7d746b"></i>Heat-affected zone</li><li><i style="background:#575653"></i>Root pass</li><li><i style="background:#656461"></i>Fill pass</li><li><i style="background:#74736f"></i>Your cap</li><li><i style="background:#e0362a;border-radius:50%"></i>Finding</li></ul>
     </div>
@@ -2268,7 +2280,7 @@ abbr.gl:hover,abbr.gl:focus-visible{border-bottom-style:solid;background:color-m
   <div class="lsb"><div class="dset"><div class="drow"><span>Units</span><span id="dU"></span></div><div class="drow" id="dM"></div><button type="button" class="btn siteT" aria-pressed="false" aria-label="Site mode: bigger text, strong contrast, screen stays on" title="Site mode"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Site mode: bigger text, screen stays on</span></button></div><div id="dPrefs"></div></div></dialog>
 <dialog class="lsheet" id="moreD" aria-labelledby="moreH"><div class="lsh"><h2 id="moreH">All sections</h2><button type="button" class="lib" data-close aria-label="Close"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div><div class="lsb"><div class="lmore" id="moreL"></div></div></dialog>
 <div class="glpop" id="glPop" role="dialog" aria-label="Abbreviation" hidden></div>
-<dialog class="lsheet" id="glD" aria-labelledby="glH"><div class="lsh"><h2 id="glH">Abbreviations</h2><button type="button" class="lib" data-close aria-label="Close"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div><div class="lsb"><input class="glq" id="glQ" type="search" placeholder="Find: NPS, Sch, flange, لحام…" aria-label="Find an abbreviation"><small class="note" id="glN"></small><div class="glL" id="glL"></div></div></dialog>
+<dialog class="lsheet" id="glD" aria-labelledby="glH"><div class="lsh"><h2 id="glH">Abbreviations</h2><button type="button" class="lib" data-close aria-label="Close"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div><div class="lsb"><input name="glQ" autocomplete="off" class="glq" id="glQ" type="search" placeholder="Find: NPS, Sch, flange, لحام…" aria-label="Find an abbreviation"><small class="note" id="glN"></small><div class="glL" id="glL"></div></div></dialog>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -2386,7 +2398,7 @@ a4:'Welding time = arc time ÷ operating factor (interpass cleaning, grinding, e
 a5:'Prep allowances per joint, in minutes, are a fixed part plus a part per inch of NPS (both set above). The internal taper time is multiplied by (wall difference ÷ 4 mm) when the difference is over 4 mm.',
 a6:'Not included: cutting to length, NDT, PWHT, hydrotest, scaffolding, waiting time, or travel between joints.',
 tblH:'Full schedule table',tblIntro:'Every size and schedule in one grid. Select a row to load that size; the selected schedule is outlined.',
-segAria:'Table shows',sgT:'Wall',sgID:'Bore',sgW:'Weight',sgP:'Pressure',fltL:'Filter sizes',fltP:'Filter, e.g. 6 or DN 150',copyAll:'Copy table',
+segAria:'Table shows',sgT:'Wall',sgID:'Bore',sgW:'Weight',sgP:'Pressure',fltL:'Filter sizes',fltP:'Filter, e.g. 6 or DN 150…',copyAll:'Copy table',
 tblNote:'A dash means the schedule is not listed for that size. Weights are plain-end, empty, for the material picked above. Pressure uses the B31.3 settings under Pressure.',
 capP:'Allowable internal pressure in {u}, ASME B31.3 eq. (3a): S {s} MPa, E {e}, corrosion allowance {c} mm',capT:'{w} in {u}',capW:'Weight, empty, in {u}, {m}',noMatch:'No size matches “{f}”.',
 foot1:'Pipetica is an independent reference. Check every value against the current edition of ASME B36.10M / B36.19M and your project piping class before issuing drawings or material take-offs.',
@@ -2764,7 +2776,7 @@ if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(!
 
 /* ---------- shop numbers ---------- */
 const SHOPF=['vGr','vG','vS','vF','bv0','bv1','tp0','tp1','fu0','fu1','ph0','ph1','fn0','fn1'];
-$('shop').insertAdjacentHTML('beforeend',SHOPF.map(k=>`<label><span data-t="sh${k}"></span><input class="inp" type="number" min="0" step="any" inputmode="decimal" data-k="${k}"></label>`).join(''));
+$('shop').insertAdjacentHTML('beforeend',SHOPF.map(k=>`<label><span data-t="sh${k}"></span><input name="${k}" autocomplete="off" class="inp" type="number" min="0" step="any" inputmode="decimal" data-k="${k}"></label>`).join(''));
 function fillShop(){for(const e of document.querySelectorAll('#shop [data-k]'))if(document.activeElement!==e)e.value=+(+S.shop[e.dataset.k]).toFixed(2)}
 
 /* ---------- joint list ---------- */
@@ -2779,7 +2791,7 @@ function renderJL(){
   const th=rows.reduce((a,r)=>a+r.h,0),tn=rows.reduce((a,r)=>a+r.j.n,0),td=rows.reduce((a,r)=>a+r.dia,0),sh=th/(S.ww*S.whs);
   box.innerHTML=`<div class="row"><h3 class="sub">${esc(t('jlH'))}</h3><div class="row" style="gap:8px"><button type="button" class="btn" id="jlCopy">${esc(t('jlCopy'))}</button><button type="button" class="btn" id="jlCsv">${esc(t(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform()?'jlShare':'jlCsv'))}</button><button type="button" class="btn" id="jlClear">${esc(t('jlClear'))}</button></div></div>
   <div class="scroll" style="margin-top:10px"><table><caption>${esc(t('jlCap'))}</caption><thead><tr><th scope="col">${esc(t('thSize'))}</th><th scope="col">${esc(t('thSch'))}</th><th scope="col">${esc(t('thProc'))}</th><th scope="col">${esc(t('thN'))}</th><th scope="col">${esc(t('thPer'))}</th><th scope="col">${esc(t('thDia'))}</th><th scope="col">${esc(t('thHrs'))}</th><th scope="col"><span class="sr">${esc(t('thDel'))}</span></th></tr></thead><tbody>
-  ${rows.map(r=>`<tr><th scope="row">${nm(r.p)} · DN ${r.p[1]}</th><td>${r.vl?esc(r.vl):`${esc(r.j.a)} → ${esc(r.j.b)}${r.r.taper?esc(t('jlTaper')):''}`}</td><td>${r.vl?esc(r.vp):PROCS[r.j.wp]}</td><td><input class="inp nIn" type="number" min="1" max="9999" step="1" value="${r.j.n}" data-ix="${r.ix}" aria-label="${esc(t('jlNIn'))}"></td><td>${txtMin(r.r.tot)}</td><td>${fx(r.dia,r.dia%1?2:0)}</td><td>${fx(r.h,2)}</td><td><button type="button" class="x" data-del="${r.ix}" aria-label="${esc(t('jlDel'))}">×</button></td></tr>`).join('')}
+  ${rows.map(r=>`<tr><th scope="row">${nm(r.p)} · DN ${r.p[1]}</th><td>${r.vl?esc(r.vl):`${esc(r.j.a)} → ${esc(r.j.b)}${r.r.taper?esc(t('jlTaper')):''}`}</td><td>${r.vl?esc(r.vp):PROCS[r.j.wp]}</td><td><input autocomplete="off" class="inp nIn" type="number" min="1" max="9999" step="1" value="${r.j.n}" data-ix="${r.ix}" aria-label="${esc(t('jlNIn'))}"></td><td>${txtMin(r.r.tot)}</td><td>${fx(r.dia,r.dia%1?2:0)}</td><td>${fx(r.h,2)}</td><td><button type="button" class="x" data-del="${r.ix}" aria-label="${esc(t('jlDel'))}">×</button></td></tr>`).join('')}
   </tbody><tfoot><tr><td>${esc(t('jlTot'))}</td><td></td><td></td><td>${tn}</td><td></td><td>${fx(td,td%1?2:0)}</td><td>${fx(th,2)}</td><td></td></tr></tfoot></table></div>
   <p class="note">${esc(t('jlNote',{h:fx(th,1),s:fx(sh,1),hs:S.whs,w:S.ww,a:fx(th/td,2)}))}</p>`;
 }
@@ -4321,7 +4333,7 @@ if($('secBolt')){
   $('btPlay').onclick=btPlay;
   $('btMt').innerHTML=`<thead><tr><th scope="col">Stud / nut</th><th scope="col">Yield</th><th scope="col">Use</th></tr></thead><tbody>`+Object.values(BTM).map(v=>`<tr><th scope="row">${esc(v[0])}</th><td>${v[1]} ksi (${fx(v[1]*6.895,0)} MPa)</td><td>${esc(v[2])}</td></tr>`).join('')+`<tr><th scope="row">Coatings</th><td></td><td>${esc('PTFE (fluoropolymer), zinc-nickel or hot-dip galvanizing against corrosion offshore and in coastal plants. A coating changes the nut factor: use the coating maker\u2019s K.')}</td></tr></tbody>`;
   const CK=['Faces clean, no radial scratches across the serrations, no old gasket left','Gasket new and right: type, size, class, material and inner ring where needed','Studs and nuts: right grade (marked on the end and the nut), right length, threads clean','Lubricant on the threads and under the nut faces','Faces parallel and lined up without forcing; no pulling the pipe in with the studs','Studs through with at least one thread showing beyond each nut (flush at least)','Tightened by the procedure: pattern, passes, torque; joint tagged with who, what torque and when'];
-  $('btCk').innerHTML=CK.map(x=>`<li><label><input type="checkbox"><span>${esc(x)}</span></label></li>`).join('');
+  $('btCk').innerHTML=CK.map((x,i)=>`<li><label><input type="checkbox" name="btCk${i}"><span>${esc(x)}</span></label></li>`).join('');
   $('gkC').innerHTML=[150,300,600,900,1500,2500].map(c=>`<option value="${c}">Class ${c}</option>`).join('');$('gkM').innerHTML=Object.entries(GKM).map(([k,v])=>`<option value="${k}">${esc(v)}</option>`).join('');
   const gkSv=()=>{store.set('gk',GKS);renderGk()};$('gkF').onchange=e=>{GKS.f=e.target.value;gkSv()};$('gkC').onchange=e=>{GKS.c=+e.target.value;gkSv()};$('gkM').onchange=e=>{GKS.m=e.target.value;gkSv()};
   $('gkT').oninput=e=>{const v=parseFloat(e.target.value);if(!isFinite(v))return;GKS.T=Math.max(-200,Math.min(900,v));gkSv()};renderGk();
