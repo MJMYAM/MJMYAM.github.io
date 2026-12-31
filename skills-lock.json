@@ -1,10 +1,31 @@
 {
   "skills": {
+    "blender-modeling": {
+      "commit": "a2634b588e80265e796aa53f8ab178d75105c2af",
+      "computedHash": "f3586d7918fc2f3795aaec3b7e4bc2704df0a6a755dd0659104626dc7dd75cbd",
+      "skillPath": "plugin/skills/blender-modeling/SKILL.md",
+      "source": "roble3/cc-blender-skill",
+      "sourceType": "github"
+    },
+    "ci-cd-and-automation": {
+      "commit": "abeb209c43eb9fff62ab078d48c16d8d11d6257c",
+      "computedHash": "d8d1208f48fed0556b77b1ec97e359ab351a3806646658811693c2aab93a7125",
+      "skillPath": "skills/ci-cd-and-automation/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github"
+    },
     "find-skills": {
       "commit": "d39719a60cc463f507bec94c362b15b2bdd08a4e",
       "computedHash": "dbae978a235df400b15918518c12b274a8d31665b0f4114ecfd1154d0e5d6ae1",
       "skillPath": "skills/find-skills/SKILL.md",
       "source": "vercel-labs/skills",
+      "sourceType": "github"
+    },
+    "interior-design-expert": {
+      "commit": "f3688811a5be25896a1522bb3161532728d2db30",
+      "computedHash": "97f4fd5e505aa5f77e4d132b446d400265ba4aae64daeb9d81b35c03dbfecf37",
+      "skillPath": ".claude/skills/interior-design-expert/SKILL.md",
+      "source": "curiositech/some_claude_skills",
       "sourceType": "github"
     }
   },
