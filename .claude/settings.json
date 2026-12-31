@@ -1,1 +1,14 @@
-{}
+{
+  "enabledPlugins": {
+    "website-design@synced": false,
+    "frontend-design@synced": false,
+    "engineering@synced": false,
+    "audit-suite@synced": false,
+    "claude-code-setup@synced": false,
+    "bio-research@synced": false,
+    "cowork-plugin-management@synced": false,
+    "data@synced": false,
+    "design@synced": false,
+    "productivity@synced": false
+  }
+}
