@@ -1,0 +1,19 @@
+{
+  "skills": {
+    "find-skills": {
+      "commit": "d39719a60cc463f507bec94c362b15b2bdd08a4e",
+      "computedHash": "dbae978a235df400b15918518c12b274a8d31665b0f4114ecfd1154d0e5d6ae1",
+      "skillPath": "skills/find-skills/SKILL.md",
+      "source": "vercel-labs/skills",
+      "sourceType": "github"
+    },
+    "publish-to-pages": {
+      "commit": "a76e5d427864407dd014a49602153da65083da3e",
+      "computedHash": "488c7d0d6caa59abffe941088b6c52a4595fbbe186e5ebe65958289b0d8a58ae",
+      "skillPath": "skills/publish-to-pages/SKILL.md",
+      "source": "github/awesome-copilot",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
