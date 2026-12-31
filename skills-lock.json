@@ -7,6 +7,13 @@
       "source": "vercel-labs/skills",
       "sourceType": "github"
     },
+    "interior-design-expert": {
+      "commit": "f3688811a5be25896a1522bb3161532728d2db30",
+      "computedHash": "97f4fd5e505aa5f77e4d132b446d400265ba4aae64daeb9d81b35c03dbfecf37",
+      "skillPath": ".claude/skills/interior-design-expert/SKILL.md",
+      "source": "curiositech/some_claude_skills",
+      "sourceType": "github"
+    },
     "publish-to-pages": {
       "commit": "a76e5d427864407dd014a49602153da65083da3e",
       "computedHash": "488c7d0d6caa59abffe941088b6c52a4595fbbe186e5ebe65958289b0d8a58ae",
